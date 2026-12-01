@@ -1,0 +1,98 @@
+{
+  "id": "SX-H025-01",
+  "skill_id": "H025",
+  "skill_ids": [
+    "H025",
+    "P036",
+    "K044"
+  ],
+  "school_level": "2nde",
+  "title": "Le dirigeable dans le vent",
+  "contexte": "Un dirigeable publicitaire survole une région. On repère sa position, vue de dessus, par un repère orthonormé $(O ; \\vec{i}, \\vec{j})$ d'unité 10 km, $\\vec{i}$ dirigé vers l'est et $\\vec{j}$ vers le nord. Le dirigeable décolle de l'aérodrome $P(-7{,}5 ; -3)$.\n\nEn une heure, le vent seul fait dériver le dirigeable du déplacement $\\vec{c}(-0{,}5 ; 2{,}25)$. Le moteur, lui, produit en une heure un déplacement $\\vec{m}$ que le pilote règle. Quand le moteur tourne, le dirigeable fait donc, chaque heure, le déplacement $\\vec{m} + \\vec{c}$.\n\nEn croisière, le moteur consomme 150 L d'essence par heure ; pendant la montée, plus sollicité, il en consomme 210 L par heure. La nacelle accueille 12 passagers, et le dirigeable mesure 75 m de long. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P036",
+      "statement": "Le moteur tourne en croisière pendant 1 h 30 min. Combien de litres d'essence consomme-t-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 225,
+        "unit": "L",
+        "accepted": [
+          "225 L",
+          "225 litres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1 h 30 min, c'est 1,5 h.",
+        "Quantité consommée = débit × durée : $150 × 1{,}5 = 225$.",
+        "Le moteur consomme **225 L** d'essence."
+      ],
+      "hint": "Écris d'abord la durée en heures."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K044",
+      "statement": "Lors d'un vol, le moteur a tourné 1 h en montée, puis 4 h en croisière. Quelle a été sa consommation moyenne, en litres par heure, sur l'ensemble du vol ?",
+      "type": "numerique",
+      "answer": {
+        "value": 162,
+        "unit": "L/h",
+        "accepted": [
+          "162 L/h",
+          "162 L par heure",
+          "162 litres par heure",
+          "162 L",
+          "162 litres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La moyenne est pondérée par les durées : 1 h à 210 L par heure et 4 h à 150 L par heure.",
+        "Consommation totale : $210 × 1 + 150 × 4 = 210 + 600 = 810$ L, pour $1 + 4 = 5$ h de vol.",
+        "Moyenne : $810 ÷ 5 = 162$. Le moteur a consommé en moyenne **162 L par heure**. Ce n'est pas $(210 + 150) ÷ 2 = 180$ : la croisière a duré plus longtemps que la montée."
+      ],
+      "hint": "Chaque débit compte autant de fois que le nombre d'heures où il a duré."
+    },
+    {
+      "key": "q3",
+      "skill_id": "H025",
+      "statement": "Le pilote veut que le dirigeable fasse, en une heure, le déplacement $\\vec{d}(8 ; 3{,}5)$. Donne les coordonnées du déplacement $\\vec{m}$ que doit produire le moteur, sous la forme $(x ; y)$.",
+      "type": "texte",
+      "answer": {
+        "value": "(8,5 ; 1,25)",
+        "forme": "coordonnees"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Il faut $\\vec{m} + \\vec{c} = \\vec{d}$, donc $\\vec{m} = \\vec{d} - \\vec{c}$.",
+        "Abscisse : $8 - (-0{,}5) = 8{,}5$ ; ordonnée : $3{,}5 - 2{,}25 = 1{,}25$.",
+        "**$\\vec{m}(8{,}5 ; 1{,}25)$** ; contrôle : $8{,}5 + (-0{,}5) = 8$ et $1{,}25 + 2{,}25 = 3{,}5$."
+      ],
+      "hint": "Écris l'égalité de vecteurs que doit vérifier $\\vec{m}$, puis isole $\\vec{m}$."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H025",
+      "statement": "Avec ce réglage, le dirigeable part de P et fait le déplacement $\\vec{d}$ chaque heure pendant 1 h 30 min. Puis le moteur s'arrête, et le dirigeable dérive avec le vent seul pendant 2 h. Donne les coordonnées du point où il se trouve alors, sous la forme $(x ; y)$.",
+      "type": "texte",
+      "answer": {
+        "value": "(3,5 ; 6,75)",
+        "forme": "coordonnees"
+      },
+      "points": 4,
+      "solution_steps": [
+        "En 1 h 30 min, soit 1,5 h, le dirigeable fait le déplacement $1{,}5\\vec{d}$, de coordonnées $(1{,}5 × 8 ; 1{,}5 × 3{,}5) = (12 ; 5{,}25)$.",
+        "En 2 h de dérive, il fait le déplacement $2\\vec{c}$, de coordonnées $(2 × (-0{,}5) ; 2 × 2{,}25) = (-1 ; 4{,}5)$.",
+        "Déplacement total : $1{,}5\\vec{d} + 2\\vec{c}$, de coordonnées $(12 + (-1) ; 5{,}25 + 4{,}5) = (11 ; 9{,}75)$.",
+        "On part de $P(-7{,}5 ; -3)$ : $-7{,}5 + 11 = 3{,}5$ et $-3 + 9{,}75 = 6{,}75$. Le dirigeable est au point **$(3{,}5 ; 6{,}75)$**."
+      ],
+      "hint": "Multiplie le déplacement de chaque étape par sa durée en heures, puis ajoute le tout aux coordonnées de P."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel."
+}

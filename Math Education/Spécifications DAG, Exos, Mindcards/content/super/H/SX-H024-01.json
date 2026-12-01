@@ -1,0 +1,134 @@
+{
+  "id": "SX-H024-01",
+  "skill_id": "H024",
+  "skill_ids": [
+    "H024",
+    "B045",
+    "K005"
+  ],
+  "school_level": "2nde",
+  "title": "Le chantier de fouilles",
+  "contexte": "Sur un chantier de fouilles, les archéologues repèrent chaque objet trouvé dans un repère orthonormé d'unité 1 m, tracé au sol autour d'un piquet O. Ils notent aussi son altitude, en mètres, par rapport au sommet de ce piquet : un objet enfoui à 1,2 m sous ce sommet a pour altitude $-1{,}2$.\n\nCette semaine, ils ont trouvé trois objets :\n- un vase en $V(-8 ; 4{,}5)$, à l'altitude $-1{,}95$ ;\n- une pièce en $P(5{,}5 ; -3{,}5)$, à l'altitude $-0{,}85$ ;\n- une lampe en $L(-1{,}5 ; -7)$, à l'altitude $-2{,}3$.\n\nLe chantier a ouvert en 2019, et 14 bénévoles y travaillent. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "B045",
+      "statement": "De combien de mètres la lampe est-elle plus basse que la pièce ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1.45,
+        "unit": "m",
+        "accepted": [
+          "1,45 m",
+          "1,45 mètre",
+          "1,45 mètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'écart d'altitude est la plus haute moins la plus basse : $-0{,}85 - (-2{,}3)$.",
+        "Retrancher $-2{,}3$, c'est ajouter 2,3 : $-0{,}85 + 2{,}3 = 1{,}45$.",
+        "La lampe est **1,45 m** plus basse que la pièce."
+      ],
+      "hint": "Retranche l'altitude la plus basse de la plus haute, en tenant compte des signes."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K005",
+      "statement": "Quelle est l'altitude moyenne des trois objets, en mètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": -1.7,
+        "unit": "m",
+        "accepted": [
+          "-1,7 m",
+          "−1,7 m",
+          "-1,7 mètre"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Somme des trois altitudes : $-1{,}95 + (-0{,}85) + (-2{,}3) = -5{,}1$.",
+        "Moyenne : $-5{,}1 ÷ 3 = -1{,}7$.",
+        "L'altitude moyenne des trois objets est **$-1{,}7$ m**."
+      ],
+      "hint": "Additionne les trois altitudes, signes compris, puis divise par le nombre d'objets."
+    },
+    {
+      "key": "q3",
+      "skill_id": "H024",
+      "statement": "Un tesson de poterie a été trouvé en $T(5{,}5 ; 10{,}5)$. Sur une fiche, on lit seulement : « déplacement de coordonnées $(7 ; 3{,}5)$ ». De quel déplacement s'agit-il ?",
+      "type": "qcm",
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le déplacement d'un point M à un point N a pour coordonnées $(x_N - x_M ; y_N - y_M)$ : arrivée moins départ.",
+        "De la lampe à la pièce : $5{,}5 - (-1{,}5) = 7$ et $-3{,}5 - (-7) = 3{,}5$, donc $\\overrightarrow{LP}(7 ; 3{,}5)$.",
+        "De la pièce à la lampe, c'est l'opposé : $\\overrightarrow{PL}(-7 ; -3{,}5)$. Du tesson à la lampe : $-1{,}5 - 5{,}5 = -7$ et $-7 - 10{,}5 = -17{,}5$, donc $\\overrightarrow{TL}(-7 ; -17{,}5)$.",
+        "**C'est le déplacement de la lampe à la pièce** (réponse c)."
+      ],
+      "hint": "Pour chaque déplacement proposé, calcule « arrivée moins départ », signes compris.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Du tesson à la lampe",
+          "misconception": "Deux erreurs : départ moins arrivée ($x_T - x_L = 7$), puis $10{,}5 - 7$ au lieu de $10{,}5 - (-7)$ ; en fait $\\overrightarrow{TL}(-7 ; -17{,}5)$."
+        },
+        {
+          "key": "b",
+          "text": "De la pièce à la lampe",
+          "misconception": "C'est le calcul $x_P - x_L$ au lieu de $x_L - x_P$ : $\\overrightarrow{PL}$ a pour coordonnées $(-7 ; -3{,}5)$, opposées à $(7 ; 3{,}5)$."
+        },
+        {
+          "key": "c",
+          "text": "De la lampe à la pièce",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "key": "q4",
+      "skill_id": "H024",
+      "statement": "La fiche d'une perle B s'est effacée. On sait seulement que, pour aller de la perle à la lampe, on fait le même déplacement que pour aller du vase à la pièce. Quel calcul donne les coordonnées de B ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$x_B = -1{,}5 + 13{,}5$ et $y_B = -7 + (-8)$",
+          "misconception": "La lampe est l'extrémité du déplacement, pas son origine : on retranche $\\overrightarrow{VP}(13{,}5 ; -8)$ aux coordonnées de L, on ne l'ajoute pas."
+        },
+        {
+          "key": "b",
+          "text": "$x_B = -1{,}5 - 13{,}5$ et $y_B = -7 - (-8)$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$x_B = -8 + 13{,}5$ et $y_B = 4{,}5 + (-8)$",
+          "misconception": "Deux erreurs : départ du vase au lieu de la lampe, et déplacement ajouté au lieu d'être retranché ; ce calcul redonne la pièce P."
+        },
+        {
+          "key": "d",
+          "text": "$x_B = -1{,}5 + (-8)$ et $y_B = -7 + 13{,}5$",
+          "misconception": "Deux erreurs : les coordonnées de $\\overrightarrow{VP}(13{,}5 ; -8)$ ont été échangées, et le déplacement a été ajouté aux coordonnées de L au lieu d'en être retranché."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le déplacement du vase à la pièce est $\\overrightarrow{VP}$ : $5{,}5 - (-8) = 13{,}5$ et $-3{,}5 - 4{,}5 = -8$, donc $\\overrightarrow{VP}(13{,}5 ; -8)$.",
+        "La perle B est l'origine et la lampe L l'extrémité : $\\overrightarrow{BL} = \\overrightarrow{VP}$, donc $x_L - x_B = 13{,}5$ et $y_L - y_B = -8$.",
+        "On retranche le déplacement aux coordonnées de L : $x_B = -1{,}5 - 13{,}5 = -15$ et $y_B = -7 - (-8) = 1$ : **c'est le calcul b**, et la perle est en $B(-15 ; 1)$."
+      ],
+      "hint": "Écris le déplacement du vase à la pièce, puis demande-toi si la lampe est l'origine ou l'extrémité."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Expression des coordonnées de AB⃗⃗⃗⃗⃗ en fonction de celles de A et de B."
+}

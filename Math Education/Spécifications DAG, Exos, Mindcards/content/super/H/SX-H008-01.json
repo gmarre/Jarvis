@@ -1,0 +1,123 @@
+{
+  "id": "SX-H008-01",
+  "skill_id": "H008",
+  "skill_ids": [
+    "H008",
+    "D026",
+    "C035"
+  ],
+  "school_level": "2nde",
+  "title": "Le parc éolien",
+  "contexte": "Sur la carte d'un parc éolien, on utilise un repère orthonormé d'unité 100 m. Les éoliennes sont plantées le long d'une crête, sur la droite d d'équation cartésienne $6x - 13y + 20 = 0$.\n\nUn chemin d'accès rectiligne part du poste électrique $A(-6 ; 3{,}5)$, dans la direction du vecteur $\\vec{u}(12 ; -1)$.\n\nChaque éolienne produit 6 300 MWh d'électricité par an, et un foyer en consomme en moyenne 4,2 MWh par an. En hiver, une éolienne produit les 3/7 de sa production annuelle. Le mât mesure 80 m de haut, et le parc a été mis en service en 2017. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "D026",
+      "statement": "La production annuelle d'une éolienne correspond à la consommation de combien de foyers ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1500,
+        "unit": "foyers",
+        "accepted": [
+          "1 500 foyers",
+          "1500 foyers",
+          "1 500"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On cherche combien de fois 4,2 MWh entrent dans 6 300 MWh : $6\\,300 ÷ 4{,}2$.",
+        "On multiplie les deux nombres par 10 : $6\\,300 ÷ 4{,}2 = 63\\,000 ÷ 42 = 1\\,500$, car $42 × 1\\,500 = 63\\,000$.",
+        "Une éolienne produit la consommation de **1 500 foyers**."
+      ],
+      "hint": "Divise la production par la consommation d'un foyer, en te ramenant à un diviseur entier."
+    },
+    {
+      "key": "q2",
+      "skill_id": "C035",
+      "statement": "Combien de MWh une éolienne produit-elle en hiver ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2700,
+        "unit": "MWh",
+        "accepted": [
+          "2 700 MWh",
+          "2700 MWh",
+          "2 700"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les 3/7 de 6 300 MWh : $6\\,300 ÷ 7 = 900$, puis $3 × 900 = 2\\,700$.",
+        "Une éolienne produit **2 700 MWh** en hiver."
+      ],
+      "hint": "Cherche d'abord le septième de la production annuelle."
+    },
+    {
+      "key": "q3",
+      "skill_id": "H008",
+      "statement": "Sur le plan du constructeur, la droite d est donnée par une autre équation : $15x + by + 50 = 0$. Que vaut $b$ ?",
+      "type": "numerique",
+      "answer": {
+        "value": -32.5,
+        "accepted": [
+          "b = -32,5",
+          "b = −32,5",
+          "-65/2",
+          "b = -65/2"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Deux équations d'une même droite sont proportionnelles : l'une s'obtient en multipliant l'autre par un réel non nul.",
+        "$15 = 2{,}5 × 6$ et $50 = 2{,}5 × 20$ : la seconde équation est celle de d multipliée par 2,5.",
+        "Donc $b = 2{,}5 × (-13) = -32{,}5$ ; **$b = -32{,}5$**.",
+        "Contrôle : $2{,}5 × (6x - 13y + 20) = 15x - 32{,}5y + 50$."
+      ],
+      "hint": "Par quel nombre faut-il multiplier l'équation de d pour obtenir $15x$ ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "H008",
+      "statement": "Laquelle de ces équations est une équation de la droite qui porte le chemin d'accès ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$2x + 24y - 72 = 0$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$12x - y + 75{,}5 = 0$",
+          "misconception": "Le couple $(a ; b) = (12 ; -1)$ a été pris pour vecteur directeur ; la droite est dirigée par $(-b ; a) = (1 ; 12)$, qui n'est pas colinéaire à $\\vec{u}$."
+        },
+        {
+          "key": "c",
+          "text": "$2x - 24y + 96 = 0$",
+          "misconception": "Le vecteur $(b ; a) = (-24 ; 2)$ a été pris pour vecteur directeur : il est colinéaire à $\\vec{u}$, mais la droite est dirigée par $(-b ; a) = (24 ; 2)$, qui ne l'est pas."
+        },
+        {
+          "key": "d",
+          "text": "$x + 12y + 36 = 0$",
+          "misconception": "Le vecteur directeur convient, mais pas la constante : avec A, $-6 + 42 + c = 0$ donne $c = -36$, pas 36."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "La droite d'équation $ax + by + c = 0$ est dirigée par $(-b ; a)$ : il faut un vecteur colinéaire à $\\vec{u}(12 ; -1)$, et que le poste A vérifie l'équation.",
+        "a : $(-b ; a) = (-24 ; 2) = -2\\vec{u}$, colinéaire à $\\vec{u}$ ; avec A : $2 × (-6) + 24 × 3{,}5 - 72 = -12 + 84 - 72 = 0$.",
+        "b est dirigée par $(1 ; 12)$, c par $(24 ; 2)$, qui ne sont pas colinéaires à $\\vec{u}$ ; d ne passe pas par A : $-6 + 42 + 36 = 72$.",
+        "**$2x + 24y - 72 = 0$ est une équation de la droite du chemin** (réponse a) ; une équation cartésienne n'est pas unique."
+      ],
+      "hint": "Pour chaque équation, lis un vecteur directeur, puis remplace x et y par les coordonnées du poste."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Vecteur directeur d’une droite."
+}

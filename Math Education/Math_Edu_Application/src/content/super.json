@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 539
+    "total_super": 552
   },
   "super": [
     {
@@ -44969,6 +44969,104 @@
       "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Visualiser et réaliser des sections de pavé parallèlement à une face, de cylindre parallèlement ou perpendiculairement à son axe, d'une boule. »"
     },
     {
+      "id": "SX-H004-01",
+      "skill_id": "H004",
+      "skill_ids": [
+        "H004",
+        "G040",
+        "P036"
+      ],
+      "school_level": "2nde",
+      "title": "La régate",
+      "contexte": "Pour une régate, on repère le plan d'eau par un repère orthonormé d'unité 100 m. Les bouées du parcours sont en $A(-41 ; 20)$, $B(50 ; -40)$ et $C(10 ; 25)$.\n\nLa bouée d'arrivée D est placée de sorte que ACBD soit un parallélogramme. Pendant la course, la vedette de sécurité attend au point $E(50 ; -31)$. Le phare F se dresse sur la digue, qui suit l'axe des ordonnées, et le bateau du jury J est ancré sur la ligne de départ, qui suit l'axe des abscisses, à mi-chemin entre la bouée C et le phare F. Les voiliers doivent contourner les bouées dans l'ordre du parcours.\n\n32 voiliers prennent le départ, et la course dure environ 2 h. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G040",
+          "statement": "Le bateau suiveur va de la bouée A à la bouée B en deux bords : 9,1 km parallèlement à l'axe des abscisses, puis 6 km parallèlement à l'axe des ordonnées. Quelle distance, en mètres, sépare A et B en ligne droite ?",
+          "type": "numerique",
+          "answer": {
+            "value": 10900,
+            "unit": "m",
+            "accepted": [
+              "10 900 m",
+              "10900 m",
+              "10 900 mètres",
+              "AB = 10 900 m"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les deux bords sont perpendiculaires : avec le segment [AB], ils forment un triangle rectangle dont [AB] est l'hypoténuse, de côtés de l'angle droit 9,1 km et 6 km.",
+            "Théorème de Pythagore, en kilomètres : $AB^2 = 9{,}1^2 + 6^2 = 82{,}81 + 36 = 118{,}81$.",
+            "$10{,}9^2 = 118{,}81$, donc $AB = 10{,}9$ km, soit $10\\,900$ m.",
+            "Les bouées A et B sont à **10 900 m** l'une de l'autre."
+          ],
+          "hint": "Repère le triangle rectangle formé par les deux bords et le segment [AB]."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P036",
+          "statement": "La vedette rejoint la bouée B en ligne droite, à la vitesse constante de 18 km/h. Combien de minutes met-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3,
+            "unit": "min",
+            "accepted": [
+              "3 min",
+              "3 minutes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "E et B ont la même abscisse 50 : la vedette va tout droit de l'ordonnée $-31$ à l'ordonnée $-40$, soit $-31 - (-40) = 9$ unités, ou $9 × 100 = 900$ m, c'est-à-dire 0,9 km.",
+            "À 18 km/h, elle parcourt 18 km en 60 min, donc 0,3 km par minute.",
+            "Durée : $0{,}9 ÷ 0{,}3 = 3$. La vedette met **3 min**."
+          ],
+          "hint": "Compare les coordonnées de E et de B."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H004",
+          "statement": "Donne les coordonnées du phare F, sous la forme $(x ; y)$.",
+          "type": "texte",
+          "answer": {
+            "value": "(0 ; -25)",
+            "forme": "coordonnees"
+          },
+          "points": 3,
+          "solution_steps": [
+            "F est sur l'axe des ordonnées : $F(0 ; y)$. J est sur l'axe des abscisses : son ordonnée est 0.",
+            "J est le milieu de [CF] : son ordonnée est $\\dfrac{25 + y}{2}$, qui doit valoir 0.",
+            "$25 + y = 0$, donc $y = -25$ : le phare est en **$F(0 ; -25)$** ; contrôle : le milieu de [CF] est $\\left(\\dfrac{10 + 0}{2} ; \\dfrac{25 + (-25)}{2}\\right) = (5 ; 0)$, sur l'axe des abscisses."
+          ],
+          "hint": "Écris les coordonnées de F avec une inconnue, puis traduis « J est sur l'axe des abscisses »."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H004",
+          "statement": "Donne les coordonnées de la bouée d'arrivée D, sous la forme $(x ; y)$.",
+          "type": "texte",
+          "answer": {
+            "value": "(-1 ; -45)",
+            "forme": "coordonnees"
+          },
+          "points": 4,
+          "solution_steps": [
+            "ACBD est un parallélogramme si et seulement si ses diagonales [AB] et [CD] ont le même milieu.",
+            "Milieu de [AB] : $\\left(\\dfrac{-41 + 50}{2} ; \\dfrac{20 + (-40)}{2}\\right) = (4{,}5 ; -10)$.",
+            "C'est aussi le milieu de [CD] : $x_D = 2 × 4{,}5 - 10 = -1$ et $y_D = 2 × (-10) - 25 = -45$.",
+            "La bouée d'arrivée est en **$D(-1 ; -45)$** ; contrôle : $\\overrightarrow{AC}(51 ; 5)$ et $\\overrightarrow{DB}(50 - (-1) ; -40 - (-45))$, soit $(51 ; 5)$ : $\\overrightarrow{AC} = \\overrightarrow{DB}$."
+          ],
+          "hint": "Que sais-tu des diagonales d'un parallélogramme ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment."
+    },
+    {
       "id": "SX-H005-01",
       "skill_id": "H005",
       "skill_ids": [
@@ -45071,6 +45169,132 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Égalité de deux vecteurs. Notation 𝑢⃗ . Vecteur nul."
+    },
+    {
+      "id": "SX-H006-01",
+      "skill_id": "H006",
+      "skill_ids": [
+        "H006",
+        "P033",
+        "A034"
+      ],
+      "school_level": "2nde",
+      "title": "La fontaine du square",
+      "contexte": "Dans un square, on utilise un repère orthonormé d'unité 1 m. Le manège est en $M(-10 ; 3{,}5)$, et le bac à sable en $J(5 ; 6{,}5)$. L'entrée du square est en $G(-1 ; -5{,}5)$. Une allée rectiligne suit l'axe des abscisses.\n\nLa mairie veut installer une fontaine à boire sur l'allée, en un point $F(x ; 0)$ situé à la même distance du manège et du bac à sable. Autour de la fontaine, on posera un dallage en forme de disque centré sur elle, de 2,8 m de rayon ; un second devis propose un dallage plus grand, toujours en disque centré sur la fontaine, d'aire $11{,}56\\pi$ m².\n\nLe square a ouvert il y a 4 ans, et la fontaine coûte 1 390 €. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P033",
+          "statement": "Quelle est l'aire du dallage de 2,8 m de rayon ? Donne sa valeur exacte, en m².",
+          "type": "texte",
+          "answer": {
+            "value": "7,84π",
+            "forme": "expression",
+            "variables": [],
+            "unit": "m²",
+            "accepted": [
+              "7,84π m²",
+              "7,84 π",
+              "7,84π m2",
+              "7.84π",
+              "196π/25"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'aire d'un disque de rayon $r$ est $\\pi × r^2$ ; ici $r = 2{,}8$ m.",
+            "$2{,}8^2 = 2{,}8 × 2{,}8 = 7{,}84$.",
+            "L'aire du dallage est **$7{,}84\\pi$ m²**, environ 24,6 m²."
+          ],
+          "hint": "Élève d'abord le rayon au carré."
+        },
+        {
+          "key": "q2",
+          "skill_id": "A034",
+          "statement": "De combien de mètres le rayon du dallage du second devis dépasse-t-il celui du premier ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.6,
+            "unit": "m",
+            "accepted": [
+              "0,6 m",
+              "0,60 m",
+              "0,6 mètre",
+              "3/5"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'aire d'un disque de rayon $r$ est $\\pi × r^2$ : ici $\\pi × r^2 = 11{,}56\\pi$, donc $r^2 = 11{,}56$.",
+            "$r$ est une longueur, positive : $r = \\sqrt{11{,}56} = 3{,}4$, car $3{,}4^2 = 11{,}56$.",
+            "$3{,}4 - 2{,}8 = 0{,}6$ : le rayon du second dallage dépasse le premier de **0,6 m**."
+          ],
+          "hint": "Cherche d'abord le rayon du second dallage, à partir de son aire."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H006",
+          "statement": "Le manège M est-il plus près du bac à sable J ou de l'entrée G du square ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Du bac à sable J",
+              "misconception": "Comparer un seul écart (3 contre 9 à la verticale) ne suffit pas : $MJ^2 = 234$ et $MG^2 = 162$."
+            },
+            {
+              "key": "b",
+              "text": "De l'entrée G",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Il est à égale distance des deux",
+              "misconception": "C'est en additionnant les écarts sans les élever au carré qu'on trouve 18 des deux côtés ($15 + 3$ et $9 + 9$) ; mais $\\sqrt{x^2 + y^2}$ n'est pas $x + y$ : $MJ^2 = 234$ et $MG^2 = 162$."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le repère est orthonormé : on compare les carrés des distances, rangés dans le même ordre que les distances.",
+            "$MJ^2 = (5 - (-10))^2 + (6{,}5 - 3{,}5)^2 = 15^2 + 3^2 = 225 + 9 = 234$.",
+            "$MG^2 = (-1 - (-10))^2 + (-5{,}5 - 3{,}5)^2 = 9^2 + (-9)^2 = 81 + 81 = 162$.",
+            "$162 < 234$, donc $MG < MJ$ : **le manège est plus près de l'entrée G** (réponse b)."
+          ],
+          "hint": "Calcule les carrés des deux distances, puis compare-les."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H006",
+          "statement": "Quelle abscisse $x$ faut-il donner au point F pour que la fontaine soit à la même distance du manège M et du bac à sable J ?",
+          "type": "numerique",
+          "answer": {
+            "value": -1.5,
+            "accepted": [
+              "x = -1,5",
+              "x = −1,5",
+              "-3/2",
+              "x = -3/2",
+              "F(-1,5 ; 0)",
+              "(-1,5 ; 0)"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Deux distances sont égales si et seulement si leurs carrés le sont : on cherche $x$ tel que $FM^2 = FJ^2$.",
+            "$FM^2 = (-10 - x)^2 + (3{,}5 - 0)^2 = x^2 + 20x + 100 + 12{,}25$ et $FJ^2 = (5 - x)^2 + (6{,}5 - 0)^2 = x^2 - 10x + 25 + 42{,}25$.",
+            "$x^2 + 20x + 112{,}25 = x^2 - 10x + 67{,}25$ donne $30x = -45$, donc $x = -1{,}5$.",
+            "**$x = -1{,}5$**, soit $F(-1{,}5 ; 0)$ ; contrôle : $FM^2 = 8{,}5^2 + 12{,}25 = 84{,}5$ et $FJ^2 = 6{,}5^2 + 42{,}25 = 84{,}5$."
+          ],
+          "hint": "Écris que les carrés des deux distances sont égaux."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Base orthonormée. Coordonnées d’un vecteur. Expression de la norme d’un vecteur."
     },
     {
       "id": "SX-H007-01",
@@ -45196,6 +45420,497 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Produit d’un vecteur par un nombre réel. Colinéarité de deux vecteurs."
+    },
+    {
+      "id": "SX-H008-01",
+      "skill_id": "H008",
+      "skill_ids": [
+        "H008",
+        "D026",
+        "C035"
+      ],
+      "school_level": "2nde",
+      "title": "Le parc éolien",
+      "contexte": "Sur la carte d'un parc éolien, on utilise un repère orthonormé d'unité 100 m. Les éoliennes sont plantées le long d'une crête, sur la droite d d'équation cartésienne $6x - 13y + 20 = 0$.\n\nUn chemin d'accès rectiligne part du poste électrique $A(-6 ; 3{,}5)$, dans la direction du vecteur $\\vec{u}(12 ; -1)$.\n\nChaque éolienne produit 6 300 MWh d'électricité par an, et un foyer en consomme en moyenne 4,2 MWh par an. En hiver, une éolienne produit les 3/7 de sa production annuelle. Le mât mesure 80 m de haut, et le parc a été mis en service en 2017. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "D026",
+          "statement": "La production annuelle d'une éolienne correspond à la consommation de combien de foyers ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1500,
+            "unit": "foyers",
+            "accepted": [
+              "1 500 foyers",
+              "1500 foyers",
+              "1 500"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On cherche combien de fois 4,2 MWh entrent dans 6 300 MWh : $6\\,300 ÷ 4{,}2$.",
+            "On multiplie les deux nombres par 10 : $6\\,300 ÷ 4{,}2 = 63\\,000 ÷ 42 = 1\\,500$, car $42 × 1\\,500 = 63\\,000$.",
+            "Une éolienne produit la consommation de **1 500 foyers**."
+          ],
+          "hint": "Divise la production par la consommation d'un foyer, en te ramenant à un diviseur entier."
+        },
+        {
+          "key": "q2",
+          "skill_id": "C035",
+          "statement": "Combien de MWh une éolienne produit-elle en hiver ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2700,
+            "unit": "MWh",
+            "accepted": [
+              "2 700 MWh",
+              "2700 MWh",
+              "2 700"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les 3/7 de 6 300 MWh : $6\\,300 ÷ 7 = 900$, puis $3 × 900 = 2\\,700$.",
+            "Une éolienne produit **2 700 MWh** en hiver."
+          ],
+          "hint": "Cherche d'abord le septième de la production annuelle."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H008",
+          "statement": "Sur le plan du constructeur, la droite d est donnée par une autre équation : $15x + by + 50 = 0$. Que vaut $b$ ?",
+          "type": "numerique",
+          "answer": {
+            "value": -32.5,
+            "accepted": [
+              "b = -32,5",
+              "b = −32,5",
+              "-65/2",
+              "b = -65/2"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Deux équations d'une même droite sont proportionnelles : l'une s'obtient en multipliant l'autre par un réel non nul.",
+            "$15 = 2{,}5 × 6$ et $50 = 2{,}5 × 20$ : la seconde équation est celle de d multipliée par 2,5.",
+            "Donc $b = 2{,}5 × (-13) = -32{,}5$ ; **$b = -32{,}5$**.",
+            "Contrôle : $2{,}5 × (6x - 13y + 20) = 15x - 32{,}5y + 50$."
+          ],
+          "hint": "Par quel nombre faut-il multiplier l'équation de d pour obtenir $15x$ ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "H008",
+          "statement": "Laquelle de ces équations est une équation de la droite qui porte le chemin d'accès ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$2x + 24y - 72 = 0$",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "$12x - y + 75{,}5 = 0$",
+              "misconception": "Le couple $(a ; b) = (12 ; -1)$ a été pris pour vecteur directeur ; la droite est dirigée par $(-b ; a) = (1 ; 12)$, qui n'est pas colinéaire à $\\vec{u}$."
+            },
+            {
+              "key": "c",
+              "text": "$2x - 24y + 96 = 0$",
+              "misconception": "Le vecteur $(b ; a) = (-24 ; 2)$ a été pris pour vecteur directeur : il est colinéaire à $\\vec{u}$, mais la droite est dirigée par $(-b ; a) = (24 ; 2)$, qui ne l'est pas."
+            },
+            {
+              "key": "d",
+              "text": "$x + 12y + 36 = 0$",
+              "misconception": "Le vecteur directeur convient, mais pas la constante : avec A, $-6 + 42 + c = 0$ donne $c = -36$, pas 36."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 4,
+          "solution_steps": [
+            "La droite d'équation $ax + by + c = 0$ est dirigée par $(-b ; a)$ : il faut un vecteur colinéaire à $\\vec{u}(12 ; -1)$, et que le poste A vérifie l'équation.",
+            "a : $(-b ; a) = (-24 ; 2) = -2\\vec{u}$, colinéaire à $\\vec{u}$ ; avec A : $2 × (-6) + 24 × 3{,}5 - 72 = -12 + 84 - 72 = 0$.",
+            "b est dirigée par $(1 ; 12)$, c par $(24 ; 2)$, qui ne sont pas colinéaires à $\\vec{u}$ ; d ne passe pas par A : $-6 + 42 + 36 = 72$.",
+            "**$2x + 24y - 72 = 0$ est une équation de la droite du chemin** (réponse a) ; une équation cartésienne n'est pas unique."
+          ],
+          "hint": "Pour chaque équation, lis un vecteur directeur, puis remplace x et y par les coordonnées du poste."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Vecteur directeur d’une droite."
+    },
+    {
+      "id": "SX-H009-01",
+      "skill_id": "H009",
+      "skill_ids": [
+        "H009",
+        "E039",
+        "G040"
+      ],
+      "school_level": "2nde",
+      "title": "Les rampes d'accès",
+      "contexte": "Pour rendre une mairie accessible aux fauteuils roulants, un architecte étudie trois projets de rampe. Vue de profil, chaque rampe est portée par une droite, dans un repère orthonormé d'unité 1 m dont l'axe des abscisses est le sol :\n- la rampe A est portée par la droite d'équation $13x - 200y + 30 = 0$ ;\n- la rampe B est portée par la droite qui passe par les points $(-3 ; 0{,}5)$ et $(9 ; 1{,}1)$ ;\n- la rampe C est portée par une droite dirigée par le vecteur $\\vec{w}(16 ; 0{,}72)$.\n\nLe règlement impose une pente d'au plus 5 % : une rampe ne monte pas de plus de 5 cm par mètre parcouru à l'horizontale. Le seuil de la porte est à 0,66 m au-dessus du sol. La mairie date de 1902. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E039",
+          "statement": "Une rampe de pente 4 % monte du sol jusqu'au seuil. Quelle longueur horizontale, en mètres, couvre-t-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 16.5,
+            "unit": "m",
+            "accepted": [
+              "16,5 m",
+              "16,5 mètres",
+              "33/2"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Une pente de 4 % : la rampe monte de 4 cm, soit 0,04 m, par mètre parcouru à l'horizontale.",
+            "Pour monter de 0,66 m : $0{,}66 ÷ 0{,}04 = 66 ÷ 4 = 16{,}5$.",
+            "La rampe couvre **16,5 m** à l'horizontale."
+          ],
+          "hint": "La hauteur à monter représente 4 % de la longueur horizontale cherchée."
+        },
+        {
+          "key": "q2",
+          "skill_id": "G040",
+          "statement": "À côté, un escalier droit monte aussi jusqu'au seuil. Son limon, la planche droite qui porte les marches, part du sol à 1,12 m du mur, mesurés à l'horizontale. Quelle est la longueur du limon, en mètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1.3,
+            "unit": "m",
+            "accepted": [
+              "1,3 m",
+              "1,30 m",
+              "1,3 mètre",
+              "1,3 mètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le limon, le sol et le mur forment un triangle rectangle de côtés de l'angle droit 1,12 m et 0,66 m ; le limon en est l'hypoténuse.",
+            "Théorème de Pythagore : $1{,}12^2 + 0{,}66^2 = 1{,}2544 + 0{,}4356 = 1{,}69$.",
+            "$1{,}3^2 = 1{,}69$ : le limon mesure **1,3 m**."
+          ],
+          "hint": "Repère le triangle rectangle et son hypoténuse."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H009",
+          "statement": "Vu de profil, le chemin qui monte du parking est porté par une droite dirigée par le vecteur $\\vec{v}(28 ; 0{,}98)$. Quelle est la pente (ou coefficient directeur) de cette droite ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.035,
+            "accepted": [
+              "35/1000",
+              "7/200",
+              "m = 0,035",
+              "3,5 %",
+              "3,5%",
+              "3,5 pour cent"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Une droite de pente $m$ est dirigée par le vecteur $(1 ; m)$, qui est donc colinéaire à $\\vec{v}$.",
+            "Le déterminant de $\\vec{v}(28 ; 0{,}98)$ et de $(1 ; m)$ est nul : $28m - 1 × 0{,}98 = 0$.",
+            "$m = 0{,}98 ÷ 28 = 0{,}035$, car $28 × 0{,}035 = 0{,}98$ : la pente est **0,035**, soit 3,5 %."
+          ],
+          "hint": "Quel vecteur, dont l'abscisse vaut 1, dirige une droite de pente $m$ ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "H009",
+          "statement": "Quelles rampes respectent le règlement ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Seulement la rampe B",
+              "misconception": "La pente de C a été calculée à l'envers, $16 ÷ 0{,}72 \\approx 22{,}2$ : c'est $0{,}72 ÷ 16 = 0{,}045$, soit 4,5 %, et la rampe C convient."
+            },
+            {
+              "key": "b",
+              "text": "Les rampes A et C",
+              "misconception": "Deux erreurs : la pente de A est 0,065, soit 6,5 %, et non 0,065 % ; et « au plus 5 % » permet la pente de 5 % de la rampe B."
+            },
+            {
+              "key": "c",
+              "text": "Les rampes A et B",
+              "misconception": "Deux erreurs : la pente de A est 0,065, soit 6,5 %, et non 0,065 % ; et la pente de C est $0{,}72 ÷ 16 = 0{,}045$, pas $16 ÷ 0{,}72$."
+            },
+            {
+              "key": "d",
+              "text": "Les rampes B et C",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Rampe A : $13x - 200y + 30 = 0$ donne $200y = 13x + 30$, puis $y = 0{,}065x + 0{,}15$ ; sa pente est 0,065, soit 6,5 % : trop forte.",
+            "Rampe B : pente $\\dfrac{1{,}1 - 0{,}5}{9 - (-3)} = \\dfrac{0{,}6}{12} = 0{,}05$, soit 5 %, ce que le règlement permet.",
+            "Rampe C : la droite est dirigée par $(1 ; m)$, colinéaire à $\\vec{w}(16 ; 0{,}72)$, donc $m = 0{,}72 ÷ 16 = 0{,}045$, soit 4,5 % : elle convient.",
+            "**Les rampes B et C respectent le règlement** (réponse d)."
+          ],
+          "hint": "Calcule la pente de chaque rampe, puis compare-la à 0,05."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Équation de droite : équation cartésienne, équation réduite."
+    },
+    {
+      "id": "SX-H010-01",
+      "skill_id": "H010",
+      "skill_ids": [
+        "H010",
+        "P037",
+        "E005"
+      ],
+      "school_level": "2nde",
+      "title": "L'écran du contrôleur aérien",
+      "contexte": "Sur l'écran d'un contrôleur aérien, muni d'un repère orthonormé d'unité 1 km, trois avions volent en ligne droite, à des altitudes différentes :\n- l'avion 1 suit la droite $d_1 : y = 0{,}6x - 1{,}5$ ;\n- l'avion 2 suit la droite $d_2$ d'équation $9x + 10y - 120 = 0$ ;\n- l'avion 3 suit la droite $d_3 : y = 2{,}1x - 3$.\n\nSur l'écran, leurs trajectoires se croisent : le contrôleur repère ces points pour espacer les avions dans le temps. L'avion 1 vole à la vitesse constante de 594 km/h. Le contrôleur surveille 14 avions, et son service dure 6 h. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P037",
+          "statement": "Quelle est la vitesse de l'avion 1, en mètres par seconde ?",
+          "type": "numerique",
+          "answer": {
+            "value": 165,
+            "unit": "m/s",
+            "accepted": [
+              "165 m/s",
+              "165 m par seconde",
+              "165 mètres par seconde"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "594 km/h : 594 000 m en 3 600 s.",
+            "$594\\,000 ÷ 3\\,600 = 5\\,940 ÷ 36 = 165$.",
+            "L'avion 1 vole à **165 m/s**."
+          ],
+          "hint": "Écris la distance parcourue en une heure en mètres, et une heure en secondes."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E005",
+          "statement": "À 594 km/h, quelle distance, en kilomètres, l'avion 1 parcourt-il en 20 min ?",
+          "type": "numerique",
+          "answer": {
+            "value": 198,
+            "unit": "km",
+            "accepted": [
+              "198 km",
+              "198 kilomètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La distance est proportionnelle à la durée : 594 km en 60 min.",
+            "20 min, c'est le tiers de 60 min : $594 ÷ 3 = 198$.",
+            "L'avion 1 parcourt **198 km** en 20 min."
+          ],
+          "hint": "Compare 20 min à une heure."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H010",
+          "statement": "Les trois trajectoires passent-elles par un même point de l'écran ? Quel raisonnement est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Oui : $d_1$ et $d_2$ se coupent au point d'abscisse 9, et $d_3$ a aussi un point d'abscisse 9.",
+              "misconception": "Toute droite non parallèle à l'axe des ordonnées a un point d'abscisse 9 : il faut comparer les ordonnées, 3,9 et $2{,}1 × 9 - 3 = 15{,}9$."
+            },
+            {
+              "key": "b",
+              "text": "Non : les trois pentes sont différentes, donc les droites ne sont pas concourantes.",
+              "misconception": "Des pentes différentes rendent les droites sécantes deux à deux ; trois droites sécantes peuvent passer par un même point : il faut le vérifier."
+            },
+            {
+              "key": "c",
+              "text": "Oui : $d_1$ et $d_2$ se coupent en $(9 ; 3{,}9)$, et ce point vérifie l'équation de $d_2$.",
+              "misconception": "Vérifier sur $d_2$ ne contrôle que le calcul du point commun ; il faut le vérifier sur $d_3$ : $2{,}1 × 9 - 3 = 15{,}9$."
+            },
+            {
+              "key": "d",
+              "text": "Non : $d_1$ et $d_2$ se coupent en $(9 ; 3{,}9)$, et ce point n'est pas sur $d_3$.",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 3,
+          "solution_steps": [
+            "$d_2$ : $10y = -9x + 120$, donc $y = -0{,}9x + 12$.",
+            "Point commun de $d_1$ et $d_2$ : $0{,}6x - 1{,}5 = -0{,}9x + 12$, soit $1{,}5x = 13{,}5$, donc $x = 9$ ; $y = 0{,}6 × 9 - 1{,}5 = 3{,}9$ ; contrôle avec $d_2$ : $-0{,}9 × 9 + 12 = 3{,}9$.",
+            "Sur $d_3$, le point d'abscisse 9 a pour ordonnée $2{,}1 × 9 - 3 = 15{,}9$, et non 3,9 : $(9 ; 3{,}9)$ n'est pas sur $d_3$.",
+            "**Les trois trajectoires ne passent pas par un même point** (réponse d)."
+          ],
+          "hint": "Cherche le point commun de deux trajectoires, puis regarde s'il est sur la troisième."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H010",
+          "statement": "Un drone de secours doit suivre la droite $d_4 : y = mx + 0{,}5$, qui passe par le point où se croisent les trajectoires des avions 2 et 3. Que vaut $m$ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1.4,
+            "accepted": [
+              "m = 1,4",
+              "7/5",
+              "m = 7/5"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "$d_2 : y = -0{,}9x + 12$. Point commun de $d_2$ et $d_3$ : $2{,}1x - 3 = -0{,}9x + 12$, soit $3x = 15$, donc $x = 5$.",
+            "Ordonnée avec $d_3$ : $2{,}1 × 5 - 3 = 10{,}5 - 3 = 7{,}5$ ; contrôle avec $d_2$ : $-0{,}9 × 5 + 12 = 7{,}5$. Le point est $(5 ; 7{,}5)$.",
+            "$d_4$ passe par ce point : $7{,}5 = 5m + 0{,}5$, soit $5m = 7$, donc $m = 1{,}4$.",
+            "**$m = 1{,}4$**."
+          ],
+          "hint": "Cherche d'abord le point où se croisent les trajectoires des avions 2 et 3."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Déterminer le point d’intersection de deux droites sécantes données par leur équation réduite."
+    },
+    {
+      "id": "SX-H011-01",
+      "skill_id": "H011",
+      "skill_ids": [
+        "H011",
+        "K006",
+        "E013"
+      ],
+      "school_level": "2nde",
+      "title": "La piste cyclable",
+      "contexte": "Sur le plan d'une commune, muni d'un repère orthonormé d'unité 100 m, la voie ferrée est portée par la droite $d_1$ qui passe par les points $R(-9 ; -2{,}5)$ et $S(11 ; 4{,}5)$. La route départementale est portée par la droite $d_2$ qui passe par le carrefour $G(0 ; 2{,}5)$ et qui est dirigée par le vecteur $\\vec{w}(30 ; 10{,}5)$. On projette une piste cyclable rectiligne, portée par la droite $d_3$ d'équation $6y = kx + 5$, où $k$ est un réel à choisir.\n\nSur l'ancienne piste, un compteur a relevé le nombre de cyclistes du lundi au samedi : 412, 387, 431, 398, 448 et 455. Le samedi correspondant de l'an dernier, il en avait compté 700. La commune compte 8 600 habitants. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K006",
+          "statement": "Avec six valeurs, on prend pour médiane la moyenne des deux valeurs du milieu. Quelle est la médiane des six relevés de la semaine ?",
+          "type": "numerique",
+          "answer": {
+            "value": 421.5,
+            "accepted": [
+              "421,5 cyclistes",
+              "843/2"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Relevés rangés dans l'ordre croissant : 387, 398, 412, 431, 448, 455.",
+            "Il y a six valeurs : la médiane est la moyenne des deux valeurs du milieu, la 3e et la 4e.",
+            "$\\dfrac{412 + 431}{2} = \\dfrac{843}{2} = 421{,}5$ : la médiane est **421,5**."
+          ],
+          "hint": "Range d'abord les six relevés dans l'ordre croissant."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E013",
+          "statement": "De quel pourcentage le nombre de cyclistes du samedi a-t-il baissé en un an ?",
+          "type": "numerique",
+          "answer": {
+            "value": 35,
+            "unit": "%",
+            "accepted": [
+              "35 %",
+              "35%",
+              "-35 %",
+              "−35 %",
+              "-35%",
+              "-35",
+              "35 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le samedi, 455 cyclistes, contre 700 l'an dernier : baisse de $700 - 455 = 245$.",
+            "Rapportée au relevé de l'an dernier : $245 ÷ 700 = 0{,}35$.",
+            "Le nombre de cyclistes du samedi a baissé de **35 %**."
+          ],
+          "hint": "Divise la baisse par le relevé de l'an dernier."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H011",
+          "statement": "Quelle est la position des droites $d_1$ et $d_2$ l'une par rapport à l'autre ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Elles sont parallèles et distinctes.",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "Elles sont sécantes en un seul point.",
+              "misconception": "$\\vec{w}$ n'est pas égal à $\\overrightarrow{RS}$, mais il lui est colinéaire : $20 × 10{,}5 - 30 × 7 = 0$, donc les droites sont parallèles."
+            },
+            {
+              "key": "c",
+              "text": "Elles sont confondues : c'est une seule droite.",
+              "misconception": "Des vecteurs directeurs colinéaires ne suffisent pas : le point G de $d_2$ n'est pas sur $d_1$, dont l'ordonnée à l'origine est 0,65."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 3,
+          "solution_steps": [
+            "$\\overrightarrow{RS}(11 - (-9) ; 4{,}5 - (-2{,}5))$, soit $(20 ; 7)$, dirige $d_1$ ; $\\vec{w}(30 ; 10{,}5)$ dirige $d_2$.",
+            "$\\det(\\overrightarrow{RS}, \\vec{w}) = 20 × 10{,}5 - 30 × 7 = 210 - 210 = 0$ : les vecteurs directeurs sont colinéaires, les droites sont parallèles.",
+            "$d_1$ a pour pente $\\dfrac{7}{20} = 0{,}35$ et passe par R : $-2{,}5 = 0{,}35 × (-9) + p$, donc $p = 0{,}65$. Le carrefour G, d'abscisse 0, a pour ordonnée 2,5 et non 0,65 : G n'est pas sur $d_1$.",
+            "**Les droites sont parallèles et distinctes** (réponse a)."
+          ],
+          "hint": "Compare les vecteurs directeurs des deux droites, puis regarde si G est sur $d_1$."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H011",
+          "statement": "Pour quelle valeur de $k$ la piste cyclable est-elle parallèle à la voie ferrée ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2.1,
+            "accepted": [
+              "k = 2,1",
+              "21/10",
+              "k = 21/10"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "La pente de $d_1$ est $\\dfrac{4{,}5 - (-2{,}5)}{11 - (-9)} = \\dfrac{7}{20} = 0{,}35$.",
+            "$d_3$ : on divise par 6, donc $y = \\dfrac{k}{6}x + \\dfrac{5}{6}$ : sa pente est $\\dfrac{k}{6}$.",
+            "Deux droites d'équations réduites sont parallèles si et seulement si elles ont la même pente : $\\dfrac{k}{6} = 0{,}35$, donc $k = 6 × 0{,}35 = 2{,}1$.",
+            "**$k = 2{,}1$** ; la piste a alors pour équation réduite $y = 0{,}35x + \\dfrac{5}{6}$."
+          ],
+          "hint": "Isole $y$ dans l'équation de $d_3$ en gardant la lettre $k$."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Déterminer si deux droites sont parallèles ou sécantes."
     },
     {
       "id": "SX-H021-01",
@@ -45413,6 +46128,811 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Représentation d’un vecteur comme combinaison de deux vecteurs non colinéaires."
+    },
+    {
+      "id": "SX-H023-01",
+      "skill_id": "H023",
+      "skill_ids": [
+        "H023",
+        "P036",
+        "E005"
+      ],
+      "school_level": "2nde",
+      "title": "Le robot de l'entrepôt",
+      "contexte": "Dans un entrepôt, un robot transporte des bacs entre les quais et les rayons. On repère le sol par un repère orthonormé $(O ; \\vec{i}, \\vec{j})$ : $\\vec{i}$ est dirigé vers l'est, $\\vec{j}$ vers le nord, et chacun de ces deux vecteurs mesure 2 m : une unité du repère représente donc 2 m sur le sol.\n\nLe robot roule toujours parallèlement aux murs, à la vitesse constante de 0,5 m par seconde. Pour aller du quai Q au rayon R, il roule 18 m vers l'ouest, puis 7 m vers le sud. L'énergie qu'il consomme est proportionnelle à la distance parcourue : 3,6 Wh pour 12 m.\n\nL'entrepôt compte 240 rayons, et le robot pèse 85 kg. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P036",
+          "statement": "Combien de secondes le robot met-il pour aller du quai Q au rayon R ?",
+          "type": "numerique",
+          "answer": {
+            "value": 50,
+            "unit": "s",
+            "accepted": [
+              "50 s",
+              "50 secondes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "De Q à R, le robot parcourt $18 + 7 = 25$ m.",
+            "Durée = distance ÷ vitesse : $25 ÷ 0{,}5 = 50$, car $0{,}5 × 50 = 25$.",
+            "Le trajet dure **50 s**."
+          ],
+          "hint": "Cherche d'abord la longueur totale du trajet, puis divise-la par la vitesse."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E005",
+          "statement": "Combien de wattheures (Wh) le robot consomme-t-il pour aller du quai Q au rayon R ?",
+          "type": "numerique",
+          "answer": {
+            "value": 7.5,
+            "unit": "Wh",
+            "accepted": [
+              "7,5 Wh",
+              "7,5 wattheures"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'énergie est proportionnelle à la distance : 12 m demandent 3,6 Wh.",
+            "Pour 1 m : $3{,}6 ÷ 12 = 0{,}3$ Wh ; pour les $18 + 7 = 25$ m du trajet : $25 × 0{,}3 = 7{,}5$.",
+            "Le robot consomme **7,5 Wh**."
+          ],
+          "hint": "Cherche l'énergie consommée pour un mètre."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H023",
+          "statement": "Donne les coordonnées du vecteur $\\overrightarrow{QR}$ dans la base $(\\vec{i}, \\vec{j})$, sous la forme $(x ; y)$.",
+          "type": "texte",
+          "answer": {
+            "value": "(-9 ; -3,5)",
+            "forme": "coordonnees"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Une coordonnée compte des longueurs de $\\vec{i}$ ou de $\\vec{j}$, c'est-à-dire des tranches de 2 m, pas des mètres.",
+            "Vers l'ouest, sens contraire de $\\vec{i}$ : 18 m font $18 ÷ 2 = 9$ unités, donc l'abscisse est $-9$.",
+            "Vers le sud, sens contraire de $\\vec{j}$ : 7 m font $7 ÷ 2 = 3{,}5$ unités, donc l'ordonnée est $-3{,}5$.",
+            "$\\overrightarrow{QR} = -9\\vec{i} - 3{,}5\\vec{j}$ : **$\\overrightarrow{QR}(-9 ; -3{,}5)$**."
+          ],
+          "hint": "Une unité du repère mesure 2 m : compte les déplacements en unités, avec leur sens."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H023",
+          "statement": "Le robot repart du rayon R : il roule 5 m vers l'est, puis 13 m vers le nord, puis 9 m vers l'ouest, et s'arrête au poste de charge C. Donne les coordonnées du vecteur $\\overrightarrow{RC}$ dans la base $(\\vec{i}, \\vec{j})$, sous la forme $(x ; y)$.",
+          "type": "texte",
+          "answer": {
+            "value": "(-2 ; 6,5)",
+            "forme": "coordonnees"
+          },
+          "points": 4,
+          "solution_steps": [
+            "À l'horizontale : 5 m vers l'est puis 9 m vers l'ouest, soit $5 - 9 = -4$ m, c'est-à-dire 4 m vers l'ouest ; en unités de 2 m : $-4 ÷ 2 = -2$.",
+            "À la verticale : 13 m vers le nord, soit $13 ÷ 2 = 6{,}5$ unités.",
+            "$\\overrightarrow{RC} = -2\\vec{i} + 6{,}5\\vec{j}$ : **$\\overrightarrow{RC}(-2 ; 6{,}5)$**."
+          ],
+          "hint": "Fais le bilan des déplacements vers l'est et vers l'ouest, puis compte-le en unités du repère."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Base orthonormée. Coordonnées d’un vecteur. Expression de la norme d’un vecteur."
+    },
+    {
+      "id": "SX-H024-01",
+      "skill_id": "H024",
+      "skill_ids": [
+        "H024",
+        "B045",
+        "K005"
+      ],
+      "school_level": "2nde",
+      "title": "Le chantier de fouilles",
+      "contexte": "Sur un chantier de fouilles, les archéologues repèrent chaque objet trouvé dans un repère orthonormé d'unité 1 m, tracé au sol autour d'un piquet O. Ils notent aussi son altitude, en mètres, par rapport au sommet de ce piquet : un objet enfoui à 1,2 m sous ce sommet a pour altitude $-1{,}2$.\n\nCette semaine, ils ont trouvé trois objets :\n- un vase en $V(-8 ; 4{,}5)$, à l'altitude $-1{,}95$ ;\n- une pièce en $P(5{,}5 ; -3{,}5)$, à l'altitude $-0{,}85$ ;\n- une lampe en $L(-1{,}5 ; -7)$, à l'altitude $-2{,}3$.\n\nLe chantier a ouvert en 2019, et 14 bénévoles y travaillent. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "B045",
+          "statement": "De combien de mètres la lampe est-elle plus basse que la pièce ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1.45,
+            "unit": "m",
+            "accepted": [
+              "1,45 m",
+              "1,45 mètre",
+              "1,45 mètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'écart d'altitude est la plus haute moins la plus basse : $-0{,}85 - (-2{,}3)$.",
+            "Retrancher $-2{,}3$, c'est ajouter 2,3 : $-0{,}85 + 2{,}3 = 1{,}45$.",
+            "La lampe est **1,45 m** plus basse que la pièce."
+          ],
+          "hint": "Retranche l'altitude la plus basse de la plus haute, en tenant compte des signes."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K005",
+          "statement": "Quelle est l'altitude moyenne des trois objets, en mètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": -1.7,
+            "unit": "m",
+            "accepted": [
+              "-1,7 m",
+              "−1,7 m",
+              "-1,7 mètre"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Somme des trois altitudes : $-1{,}95 + (-0{,}85) + (-2{,}3) = -5{,}1$.",
+            "Moyenne : $-5{,}1 ÷ 3 = -1{,}7$.",
+            "L'altitude moyenne des trois objets est **$-1{,}7$ m**."
+          ],
+          "hint": "Additionne les trois altitudes, signes compris, puis divise par le nombre d'objets."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H024",
+          "statement": "Un tesson de poterie a été trouvé en $T(5{,}5 ; 10{,}5)$. Sur une fiche, on lit seulement : « déplacement de coordonnées $(7 ; 3{,}5)$ ». De quel déplacement s'agit-il ?",
+          "type": "qcm",
+          "answer": {
+            "value": "c"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le déplacement d'un point M à un point N a pour coordonnées $(x_N - x_M ; y_N - y_M)$ : arrivée moins départ.",
+            "De la lampe à la pièce : $5{,}5 - (-1{,}5) = 7$ et $-3{,}5 - (-7) = 3{,}5$, donc $\\overrightarrow{LP}(7 ; 3{,}5)$.",
+            "De la pièce à la lampe, c'est l'opposé : $\\overrightarrow{PL}(-7 ; -3{,}5)$. Du tesson à la lampe : $-1{,}5 - 5{,}5 = -7$ et $-7 - 10{,}5 = -17{,}5$, donc $\\overrightarrow{TL}(-7 ; -17{,}5)$.",
+            "**C'est le déplacement de la lampe à la pièce** (réponse c)."
+          ],
+          "hint": "Pour chaque déplacement proposé, calcule « arrivée moins départ », signes compris.",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Du tesson à la lampe",
+              "misconception": "Deux erreurs : départ moins arrivée ($x_T - x_L = 7$), puis $10{,}5 - 7$ au lieu de $10{,}5 - (-7)$ ; en fait $\\overrightarrow{TL}(-7 ; -17{,}5)$."
+            },
+            {
+              "key": "b",
+              "text": "De la pièce à la lampe",
+              "misconception": "C'est le calcul $x_P - x_L$ au lieu de $x_L - x_P$ : $\\overrightarrow{PL}$ a pour coordonnées $(-7 ; -3{,}5)$, opposées à $(7 ; 3{,}5)$."
+            },
+            {
+              "key": "c",
+              "text": "De la lampe à la pièce",
+              "misconception": null
+            }
+          ]
+        },
+        {
+          "key": "q4",
+          "skill_id": "H024",
+          "statement": "La fiche d'une perle B s'est effacée. On sait seulement que, pour aller de la perle à la lampe, on fait le même déplacement que pour aller du vase à la pièce. Quel calcul donne les coordonnées de B ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$x_B = -1{,}5 + 13{,}5$ et $y_B = -7 + (-8)$",
+              "misconception": "La lampe est l'extrémité du déplacement, pas son origine : on retranche $\\overrightarrow{VP}(13{,}5 ; -8)$ aux coordonnées de L, on ne l'ajoute pas."
+            },
+            {
+              "key": "b",
+              "text": "$x_B = -1{,}5 - 13{,}5$ et $y_B = -7 - (-8)$",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "$x_B = -8 + 13{,}5$ et $y_B = 4{,}5 + (-8)$",
+              "misconception": "Deux erreurs : départ du vase au lieu de la lampe, et déplacement ajouté au lieu d'être retranché ; ce calcul redonne la pièce P."
+            },
+            {
+              "key": "d",
+              "text": "$x_B = -1{,}5 + (-8)$ et $y_B = -7 + 13{,}5$",
+              "misconception": "Deux erreurs : les coordonnées de $\\overrightarrow{VP}(13{,}5 ; -8)$ ont été échangées, et le déplacement a été ajouté aux coordonnées de L au lieu d'en être retranché."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le déplacement du vase à la pièce est $\\overrightarrow{VP}$ : $5{,}5 - (-8) = 13{,}5$ et $-3{,}5 - 4{,}5 = -8$, donc $\\overrightarrow{VP}(13{,}5 ; -8)$.",
+            "La perle B est l'origine et la lampe L l'extrémité : $\\overrightarrow{BL} = \\overrightarrow{VP}$, donc $x_L - x_B = 13{,}5$ et $y_L - y_B = -8$.",
+            "On retranche le déplacement aux coordonnées de L : $x_B = -1{,}5 - 13{,}5 = -15$ et $y_B = -7 - (-8) = 1$ : **c'est le calcul b**, et la perle est en $B(-15 ; 1)$."
+          ],
+          "hint": "Écris le déplacement du vase à la pièce, puis demande-toi si la lampe est l'origine ou l'extrémité."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Expression des coordonnées de AB⃗⃗⃗⃗⃗ en fonction de celles de A et de B."
+    },
+    {
+      "id": "SX-H025-01",
+      "skill_id": "H025",
+      "skill_ids": [
+        "H025",
+        "P036",
+        "K044"
+      ],
+      "school_level": "2nde",
+      "title": "Le dirigeable dans le vent",
+      "contexte": "Un dirigeable publicitaire survole une région. On repère sa position, vue de dessus, par un repère orthonormé $(O ; \\vec{i}, \\vec{j})$ d'unité 10 km, $\\vec{i}$ dirigé vers l'est et $\\vec{j}$ vers le nord. Le dirigeable décolle de l'aérodrome $P(-7{,}5 ; -3)$.\n\nEn une heure, le vent seul fait dériver le dirigeable du déplacement $\\vec{c}(-0{,}5 ; 2{,}25)$. Le moteur, lui, produit en une heure un déplacement $\\vec{m}$ que le pilote règle. Quand le moteur tourne, le dirigeable fait donc, chaque heure, le déplacement $\\vec{m} + \\vec{c}$.\n\nEn croisière, le moteur consomme 150 L d'essence par heure ; pendant la montée, plus sollicité, il en consomme 210 L par heure. La nacelle accueille 12 passagers, et le dirigeable mesure 75 m de long. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P036",
+          "statement": "Le moteur tourne en croisière pendant 1 h 30 min. Combien de litres d'essence consomme-t-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 225,
+            "unit": "L",
+            "accepted": [
+              "225 L",
+              "225 litres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "1 h 30 min, c'est 1,5 h.",
+            "Quantité consommée = débit × durée : $150 × 1{,}5 = 225$.",
+            "Le moteur consomme **225 L** d'essence."
+          ],
+          "hint": "Écris d'abord la durée en heures."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K044",
+          "statement": "Lors d'un vol, le moteur a tourné 1 h en montée, puis 4 h en croisière. Quelle a été sa consommation moyenne, en litres par heure, sur l'ensemble du vol ?",
+          "type": "numerique",
+          "answer": {
+            "value": 162,
+            "unit": "L/h",
+            "accepted": [
+              "162 L/h",
+              "162 L par heure",
+              "162 litres par heure",
+              "162 L",
+              "162 litres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La moyenne est pondérée par les durées : 1 h à 210 L par heure et 4 h à 150 L par heure.",
+            "Consommation totale : $210 × 1 + 150 × 4 = 210 + 600 = 810$ L, pour $1 + 4 = 5$ h de vol.",
+            "Moyenne : $810 ÷ 5 = 162$. Le moteur a consommé en moyenne **162 L par heure**. Ce n'est pas $(210 + 150) ÷ 2 = 180$ : la croisière a duré plus longtemps que la montée."
+          ],
+          "hint": "Chaque débit compte autant de fois que le nombre d'heures où il a duré."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H025",
+          "statement": "Le pilote veut que le dirigeable fasse, en une heure, le déplacement $\\vec{d}(8 ; 3{,}5)$. Donne les coordonnées du déplacement $\\vec{m}$ que doit produire le moteur, sous la forme $(x ; y)$.",
+          "type": "texte",
+          "answer": {
+            "value": "(8,5 ; 1,25)",
+            "forme": "coordonnees"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Il faut $\\vec{m} + \\vec{c} = \\vec{d}$, donc $\\vec{m} = \\vec{d} - \\vec{c}$.",
+            "Abscisse : $8 - (-0{,}5) = 8{,}5$ ; ordonnée : $3{,}5 - 2{,}25 = 1{,}25$.",
+            "**$\\vec{m}(8{,}5 ; 1{,}25)$** ; contrôle : $8{,}5 + (-0{,}5) = 8$ et $1{,}25 + 2{,}25 = 3{,}5$."
+          ],
+          "hint": "Écris l'égalité de vecteurs que doit vérifier $\\vec{m}$, puis isole $\\vec{m}$."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H025",
+          "statement": "Avec ce réglage, le dirigeable part de P et fait le déplacement $\\vec{d}$ chaque heure pendant 1 h 30 min. Puis le moteur s'arrête, et le dirigeable dérive avec le vent seul pendant 2 h. Donne les coordonnées du point où il se trouve alors, sous la forme $(x ; y)$.",
+          "type": "texte",
+          "answer": {
+            "value": "(3,5 ; 6,75)",
+            "forme": "coordonnees"
+          },
+          "points": 4,
+          "solution_steps": [
+            "En 1 h 30 min, soit 1,5 h, le dirigeable fait le déplacement $1{,}5\\vec{d}$, de coordonnées $(1{,}5 × 8 ; 1{,}5 × 3{,}5) = (12 ; 5{,}25)$.",
+            "En 2 h de dérive, il fait le déplacement $2\\vec{c}$, de coordonnées $(2 × (-0{,}5) ; 2 × 2{,}25) = (-1 ; 4{,}5)$.",
+            "Déplacement total : $1{,}5\\vec{d} + 2\\vec{c}$, de coordonnées $(12 + (-1) ; 5{,}25 + 4{,}5) = (11 ; 9{,}75)$.",
+            "On part de $P(-7{,}5 ; -3)$ : $-7{,}5 + 11 = 3{,}5$ et $-3 + 9{,}75 = 6{,}75$. Le dirigeable est au point **$(3{,}5 ; 6{,}75)$**."
+          ],
+          "hint": "Multiplie le déplacement de chaque étape par sa durée en heures, puis ajoute le tout aux coordonnées de P."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel."
+    },
+    {
+      "id": "SX-H026-01",
+      "skill_id": "H026",
+      "skill_ids": [
+        "H026",
+        "K005",
+        "E036"
+      ],
+      "school_level": "2nde",
+      "title": "Le lance-balles du club de tennis",
+      "contexte": "Sur un court de tennis vu de dessus, muni d'un repère orthonormé, un lance-balles est posé au point $A(-11 ; -1{,}5)$, et un cône sert de cible au point $T(5 ; 4{,}5)$. Vue de dessus, une balle part de A en ligne droite, dans la direction d'un vecteur réglé sur la machine : elle passe au-dessus de T si et seulement si ce vecteur est colinéaire au vecteur $\\overrightarrow{AT}$ et de même sens que lui.\n\nPendant son entraînement, Léo a renvoyé cinq séries de 40 balles vers une zone du court. Il a touché cette zone 31, 36, 28, 34 et 39 fois.\n\nLa machine a coûté 690 €, et le club compte 85 adhérents. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K005",
+          "statement": "Combien de fois Léo a-t-il touché la zone visée, en moyenne, par série ?",
+          "type": "numerique",
+          "answer": {
+            "value": 33.6,
+            "accepted": [
+              "33,6 fois",
+              "33,6 touches",
+              "168/5"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Total des touches : $31 + 36 + 28 + 34 + 39 = 168$.",
+            "Moyenne : $168 ÷ 5 = 33{,}6$.",
+            "Léo a touché la zone visée **33,6 fois** par série, en moyenne."
+          ],
+          "hint": "Additionne les touches des cinq séries, puis divise par le nombre de séries."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E036",
+          "statement": "Sur l'ensemble des cinq séries, quel pourcentage des balles renvoyées par Léo ont touché la zone visée ?",
+          "type": "numerique",
+          "answer": {
+            "value": 84,
+            "unit": "%",
+            "accepted": [
+              "84 %",
+              "84%",
+              "84 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Balles renvoyées : $5 × 40 = 200$ ; touches : $31 + 36 + 28 + 34 + 39 = 168$.",
+            "$\\dfrac{168}{200} = \\dfrac{84}{100}$.",
+            "**84 %** des balles renvoyées ont touché la zone visée."
+          ],
+          "hint": "Compte toutes les balles renvoyées et toutes les touches, puis passe à un dénominateur de 100."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H026",
+          "statement": "L'entraîneur hésite entre quatre réglages de la machine. Lequel envoie la balle au-dessus de T ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Le vecteur $(6 ; 16)$",
+              "misconception": "Les coordonnées de $\\overrightarrow{AT}(16 ; 6)$ ont été échangées ; c'est $xx' - yy'$ qui s'annule, $16 × 6 - 6 × 16 = 0$, alors que le déterminant vaut $16 × 16 - 6 × 6 = 220$."
+            },
+            {
+              "key": "b",
+              "text": "Le vecteur $(16 ; -6)$",
+              "misconception": "C'est $xy' + x'y$ qui s'annule, $16 × (-6) + 16 × 6 = 0$ ; le déterminant vaut $16 × (-6) - 16 × 6 = -192$, il n'est pas nul."
+            },
+            {
+              "key": "c",
+              "text": "Le vecteur $(24 ; 9)$",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Le vecteur $(24 ; 6)$",
+              "misconception": "L'abscisse de $\\overrightarrow{AT}$ a été multipliée par 1,5, mais pas son ordonnée : $16 × 6 - 24 × 6 = -48$, le déterminant n'est pas nul."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 3,
+          "solution_steps": [
+            "$\\overrightarrow{AT}(5 - (-11) ; 4{,}5 - (-1{,}5))$, soit $(16 ; 6)$. Pour $(x ; y)$ et $(x' ; y')$, le déterminant est $xy' - x'y$.",
+            "$(6 ; 16)$ : $16 × 16 - 6 × 6 = 220$ ; $(16 ; -6)$ : $16 × (-6) - 16 × 6 = -192$ ; $(24 ; 6)$ : $16 × 6 - 24 × 6 = -48$.",
+            "$(24 ; 9)$ : $16 × 9 - 24 × 6 = 144 - 144 = 0$ : ce vecteur est colinéaire à $\\overrightarrow{AT}$, et $(24 ; 9) = 1{,}5\\overrightarrow{AT}$ est de même sens.",
+            "**Seul le réglage $(24 ; 9)$ envoie la balle au-dessus de T** (réponse c)."
+          ],
+          "hint": "Pour chaque réglage, calcule son déterminant avec $\\overrightarrow{AT}$."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H026",
+          "statement": "Le club installe une seconde machine. La première est réglée sur le vecteur $\\vec{v}(6 ; m)$ et la seconde sur le vecteur $\\vec{w}(m ; 24)$. Pour quelle valeur de $m$ les balles des deux machines partent-elles dans la même direction et dans le même sens ?",
+          "type": "numerique",
+          "answer": {
+            "value": 12,
+            "accepted": [
+              "m = 12"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Même direction : $\\vec{v}$ et $\\vec{w}$ sont colinéaires, donc $\\det(\\vec{v}, \\vec{w}) = 0$.",
+            "$\\det(\\vec{v}, \\vec{w}) = 6 × 24 - m × m = 144 - m^2$, nul pour $m^2 = 144$, soit $m = 12$ ou $m = -12$.",
+            "Pour $m = -12$ : $\\vec{v}(6 ; -12)$ et $\\vec{w}(-12 ; 24) = -2\\vec{v}$, de sens contraires : les balles partent à l'opposé l'une de l'autre.",
+            "Pour $m = 12$ : $\\vec{v}(6 ; 12)$ et $\\vec{w}(12 ; 24) = 2\\vec{v}$, de même sens : **$m = 12$**."
+          ],
+          "hint": "Écris le déterminant des deux vecteurs en gardant la lettre $m$, puis regarde le sens."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l’alignement, au parallélisme."
+    },
+    {
+      "id": "SX-H027-01",
+      "skill_id": "H027",
+      "skill_ids": [
+        "H027",
+        "C035",
+        "E013"
+      ],
+      "school_level": "2nde",
+      "title": "L'oliveraie",
+      "contexte": "Dans une oliveraie, on repère les arbres par un repère orthonormé d'unité 5 m. Les oliviers $A(-7 ; -2{,}5)$ et $B(4 ; 1{,}5)$ sont aux deux bouts de la première rangée. Un jeune olivier a été planté en $Q(9{,}5 ; 3{,}5)$.\n\nUne seconde rangée doit partir du figuier $C(-9 ; -6{,}5)$ et finir au puits $D(18{,}5 ; 3{,}5)$.\n\nCette année, la première rangée a donné 518 kg d'olives, contre 400 kg l'an dernier. Les 2/7 de la récolte de cette année partent au moulin à huile. L'oliveraie compte 64 arbres. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "C035",
+          "statement": "Combien de kilogrammes d'olives de la première rangée partent au moulin cette année ?",
+          "type": "numerique",
+          "answer": {
+            "value": 148,
+            "unit": "kg",
+            "accepted": [
+              "148 kg",
+              "148 kilogrammes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les 2/7 de 518 kg : $518 ÷ 7 = 74$, puis $2 × 74 = 148$.",
+            "**148 kg** d'olives partent au moulin."
+          ],
+          "hint": "Cherche d'abord le septième de la récolte."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E013",
+          "statement": "De quel pourcentage la récolte de la première rangée a-t-elle augmenté par rapport à l'an dernier ?",
+          "type": "numerique",
+          "answer": {
+            "value": 29.5,
+            "unit": "%",
+            "accepted": [
+              "29,5 %",
+              "29,5%",
+              "+29,5 %",
+              "+29,5%",
+              "+29,5",
+              "29,5 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Augmentation : $518 - 400 = 118$ kg.",
+            "Rapportée à la récolte de l'an dernier : $\\dfrac{118}{400} = \\dfrac{29{,}5}{100}$.",
+            "La récolte a augmenté de **29,5 %**."
+          ],
+          "hint": "Divise l'augmentation par la récolte de l'an dernier."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H027",
+          "statement": "Pour savoir si le jeune olivier Q est aligné avec les oliviers A et B, quel raisonnement est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$\\overrightarrow{AB}(11 ; 4)$ et $\\overrightarrow{AQ}(16{,}5 ; 6)$ : $11 × 16{,}5 - 4 × 6$ n'est pas nul, donc Q n'est pas aligné avec A et B.",
+              "misconception": "Ce calcul est $xx' - yy'$, pas le déterminant : il faut croiser les coordonnées, $11 × 6 - 16{,}5 × 4 = 0$."
+            },
+            {
+              "key": "b",
+              "text": "$\\overrightarrow{AB}(11 ; 4)$ et $\\overrightarrow{AQ}(16{,}5 ; 6)$ : $11 × 6 - 16{,}5 × 4 = 0$, donc A, B et Q sont alignés.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "$\\overrightarrow{AB}(11 ; 4)$ et $\\overrightarrow{BQ}(5{,}5 ; 2)$ n'ont pas la même origine : on ne peut rien conclure.",
+              "misconception": "Ces deux vecteurs ont le point B en commun (extrémité de l'un, origine de l'autre) : $11 × 2 - 5{,}5 × 4 = 0$ prouve aussi l'alignement."
+            },
+            {
+              "key": "d",
+              "text": "Les abscisses et les ordonnées de A, B et Q augmentent ensemble : les points sont alignés.",
+              "misconception": "Des coordonnées qui augmentent ensemble ne prouvent pas un alignement ; c'est le déterminant nul qui le prouve."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "$\\overrightarrow{AB}(4 - (-7) ; 1{,}5 - (-2{,}5))$, soit $(11 ; 4)$, et $\\overrightarrow{AQ}(9{,}5 - (-7) ; 3{,}5 - (-2{,}5))$, soit $(16{,}5 ; 6)$.",
+            "$\\det(\\overrightarrow{AB}, \\overrightarrow{AQ}) = 11 × 6 - 16{,}5 × 4 = 66 - 66 = 0$ : les vecteurs sont colinéaires et ont le point A en commun.",
+            "**A, B et Q sont alignés** : le raisonnement juste est b."
+          ],
+          "hint": "Calcule les coordonnées des vecteurs cités, puis leur déterminant."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H027",
+          "statement": "Le jardinier trace le quadrilatère ABDC, de sommets A, B, D et C pris dans cet ordre. Quelle est sa nature ?",
+          "type": "qcm",
+          "answer": {
+            "value": "d"
+          },
+          "points": 4,
+          "solution_steps": [
+            "$\\overrightarrow{AB}(11 ; 4)$ et $\\overrightarrow{CD}(18{,}5 - (-9) ; 3{,}5 - (-6{,}5))$, soit $(27{,}5 ; 10)$ : $\\det(\\overrightarrow{AB}, \\overrightarrow{CD}) = 11 × 10 - 27{,}5 × 4 = 110 - 110 = 0$, donc (AB) et (CD) sont parallèles.",
+            "$\\overrightarrow{AD}(25{,}5 ; 6)$ : $\\det(\\overrightarrow{AB}, \\overrightarrow{AD}) = 66 - 102 = -36$, non nul : D n'est pas sur (AB), les droites sont distinctes.",
+            "$27{,}5 = 2{,}5 × 11$ et $10 = 2{,}5 × 4$ : $\\overrightarrow{CD} = 2{,}5\\overrightarrow{AB}$. Les côtés opposés [AB] et [CD] sont parallèles mais de longueurs différentes : $\\overrightarrow{CD} \\neq \\overrightarrow{AB}$, donc ABDC n'est pas un parallélogramme.",
+            "ABDC a deux côtés opposés parallèles : **c'est un trapèze, pas un parallélogramme** (réponse d)."
+          ],
+          "hint": "Calcule $\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ : sont-ils colinéaires ? égaux ?",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Un parallélogramme",
+              "misconception": "(AB) et (CD) sont bien parallèles, mais pour un parallélogramme ABDC il faudrait $\\overrightarrow{CD} = \\overrightarrow{AB}$ ; or $\\overrightarrow{CD}(27{,}5 ; 10) = 2{,}5\\overrightarrow{AB}$."
+            },
+            {
+              "key": "b",
+              "text": "Un quadrilatère sans côtés parallèles",
+              "misconception": "Le calcul $xx' - yy'$, $11 × 27{,}5 - 4 × 10 = 262{,}5$, n'est pas le déterminant : $11 × 10 - 27{,}5 × 4 = 0$, donc (AB) et (CD) sont parallèles."
+            },
+            {
+              "key": "c",
+              "text": "Ce n'est pas un quadrilatère : A, B et D sont alignés",
+              "misconception": "$\\det(\\overrightarrow{AB}, \\overrightarrow{CD}) = 0$ prouve que (CD) est parallèle à (AB), pas que D est sur (AB) : $\\det(\\overrightarrow{AB}, \\overrightarrow{AD}) = 11 × 6 - 25{,}5 × 4 = -36$."
+            },
+            {
+              "key": "d",
+              "text": "Un trapèze, pas un parallélogramme",
+              "misconception": null
+            }
+          ]
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l’alignement, au parallélisme."
+    },
+    {
+      "id": "SX-H028-01",
+      "skill_id": "H028",
+      "skill_ids": [
+        "H028",
+        "P028",
+        "E005"
+      ],
+      "school_level": "2nde",
+      "title": "L'emplacement de tente",
+      "contexte": "Sur un terrain de camping, on utilise un repère orthonormé d'unité 1 m. Deux piquets sont plantés en $A(-9{,}5 ; 2{,}5)$ et $B(0{,}5 ; 5)$, et un parasol est posé en $D(0{,}5 ; 0)$. Sous le triangle ABD, on posera des dalles.\n\nOn veut aussi délimiter un emplacement de tente triangulaire, de sommets A, B et un troisième piquet C, qui sera planté au point d'abscisse 3,5 ; son ordonnée reste à choisir.\n\nUne guirlande lumineuse de 3 m coûte 11,40 €, et son prix est proportionnel à sa longueur. Le camping a ouvert en 2022. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P028",
+          "statement": "Quelle est l'aire du triangle ABD, en m² ?",
+          "type": "numerique",
+          "answer": {
+            "value": 25,
+            "unit": "m²",
+            "accepted": [
+              "25 m²",
+              "25 m2",
+              "25 mètres carrés"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "B et D ont la même abscisse 0,5 : le côté [BD] est parallèle à l'axe des ordonnées, et il mesure $5 - 0 = 5$ m.",
+            "La hauteur issue de A est l'écart horizontal entre A et la droite (BD) : $0{,}5 - (-9{,}5) = 10$ m.",
+            "Aire : $\\dfrac{5 × 10}{2} = 25$. Le triangle ABD a une aire de **25 m²**."
+          ],
+          "hint": "Prends [BD] comme base : sa longueur et la hauteur se lisent sur les coordonnées."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E005",
+          "statement": "On tend une guirlande lumineuse du piquet B au parasol D. Combien coûte-t-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 19,
+            "unit": "€",
+            "accepted": [
+              "19 €",
+              "19,00 €",
+              "19 euros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La guirlande va de B à D : B et D ont la même abscisse, et leurs ordonnées 5 et 0 donnent 5 m.",
+            "Prix d'un mètre de guirlande : $11{,}40 ÷ 3 = 3{,}80$ €.",
+            "$5 × 3{,}80 = 19$ : la guirlande coûte **19 €**."
+          ],
+          "hint": "Cherche le prix d'un mètre de guirlande."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H028",
+          "statement": "Le gardien attache au piquet A une corde de même longueur que [AB], puis il la tend jusqu'à l'allée qui suit l'axe des abscisses, en un point E autre que le parasol D. Quelle est l'abscisse de E ?",
+          "type": "numerique",
+          "answer": {
+            "value": -19.5,
+            "accepted": [
+              "x = -19,5",
+              "x = −19,5",
+              "-39/2",
+              "E(-19,5 ; 0)",
+              "-19,5 m",
+              "(-19,5 ; 0)"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "E est sur le cercle de centre A passant par B : $AE = AB$. Le repère est orthonormé : on compare les carrés des distances.",
+            "$AB^2 = 10^2 + 2{,}5^2 = 106{,}25$. Pour $E(x ; 0)$ : $AE^2 = (x + 9{,}5)^2 + (0 - 2{,}5)^2 = (x + 9{,}5)^2 + 6{,}25$.",
+            "$(x + 9{,}5)^2 + 6{,}25 = 106{,}25$ donne $(x + 9{,}5)^2 = 100$, donc $x + 9{,}5 = 10$ ou $x + 9{,}5 = -10$, soit $x = 0{,}5$ ou $x = -19{,}5$.",
+            "$x = 0{,}5$ donne le parasol $D(0{,}5 ; 0)$ : **l'abscisse de E est $-19{,}5$**."
+          ],
+          "hint": "Écris que AE² = AB², avec l'abscisse inconnue de E."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H028",
+          "statement": "Quelle ordonnée faut-il donner au piquet C pour que l'emplacement ABC soit un triangle rectangle en B ?",
+          "type": "numerique",
+          "answer": {
+            "value": -7,
+            "accepted": [
+              "y = -7",
+              "y = −7",
+              "-7 m",
+              "C(3,5 ; -7)",
+              "(3,5 ; -7)"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Notons $C(3{,}5 ; y)$. Si ABC est rectangle en B, le théorème de Pythagore donne $AC^2 = AB^2 + BC^2$ ; réciproquement, cette égalité prouve l'angle droit en B. Le repère est orthonormé : on calcule ces carrés de distances.",
+            "$AB^2 = 10^2 + 2{,}5^2 = 106{,}25$ ; $BC^2 = (3{,}5 - 0{,}5)^2 + (y - 5)^2 = y^2 - 10y + 34$ ; $AC^2 = (3{,}5 - (-9{,}5))^2 + (y - 2{,}5)^2 = y^2 - 5y + 175{,}25$.",
+            "$y^2 - 5y + 175{,}25 = 106{,}25 + y^2 - 10y + 34$, soit $-5y + 175{,}25 = -10y + 140{,}25$, donc $5y = -35$ et $y = -7$.",
+            "**L'ordonnée de C est $-7$** ; contrôle : $AC^2 = 13^2 + 9{,}5^2 = 259{,}25$ et $AB^2 + BC^2 = 106{,}25 + 153 = 259{,}25$."
+          ],
+          "hint": "Écris l'égalité de Pythagore qui traduit un angle droit en B, avec l'ordonnée inconnue de C."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques)."
+    },
+    {
+      "id": "SX-H029-01",
+      "skill_id": "H029",
+      "skill_ids": [
+        "H029",
+        "J002",
+        "E039"
+      ],
+      "school_level": "2nde",
+      "title": "Les rues du lotissement",
+      "contexte": "Dans un lotissement, on repère les rues par un repère orthonormé dont l'unité représente 10 m.\n\nLa rue des Tilleuls est rectiligne : elle passe par le carrefour $P(-6 ; 8{,}5)$, et sa pente (ou coefficient directeur) vaut $-0{,}75$. La rue des Érables est rectiligne aussi : elle relie la place $E(-7{,}5 ; -0{,}5)$ au rond-point $F(14{,}5 ; 5{,}5)$.\n\nLe lotisseur vend des parcelles à bâtir : une parcelle de $x$ m² coûte $f(x) = 120x + 15\\,000$ euros. L'acheteur paie en plus des frais de notaire égaux à 7,5 % du prix de la parcelle. Le lotissement compte 24 parcelles, et le rond-point est planté de 9 érables. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "J002",
+          "statement": "Une parcelle a été vendue 82 200 €. Quelle est son aire, en m² ?",
+          "type": "numerique",
+          "answer": {
+            "value": 560,
+            "unit": "m²",
+            "accepted": [
+              "560 m²",
+              "560 m2",
+              "560 mètres carrés",
+              "x = 560"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On cherche l'antécédent de 82 200 par $f$ : $120x + 15\\,000 = 82\\,200$.",
+            "$120x = 82\\,200 - 15\\,000 = 67\\,200$, donc $x = 67\\,200 ÷ 120 = 6\\,720 ÷ 12 = 560$.",
+            "La parcelle a une aire de **560 m²** ; contrôle : $120 × 560 + 15\\,000 = 67\\,200 + 15\\,000 = 82\\,200$."
+          ],
+          "hint": "Écris l'équation $f(x) = 82\\,200$, puis résous-la."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E039",
+          "statement": "Combien l'acheteur de cette parcelle de 82 200 € paie-t-il de frais de notaire ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6165,
+            "unit": "€",
+            "accepted": [
+              "6 165 €",
+              "6165 €",
+              "6 165 euros",
+              "6 165,00 €",
+              "6 165"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "7,5 % de 82 200 € : $82\\,200 × 0{,}075$.",
+            "$82\\,200 × 0{,}1 = 8\\,220$ et $82\\,200 × 0{,}025 = 2\\,055$, donc $82\\,200 × 0{,}075 = 8\\,220 - 2\\,055 = 6\\,165$.",
+            "Les frais de notaire s'élèvent à **6 165 €**."
+          ],
+          "hint": "7,5 %, c'est 10 % moins 2,5 %."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H029",
+          "statement": "Donne l'équation réduite de la droite qui porte la rue des Tilleuls.",
+          "type": "texte",
+          "answer": {
+            "value": "-0,75x + 4",
+            "forme": "expression",
+            "variables": [
+              "x"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La pente vaut $-0{,}75$ : l'équation réduite s'écrit $y = -0{,}75x + p$.",
+            "P est sur la droite : $8{,}5 = -0{,}75 × (-6) + p$, soit $8{,}5 = 4{,}5 + p$, donc $p = 4$.",
+            "**$y = -0{,}75x + 4$** ; contrôle avec P : $-0{,}75 × (-6) + 4 = 4{,}5 + 4 = 8{,}5$."
+          ],
+          "hint": "Remplace $x$ et $y$ par les coordonnées du carrefour P pour trouver l'ordonnée à l'origine."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H029",
+          "statement": "Donne une équation cartésienne de la droite qui porte la rue des Érables, de la forme $3x + by + c = 0$.",
+          "type": "texte",
+          "answer": {
+            "value": "3x - 11y + 17 = 0",
+            "forme": "equation",
+            "variables": [
+              "x",
+              "y"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "$\\overrightarrow{EF}(14{,}5 - (-7{,}5) ; 5{,}5 - (-0{,}5))$, soit $(22 ; 6)$ : c'est un vecteur directeur de la droite, comme $(11 ; 3)$, qui lui est colinéaire.",
+            "Une droite d'équation $ax + by + c = 0$ est dirigée par $(-b ; a)$ : avec $a = 3$, le vecteur $(11 ; 3)$ donne $-b = 11$, soit $b = -11$. L'équation s'écrit $3x - 11y + c = 0$.",
+            "E est sur la droite : $3 × (-7{,}5) - 11 × (-0{,}5) + c = 0$, soit $-22{,}5 + 5{,}5 + c = 0$, donc $c = 17$.",
+            "**$3x - 11y + 17 = 0$** ; contrôle avec F : $3 × 14{,}5 - 11 × 5{,}5 + 17 = 43{,}5 - 60{,}5 + 17 = 0$."
+          ],
+          "hint": "Cherche un vecteur directeur à partir des deux points, puis la constante avec l'un d'eux."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Déterminer une équation de droite à partir de deux points, un point et un vecteur directeur ou un point et la pente."
     },
     {
       "id": "SX-J001-01",

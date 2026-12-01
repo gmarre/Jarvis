@@ -1,0 +1,126 @@
+{
+  "id": "SX-H006-01",
+  "skill_id": "H006",
+  "skill_ids": [
+    "H006",
+    "P033",
+    "A034"
+  ],
+  "school_level": "2nde",
+  "title": "La fontaine du square",
+  "contexte": "Dans un square, on utilise un repère orthonormé d'unité 1 m. Le manège est en $M(-10 ; 3{,}5)$, et le bac à sable en $J(5 ; 6{,}5)$. L'entrée du square est en $G(-1 ; -5{,}5)$. Une allée rectiligne suit l'axe des abscisses.\n\nLa mairie veut installer une fontaine à boire sur l'allée, en un point $F(x ; 0)$ situé à la même distance du manège et du bac à sable. Autour de la fontaine, on posera un dallage en forme de disque centré sur elle, de 2,8 m de rayon ; un second devis propose un dallage plus grand, toujours en disque centré sur la fontaine, d'aire $11{,}56\\pi$ m².\n\nLe square a ouvert il y a 4 ans, et la fontaine coûte 1 390 €. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P033",
+      "statement": "Quelle est l'aire du dallage de 2,8 m de rayon ? Donne sa valeur exacte, en m².",
+      "type": "texte",
+      "answer": {
+        "value": "7,84π",
+        "forme": "expression",
+        "variables": [],
+        "unit": "m²",
+        "accepted": [
+          "7,84π m²",
+          "7,84 π",
+          "7,84π m2",
+          "7.84π",
+          "196π/25"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'aire d'un disque de rayon $r$ est $\\pi × r^2$ ; ici $r = 2{,}8$ m.",
+        "$2{,}8^2 = 2{,}8 × 2{,}8 = 7{,}84$.",
+        "L'aire du dallage est **$7{,}84\\pi$ m²**, environ 24,6 m²."
+      ],
+      "hint": "Élève d'abord le rayon au carré."
+    },
+    {
+      "key": "q2",
+      "skill_id": "A034",
+      "statement": "De combien de mètres le rayon du dallage du second devis dépasse-t-il celui du premier ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.6,
+        "unit": "m",
+        "accepted": [
+          "0,6 m",
+          "0,60 m",
+          "0,6 mètre",
+          "3/5"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'aire d'un disque de rayon $r$ est $\\pi × r^2$ : ici $\\pi × r^2 = 11{,}56\\pi$, donc $r^2 = 11{,}56$.",
+        "$r$ est une longueur, positive : $r = \\sqrt{11{,}56} = 3{,}4$, car $3{,}4^2 = 11{,}56$.",
+        "$3{,}4 - 2{,}8 = 0{,}6$ : le rayon du second dallage dépasse le premier de **0,6 m**."
+      ],
+      "hint": "Cherche d'abord le rayon du second dallage, à partir de son aire."
+    },
+    {
+      "key": "q3",
+      "skill_id": "H006",
+      "statement": "Le manège M est-il plus près du bac à sable J ou de l'entrée G du square ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Du bac à sable J",
+          "misconception": "Comparer un seul écart (3 contre 9 à la verticale) ne suffit pas : $MJ^2 = 234$ et $MG^2 = 162$."
+        },
+        {
+          "key": "b",
+          "text": "De l'entrée G",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Il est à égale distance des deux",
+          "misconception": "C'est en additionnant les écarts sans les élever au carré qu'on trouve 18 des deux côtés ($15 + 3$ et $9 + 9$) ; mais $\\sqrt{x^2 + y^2}$ n'est pas $x + y$ : $MJ^2 = 234$ et $MG^2 = 162$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le repère est orthonormé : on compare les carrés des distances, rangés dans le même ordre que les distances.",
+        "$MJ^2 = (5 - (-10))^2 + (6{,}5 - 3{,}5)^2 = 15^2 + 3^2 = 225 + 9 = 234$.",
+        "$MG^2 = (-1 - (-10))^2 + (-5{,}5 - 3{,}5)^2 = 9^2 + (-9)^2 = 81 + 81 = 162$.",
+        "$162 < 234$, donc $MG < MJ$ : **le manège est plus près de l'entrée G** (réponse b)."
+      ],
+      "hint": "Calcule les carrés des deux distances, puis compare-les."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H006",
+      "statement": "Quelle abscisse $x$ faut-il donner au point F pour que la fontaine soit à la même distance du manège M et du bac à sable J ?",
+      "type": "numerique",
+      "answer": {
+        "value": -1.5,
+        "accepted": [
+          "x = -1,5",
+          "x = −1,5",
+          "-3/2",
+          "x = -3/2",
+          "F(-1,5 ; 0)",
+          "(-1,5 ; 0)"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Deux distances sont égales si et seulement si leurs carrés le sont : on cherche $x$ tel que $FM^2 = FJ^2$.",
+        "$FM^2 = (-10 - x)^2 + (3{,}5 - 0)^2 = x^2 + 20x + 100 + 12{,}25$ et $FJ^2 = (5 - x)^2 + (6{,}5 - 0)^2 = x^2 - 10x + 25 + 42{,}25$.",
+        "$x^2 + 20x + 112{,}25 = x^2 - 10x + 67{,}25$ donne $30x = -45$, donc $x = -1{,}5$.",
+        "**$x = -1{,}5$**, soit $F(-1{,}5 ; 0)$ ; contrôle : $FM^2 = 8{,}5^2 + 12{,}25 = 84{,}5$ et $FJ^2 = 6{,}5^2 + 42{,}25 = 84{,}5$."
+      ],
+      "hint": "Écris que les carrés des deux distances sont égaux."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Base orthonormée. Coordonnées d’un vecteur. Expression de la norme d’un vecteur."
+}

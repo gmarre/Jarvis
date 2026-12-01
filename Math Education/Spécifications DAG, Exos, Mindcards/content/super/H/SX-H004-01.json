@@ -1,0 +1,98 @@
+{
+  "id": "SX-H004-01",
+  "skill_id": "H004",
+  "skill_ids": [
+    "H004",
+    "G040",
+    "P036"
+  ],
+  "school_level": "2nde",
+  "title": "La régate",
+  "contexte": "Pour une régate, on repère le plan d'eau par un repère orthonormé d'unité 100 m. Les bouées du parcours sont en $A(-41 ; 20)$, $B(50 ; -40)$ et $C(10 ; 25)$.\n\nLa bouée d'arrivée D est placée de sorte que ACBD soit un parallélogramme. Pendant la course, la vedette de sécurité attend au point $E(50 ; -31)$. Le phare F se dresse sur la digue, qui suit l'axe des ordonnées, et le bateau du jury J est ancré sur la ligne de départ, qui suit l'axe des abscisses, à mi-chemin entre la bouée C et le phare F. Les voiliers doivent contourner les bouées dans l'ordre du parcours.\n\n32 voiliers prennent le départ, et la course dure environ 2 h. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G040",
+      "statement": "Le bateau suiveur va de la bouée A à la bouée B en deux bords : 9,1 km parallèlement à l'axe des abscisses, puis 6 km parallèlement à l'axe des ordonnées. Quelle distance, en mètres, sépare A et B en ligne droite ?",
+      "type": "numerique",
+      "answer": {
+        "value": 10900,
+        "unit": "m",
+        "accepted": [
+          "10 900 m",
+          "10900 m",
+          "10 900 mètres",
+          "AB = 10 900 m"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les deux bords sont perpendiculaires : avec le segment [AB], ils forment un triangle rectangle dont [AB] est l'hypoténuse, de côtés de l'angle droit 9,1 km et 6 km.",
+        "Théorème de Pythagore, en kilomètres : $AB^2 = 9{,}1^2 + 6^2 = 82{,}81 + 36 = 118{,}81$.",
+        "$10{,}9^2 = 118{,}81$, donc $AB = 10{,}9$ km, soit $10\\,900$ m.",
+        "Les bouées A et B sont à **10 900 m** l'une de l'autre."
+      ],
+      "hint": "Repère le triangle rectangle formé par les deux bords et le segment [AB]."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P036",
+      "statement": "La vedette rejoint la bouée B en ligne droite, à la vitesse constante de 18 km/h. Combien de minutes met-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "unit": "min",
+        "accepted": [
+          "3 min",
+          "3 minutes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "E et B ont la même abscisse 50 : la vedette va tout droit de l'ordonnée $-31$ à l'ordonnée $-40$, soit $-31 - (-40) = 9$ unités, ou $9 × 100 = 900$ m, c'est-à-dire 0,9 km.",
+        "À 18 km/h, elle parcourt 18 km en 60 min, donc 0,3 km par minute.",
+        "Durée : $0{,}9 ÷ 0{,}3 = 3$. La vedette met **3 min**."
+      ],
+      "hint": "Compare les coordonnées de E et de B."
+    },
+    {
+      "key": "q3",
+      "skill_id": "H004",
+      "statement": "Donne les coordonnées du phare F, sous la forme $(x ; y)$.",
+      "type": "texte",
+      "answer": {
+        "value": "(0 ; -25)",
+        "forme": "coordonnees"
+      },
+      "points": 3,
+      "solution_steps": [
+        "F est sur l'axe des ordonnées : $F(0 ; y)$. J est sur l'axe des abscisses : son ordonnée est 0.",
+        "J est le milieu de [CF] : son ordonnée est $\\dfrac{25 + y}{2}$, qui doit valoir 0.",
+        "$25 + y = 0$, donc $y = -25$ : le phare est en **$F(0 ; -25)$** ; contrôle : le milieu de [CF] est $\\left(\\dfrac{10 + 0}{2} ; \\dfrac{25 + (-25)}{2}\\right) = (5 ; 0)$, sur l'axe des abscisses."
+      ],
+      "hint": "Écris les coordonnées de F avec une inconnue, puis traduis « J est sur l'axe des abscisses »."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H004",
+      "statement": "Donne les coordonnées de la bouée d'arrivée D, sous la forme $(x ; y)$.",
+      "type": "texte",
+      "answer": {
+        "value": "(-1 ; -45)",
+        "forme": "coordonnees"
+      },
+      "points": 4,
+      "solution_steps": [
+        "ACBD est un parallélogramme si et seulement si ses diagonales [AB] et [CD] ont le même milieu.",
+        "Milieu de [AB] : $\\left(\\dfrac{-41 + 50}{2} ; \\dfrac{20 + (-40)}{2}\\right) = (4{,}5 ; -10)$.",
+        "C'est aussi le milieu de [CD] : $x_D = 2 × 4{,}5 - 10 = -1$ et $y_D = 2 × (-10) - 25 = -45$.",
+        "La bouée d'arrivée est en **$D(-1 ; -45)$** ; contrôle : $\\overrightarrow{AC}(51 ; 5)$ et $\\overrightarrow{DB}(50 - (-1) ; -40 - (-45))$, soit $(51 ; 5)$ : $\\overrightarrow{AC} = \\overrightarrow{DB}$."
+      ],
+      "hint": "Que sais-tu des diagonales d'un parallélogramme ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment."
+}

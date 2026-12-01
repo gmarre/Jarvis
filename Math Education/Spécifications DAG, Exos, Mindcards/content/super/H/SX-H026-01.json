@@ -1,0 +1,120 @@
+{
+  "id": "SX-H026-01",
+  "skill_id": "H026",
+  "skill_ids": [
+    "H026",
+    "K005",
+    "E036"
+  ],
+  "school_level": "2nde",
+  "title": "Le lance-balles du club de tennis",
+  "contexte": "Sur un court de tennis vu de dessus, muni d'un repère orthonormé, un lance-balles est posé au point $A(-11 ; -1{,}5)$, et un cône sert de cible au point $T(5 ; 4{,}5)$. Vue de dessus, une balle part de A en ligne droite, dans la direction d'un vecteur réglé sur la machine : elle passe au-dessus de T si et seulement si ce vecteur est colinéaire au vecteur $\\overrightarrow{AT}$ et de même sens que lui.\n\nPendant son entraînement, Léo a renvoyé cinq séries de 40 balles vers une zone du court. Il a touché cette zone 31, 36, 28, 34 et 39 fois.\n\nLa machine a coûté 690 €, et le club compte 85 adhérents. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K005",
+      "statement": "Combien de fois Léo a-t-il touché la zone visée, en moyenne, par série ?",
+      "type": "numerique",
+      "answer": {
+        "value": 33.6,
+        "accepted": [
+          "33,6 fois",
+          "33,6 touches",
+          "168/5"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Total des touches : $31 + 36 + 28 + 34 + 39 = 168$.",
+        "Moyenne : $168 ÷ 5 = 33{,}6$.",
+        "Léo a touché la zone visée **33,6 fois** par série, en moyenne."
+      ],
+      "hint": "Additionne les touches des cinq séries, puis divise par le nombre de séries."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E036",
+      "statement": "Sur l'ensemble des cinq séries, quel pourcentage des balles renvoyées par Léo ont touché la zone visée ?",
+      "type": "numerique",
+      "answer": {
+        "value": 84,
+        "unit": "%",
+        "accepted": [
+          "84 %",
+          "84%",
+          "84 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Balles renvoyées : $5 × 40 = 200$ ; touches : $31 + 36 + 28 + 34 + 39 = 168$.",
+        "$\\dfrac{168}{200} = \\dfrac{84}{100}$.",
+        "**84 %** des balles renvoyées ont touché la zone visée."
+      ],
+      "hint": "Compte toutes les balles renvoyées et toutes les touches, puis passe à un dénominateur de 100."
+    },
+    {
+      "key": "q3",
+      "skill_id": "H026",
+      "statement": "L'entraîneur hésite entre quatre réglages de la machine. Lequel envoie la balle au-dessus de T ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le vecteur $(6 ; 16)$",
+          "misconception": "Les coordonnées de $\\overrightarrow{AT}(16 ; 6)$ ont été échangées ; c'est $xx' - yy'$ qui s'annule, $16 × 6 - 6 × 16 = 0$, alors que le déterminant vaut $16 × 16 - 6 × 6 = 220$."
+        },
+        {
+          "key": "b",
+          "text": "Le vecteur $(16 ; -6)$",
+          "misconception": "C'est $xy' + x'y$ qui s'annule, $16 × (-6) + 16 × 6 = 0$ ; le déterminant vaut $16 × (-6) - 16 × 6 = -192$, il n'est pas nul."
+        },
+        {
+          "key": "c",
+          "text": "Le vecteur $(24 ; 9)$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Le vecteur $(24 ; 6)$",
+          "misconception": "L'abscisse de $\\overrightarrow{AT}$ a été multipliée par 1,5, mais pas son ordonnée : $16 × 6 - 24 × 6 = -48$, le déterminant n'est pas nul."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "$\\overrightarrow{AT}(5 - (-11) ; 4{,}5 - (-1{,}5))$, soit $(16 ; 6)$. Pour $(x ; y)$ et $(x' ; y')$, le déterminant est $xy' - x'y$.",
+        "$(6 ; 16)$ : $16 × 16 - 6 × 6 = 220$ ; $(16 ; -6)$ : $16 × (-6) - 16 × 6 = -192$ ; $(24 ; 6)$ : $16 × 6 - 24 × 6 = -48$.",
+        "$(24 ; 9)$ : $16 × 9 - 24 × 6 = 144 - 144 = 0$ : ce vecteur est colinéaire à $\\overrightarrow{AT}$, et $(24 ; 9) = 1{,}5\\overrightarrow{AT}$ est de même sens.",
+        "**Seul le réglage $(24 ; 9)$ envoie la balle au-dessus de T** (réponse c)."
+      ],
+      "hint": "Pour chaque réglage, calcule son déterminant avec $\\overrightarrow{AT}$."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H026",
+      "statement": "Le club installe une seconde machine. La première est réglée sur le vecteur $\\vec{v}(6 ; m)$ et la seconde sur le vecteur $\\vec{w}(m ; 24)$. Pour quelle valeur de $m$ les balles des deux machines partent-elles dans la même direction et dans le même sens ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12,
+        "accepted": [
+          "m = 12"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Même direction : $\\vec{v}$ et $\\vec{w}$ sont colinéaires, donc $\\det(\\vec{v}, \\vec{w}) = 0$.",
+        "$\\det(\\vec{v}, \\vec{w}) = 6 × 24 - m × m = 144 - m^2$, nul pour $m^2 = 144$, soit $m = 12$ ou $m = -12$.",
+        "Pour $m = -12$ : $\\vec{v}(6 ; -12)$ et $\\vec{w}(-12 ; 24) = -2\\vec{v}$, de sens contraires : les balles partent à l'opposé l'une de l'autre.",
+        "Pour $m = 12$ : $\\vec{v}(6 ; 12)$ et $\\vec{w}(12 ; 24) = 2\\vec{v}$, de même sens : **$m = 12$**."
+      ],
+      "hint": "Écris le déterminant des deux vecteurs en gardant la lettre $m$, puis regarde le sens."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l’alignement, au parallélisme."
+}

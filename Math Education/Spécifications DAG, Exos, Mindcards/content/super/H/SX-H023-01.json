@@ -1,0 +1,95 @@
+{
+  "id": "SX-H023-01",
+  "skill_id": "H023",
+  "skill_ids": [
+    "H023",
+    "P036",
+    "E005"
+  ],
+  "school_level": "2nde",
+  "title": "Le robot de l'entrepôt",
+  "contexte": "Dans un entrepôt, un robot transporte des bacs entre les quais et les rayons. On repère le sol par un repère orthonormé $(O ; \\vec{i}, \\vec{j})$ : $\\vec{i}$ est dirigé vers l'est, $\\vec{j}$ vers le nord, et chacun de ces deux vecteurs mesure 2 m : une unité du repère représente donc 2 m sur le sol.\n\nLe robot roule toujours parallèlement aux murs, à la vitesse constante de 0,5 m par seconde. Pour aller du quai Q au rayon R, il roule 18 m vers l'ouest, puis 7 m vers le sud. L'énergie qu'il consomme est proportionnelle à la distance parcourue : 3,6 Wh pour 12 m.\n\nL'entrepôt compte 240 rayons, et le robot pèse 85 kg. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P036",
+      "statement": "Combien de secondes le robot met-il pour aller du quai Q au rayon R ?",
+      "type": "numerique",
+      "answer": {
+        "value": 50,
+        "unit": "s",
+        "accepted": [
+          "50 s",
+          "50 secondes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "De Q à R, le robot parcourt $18 + 7 = 25$ m.",
+        "Durée = distance ÷ vitesse : $25 ÷ 0{,}5 = 50$, car $0{,}5 × 50 = 25$.",
+        "Le trajet dure **50 s**."
+      ],
+      "hint": "Cherche d'abord la longueur totale du trajet, puis divise-la par la vitesse."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E005",
+      "statement": "Combien de wattheures (Wh) le robot consomme-t-il pour aller du quai Q au rayon R ?",
+      "type": "numerique",
+      "answer": {
+        "value": 7.5,
+        "unit": "Wh",
+        "accepted": [
+          "7,5 Wh",
+          "7,5 wattheures"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'énergie est proportionnelle à la distance : 12 m demandent 3,6 Wh.",
+        "Pour 1 m : $3{,}6 ÷ 12 = 0{,}3$ Wh ; pour les $18 + 7 = 25$ m du trajet : $25 × 0{,}3 = 7{,}5$.",
+        "Le robot consomme **7,5 Wh**."
+      ],
+      "hint": "Cherche l'énergie consommée pour un mètre."
+    },
+    {
+      "key": "q3",
+      "skill_id": "H023",
+      "statement": "Donne les coordonnées du vecteur $\\overrightarrow{QR}$ dans la base $(\\vec{i}, \\vec{j})$, sous la forme $(x ; y)$.",
+      "type": "texte",
+      "answer": {
+        "value": "(-9 ; -3,5)",
+        "forme": "coordonnees"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Une coordonnée compte des longueurs de $\\vec{i}$ ou de $\\vec{j}$, c'est-à-dire des tranches de 2 m, pas des mètres.",
+        "Vers l'ouest, sens contraire de $\\vec{i}$ : 18 m font $18 ÷ 2 = 9$ unités, donc l'abscisse est $-9$.",
+        "Vers le sud, sens contraire de $\\vec{j}$ : 7 m font $7 ÷ 2 = 3{,}5$ unités, donc l'ordonnée est $-3{,}5$.",
+        "$\\overrightarrow{QR} = -9\\vec{i} - 3{,}5\\vec{j}$ : **$\\overrightarrow{QR}(-9 ; -3{,}5)$**."
+      ],
+      "hint": "Une unité du repère mesure 2 m : compte les déplacements en unités, avec leur sens."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H023",
+      "statement": "Le robot repart du rayon R : il roule 5 m vers l'est, puis 13 m vers le nord, puis 9 m vers l'ouest, et s'arrête au poste de charge C. Donne les coordonnées du vecteur $\\overrightarrow{RC}$ dans la base $(\\vec{i}, \\vec{j})$, sous la forme $(x ; y)$.",
+      "type": "texte",
+      "answer": {
+        "value": "(-2 ; 6,5)",
+        "forme": "coordonnees"
+      },
+      "points": 4,
+      "solution_steps": [
+        "À l'horizontale : 5 m vers l'est puis 9 m vers l'ouest, soit $5 - 9 = -4$ m, c'est-à-dire 4 m vers l'ouest ; en unités de 2 m : $-4 ÷ 2 = -2$.",
+        "À la verticale : 13 m vers le nord, soit $13 ÷ 2 = 6{,}5$ unités.",
+        "$\\overrightarrow{RC} = -2\\vec{i} + 6{,}5\\vec{j}$ : **$\\overrightarrow{RC}(-2 ; 6{,}5)$**."
+      ],
+      "hint": "Fais le bilan des déplacements vers l'est et vers l'ouest, puis compte-le en unités du repère."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Base orthonormée. Coordonnées d’un vecteur. Expression de la norme d’un vecteur."
+}

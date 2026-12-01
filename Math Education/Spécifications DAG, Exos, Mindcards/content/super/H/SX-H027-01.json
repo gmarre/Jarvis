@@ -1,0 +1,140 @@
+{
+  "id": "SX-H027-01",
+  "skill_id": "H027",
+  "skill_ids": [
+    "H027",
+    "C035",
+    "E013"
+  ],
+  "school_level": "2nde",
+  "title": "L'oliveraie",
+  "contexte": "Dans une oliveraie, on repère les arbres par un repère orthonormé d'unité 5 m. Les oliviers $A(-7 ; -2{,}5)$ et $B(4 ; 1{,}5)$ sont aux deux bouts de la première rangée. Un jeune olivier a été planté en $Q(9{,}5 ; 3{,}5)$.\n\nUne seconde rangée doit partir du figuier $C(-9 ; -6{,}5)$ et finir au puits $D(18{,}5 ; 3{,}5)$.\n\nCette année, la première rangée a donné 518 kg d'olives, contre 400 kg l'an dernier. Les 2/7 de la récolte de cette année partent au moulin à huile. L'oliveraie compte 64 arbres. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "C035",
+      "statement": "Combien de kilogrammes d'olives de la première rangée partent au moulin cette année ?",
+      "type": "numerique",
+      "answer": {
+        "value": 148,
+        "unit": "kg",
+        "accepted": [
+          "148 kg",
+          "148 kilogrammes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les 2/7 de 518 kg : $518 ÷ 7 = 74$, puis $2 × 74 = 148$.",
+        "**148 kg** d'olives partent au moulin."
+      ],
+      "hint": "Cherche d'abord le septième de la récolte."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E013",
+      "statement": "De quel pourcentage la récolte de la première rangée a-t-elle augmenté par rapport à l'an dernier ?",
+      "type": "numerique",
+      "answer": {
+        "value": 29.5,
+        "unit": "%",
+        "accepted": [
+          "29,5 %",
+          "29,5%",
+          "+29,5 %",
+          "+29,5%",
+          "+29,5",
+          "29,5 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Augmentation : $518 - 400 = 118$ kg.",
+        "Rapportée à la récolte de l'an dernier : $\\dfrac{118}{400} = \\dfrac{29{,}5}{100}$.",
+        "La récolte a augmenté de **29,5 %**."
+      ],
+      "hint": "Divise l'augmentation par la récolte de l'an dernier."
+    },
+    {
+      "key": "q3",
+      "skill_id": "H027",
+      "statement": "Pour savoir si le jeune olivier Q est aligné avec les oliviers A et B, quel raisonnement est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\overrightarrow{AB}(11 ; 4)$ et $\\overrightarrow{AQ}(16{,}5 ; 6)$ : $11 × 16{,}5 - 4 × 6$ n'est pas nul, donc Q n'est pas aligné avec A et B.",
+          "misconception": "Ce calcul est $xx' - yy'$, pas le déterminant : il faut croiser les coordonnées, $11 × 6 - 16{,}5 × 4 = 0$."
+        },
+        {
+          "key": "b",
+          "text": "$\\overrightarrow{AB}(11 ; 4)$ et $\\overrightarrow{AQ}(16{,}5 ; 6)$ : $11 × 6 - 16{,}5 × 4 = 0$, donc A, B et Q sont alignés.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$\\overrightarrow{AB}(11 ; 4)$ et $\\overrightarrow{BQ}(5{,}5 ; 2)$ n'ont pas la même origine : on ne peut rien conclure.",
+          "misconception": "Ces deux vecteurs ont le point B en commun (extrémité de l'un, origine de l'autre) : $11 × 2 - 5{,}5 × 4 = 0$ prouve aussi l'alignement."
+        },
+        {
+          "key": "d",
+          "text": "Les abscisses et les ordonnées de A, B et Q augmentent ensemble : les points sont alignés.",
+          "misconception": "Des coordonnées qui augmentent ensemble ne prouvent pas un alignement ; c'est le déterminant nul qui le prouve."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "$\\overrightarrow{AB}(4 - (-7) ; 1{,}5 - (-2{,}5))$, soit $(11 ; 4)$, et $\\overrightarrow{AQ}(9{,}5 - (-7) ; 3{,}5 - (-2{,}5))$, soit $(16{,}5 ; 6)$.",
+        "$\\det(\\overrightarrow{AB}, \\overrightarrow{AQ}) = 11 × 6 - 16{,}5 × 4 = 66 - 66 = 0$ : les vecteurs sont colinéaires et ont le point A en commun.",
+        "**A, B et Q sont alignés** : le raisonnement juste est b."
+      ],
+      "hint": "Calcule les coordonnées des vecteurs cités, puis leur déterminant."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H027",
+      "statement": "Le jardinier trace le quadrilatère ABDC, de sommets A, B, D et C pris dans cet ordre. Quelle est sa nature ?",
+      "type": "qcm",
+      "answer": {
+        "value": "d"
+      },
+      "points": 4,
+      "solution_steps": [
+        "$\\overrightarrow{AB}(11 ; 4)$ et $\\overrightarrow{CD}(18{,}5 - (-9) ; 3{,}5 - (-6{,}5))$, soit $(27{,}5 ; 10)$ : $\\det(\\overrightarrow{AB}, \\overrightarrow{CD}) = 11 × 10 - 27{,}5 × 4 = 110 - 110 = 0$, donc (AB) et (CD) sont parallèles.",
+        "$\\overrightarrow{AD}(25{,}5 ; 6)$ : $\\det(\\overrightarrow{AB}, \\overrightarrow{AD}) = 66 - 102 = -36$, non nul : D n'est pas sur (AB), les droites sont distinctes.",
+        "$27{,}5 = 2{,}5 × 11$ et $10 = 2{,}5 × 4$ : $\\overrightarrow{CD} = 2{,}5\\overrightarrow{AB}$. Les côtés opposés [AB] et [CD] sont parallèles mais de longueurs différentes : $\\overrightarrow{CD} \\neq \\overrightarrow{AB}$, donc ABDC n'est pas un parallélogramme.",
+        "ABDC a deux côtés opposés parallèles : **c'est un trapèze, pas un parallélogramme** (réponse d)."
+      ],
+      "hint": "Calcule $\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ : sont-ils colinéaires ? égaux ?",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Un parallélogramme",
+          "misconception": "(AB) et (CD) sont bien parallèles, mais pour un parallélogramme ABDC il faudrait $\\overrightarrow{CD} = \\overrightarrow{AB}$ ; or $\\overrightarrow{CD}(27{,}5 ; 10) = 2{,}5\\overrightarrow{AB}$."
+        },
+        {
+          "key": "b",
+          "text": "Un quadrilatère sans côtés parallèles",
+          "misconception": "Le calcul $xx' - yy'$, $11 × 27{,}5 - 4 × 10 = 262{,}5$, n'est pas le déterminant : $11 × 10 - 27{,}5 × 4 = 0$, donc (AB) et (CD) sont parallèles."
+        },
+        {
+          "key": "c",
+          "text": "Ce n'est pas un quadrilatère : A, B et D sont alignés",
+          "misconception": "$\\det(\\overrightarrow{AB}, \\overrightarrow{CD}) = 0$ prouve que (CD) est parallèle à (AB), pas que D est sur (AB) : $\\det(\\overrightarrow{AB}, \\overrightarrow{AD}) = 11 × 6 - 25{,}5 × 4 = -36$."
+        },
+        {
+          "key": "d",
+          "text": "Un trapèze, pas un parallélogramme",
+          "misconception": null
+        }
+      ]
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l’alignement, au parallélisme."
+}

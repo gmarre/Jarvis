@@ -1,0 +1,120 @@
+{
+  "id": "SX-H011-01",
+  "skill_id": "H011",
+  "skill_ids": [
+    "H011",
+    "K006",
+    "E013"
+  ],
+  "school_level": "2nde",
+  "title": "La piste cyclable",
+  "contexte": "Sur le plan d'une commune, muni d'un repère orthonormé d'unité 100 m, la voie ferrée est portée par la droite $d_1$ qui passe par les points $R(-9 ; -2{,}5)$ et $S(11 ; 4{,}5)$. La route départementale est portée par la droite $d_2$ qui passe par le carrefour $G(0 ; 2{,}5)$ et qui est dirigée par le vecteur $\\vec{w}(30 ; 10{,}5)$. On projette une piste cyclable rectiligne, portée par la droite $d_3$ d'équation $6y = kx + 5$, où $k$ est un réel à choisir.\n\nSur l'ancienne piste, un compteur a relevé le nombre de cyclistes du lundi au samedi : 412, 387, 431, 398, 448 et 455. Le samedi correspondant de l'an dernier, il en avait compté 700. La commune compte 8 600 habitants. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K006",
+      "statement": "Avec six valeurs, on prend pour médiane la moyenne des deux valeurs du milieu. Quelle est la médiane des six relevés de la semaine ?",
+      "type": "numerique",
+      "answer": {
+        "value": 421.5,
+        "accepted": [
+          "421,5 cyclistes",
+          "843/2"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Relevés rangés dans l'ordre croissant : 387, 398, 412, 431, 448, 455.",
+        "Il y a six valeurs : la médiane est la moyenne des deux valeurs du milieu, la 3e et la 4e.",
+        "$\\dfrac{412 + 431}{2} = \\dfrac{843}{2} = 421{,}5$ : la médiane est **421,5**."
+      ],
+      "hint": "Range d'abord les six relevés dans l'ordre croissant."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E013",
+      "statement": "De quel pourcentage le nombre de cyclistes du samedi a-t-il baissé en un an ?",
+      "type": "numerique",
+      "answer": {
+        "value": 35,
+        "unit": "%",
+        "accepted": [
+          "35 %",
+          "35%",
+          "-35 %",
+          "−35 %",
+          "-35%",
+          "-35",
+          "35 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le samedi, 455 cyclistes, contre 700 l'an dernier : baisse de $700 - 455 = 245$.",
+        "Rapportée au relevé de l'an dernier : $245 ÷ 700 = 0{,}35$.",
+        "Le nombre de cyclistes du samedi a baissé de **35 %**."
+      ],
+      "hint": "Divise la baisse par le relevé de l'an dernier."
+    },
+    {
+      "key": "q3",
+      "skill_id": "H011",
+      "statement": "Quelle est la position des droites $d_1$ et $d_2$ l'une par rapport à l'autre ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elles sont parallèles et distinctes.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Elles sont sécantes en un seul point.",
+          "misconception": "$\\vec{w}$ n'est pas égal à $\\overrightarrow{RS}$, mais il lui est colinéaire : $20 × 10{,}5 - 30 × 7 = 0$, donc les droites sont parallèles."
+        },
+        {
+          "key": "c",
+          "text": "Elles sont confondues : c'est une seule droite.",
+          "misconception": "Des vecteurs directeurs colinéaires ne suffisent pas : le point G de $d_2$ n'est pas sur $d_1$, dont l'ordonnée à l'origine est 0,65."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 3,
+      "solution_steps": [
+        "$\\overrightarrow{RS}(11 - (-9) ; 4{,}5 - (-2{,}5))$, soit $(20 ; 7)$, dirige $d_1$ ; $\\vec{w}(30 ; 10{,}5)$ dirige $d_2$.",
+        "$\\det(\\overrightarrow{RS}, \\vec{w}) = 20 × 10{,}5 - 30 × 7 = 210 - 210 = 0$ : les vecteurs directeurs sont colinéaires, les droites sont parallèles.",
+        "$d_1$ a pour pente $\\dfrac{7}{20} = 0{,}35$ et passe par R : $-2{,}5 = 0{,}35 × (-9) + p$, donc $p = 0{,}65$. Le carrefour G, d'abscisse 0, a pour ordonnée 2,5 et non 0,65 : G n'est pas sur $d_1$.",
+        "**Les droites sont parallèles et distinctes** (réponse a)."
+      ],
+      "hint": "Compare les vecteurs directeurs des deux droites, puis regarde si G est sur $d_1$."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H011",
+      "statement": "Pour quelle valeur de $k$ la piste cyclable est-elle parallèle à la voie ferrée ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2.1,
+        "accepted": [
+          "k = 2,1",
+          "21/10",
+          "k = 21/10"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "La pente de $d_1$ est $\\dfrac{4{,}5 - (-2{,}5)}{11 - (-9)} = \\dfrac{7}{20} = 0{,}35$.",
+        "$d_3$ : on divise par 6, donc $y = \\dfrac{k}{6}x + \\dfrac{5}{6}$ : sa pente est $\\dfrac{k}{6}$.",
+        "Deux droites d'équations réduites sont parallèles si et seulement si elles ont la même pente : $\\dfrac{k}{6} = 0{,}35$, donc $k = 6 × 0{,}35 = 2{,}1$.",
+        "**$k = 2{,}1$** ; la piste a alors pour équation réduite $y = 0{,}35x + \\dfrac{5}{6}$."
+      ],
+      "hint": "Isole $y$ dans l'équation de $d_3$ en gardant la lettre $k$."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Déterminer si deux droites sont parallèles ou sécantes."
+}

@@ -1,0 +1,111 @@
+{
+  "id": "SX-H028-01",
+  "skill_id": "H028",
+  "skill_ids": [
+    "H028",
+    "P028",
+    "E005"
+  ],
+  "school_level": "2nde",
+  "title": "L'emplacement de tente",
+  "contexte": "Sur un terrain de camping, on utilise un repère orthonormé d'unité 1 m. Deux piquets sont plantés en $A(-9{,}5 ; 2{,}5)$ et $B(0{,}5 ; 5)$, et un parasol est posé en $D(0{,}5 ; 0)$. Sous le triangle ABD, on posera des dalles.\n\nOn veut aussi délimiter un emplacement de tente triangulaire, de sommets A, B et un troisième piquet C, qui sera planté au point d'abscisse 3,5 ; son ordonnée reste à choisir.\n\nUne guirlande lumineuse de 3 m coûte 11,40 €, et son prix est proportionnel à sa longueur. Le camping a ouvert en 2022. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P028",
+      "statement": "Quelle est l'aire du triangle ABD, en m² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 25,
+        "unit": "m²",
+        "accepted": [
+          "25 m²",
+          "25 m2",
+          "25 mètres carrés"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "B et D ont la même abscisse 0,5 : le côté [BD] est parallèle à l'axe des ordonnées, et il mesure $5 - 0 = 5$ m.",
+        "La hauteur issue de A est l'écart horizontal entre A et la droite (BD) : $0{,}5 - (-9{,}5) = 10$ m.",
+        "Aire : $\\dfrac{5 × 10}{2} = 25$. Le triangle ABD a une aire de **25 m²**."
+      ],
+      "hint": "Prends [BD] comme base : sa longueur et la hauteur se lisent sur les coordonnées."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E005",
+      "statement": "On tend une guirlande lumineuse du piquet B au parasol D. Combien coûte-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 19,
+        "unit": "€",
+        "accepted": [
+          "19 €",
+          "19,00 €",
+          "19 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La guirlande va de B à D : B et D ont la même abscisse, et leurs ordonnées 5 et 0 donnent 5 m.",
+        "Prix d'un mètre de guirlande : $11{,}40 ÷ 3 = 3{,}80$ €.",
+        "$5 × 3{,}80 = 19$ : la guirlande coûte **19 €**."
+      ],
+      "hint": "Cherche le prix d'un mètre de guirlande."
+    },
+    {
+      "key": "q3",
+      "skill_id": "H028",
+      "statement": "Le gardien attache au piquet A une corde de même longueur que [AB], puis il la tend jusqu'à l'allée qui suit l'axe des abscisses, en un point E autre que le parasol D. Quelle est l'abscisse de E ?",
+      "type": "numerique",
+      "answer": {
+        "value": -19.5,
+        "accepted": [
+          "x = -19,5",
+          "x = −19,5",
+          "-39/2",
+          "E(-19,5 ; 0)",
+          "-19,5 m",
+          "(-19,5 ; 0)"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "E est sur le cercle de centre A passant par B : $AE = AB$. Le repère est orthonormé : on compare les carrés des distances.",
+        "$AB^2 = 10^2 + 2{,}5^2 = 106{,}25$. Pour $E(x ; 0)$ : $AE^2 = (x + 9{,}5)^2 + (0 - 2{,}5)^2 = (x + 9{,}5)^2 + 6{,}25$.",
+        "$(x + 9{,}5)^2 + 6{,}25 = 106{,}25$ donne $(x + 9{,}5)^2 = 100$, donc $x + 9{,}5 = 10$ ou $x + 9{,}5 = -10$, soit $x = 0{,}5$ ou $x = -19{,}5$.",
+        "$x = 0{,}5$ donne le parasol $D(0{,}5 ; 0)$ : **l'abscisse de E est $-19{,}5$**."
+      ],
+      "hint": "Écris que AE² = AB², avec l'abscisse inconnue de E."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H028",
+      "statement": "Quelle ordonnée faut-il donner au piquet C pour que l'emplacement ABC soit un triangle rectangle en B ?",
+      "type": "numerique",
+      "answer": {
+        "value": -7,
+        "accepted": [
+          "y = -7",
+          "y = −7",
+          "-7 m",
+          "C(3,5 ; -7)",
+          "(3,5 ; -7)"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Notons $C(3{,}5 ; y)$. Si ABC est rectangle en B, le théorème de Pythagore donne $AC^2 = AB^2 + BC^2$ ; réciproquement, cette égalité prouve l'angle droit en B. Le repère est orthonormé : on calcule ces carrés de distances.",
+        "$AB^2 = 10^2 + 2{,}5^2 = 106{,}25$ ; $BC^2 = (3{,}5 - 0{,}5)^2 + (y - 5)^2 = y^2 - 10y + 34$ ; $AC^2 = (3{,}5 - (-9{,}5))^2 + (y - 2{,}5)^2 = y^2 - 5y + 175{,}25$.",
+        "$y^2 - 5y + 175{,}25 = 106{,}25 + y^2 - 10y + 34$, soit $-5y + 175{,}25 = -10y + 140{,}25$, donc $5y = -35$ et $y = -7$.",
+        "**L'ordonnée de C est $-7$** ; contrôle : $AC^2 = 13^2 + 9{,}5^2 = 259{,}25$ et $AB^2 + BC^2 = 106{,}25 + 153 = 259{,}25$."
+      ],
+      "hint": "Écris l'égalité de Pythagore qui traduit un angle droit en B, avec l'ordonnée inconnue de C."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques)."
+}
