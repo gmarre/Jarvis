@@ -5866,6 +5866,118 @@ def _diagramme_barres(p: dict) -> tuple[str, str]:
     return _svg(L, H + 6, corps, alt), alt
 
 
+def _histogramme(p: dict) -> tuple[str, str]:
+    """Histogramme d'une serie groupee en classes de meme amplitude (2nde, K049,
+    etape 14) : rectangles contigus, axe des abscisses gradue aux bornes des
+    classes (jamais au centre), axe des effectifs depuis 0.
+
+    params :
+      bornes        k + 1 nombres croissants regulierement espaces (3 a 8 classes) :
+                    [20, 30, 40, 50] donne les classes [20 ; 30[, [30 ; 40[, [40 ; 50[
+      classes       k objets {"effectif": 12, "cherche": false, "masquee": false} ;
+                    effectif positif ou nul, sur la demi-graduation ; "cherche" :
+                    effectif demande, jamais ecrit ; "masquee" : rectangle absent,
+                    un « ? » a sa place
+      pas, max      graduation et haut de l'axe vertical (comme diagramme_barres)
+      valeurs       true : effectif ecrit au-dessus de chaque classe non cherchee
+      nom_x, nom_y  titres des axes (« durée (min) », « effectif »)
+
+    Le texte alternatif ne donne que les classes, jamais un effectif : la
+    lecture est souvent l'objet de l'exercice. Refus : classes d'amplitudes
+    differentes (l'aire et la hauteur ne diraient plus la meme chose), effectif
+    hors de la demi-graduation, borne trop large pour sa place.
+    """
+    bornes = p.get("bornes")
+    classes = p.get("classes")
+    if not isinstance(bornes, list) or not 4 <= len(bornes) <= 9:
+        raise FigureInvalide("bornes : liste de 4 a 9 nombres (3 a 8 classes)")
+    bs = [_nombre(b, f"borne {i + 1}") for i, b in enumerate(bornes)]
+    amplitude = bs[1] - bs[0]
+    if amplitude <= 0 or any(bs[i + 1] - bs[i] != amplitude for i in range(len(bs) - 1)):
+        raise FigureInvalide("bornes : croissantes et regulierement espacees (classes de meme amplitude)")
+    if not isinstance(classes, list) or len(classes) != len(bs) - 1:
+        raise FigureInvalide(f"classes : {len(bs) - 1} objets attendus, un par classe")
+    pas = _nombre(p.get("pas", 1), "pas")
+    if pas <= 0:
+        raise FigureInvalide("pas : strictement positif")
+    lues = []
+    for i, c in enumerate(classes):
+        if not isinstance(c, dict):
+            raise FigureInvalide(f"classe {i + 1} : objet attendu")
+        v = _nombre(c.get("effectif"), f"classe {i + 1}, effectif")
+        if v < 0:
+            raise FigureInvalide(f"classe {i + 1} : effectif positif ou nul")
+        if (v / (pas / 2)).denominator != 1:
+            raise FigureInvalide(f"classe {i + 1} : {_texte_nombre(v)} n'est pas sur la demi-graduation "
+                                 f"(pas {_texte_nombre(pas)}) ; la lecture serait approchee")
+        lues.append((v, bool(c.get("cherche")), bool(c.get("masquee"))))
+    plus_haute = max(v for v, _, _ in lues)
+    if "max" in p:
+        haut = _nombre(p["max"], "max")
+        if (haut / pas).denominator != 1 or haut < plus_haute:
+            raise FigureInvalide("max : multiple du pas, au moins la plus haute classe")
+    else:
+        haut = max(pas, -(-plus_haute // pas) * pas)
+    k = int(haut / pas)
+    if k > 12:
+        raise FigureInvalide(f"axe vertical : {k} graduations, 12 au plus ; augmenter le pas")
+    nom_x, nom_y = p.get("nom_x"), p.get("nom_y")
+    for cle, t in (("nom_x", nom_x), ("nom_y", nom_y)):
+        if t is not None and (not isinstance(t, str) or not 0 < len(t) <= 34):
+            raise FigureInvalide(f"{cle} : texte de 34 caracteres au plus")
+
+    L, Hp, taille = 360.0, 200.0, 12
+    textes_y = [_texte_nombre(pas * j) for j in range(k + 1)]
+    g = 14 + max(_largeur_texte(t, taille) for t in textes_y) + 6
+    haut_marge = 34 if nom_y else 18
+    Wp = L - g - 22
+    n = len(lues)
+    fente = Wp / n
+    y0 = haut_marge + Hp
+
+    def Y(v: Fraction) -> float:
+        return y0 - float(v / haut) * Hp
+
+    corps: list[str] = []
+    for j in range(k + 1):
+        y = Y(pas * j)
+        corps.append(_ligne(g, y, g + Wp, y, couleur="#e2e8f0", epaisseur=1))
+        corps.append(_ligne(g - 4, y, g, y))
+        corps.append(_texte(g - 7, y + 4, textes_y[j], taille, ancre="end"))
+    valeurs = bool(p.get("valeurs"))
+    for i, (v, cherche, masquee) in enumerate(lues):
+        x = g + fente * i
+        if masquee:
+            corps.append(_texte(x + fente / 2, y0 - 10, "?", 16, couleur=ACCENT, gras=True))
+            continue
+        yt = Y(v)
+        if v > 0:
+            corps.append(f'<rect x="{x:.1f}" y="{yt:.1f}" width="{fente:.1f}" height="{y0 - yt:.1f}" '
+                         f'fill="{REMPLI_FORT}" stroke="{TRAIT}" stroke-width="1.2"/>')
+        if valeurs and not cherche:
+            corps.append(_texte_detoure(x + fente / 2, yt - 5, _texte_nombre(v), taille))
+    # Bornes sous l'axe, aux limites des classes : un histogramme se lit par
+    # ses bornes, jamais par un centre de classe ecrit sous le rectangle.
+    for i, b in enumerate(bs):
+        x = g + fente * i
+        t = _texte_nombre(b)
+        if _largeur_texte(t, taille) > fente - 2:
+            raise FigureInvalide(f"borne {t} : trop large pour la place d'une classe ; moins de classes")
+        corps.append(_ligne(x, y0, x, y0 + 4))
+        corps.append(_texte(x, y0 + 17, t, taille))
+    corps.append(_ligne(g, haut_marge - 6, g, y0, epaisseur=1.6))
+    corps.append(_ligne(g, y0, g + Wp + 8, y0, epaisseur=1.6))
+    H = y0 + 26
+    if nom_y:
+        corps.append(_texte(g - 4, 14, nom_y, taille, ancre="start", gras=True))
+    if nom_x:
+        corps.append(_texte(g + Wp + 8, H + 8, nom_x, taille, ancre="end", gras=True))
+        H += 14
+    alt = (f"Histogramme" + (f" : {nom_y}" if nom_y else "") + (f" selon {nom_x}" if nom_x else "")
+           + f", {n} classes de même amplitude, de {_texte_nombre(bs[0])} à {_texte_nombre(bs[-1])}")
+    return _svg(L, H + 6, corps, alt), alt
+
+
 PARTS_SIMPLES = (2, 3, 4, 6, 8)
 
 
@@ -7077,6 +7189,7 @@ GENERATEURS = {
     "solide": _solide,
     "cubes": _cubes,
     "diagramme_barres": _diagramme_barres,
+    "histogramme": _histogramme,
     "diagramme_circulaire": _diagramme_circulaire,
     "arbre": _arbre,
     "boite_moustaches": _boite_moustaches,
