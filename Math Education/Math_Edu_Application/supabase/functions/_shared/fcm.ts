@@ -97,6 +97,10 @@ export async function envoyerAuTelephone(jetonAppareil: string, contenu: Contenu
     }),
   })
   if (rep.ok) return 'envoye'
+  // Le motif de refus de Google (jamais le jeton) : sans lui, un envoi rate
+  // ne laissait aucune trace (essai n° 79 du 1er decembre 2026).
+  const motif = await rep.text().then((t) => t.slice(0, 300)).catch(() => '')
+  console.warn('fcm refuse', rep.status, motif)
   // 404 UNREGISTERED : application desinstallee ; 400 INVALID_ARGUMENT : jeton mal forme.
   if (rep.status === 404 || rep.status === 400) return 'jeton_perime'
   return 'echec'

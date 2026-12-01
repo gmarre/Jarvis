@@ -89,17 +89,25 @@ Deno.serve(async (requete) => {
 
   try {
     const cible = await aNotifier(corps.type, corps.id, utilisateur.user.id)
-    if (!cible) return repondre(200, { envoyees: 0 })
+    if (!cible) {
+      // Ecriture introuvable, d'un autre auteur ou trop ancienne : dit dans les
+      // journaux, sinon un essai rate ne se diagnostique pas.
+      console.log('notifier', corps.type, 'rien a notifier')
+      return repondre(200, { envoyees: 0 })
+    }
     const { data: appareils } = await admin
       .from('appareils_notifications')
       .select('jeton')
       .eq('user_id', cible.destinataire)
     let envoyees = 0
+    const resultats: string[] = []
     for (const { jeton: jetonAppareil } of (appareils ?? []) as { jeton: string }[]) {
       const resultat = await envoyerAuTelephone(jetonAppareil, cible.contenu)
+      resultats.push(resultat)
       if (resultat === 'envoye') envoyees += 1
       if (resultat === 'jeton_perime') await admin.from('appareils_notifications').delete().eq('jeton', jetonAppareil)
     }
+    console.log('notifier', corps.type, `${resultats.length} telephone(s)`, resultats.join(',') || 'aucun')
     return repondre(200, { envoyees })
   } catch (e) {
     console.error('notifier', e instanceof Error ? e.message : e)
