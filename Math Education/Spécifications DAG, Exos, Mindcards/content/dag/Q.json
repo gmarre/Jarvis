@@ -515,5 +515,332 @@
         "quote": "Écrire, mettre au point et exécuter un programme simple."
       }
     ]
+  },
+  {
+    "id": "Q012",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : variables, types, affectation, séquence d'instructions",
+    "description": "Lire un programme Python court sans boucle : distinguer le nom d'une variable et sa valeur ; savoir que « = » est une affectation (notée ← en langage naturel) qui range dans la variable de gauche la valeur calculée à droite, et que « x = x + 3 » augmente x de 3 ; suivre les valeurs des variables ligne après ligne et prévoir ce qu'affiche « print » ; reconnaître le type d'une valeur : entier (int), flottant (float, écrit avec un point), chaîne de caractères (str, entre guillemets), booléen (True ou False) ; lire « ** » (puissance) et « / » (quotient, toujours flottant) ; passer d'un algorithme en langage naturel au programme, et inversement. Exemple : les lignes « a = 4 », « b = a * 3 », « a = b - a », « print(a, b) » affichent 8 et 12. L'erreur type est de lire « = » comme une égalité (« x = x + 3 » paraît impossible), de garder l'ancienne valeur d'une variable modifiée, ou d'oublier qu'une chaîne « '3' » n'est pas le nombre 3. Réponse : un nombre ou un texte court (ce qu'affiche print), QCM (type d'une valeur, ligne qui traduit une phrase), ordre (lignes à remettre dans l'ordre). Figure : aucune (bloc de code Python).",
+    "prerequisites": [
+      "Q008"
+    ],
+    "difficulty": 6,
+    "school_level": "2nde",
+    "validation_test": "Après les lignes « a = 5 », « b = a - 8 », « a = a * b », « b = b + a », que valent a et b ? Qu'affiche « print(2 ** 3 + 1) » ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Variables et instructions élémentaires, Contenus",
+        "quote": "Variables informatiques de type entier, booléen, flottant, chaine de caractères."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Variables et instructions élémentaires, Contenus",
+        "quote": "Affectation (notée ← en langage naturel)."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Variables et instructions élémentaires, Contenus",
+        "quote": "Séquence d’instructions."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues",
+        "quote": "Choisir ou déterminer le type d’une variable (entier, flottant ou chaine de caractères)."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, présentation",
+        "quote": "Les élèves sont entrainés à passer du langage naturel à Python et inversement."
+      }
+    ]
+  },
+  {
+    "id": "Q013",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : instruction conditionnelle if, elif, else ; and, or, not",
+    "description": "Lire une instruction conditionnelle « if … : », « elif … : », « else : » : évaluer la condition, suivre la seule branche exécutée, repérer un bloc par son indentation ; lire les comparaisons « == », « != », « < », « <= », « > », « >= » et les opérateurs « and », « or », « not » ; savoir que « a % b » est le reste de la division euclidienne de a par b, et donc que « a % b == 0 » teste si a est un multiple de b ; trouver une valeur qui mène dans une branche donnée ; compléter une condition. Exemple : avec « if n % 3 == 0 and n > 10 : » suivi de « print('oui') », puis « else : » suivi de « print('non') », n = 12 affiche oui, n = 9 et n = 13 affichent non. L'erreur type est de confondre « = » (affectation) et « == » (test d'égalité), d'exécuter les deux branches, ou de confondre and et or. Réponse : un texte court ou un nombre (ce qu'affiche le programme), vrai ou faux, QCM (la condition à compléter). Figure : aucune (bloc de code Python).",
+    "prerequisites": [
+      "Q012",
+      "Q009",
+      "A047"
+    ],
+    "difficulty": 6,
+    "school_level": "2nde",
+    "validation_test": "Le programme « if n % 4 == 0 or n < 5 : » suivi de « print('A') », puis « else : » suivi de « print('B') », qu'affiche-t-il pour n = 18 ? pour n = 3 ? pour n = 28 ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Variables et instructions élémentaires, Contenus",
+        "quote": "Instruction conditionnelle."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues",
+        "quote": "Dans des cas plus complexes : lire, comprendre, modifier ou compléter un algorithme ou un programme."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Exemples d'algorithme",
+        "quote": "Déterminer si un entier naturel a est multiple d’un entier naturel b."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique",
+        "quote": "lire et écrire des propositions contenant les connecteurs « et », « ou » ;"
+      }
+    ]
+  },
+  {
+    "id": "Q014",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : boucle bornée for … in range(…), compteur et accumulateur",
+    "description": "Dérouler une boucle « for k in range(n) : » (k prend les valeurs 0, 1, …, n − 1, soit n tours) ou « for k in range(a, b) : » (de a jusqu'à b − 1) ; suivre un compteur et un accumulateur (somme, produit) dans un tableau de suivi, y compris avec une instruction conditionnelle dans la boucle ; dire combien de fois une ligne est exécutée ; distinguer une ligne dans la boucle (indentée) d'une ligne placée après. Exemple : « s = 0 », puis « for k in range(1, 5) : » suivi de « s = s + k * k », laisse s = 30 (1 + 4 + 9 + 16). L'erreur type est de compter un tour de trop (croire que range(1, 5) va jusqu'à 5), de faire commencer range(n) à 1, ou d'exécuter dans la boucle une ligne qui est après. Réponse : un nombre (valeur finale, nombre de tours), QCM, ordre. Figure : aucune (bloc de code Python).",
+    "prerequisites": [
+      "Q013"
+    ],
+    "difficulty": 7,
+    "school_level": "2nde",
+    "validation_test": "Que vaut s après « s = 0 », puis « for k in range(2, 6) : » suivi de « s = s + 2 * k » ? Qu'affiche « p = 1 », puis « for k in range(3) : » suivi de « p = p * (k + 2) », puis « print(p) » placé après la boucle ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Variables et instructions élémentaires, Contenus",
+        "quote": "Boucle bornée (for), boucle non bornée (while)."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues",
+        "quote": "Programmer, dans des cas simples, une boucle bornée, une boucle non bornée."
+      }
+    ]
+  },
+  {
+    "id": "Q015",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : boucle non bornée while ; seuil, plus grand multiple",
+    "description": "Dérouler une boucle « while condition : » : la condition est testée avant chaque tour et la boucle s'arrête dès qu'elle est fausse ; dire combien de tours sont faits et quelles valeurs ont les variables à la sortie ; repérer une boucle qui ne s'arrête pas ; lire un algorithme de seuil (le premier entier pour lequel une quantité dépasse une valeur donnée) et l'algorithme du plus grand multiple de a inférieur ou égal à b. Exemple : « m = 0 », puis « while m + 7 <= 60 : » suivi de « m = m + 7 », s'arrête avec m = 56, plus grand multiple de 7 inférieur ou égal à 60, après 8 tours. L'erreur type est de lire while comme le « répéter jusqu'à » de Scratch, de s'arrêter un tour trop tôt ou trop tard, ou de donner le nombre de tours au lieu de la valeur. Réponse : un nombre, QCM (la condition d'arrêt), vrai ou faux (la boucle s'arrête-t-elle ?). Figure : aucune (bloc de code Python).",
+    "prerequisites": [
+      "Q014",
+      "A050"
+    ],
+    "difficulty": 7,
+    "school_level": "2nde",
+    "validation_test": "À la fin de « n = 0 », « u = 1 », puis « while u < 40 : » suivi de « u = 2 * u + 1 » et « n = n + 1 », que valent n et u ? À la fin de « m = 0 », puis « while m + 9 <= 100 : » suivi de « m = m + 9 », que vaut m ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Variables et instructions élémentaires, Contenus",
+        "quote": "Boucle bornée (for), boucle non bornée (while)."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Exemples d'algorithme",
+        "quote": "Pour des entiers a et b donnés, déterminer le plus grand multiple de a inférieur ou égal à b."
+      }
+    ]
+  },
+  {
+    "id": "Q016",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : fonctions def, paramètres, return ; appeler une fonction",
+    "description": "Lire une fonction Python « def f(x) : … return … » à un ou plusieurs paramètres : savoir que la définition ne s'exécute pas seule, que l'appel f(5) donne au paramètre la valeur 5 et vaut la valeur renvoyée par return, et que return met fin à la fonction ; calculer la valeur renvoyée par un appel, y compris quand la fonction contient une instruction conditionnelle ou une boucle ; relier une fonction Python à une fonction mathématique (x ↦ 4x − x² s'écrit « return 4 * x - x ** 2 ») ; distinguer return et print. Exemple : « def aire(L, l) : » suivi de « return L * l » donne aire(3, 2.5) = 7.5 ; pour « def g(x) : » suivi de « if x < 0 : return 0 » et « else : return x », g(−4) vaut 0. L'erreur type est de garder la valeur d'un appel précédent, d'inverser l'ordre des paramètres, ou de lire « 3 * x ** 2 » comme (3x)². Réponse : un nombre (valeur renvoyée), QCM (l'expression à compléter), ordre. Figure : aucune (bloc de code Python).",
+    "prerequisites": [
+      "Q014",
+      "Q010",
+      "J001"
+    ],
+    "difficulty": 7,
+    "school_level": "2nde",
+    "validation_test": "Une fonction est définie par « def f(a, b) : », puis « if a > b : return a - b » et « else : return 2 * b ». Que renvoient f(9, 4) et f(4, 9) ? Que renvoie g(−2) si g est définie par « def g(x) : return 3 * x ** 2 - x » ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de fonction, Contenus",
+        "quote": "Fonctions à un ou plusieurs arguments."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de fonction, Capacités attendues",
+        "quote": "Écrire des fonctions simples ; lire, comprendre, modifier, compléter des fonctions plus complexes. Appeler une fonction."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, présentation",
+        "quote": "Les élèves sont entrainés à passer du langage naturel à Python et inversement."
+      }
+    ]
+  },
+  {
+    "id": "Q017",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : balayage, dichotomie, seuil d'une puissance ; lire et compléter",
+    "description": "Lire et compléter les algorithmes numériques du programme écrits en Python : encadrement de √2 par balayage (on avance d'un pas 10⁻ⁿ tant que le carré reste inférieur à 2) ; approximation d'un extremum d'une fonction dont le tableau de variations est donné, par balayage (valeurs de f en des points régulièrement espacés) ou par dichotomie (on garde la moitié de l'intervalle qui contient l'extremum) ; première puissance d'un nombre positif supérieure ou inférieure à une valeur donnée. Exemple : « p = 1 », « n = 0 », puis « while p <= 1000 : » suivi de « p = p * 3 » et « n = n + 1 » s'arrête avec n = 7 et p = 2187, car 3⁶ = 729 ⩽ 1 000 < 3⁷. L'erreur type est de donner la dernière valeur qui vérifie la condition au lieu de la valeur de sortie, de se tromper de sens dans l'encadrement obtenu, ou de garder la mauvaise moitié en dichotomie. Les programmes n'affichent jamais un flottant inexact : on demande un encadrement ou un nombre de tours. Réponse : un nombre, QCM (la ligne à compléter), ordre. Figure : aucune (bloc de code Python ; tableau de variations existant si besoin).",
+    "prerequisites": [
+      "Q015",
+      "Q016",
+      "A044",
+      "F076",
+      "J019"
+    ],
+    "difficulty": 8,
+    "school_level": "2nde",
+    "validation_test": "À la fin de « p = 1 », « n = 0 », puis « while p < 500 : » suivi de « p = p * 4 » et « n = n + 1 », que valent n et p ? Un balayage de pas 0,05 part de 2 et s'arrête au premier x tel que x² ⩾ 7 : quelle valeur de x renvoie-t-il, et quel encadrement de √7 en déduit-on ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Exemple d'algorithme",
+        "quote": "Déterminer par balayage un encadrement de √2 d’amplitude inférieure ou égale à 10 – n."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Variations et extrémums d'une fonction, Exemples d'algorithme",
+        "quote": "Pour une fonction dont le tableau de variations est donné, algorithmes d’approximation numérique d’un extrémum (balayage, dichotomie)."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Exemple d'algorithme",
+        "quote": "Déterminer la première puissance d’un nombre positif donné supérieure ou inférieure à une valeur donnée."
+      }
+    ]
+  },
+  {
+    "id": "Q018",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : alignement, équation de droite, longueur approchée d'une courbe",
+    "description": "Lire et compléter des fonctions Python de géométrie repérée : alignement de trois points par le déterminant de AB⃗ et AC⃗ (« (xB - xA) * (yC - yA) - (yB - yA) * (xC - xA) == 0 ») ; équation réduite de la droite qui passe par deux points d'abscisses différentes (pente m = (yB − yA)/(xB − xA), puis p = yA − m × xA) ; longueur approchée d'une portion de courbe, somme des longueurs des segments qui joignent des points de la courbe régulièrement espacés. Exemple : pour A(1 ; 2), B(3 ; 6) et C(4 ; 8), le déterminant vaut 2 × 6 − 4 × 3 = 0 : la fonction renvoie True ; la droite (AB) a pour pente 2 et pour ordonnée à l'origine 0. L'erreur type est d'oublier le cas xA = xB (division par zéro), d'échanger les différences, ou de tester l'égalité à 0 d'un résultat flottant approché. Réponse : vrai ou faux (ce que renvoie la fonction), un nombre (pente, ordonnée à l'origine, longueur arrondie), QCM (la ligne à compléter). Figure : repere existant en option (points, ligne brisée qui approche la courbe).",
+    "prerequisites": [
+      "Q016",
+      "H029",
+      "H006"
+    ],
+    "difficulty": 8,
+    "school_level": "2nde",
+    "validation_test": "Une fonction renvoie « (xB - xA) * (yC - yA) - (yB - yA) * (xC - xA) == 0 » : que renvoie-t-elle pour A(−1 ; 4), B(2 ; 10) et C(5 ; 15) ? Une autre fonction calcule « m = (yB - yA) / (xB - xA) » puis « p = yA - m * xA » : quelles valeurs donne-t-elle pour A(2 ; 7) et B(6 ; −1) ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Droites du plan, Exemples d'algorithme",
+        "quote": "Étudier l’alignement de trois points dans le plan."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Droites du plan, Exemples d'algorithme",
+        "quote": "Déterminer une équation de droite passant par deux points donnés."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Variations et extrémums d'une fonction, Exemples d'algorithme",
+        "quote": "Algorithme de calcul approché de longueur d’une portion de courbe représentative de fonction."
+      }
+    ]
+  },
+  {
+    "id": "Q019",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : simuler une expérience aléatoire ; fréquence, moyenne, écart type",
+    "description": "Lire une fonction qui renvoie le résultat d'une expérience aléatoire (« randint(1, 6) » ; « random() < 0.3 », qui vaut True avec la probabilité 0,3) et une fonction qui la répète n fois et renvoie une fréquence ; savoir que deux appels donnent en général des fréquences différentes (fluctuation d'échantillonnage) et que, lorsque n est grand, sauf exception, la fréquence observée est proche de la probabilité ; lire une fonction qui renvoie la moyenne ou l'écart type de valeurs obtenues par appels répétés, sans liste, par des sommes accumulées dans la boucle. Exemple : « def lancer() : return randint(1, 6) » et une fonction qui compte, sur n appels, ceux qui valent 6, puis renvoie le compte divisé par n : pour n = 10 000, elle renvoie une valeur proche de 1/6, différente à chaque appel. L'erreur type est de croire que la fonction renvoie toujours la même valeur, ou exactement la probabilité, de diviser par un autre nombre que n, ou de lire « random() < 0.3 » comme une probabilité de 0,7. Réponse : QCM (valeurs possibles, ce que renvoie la fonction), vrai ou faux, un nombre (probabilité du modèle, nombre de tours). Figure : repere existant en option (fréquence en fonction de n, ligne brisée).",
+    "prerequisites": [
+      "Q016",
+      "K011",
+      "L024"
+    ],
+    "difficulty": 8,
+    "school_level": "2nde",
+    "validation_test": "Une fonction renvoie « random() >= 0.35 » : avec quelle probabilité renvoie-t-elle True ? Une fonction renvoie 1 si « randint(1, 6) <= 2 », et 0 sinon : avec quelle probabilité renvoie-t-elle 1 ? Quelles valeurs peut renvoyer « randint(1, 4) + randint(1, 4) » ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de fonction, Contenus",
+        "quote": "Fonction renvoyant un nombre aléatoire. Série statistique obtenue par la répétition de l’appel d’une telle fonction."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de fonction, Capacités attendues",
+        "quote": "Lire et comprendre une fonction renvoyant une moyenne, un écart type. Aucune connaissance sur les listes n’est exigée."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de fonction, Capacités attendues",
+        "quote": "Écrire des fonctions renvoyant le résultat numérique d’une expérience aléatoire, d’une répétition d’expériences aléatoires indépendantes."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, Contenus",
+        "quote": "Version vulgarisée de la loi des grands nombres : « Lorsque n est grand, sauf exception, la fréquence observée est proche de la probabilité. »"
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, Capacités attendues",
+        "quote": "Observer la loi des grands nombres à l’aide d’une simulation sur Python ou tableur."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Objectifs",
+        "quote": "d’introduire la fluctuation d’échantillonnage, en liaison avec la partie « Algorithmique et programmation »."
+      }
+    ]
+  },
+  {
+    "id": "Q020",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : filtrer des données avec and, or, not ; tableau croisé",
+    "description": "Lire un programme qui parcourt les données de n individus, données par deux listes de même longueur (le i-ième élément de chacune décrit le même individu, lu par L[i], la première position étant 0 ; l'énoncé rappelle ce que fait « for i in range(len(L)) : »), et qui compte les individus qui répondent à un critère écrit avec and, or, not ; relier ce comptage à une case, à une marge ou à une fréquence conditionnelle d'un tableau croisé ; compléter la condition qui sélectionne une sous-population. Exemple : avec « sexe = ['F', 'G', 'F', 'F', 'G'] » et « sport = ['oui', 'non', 'non', 'oui', 'oui'] », le compteur des individus tels que « sexe[i] == 'F' and sport[i] == 'oui' » vaut 2, et la fréquence des sportifs parmi les filles est 2/3. L'erreur type est de confondre and et or (or en compte 4 ici), de diviser par n au lieu de l'effectif de la sous-population, ou d'oublier que les positions commencent à 0. Réponse : un nombre (effectif, fréquence), QCM (la condition), vrai ou faux. Figure : aucune (bloc de code Python, tableau KaTeX).",
+    "prerequisites": [
+      "Q016",
+      "K052"
+    ],
+    "difficulty": 8,
+    "school_level": "2nde",
+    "validation_test": "Les listes « age = [15, 17, 16, 15, 18, 16] » et « vote = ['oui', 'non', 'oui', 'oui', 'non', 'non'] » décrivent six élèves. Combien d'élèves vérifient « age[i] >= 16 and vote[i] == 'oui' » ? Et « age[i] >= 16 or vote[i] == 'oui' » ? Quelle est la fréquence des « oui » parmi les élèves d'au moins 16 ans ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Croisement de deux variables qualitatives, Exemples d'algorithme",
+        "quote": "À partir de deux listes représentant deux caractères d'individus, déterminer un sous-ensemble d'individus répondant à un critère (filtre, utilisation de ET, OU, NON)."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Croisement de deux variables qualitatives, Exemples d'algorithme",
+        "quote": "Dresser le tableau croisé de deux variables qualitatives à partir du fichier des individus et calculer des fréquences conditionnelles ou marginales."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique",
+        "quote": "lire et écrire des propositions contenant les connecteurs « et », « ou » ;"
+      }
+    ]
   }
 ]

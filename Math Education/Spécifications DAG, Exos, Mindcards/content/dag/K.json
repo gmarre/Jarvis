@@ -245,6 +245,36 @@
     ]
   },
   {
+    "id": "K011",
+    "domain": "K",
+    "domain_name": "Statistiques",
+    "label": "Écart type d'une série : calculer, interpréter la dispersion",
+    "description": "Calculer l'écart type d'une série de petit effectif, donnée en données brutes ou par un tableau d'effectifs : la moyenne m, les écarts à la moyenne, leurs carrés, la moyenne de ces carrés (pondérée par les effectifs), puis sa racine carrée ; l'interpréter comme une mesure de la dispersion des valeurs autour de la moyenne, dans l'unité des données ; obtenir l'écart type d'une série plus longue à la calculatrice quand l'énoncé la permet. Exemple : la série 3 ; 5 ; 6 ; 10 a pour moyenne 6, pour écarts −3 ; −1 ; 0 ; 4, pour carrés 9 ; 1 ; 0 ; 16, dont la moyenne vaut 26 ÷ 4 = 6,5 : l'écart type est √6,5, environ 2,55. L'erreur type est d'oublier d'élever les écarts au carré (leur moyenne est toujours nulle), d'oublier la racine carrée, ou de ne pas pondérer par les effectifs. Réponse : un nombre (valeur exacte entière, ou arrondi imposé par l'énoncé avec la tolérance de la moitié de l'arrondi), QCM (la série la plus dispersée). Figure : aucune (diagramme_barres existant pour une série donnée par ses effectifs).",
+    "prerequisites": [
+      "K046",
+      "A034"
+    ],
+    "difficulty": 7,
+    "school_level": "2nde",
+    "validation_test": "Calcule l'écart type de la série 2 ; 4 ; 4 ; 4 ; 5 ; 5 ; 7 ; 9. Une série prend la valeur 20 avec l'effectif 3 et la valeur 24 avec l'effectif 1 : calcule sa moyenne, puis son écart type arrondi au centième.",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus",
+        "quote": "Indicateurs de dispersion : écart type."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Information chiffrée et statistique descriptive, présentation",
+        "quote": "On consolide le travail sur les proportions et l’évolution, et sur l’étude des statistiques à une variable en s’appuyant sur l’interprétation des indicateurs et en introduisant l’écart type."
+      }
+    ]
+  },
+  {
     "id": "K012",
     "domain": "K",
     "domain_name": "Statistiques",
@@ -328,6 +358,39 @@
       {
         "source": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage",
         "quote": "Comprendre et interpréter des données statistiques."
+      }
+    ]
+  },
+  {
+    "id": "K014",
+    "domain": "K",
+    "domain_name": "Statistiques",
+    "label": "Tableau croisé d'effectifs : lire, compléter, fréquences marginales",
+    "description": "Lire un tableau croisé d'effectifs de deux variables qualitatives (les modalités de l'une en lignes, celles de l'autre en colonnes, avec les totaux) ; le compléter par des raisonnements sur les effectifs (sommes et différences sur une ligne, sur une colonne, avec l'effectif total) ; calculer une fréquence marginale, total d'une modalité rapporté à l'effectif total, et la fréquence d'une case par rapport à l'effectif total, en fraction, en décimal ou en pourcentage. Exemple : sur 80 clients, 48 préfèrent le train ; 30 d'entre eux voyagent pour le travail, ainsi que 14 des clients qui préfèrent l'avion : 44 clients voyagent pour le travail, fréquence marginale 44/80 = 0,55. L'erreur type est de diviser par un total de ligne au lieu de l'effectif total, ou d'additionner des cases qui ne sont pas sur la même ligne ou la même colonne. Réponse : un nombre (effectif ; fréquence en fraction, décimal ou pourcentage selon l'énoncé), QCM. Figure : aucune (tableau KaTeX, trois modalités au plus par variable, totaux compris).",
+    "prerequisites": [
+      "K004"
+    ],
+    "difficulty": 6,
+    "school_level": "2nde",
+    "validation_test": "Un club compte 120 adhérents, dont 75 adultes ; 36 adultes et 18 enfants font de la compétition. Combien d'adhérents ne font pas de compétition ? Quelle est la fréquence marginale des compétiteurs, en pourcentage ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Croisement de deux variables qualitatives, Contenus",
+        "quote": "Tableau croisé d’effectifs."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Croisement de deux variables qualitatives, Contenus",
+        "quote": "Fréquence conditionnelle, fréquence marginale."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Croisement de deux variables qualitatives, Capacités attendues",
+        "quote": "Compléter un tableau croisé par des raisonnements sur les effectifs ou en utilisant des fréquences conditionnelles."
       }
     ]
   },
@@ -873,6 +936,165 @@
       {
         "source": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage",
         "quote": "Calculer des effectifs cumulés croissants."
+      }
+    ]
+  },
+  {
+    "id": "K048",
+    "domain": "K",
+    "domain_name": "Statistiques",
+    "label": "Linéarité de la moyenne ; ajouter ou retirer une valeur",
+    "description": "Savoir que si chaque valeur d'une série est multipliée par a puis augmentée de b, la moyenne l'est aussi (la moyenne de ax + b vaut a × m + b), et s'en servir sans recalculer la série (changement d'unité, points ajoutés à toutes les notes) ; calculer la nouvelle moyenne après l'ajout ou la suppression d'une valeur à partir de la somme des valeurs, effectif × moyenne ; dire comment la médiane peut changer. Exemple : des notes sur 10 de moyenne 6,5, ramenées sur 20 (multipliées par 2) puis augmentées d'un point, ont pour moyenne 2 × 6,5 + 1 = 14 ; une série de 9 valeurs de moyenne 14 a pour somme 126 ; si l'on retire la valeur 6, la moyenne devient 120 ÷ 8 = 15. L'erreur type est d'ajouter b sans multiplier, de faire la moyenne de l'ancienne moyenne et de la valeur ajoutée ou retirée, ou de garder l'ancien effectif. Réponse : un nombre (avec unité), QCM, vrai ou faux (effet sur la médiane). Figure : aucune.",
+    "prerequisites": [
+      "K045"
+    ],
+    "difficulty": 6,
+    "school_level": "2nde",
+    "validation_test": "Les 17 élèves d'une classe ont une moyenne de 12. Si l'on multiplie chaque note par 1,5 puis qu'on ajoute 1, quelle est la nouvelle moyenne ? Sans ce changement, un dix-huitième élève, qui a eu 3, rejoint la classe : quelle est la nouvelle moyenne ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus",
+        "quote": "Linéarité de la moyenne."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus",
+        "quote": "Influence sur la moyenne, la médiane de l’ajout ou de la suppression d’une valeur dans la série."
+      }
+    ]
+  },
+  {
+    "id": "K049",
+    "domain": "K",
+    "domain_name": "Statistiques",
+    "label": "Série en classes de même amplitude : histogramme, moyenne par les centres",
+    "description": "Pour une série continue regroupée en classes de même amplitude, notées [a ; b[, lire et interpréter un histogramme (rectangles contigus de même largeur, hauteurs proportionnelles aux effectifs) ; calculer la moyenne à partir de la moyenne et de l'effectif de chaque classe (moyenne pondérée) et, quand la répartition est supposée uniforme dans chaque classe, en prenant pour valeur de chaque classe son centre (a + b)/2 ; savoir qu'on obtient alors une estimation de la moyenne. Exemple : 8 valeurs dans [20 ; 30[ et 12 valeurs dans [30 ; 40[ donnent, avec les centres 25 et 35, une moyenne estimée de (8 × 25 + 12 × 35) ÷ 20 = 31 ; deux groupes de 30 et 10 personnes, de moyennes d'âge 16 et 40 ans, ont une moyenne de (30 × 16 + 10 × 40) ÷ 40 = 22 ans. L'erreur type est de prendre une borne de la classe pour sa valeur, de faire la moyenne des moyennes sans les effectifs (28 ans), ou de diviser par le nombre de classes. Réponse : un nombre (arrondi imposé par l'énoncé), QCM. Figure nécessaire : histogramme (à créer) ; tableau des classes en KaTeX.",
+    "prerequisites": [
+      "K044",
+      "K012",
+      "F034"
+    ],
+    "difficulty": 6,
+    "school_level": "2nde",
+    "validation_test": "Des pommes sont pesées et groupées en classes de masses, en grammes : [100 ; 120[ : 6 pommes, [120 ; 140[ : 9 pommes, [140 ; 160[ : 5 pommes. En prenant le centre de chaque classe, estime la masse moyenne d'une pomme. Deux groupes de 27 et 18 personnes ont pour moyennes 9 et 15,5 : quelle est la moyenne des 45 personnes ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus",
+        "quote": "Regroupement par classes de même amplitude d’une série statistique continue"
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus",
+        "quote": "Représentation graphique : histogramme, polygone des fréquences cumulées."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus",
+        "quote": "Calcul de la moyenne à partir de la moyenne et des effectifs de chaque classe (moyenne pondérée) ; cas particulier où la répartition est uniforme dans chaque classe (donc égale au centre de la classe)."
+      }
+    ]
+  },
+  {
+    "id": "K050",
+    "domain": "K",
+    "domain_name": "Statistiques",
+    "label": "Classe médiane, polygone des fréquences cumulées, médiane estimée",
+    "description": "Pour une série regroupée en classes de même amplitude, calculer les effectifs ou les fréquences cumulés croissants, déterminer la classe médiane (la première dont l'effectif cumulé atteint la moitié de l'effectif total) ; lire le polygone des fréquences cumulées croissantes, dont les points sont placés aux bornes supérieures des classes ; estimer la médiane en supposant la répartition uniforme dans la classe médiane, par proportionnalité ou en lisant l'abscisse du point d'ordonnée 0,5 du polygone. Exemple : 40 valeurs, d'effectifs cumulés 6 ; 17 ; 31 ; 40 pour [0 ; 5[, [5 ; 10[, [10 ; 15[ et [15 ; 20[ : la vingtième valeur est dans [10 ; 15[ ; il manque 3 valeurs sur les 14 de la classe, d'où une médiane estimée à 10 + 3/14 × 5, environ 11,1. L'erreur type est de prendre la classe de plus grand effectif, de placer les points du polygone aux centres des classes, ou de donner le centre de la classe médiane. Réponse : la classe médiane en QCM, un nombre (arrondi imposé). Figure : repere existant (ligne brisée, titres d'axes) ; histogramme à créer, confortable ici.",
+    "prerequisites": [
+      "K049",
+      "K008",
+      "E005"
+    ],
+    "difficulty": 7,
+    "school_level": "2nde",
+    "validation_test": "Les durées, en secondes, de 60 appels sont regroupées en classes [100 ; 125[, [125 ; 150[, [150 ; 175[ et [175 ; 200[, d'effectifs cumulés croissants 9 ; 26 ; 48 ; 60. Quelle est la classe médiane ? En supposant la répartition uniforme dans cette classe, estime la médiane, arrondie au dixième.",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus",
+        "quote": "Représentation graphique : histogramme, polygone des fréquences cumulées."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus",
+        "quote": "Détermination de la classe médiane à partir des effectifs des classes ; estimation de la médiane dans le cas de répartition uniforme dans la classe médiane."
+      }
+    ]
+  },
+  {
+    "id": "K051",
+    "domain": "K",
+    "domain_name": "Statistiques",
+    "label": "Comparer deux séries : moyenne et écart type, médiane et écart interquartile",
+    "description": "Décrire les différences entre deux séries à l'aide d'un couple d'indicateurs de position et de dispersion, moyenne et écart type, ou médiane et écart interquartile Q3 − Q1, et à l'aide de représentations données (boîtes à moustaches, diagrammes) ; choisir le couple adapté (médiane et écart interquartile quand une série a des valeurs extrêmes) ; formuler une conclusion qui porte à la fois sur la position et sur la dispersion. Exemple : deux machines remplissent des paquets de moyenne 500 g, avec des écarts types de 2 g et de 9 g : même position, la première est plus régulière ; une boîte de Q1 = 31 et Q3 = 38 a un écart interquartile de 7. L'erreur type est de conclure sur un seul indicateur, de comparer des écarts types de séries d'unités différentes, ou de prendre l'étendue pour l'écart interquartile. Réponse : QCM, vrai ou faux, un nombre (écart interquartile). Figure : boite_moustaches existant (deux boîtes) ; diagramme_barres existant.",
+    "prerequisites": [
+      "K011",
+      "K013"
+    ],
+    "difficulty": 7,
+    "school_level": "2nde",
+    "validation_test": "Série A : Q1 = 21, médiane 25, Q3 = 33. Série B : Q1 = 23, médiane 25, Q3 = 27. Quel est l'écart interquartile de chaque série, et laquelle a ses valeurs centrales les plus regroupées ? Deux séries de notes ont pour moyennes 11 et 13 et pour écarts types 4,2 et 1,5 : laquelle a les notes les plus hautes et les plus régulières ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues",
+        "quote": "Décrire les différences entre deux séries statistiques, en s’appuyant sur des indicateurs ou couples d’indicateurs (moyenne- écart type/ médiane-écart interquartile), sur des représentations graphiques données."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Automatismes, Statistiques",
+        "quote": "Comparer des distributions à l’aide de boites à moustaches."
+      }
+    ]
+  },
+  {
+    "id": "K052",
+    "domain": "K",
+    "domain_name": "Statistiques",
+    "label": "Fréquences conditionnelles : calculer, compléter un tableau, lire les médias",
+    "description": "Calculer la fréquence conditionnelle d'un caractère parmi les individus qui ont un autre caractère (effectif de la case divisé par le total de la ligne ou de la colonne de référence) et la distinguer de la fréquence marginale et de la fréquence d'une case ; traduire les formulations des médias (« parmi les … », « … des … sont … ») en désignant la sous-population de référence ; compléter un tableau croisé à partir de fréquences conditionnelles et marginales ; distinguer la part des A parmi les B de la part des B parmi les A. Exemple : 21 des 35 externes d'une classe font du sport, fréquence des sportifs parmi les externes 21/35 = 0,6 ; s'il y a 50 sportifs, la fréquence des externes parmi les sportifs est 21/50 = 0,42. L'erreur type est de diviser par l'effectif total au lieu du total de la sous-population, ou d'échanger les deux sous-populations. Réponse : un nombre (fraction, décimal ou pourcentage selon l'énoncé), QCM (la phrase qui traduit une fréquence). Figure : aucune (tableau KaTeX).",
+    "prerequisites": [
+      "K014",
+      "E042"
+    ],
+    "difficulty": 7,
+    "school_level": "2nde",
+    "validation_test": "Dans un lycée, 160 élèves sont internes et 240 externes ; 56 internes et 66 externes font du théâtre. Quelle est la fréquence des élèves qui font du théâtre parmi les internes ? Parmi les élèves qui font du théâtre, quelle est la fréquence des internes, arrondie au centième ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Croisement de deux variables qualitatives, Capacités attendues",
+        "quote": "Calculer des fréquences conditionnelles et des fréquences marginales."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Croisement de deux variables qualitatives, Capacités attendues",
+        "quote": "Compléter un tableau croisé par des raisonnements sur les effectifs ou en utilisant des fréquences conditionnelles."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Croisement de deux variables qualitatives, présentation",
+        "quote": "L’étude des fréquences conditionnelles permet un travail sur la langue française en considérant les formulations usuellement utilisées dans les médias."
       }
     ]
   }

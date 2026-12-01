@@ -326,6 +326,48 @@
     ]
   },
   {
+    "id": "L014",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Probabilité conditionnelle P_A(B) : tirage au sort dans un tableau croisé",
+    "description": "Modéliser le tirage au sort, avec équiprobabilité, d'un individu d'une population décrite par un tableau croisé d'effectifs ; savoir que l'équiprobabilité est une hypothèse du modèle ; calculer P(A) = Card(A)/Card(Ω), P(A ∩ B) et la probabilité conditionnelle de B sachant A, notée P_A(B), égale à Card(A ∩ B)/Card(A) pour un évènement A de probabilité non nulle ; relier P_A(B) à la fréquence conditionnelle de B dans la sous-population A ; distinguer P_A(B) de P(A ∩ B) ; passer de la phrase (« sachant que la personne tirée est … ») à la notation, et inversement. Exemple : 200 patients, dont 120 vaccinés (V) et 18 vaccinés malades (M) : P_V(M) = 18/120 = 0,15 et P(V ∩ M) = 18/200 = 0,09. L'erreur type est de diviser par l'effectif total au lieu de Card(A), ou de lire P_A(B) comme P_B(A). Réponse : un nombre (fraction ou décimal), QCM (la notation qui traduit une phrase). Figure : aucune (tableau KaTeX).",
+    "prerequisites": [
+      "K052",
+      "L003"
+    ],
+    "difficulty": 7,
+    "school_level": "2nde",
+    "validation_test": "On tire au sort un salarié d'une entreprise de 250 personnes : 96 travaillent à temps partiel (évènement T), 80 sont cadres (évènement C), et 36 cadres travaillent à temps partiel. Calcule P_T(C), P(T ∩ C) et P_C(T).",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, Contenus",
+        "quote": "Probabilité conditionnelle d’un évènement B sachant un évènement A de probabilité non nulle. Notation PA(B)."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, Capacités attendues",
+        "quote": "Calculer des probabilités conditionnelles lorsque les évènements sont présentés sous forme de tableau croisé d’effectifs (tirage au sort avec équiprobabilité d’un individu dans une population) ou d’un arbre de probabilité."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, présentation",
+        "quote": "Une population statistique peut être étudiée d’un point de vue probabiliste en considérant l’expérience aléatoire de tirage au sort avec équiprobabilité dans la population."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, présentation",
+        "quote": "En classe de seconde on insiste sur le fait qu’une loi de probabilité (par exemple une équiprobabilité) est une hypothèse du modèle choisi et ne se démontre pas."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique",
+        "quote": "On utilise la notation Card(A) pour le cardinal (nombre d’éléments) d’un ensemble fini A."
+      }
+    ]
+  },
+  {
     "id": "L016",
     "domain": "L",
     "domain_name": "Probabilités",
@@ -653,6 +695,106 @@
       {
         "source": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage",
         "quote": "Répéter matériellement une expérience aléatoire simple. Enregistrer les résultats observés dans un tableau d'effectifs et de fréquences."
+      }
+    ]
+  },
+  {
+    "id": "L041",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Arbre pondéré : construire, interpréter les branches, somme égale à 1",
+    "description": "Construire un arbre pondéré à deux niveaux à partir d'une situation décrite en mots : au premier niveau U et son contraire Ū, au second D et D̄ ; savoir que les branches du premier niveau portent P(U) et P(Ū), que celles du second niveau portent des probabilités conditionnelles, P_U(D), P_U(D̄), P_Ū(D), P_Ū(D̄), et que les probabilités des branches issues d'un même nœud ont pour somme 1 ; compléter une branche manquante ; traduire une phrase par une branche et une branche par une phrase. Exemple : 70 % des pièces viennent d'une usine (U), les autres d'une seconde usine ; 4 % des pièces de la première et 9 % des autres sont défectueuses (D) : P(U) = 0,7, P(Ū) = 0,3, P_U(D) = 0,04, P_U(D̄) = 0,96, P_Ū(D) = 0,09. L'erreur type est de porter au second niveau P(D) ou P(U ∩ D) au lieu de P_U(D), ou de compléter une branche à 1 avec une branche d'un autre nœud. Réponse : un nombre (la probabilité d'une branche), QCM (ce que porte une branche), vrai ou faux. Figure nécessaire : arbre (existant), probabilités écrites sur les branches, « ? » pour la probabilité demandée.",
+    "prerequisites": [
+      "L014",
+      "L039"
+    ],
+    "difficulty": 7,
+    "school_level": "2nde",
+    "validation_test": "Dans un club, 35 % des membres sont des juniors (évènement J) ; 60 % des juniors et 25 % des autres membres font de la compétition (évènement C). Dans l'arbre pondéré, quelle probabilité porte la branche qui va de J à C̄ ? Et la branche qui va de la racine à J̄ ? Vrai ou faux : P_J(C) + P_J̄(C) = 1.",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, Contenus",
+        "quote": "Arbres de probabilité, application au calcul de probabilités."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, Capacités attendues",
+        "quote": "Construire un arbre pondéré ou un tableau en lien avec une situation donnée. Passer du registre de la langue naturelle au registre symbolique et inversement."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, Capacités attendues",
+        "quote": "Interpréter les pondérations de chaque branche d’un arbre en termes de probabilités, et notamment de probabilités conditionnelles."
+      }
+    ]
+  },
+  {
+    "id": "L042",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Probabilité d'un chemin : P(A ∩ B) = P(A) × P_A(B)",
+    "description": "Savoir que la probabilité de l'intersection A ∩ B est le produit des probabilités des branches du chemin qui y mène, P(A ∩ B) = P(A) × P_A(B), ce que donne la définition P_A(B) = P(A ∩ B)/P(A) ; calculer la probabilité d'un chemin ; retrouver une probabilité conditionnelle connaissant P(A ∩ B) et P(A) ; en maîtrise, calculer la probabilité d'un évènement réalisé par deux chemins en ajoutant leurs probabilités (issues incompatibles), sans formule générale. Exemple : P(U) = 0,6 et P_U(D) = 0,05 donnent P(U ∩ D) = 0,03 ; si P(A ∩ B) = 0,12 et P(A) = 0,4, alors P_A(B) = 0,3. L'erreur type est d'additionner les probabilités le long d'un chemin, de multiplier P(A) par P(B), ou de diviser par P(B) au lieu de P(A). Réponse : un nombre (fraction ou décimal ; pourcentage si l'énoncé le demande). Figure : arbre (existant), chemin en couleur au corrigé ; probabilité de chaque chemin au bout des feuilles, confortable.",
+    "prerequisites": [
+      "L041"
+    ],
+    "difficulty": 7,
+    "school_level": "2nde",
+    "validation_test": "Dans une usine, 30 % des pièces sortent de la chaîne R ; 8 % des pièces de R sont défectueuses (évènement D). Calcule P(R ∩ D). On sait que P(A ∩ B) = 0,18 et P(A) = 0,72 : que vaut P_A(B) ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, Capacités attendues",
+        "quote": "Faire le lien entre la définition des probabilités conditionnelles et la multiplication des probabilités des branches du chemin correspondant."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, présentation",
+        "quote": "calculer des probabilités à l’aide de probabilités conditionnelles et d’arbres de probabilité."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Automatismes, Probabilités",
+        "quote": "Calculer la probabilité d’un évènement comme somme des probabilités des issues qui le composent."
+      }
+    ]
+  },
+  {
+    "id": "L043",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Inverser le conditionnement : P_A(B) et P_B(A), tests de dépistage",
+    "description": "Distinguer en situation P_A(B) et P_B(A) (la probabilité d'être positif sachant qu'on est malade, et celle d'être malade sachant qu'on est positif) ; calculer P_B(A) en construisant, à partir de l'arbre ou des pourcentages de l'énoncé, le tableau croisé d'effectifs d'une population fictive ; employer le vocabulaire des tests diagnostiques : faux positif, faux négatif, sensibilité P_M(T), spécificité P_M̄(T̄). Exemple : une maladie touche 1 % d'une population, un test a une sensibilité de 0,9 et une spécificité de 0,95 : sur 10 000 personnes, 100 sont malades dont 90 positives, 9 900 ne le sont pas dont 495 positives ; P_T(M) = 90/585, environ 0,15, bien plus petit que 0,9. L'erreur type est de confondre P_T(M) et P_M(T), ou d'oublier les faux positifs, nombreux quand la maladie est rare. Réponse : un nombre (fraction, ou décimal arrondi imposé), QCM (la probabilité que décrit une phrase), vrai ou faux. Figure : arbre (existant) ; tableau KaTeX à totaux.",
+    "prerequisites": [
+      "L042"
+    ],
+    "difficulty": 8,
+    "school_level": "2nde",
+    "validation_test": "Un test de dépistage a une sensibilité de 0,98 et une spécificité de 0,96 ; la maladie touche 2 % de la population. Sur 5 000 personnes, combien ont un test positif ? Quelle est la probabilité d'être malade sachant que le test est positif, arrondie au centième ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "programme_ref": [
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, présentation",
+        "quote": "introduire la notion de probabilité conditionnelle, sous-jacente dans toute modélisation probabiliste, et mettre en évidence la problématique de l’inversion des conditionnements ;"
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, présentation",
+        "quote": "Ce travail permet notamment de donner du sens au vocabulaire des tests diagnostiques : faux positifs, faux négatifs, spécificité et sensibilité d’un test."
+      },
+      {
+        "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, Capacités attendues",
+        "quote": "Distinguer en situation PA(B) et PB(A), par exemple dans des situations de type « faux positifs."
       }
     ]
   }
