@@ -1,4 +1,4 @@
-# Reprise : où en est le chef de projet (27 novembre 2026)
+# Reprise : où en est le chef de projet (2 décembre 2026)
 
 > À lire en premier à l'ouverture d'une nouvelle discussion. Détail : `PLAN_CONTENU.md` (cible **brevet de juin 2027**), `FEUILLE_DE_ROUTE.md`, `DECISIONS.md`, `git log`. Rien n’est poussé. Dernier commit : voir `git log`.
 
@@ -50,6 +50,10 @@ Questions encore ouvertes, écrites « sera précisé » sur les pages : statut 
 
 ## 3. À faire par Claude ensuite (dans l'ordre)
 
+0. **Feuille de route validée le 1/12 (`FEUILLE_DE_ROUTE.md`, en tête) : les 21 cases restantes de la liste du 25/11 (77 cases, 56 cochées), deux pistes en parallèle.**
+   - **Design (U1 à U7)** : audits rendus le 1/12, `_travail/design/U1_accueil/rapport.md` (maquettes `maquettes/index.html`) et `_travail/design/socle_technique/rapport.md`. **En attente de Gauthier** : socle A (durcir : échelle de texte, 3 hauteurs de bouton, grilles fixes, test contre les valeurs en dur) ; texte du téléphone jusqu'à 120 % ; accueil A ; Messages M2 (un écran Mentorat à trois onglets) ; notifications de devoir vers « Cette semaine » ; règles de finition partout. U5 et U6 codés (`8b0a9bc`), essai n° 82.
+   - **Lycée, étape 14 (fin de la seconde)** : DAG fusionné le 2/12 (`3f3483c`, 24 compétences E, K, L, Q ; arbitrages du CP dans DECISIONS) ; avant rédaction faits : correction des probabilités (`2d4045a`, `corriger` v33, `rendre-super` v16, `rendre-sujet` v6), validateur (notations Card, Python, for, while, random), figure `histogramme` (`58c139a`). Consigne des rédacteurs `_travail/L3/brief_redacteurs_etape14.md` (lots R1 E et K, R2 L et K049, R3 Python). **Lot R1 en rédaction** ; puis relecture, R2, R3, cartes, défis, super exercices, publication.
+   - Lot des dettes de leçons (34 points) relu et fusionné le 1/12 (`8117e65`), **non publié** : publication à demander à Gauthier.
 0. **Retours du 25/11 (`RETOURS_25NOV.md`, ordre au §0), en tête de tout le reste :**
    - **R16 fait** (`22e7e4c`) : synthèse après un sujet, plan accepté suivi par Go, 0052 en base, essai n° 68.
    - R11 fait (`066937a`) ; **R12 fait** (`7f43cfb`) : 0051 (email du parent figé une fois confirmé) en base (26/11) ; `accord-parental` v8 en ligne (invitation à tout âge, adresse pré-remplie) ; synthèse et graphe en bulles dans l'espace parent, parent de démonstration (Claire) ; bulles côté professeur (G2). Essai n° 67.
