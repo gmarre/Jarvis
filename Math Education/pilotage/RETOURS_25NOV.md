@@ -20,8 +20,8 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 | R16 synthèse des devoirs blancs | B1 à B5, P4, D6 | 0052 | **fait** le 26/11 (`22e7e4c`), 0052 en base, essai n° 68 |
 | R17 paramètres | R1 à R3 | non | R1 à R3 faits le 26/11 |
 | R18 professeur | P1, P2, P5 | non | **fait** le 26/11 (P2 avec R13) |
-| **Visuels** (contenu, en parallèle) | V1 à V5 | non | V1 et V2 : 100 % des parties CP à 3e le 1/12, publication et essai n° 80 ; V5 mesure en place |
-| **Lycée** (contenu, en parallèle) | L1 à L9 | non | L2 fait ; **pilote de seconde publié le 26/11** (34 compétences, 204 exercices, 7 cartes, 163 défis, 34 super exercices) ; bilan du pilote ensuite |
+| **Visuels** (contenu, en parallèle) | V1 à V5 | non | V1 et V2 : 100 % des parties CP à 3e, publiées le 1/12 ; reste l'essai n° 80 ; V5 mesure en place |
+| **Lycée** (contenu, en parallèle) | L1 à L9 | non | L2 fait ; **pilote de seconde publié le 26/11** (34 compétences, 204 exercices, 7 cartes, 163 défis, 34 super exercices) ; **étape 13 (suite de la seconde : arithmétique, calcul, vecteurs, droites) publiée le 1/12** (29 compétences, 174 exercices, 6 cartes, 104 défis, 29 super exercices) ; bilans ensuite |
 
 ---
 
@@ -72,8 +72,8 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 
 ## 7. Visuels : gros chantier, partout
 
-- [ ] **V1** Leçons : plus de schémas, dessins, photos. (CP à 3e : 357 parties de leçon sur 357 avec un visuel le 1/12, lots VA à VD relus et fusionnés ; reste la publication et l'essai n° 80)
-- [ ] **V2** « Voir autrement » : plus visuel encore (schémas, dessins, photos). (CP à 3e : 357 parties de leçon sur 357 avec un visuel le 1/12, lots VA à VD relus et fusionnés ; reste la publication et l'essai n° 80)
+- [ ] **V1** Leçons : plus de schémas, dessins, photos. (CP à 3e : 357 parties de leçon sur 357 avec un visuel le 1/12, lots VA à VD relus, fusionnés et publiés le 1/12 ; reste l'essai n° 80)
+- [ ] **V2** « Voir autrement » : plus visuel encore (schémas, dessins, photos). (CP à 3e : 357 parties de leçon sur 357 avec un visuel le 1/12, lots VA à VD relus, fusionnés et publiés le 1/12 ; reste l'essai n° 80)
 - [ ] **V3** Petites vidéos ou animations d'une dizaine de secondes.
 - [ ] **V4** Plus de visuel dans toute l'application (accueil, cartable, graphe, exercices, corrigés).
 - [x] **V5** Mesure : nombre de visuels par leçon et par « Voir autrement », suivi jusqu'à couvrir tout le CP à la 3e. (26/11/26 : `scripts/mesure_visuels.py --ecrire`, tableau et historique dans `pilotage/MESURE_VISUELS.md` ; départ CP à 3e : 151 parties de leçon couvertes sur 357, 42 % ; à relancer après chaque lot de visuels)
