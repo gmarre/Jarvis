@@ -17,6 +17,10 @@ merge_dag.py --mindmaps (une carte reference des competences existantes).
 Usage :
     python .\scripts\merge_dag.py --skills _travail\etape1_dag_B.json [--links liens.json] [--apply]
     python .\scripts\merge_dag.py --mindmaps _travail\etape1_mm_B.json [--apply]
+    python .\scripts\merge_dag.py --mindmaps reprises.json --remplacer [--apply]
+
+  --remplacer : les cartes du fichier existent deja et remplacent les
+  anciennes a leur place (memes competences exigees ; lot de dettes).
 
   --links : [{"skill": "A026", "add_prerequisite": "B008", "raison": "..."}]
 """
@@ -44,6 +48,7 @@ def argument(nom: str) -> Path | None:
 
 def main() -> int:
     appliquer = "--apply" in sys.argv
+    remplacer = "--remplacer" in sys.argv
     f_skills, f_mm = argument("--skills"), argument("--mindmaps")
     if not f_skills and not f_mm and not argument("--links"):
         print("Indiquer --skills, --links et/ou --mindmaps <fichier>.", file=sys.stderr)
@@ -78,10 +83,25 @@ def main() -> int:
 
     if f_mm:
         cartes = lire(f_mm)
-        connues = {m["id"] for m in mm["mindmaps"]}
+        connues = {m["id"]: i for i, m in enumerate(mm["mindmaps"])}
+        if remplacer:
+            # Lot de dettes : une carte en ligne change d'exemple. Elle garde sa
+            # place et ses competences ; changer ce qu'elle couvre se decide a
+            # la main, pas par un remplacement.
+            for carte in cartes:
+                i = connues.get(carte["id"])
+                if i is None:
+                    print(f"--remplacer : carte inconnue, fusion annulee : {carte['id']}", file=sys.stderr)
+                    return 1
+                if sorted(carte["skill_ids"]) != sorted(mm["mindmaps"][i]["skill_ids"]):
+                    print(f"--remplacer : {carte['id']} change de competences, fusion annulee", file=sys.stderr)
+                    return 1
+                mm["mindmaps"][i] = carte
+            print(f"{len(cartes)} carte(s) remplacee(s) : {', '.join(c['id'] for c in cartes)}")
+            cartes = []
         for carte in cartes:
             if carte["id"] in connues:
-                print(f"Carte deja presente, fusion annulee : {carte['id']}", file=sys.stderr)
+                print(f"Carte deja presente, fusion annulee (--remplacer pour une reprise) : {carte['id']}", file=sys.stderr)
                 return 1
             for sid in carte["skill_ids"]:
                 if sid not in skills:
@@ -91,8 +111,9 @@ def main() -> int:
                     print(f"{sid} a deja la carte {skills[sid]['mindmap_id']} : fusion annulee", file=sys.stderr)
                     return 1
                 skills[sid]["mindmap_id"] = carte["id"]
-        mm["mindmaps"].extend(cartes)
-        print(f"{len(cartes)} carte(s) ajoutee(s) : {', '.join(c['id'] for c in cartes)}")
+        if cartes:
+            mm["mindmaps"].extend(cartes)
+            print(f"{len(cartes)} carte(s) ajoutee(s) : {', '.join(c['id'] for c in cartes)}")
 
     # Compteurs (total_skills, domains, total_mindmaps) : recalcules ici pour
     # l'affichage, et de nouveau a l'ecriture. Un domaine nouveau y est declare,
