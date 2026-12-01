@@ -4,7 +4,7 @@
 >
 > Règles : une case cochée = livré **et** vérifié (tests, ou essai de Gauthier noté dans `TESTS_MANUELS.md`). On coche `[x]` en ajoutant la date et le commit en fin de ligne. Une case commencée reste vide, avec « en cours » en fin de ligne. Le texte d'origine est recopié mot pour mot au §16.
 
-**Avancement : 55 / 70** (à recompter à chaque case cochée)
+**Avancement : 56 / 77** (à recompter à chaque case cochée ; 70 cases du 25/11 et 7 cases de design ajoutées le 1/12, §14 bis)
 
 ## 0. Ordre de passage (chef de projet, 25/11/2026)
 
@@ -15,13 +15,14 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 | **R11 rapides** | A1, A2 (écran), K1, K2, S1, S2 | non | **fait** le 25/11 (essai n° 66) |
 | R12 comptes et parent | A2 (invitation), A3, A4, A5, D1 à D7, G2 | 0051 | **fait** le 26/11 (`7f43cfb`), 0051 en base, essai n° 67 ; D6 avec R16 |
 | R13 mentorat et cours ponctuels | E5, C1 à C5, M1 à M7, P3 | 0053 | base et premiers écrans faits le 26/11 (`fb90352`) ; **R13 fait**, 0053 en base le 26/11 |
-| R14 messages et notifications | E1 à E4 | 0053 | E1 à E3 faits le 26/11 ; E4 codé le 30/11, essai n° 79 |
+| R14 messages et notifications | E1 à E4 | 0053 | **fait** : E1 à E3 le 26/11 ; E4 réussi à l'essai n° 79 le 1/12 |
 | R15 Mon chemin et graphe | H1 à H5, G1 | non | **fait** le 26/11, essai n° 70 ; G2 fait en R12 |
 | R16 synthèse des devoirs blancs | B1 à B5, P4, D6 | 0052 | **fait** le 26/11 (`22e7e4c`), 0052 en base, essai n° 68 |
 | R17 paramètres | R1 à R3 | non | R1 à R3 faits le 26/11 |
 | R18 professeur | P1, P2, P5 | non | **fait** le 26/11 (P2 avec R13) |
 | **Visuels** (contenu, en parallèle) | V1 à V5 | non | V1 et V2 : 100 % des parties CP à 3e, publiées le 1/12 ; reste l'essai n° 80 ; V5 mesure en place |
 | **Lycée** (contenu, en parallèle) | L1 à L9 | non | L2 fait ; **pilote de seconde publié le 26/11** (34 compétences, 204 exercices, 7 cartes, 163 défis, 34 super exercices) ; **étape 13 (suite de la seconde : arithmétique, calcul, vecteurs, droites) publiée le 1/12** (29 compétences, 174 exercices, 6 cartes, 104 défis, 29 super exercices) ; bilans ensuite |
+| **Design** (ajout du 1/12, important) | U1 à U7 | non | agent `ui-designer` créé le 1/12 ; U5 et U6 codés (essai n° 82) ; audit de l'accueil ensuite |
 
 ---
 
@@ -30,7 +31,7 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 - [x] **E1** Accueil : les messages du professeur mentor ressortent beaucoup plus (carte en tête, couleur forte, icône message). (fait le 26/11, R13 et R14 `fb90352`, 0053 en base, essai n° 71)
 - [x] **E2** Une icône « Messages » dans l'application, avec une belle pastille de notification (nombre de non lus). (fait le 26/11, R13 et R14 `fb90352`, 0053 en base, essai n° 71)
 - [x] **E3** Notifications Racine beaucoup plus visuelles et marquantes dans l'application (bannière, animation, son ou vibration au choix). (fait le 26/11, R14, 0053 en base, essai n° 75)
-- [ ] **E4** Notifications sur le téléphone (Android) pour un message du mentor, un devoir, un rappel. (codé et en ligne le 30/11 : Firebase, fonction `notifier` v1 ; reste l'essai n° 79 sur le téléphone ; les rappels de travail sonnaient déjà par les notifications programmées du sprint B1)
+- [x] **E4** Notifications sur le téléphone (Android) pour un message du mentor, un devoir, un rappel. (fait : codé le 30/11, Firebase, fonction `notifier` ; **essai n° 79 réussi le 1/12** après réglage du lancement des applications sur le Honor, envois confirmés dans les journaux ; les rappels de travail sonnaient déjà par les notifications programmées du sprint B1)
 - [x] **E5** Messages seulement entre un mentor et son mentoré, dans les deux sens (l'élève peut poser une question). (fait le 26/11, R13 et R14 `fb90352`, 0053 en base, essai n° 71)
 
 ## 2. Mentorat : un vrai espace partagé
@@ -135,6 +136,18 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 - [ ] **L8** Les bacs blancs de tous les domaines (et l'épreuve anticipée de première).
 - [ ] **L9** Synthèse et recommandations après un bac blanc (§9 appliqué au lycée).
 
+## 14 bis. Objectifs de design de l'application (ajout de Gauthier du 1er décembre 2026, important)
+
+> « L'application mobile pour moi n'est pas au niveau, tout comme l'application web. » Ces cases comptent avec les 70 autres. Texte d'origine au §17.
+
+- [ ] **U1** Un agent expert en interface : il audite les vrais écrans (téléphone et ordinateur), propose des maquettes, Gauthier choisit, puis on code. (agent `.claude/agents/ui-designer.md` créé le 1/12 ; première mission : l'accueil, en cours)
+- [ ] **U2** Écran d'accueil beaucoup plus clair, sur téléphone comme sur ordinateur.
+- [ ] **U3** Place de Messages : pas forcément en haut, à décider sur maquettes.
+- [ ] **U4** Lien vers le mentorat bien fait : depuis l'accueil, une notification ou un message, on arrive au bon endroit.
+- [ ] **U5** La pastille et la bannière d'un message s'effacent dès que le message est lu. (codé le 1/12 : compteur relu à l'ouverture du fil ; essai n° 82)
+- [ ] **U6** La barre du bas (Accueil, Graphe, Cartable, Profil) s'efface au défilement vers le bas et revient en remontant. (codé le 1/12 ; essai n° 82)
+- [ ] **U7** Toute l'application « au niveau » : après l'accueil, chaque écran repassé par l'agent d'interface (mobile et web).
+
 ## 15. Hygiène de la liste
 
 - [ ] **Z1** Chaque livraison de cette liste a sa ligne d'essai dans `TESTS_MANUELS.md`. (règle permanente ; audit du 26/11/26 : toutes les cases d'écran cochées ont leur essai, V5, L1 et L2 n'en demandent pas)
@@ -162,3 +175,9 @@ Alors par contre une remarque générale sur l'application. Les paramètres, que
 Aussi, j'ai vraiment un problème avec la création d'un compte parent. J'ai pas un problème pour le réaliser, mais j'ai un problème de compréhension. Je m'explique. Normalement dès qu'un élève est mineur, à la création de son compte, un email doit être envoyé à son parent pour qu'il accepte que son élève participe à Racine. Mais lui doit à ce moment-là créer son compte avec son mot de passe propre et atterrir sur un dashboard qui permet de voir toutes les statistiques de son enfant. Or pour l'instant la création d'un compte parent est faite de manière indépendante. Or on doit pas pouvoir le voir au départ dans la page de connexion créer un compte parent. car ce n'est que en créant un compte élève qu'automatiquement si celui-ci a moins de 15 ans, alors le parent va devoir se connecter. Donc là pour moi il n'y a pas de sens. Et si un élève qui a plus de 15 ans ou qui a réussi à verner le système veut rajouter un parent par la suite, ça doit être possible en rajoutant son email. Et à ce moment-là un lien lui est envoyé et ça crée automatiquement un lien pour créer son compte parent. Et là le parent crée son compte. J'espère que c'est clair. Du coup, à cause de ça, j'arrive même pas à voir le visuel du dashboard parent. Mais voilà, moi ce que je veux c'est avoir toutes les statistiques de mon fils ou fille, de voir son graphe, de voir les exercices qu'il a faits, d'avoir un peu une synthèse de ce sur quoi il doit progresser. Et s'il est proche d'un brevet ou d'un bac, savoir comment il est sur le chemin, s'il est sur la bonne voie ou s'il est en retard, voilà quelque chose comme ça.
 
 Enfin j'ai l'impression que donc le graphe est cartable vont jusqu'à la troisième maintenant. Donc c'est génial qu'on a tous les exercices, on a les leçons. Bon, comme je l'ai dit, il faut qu'il y ait plus de visuels, plus de graphes si on est capable de générer des petites vidéos, c'est encore génial, une dizaine de secondes. Bon, il faut enrichir tout cela avec vraiment beaucoup de visuels. Mais surtout maintenant il nous faut faire le lycée avec sa complexité, ses différentes voies, les voies qui ont beaucoup évolué depuis la dernière fois. Donc ça il faut s'en occuper maintenant et j'aimerais qu'on lance le chantier. Et je pense que c'est un gros chantier parce que lui aussi va avoir besoin de visuels et puis il va avoir besoin aussi des bacs blancs de tous les domaines, les gros problèmes de chaque notion, les devoirs blancs de chaque notion. Donc là il y a un gros sujet et je pense que maintenant on est prêt pour réussir à passer à cette voie-là une fois qu'on aura réglé les problèmes que je t'ai énoncés juste avant. Mais on peut le faire en parallèle parce que c'est la génération qui va être longue de tous ces cours, de tous ces graphes, de toute cette matière.
+
+## 17. Texte du 1er décembre 2026 (mot pour mot)
+
+Bon il est urgent de créer un agent expert en ui car l'application mobile pour moi n'est pas au niveau tout comme l'application web l'écran ne s'affiche pas bien en particulier l'ecran d'accueil : il faut que ce soit bcp plus clair. L'onglet mesage je ne suis pas sur qu'il faille le mettre en haut. en plus le lien vers le mentorat est mal fait des fois on va sur le message et la notification ne s'en va pas. En plus, je ne recois aucune notification directement sur mon portble par contre je l'ai bien dans l'application elle meme. La barre de tache en bas avec accueil et graphe et cartable et profil doit s'enlever et se remettre au défilement.
+
+Rajoute les objectifs de design de l'application comme un point important et nouveau des actions lists du 25/11 avec les 70 autres.
