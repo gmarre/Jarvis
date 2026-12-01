@@ -1,0 +1,131 @@
+{
+  "id": "SX-F076-01",
+  "skill_id": "F076",
+  "skill_ids": [
+    "F076",
+    "A038",
+    "P032"
+  ],
+  "school_level": "2nde",
+  "title": "Les cristaux de sel",
+  "contexte": "Un cristal de sel a la forme d'un cube d'arête $3 × 10^{-4}$ m, et sa masse est de 0,000 06 g.\n\nUne boîte cubique d'arête $1{,}2 × 10^{-1}$ m est remplie de cristaux identiques, rangés sans laisser de vide (c'est un modèle simplifié) : les arêtes des cristaux sont parallèles à celles de la boîte, et les cristaux remplissent exactement la boîte. Le nombre de cristaux dans la boîte est donc\n\n$N = \\dfrac{(1{,}2 × 10^{-1})^3}{(3 × 10^{-4})^3}$.\n\nCe sel est récolté dans des marais salants de 14 hectares et vendu 8 € le kilogramme. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A038",
+      "statement": "Quelle est l'écriture scientifique de la masse d'un cristal, en grammes ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$60 × 10^{-6}$",
+          "misconception": "C'est égal, mais pas scientifique : 60 n'est pas compris entre 1 et 10."
+        },
+        {
+          "key": "b",
+          "text": "$0{,}6 × 10^{-4}$",
+          "misconception": "C'est égal, mais pas scientifique : 0,6 n'est pas compris entre 1 et 10."
+        },
+        {
+          "key": "c",
+          "text": "$6 × 10^{-4}$",
+          "misconception": "Seuls les quatre zéros après la virgule ont été comptés : la virgule se déplace de 5 rangs pour arriver après le chiffre 6."
+        },
+        {
+          "key": "d",
+          "text": "$6 × 10^{-5}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'écriture scientifique est $a × 10^n$, avec $a$ supérieur ou égal à 1 et strictement inférieur à 10.",
+        "Pour passer de 0,000 06 à 6, on déplace la virgule de 5 rangs vers la droite : on a multiplié par $10^5$.",
+        "Donc $0{,}000\\,06 = 6 × 10^{-5}$ (réponse d)."
+      ],
+      "hint": "Écris d'abord le nombre compris entre 1 et 10, puis compte les rangs."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P032",
+      "statement": "Quel est le volume de la boîte, en cm³ ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1728,
+        "unit": "cm³",
+        "accepted": [
+          "1 728 cm³",
+          "1728 cm³",
+          "1 728 cm3",
+          "1728 cm3",
+          "12^3",
+          "12^3 cm3",
+          "1,728 × 10^3",
+          "1,728 × 10^3 cm3"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'arête de la boîte vaut $1{,}2 × 10^{-1}$ m = 0,12 m = 12 cm.",
+        "Volume d'un cube : $12 × 12 × 12 = 144 × 12 = 1\\,728$.",
+        "La boîte a un volume de **1 728 cm³**."
+      ],
+      "hint": "Convertis d'abord l'arête en centimètres."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F076",
+      "statement": "Le volume d'un cristal, en m³, s'écrit $2{,}7 × 10^n$, avec $n$ entier. Que vaut $n$ ?",
+      "type": "numerique",
+      "answer": {
+        "value": -11,
+        "accepted": [
+          "n = -11",
+          "n=-11",
+          "n = −11"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Volume d'un cube : $(3 × 10^{-4})^3 = 3^3 × (10^{-4})^3$, car $(ab)^n = a^n b^n$.",
+        "$3^3 = 27$ et $(10^{-4})^3 = 10^{-12}$, car $(a^n)^m = a^{nm}$ : le volume vaut $27 × 10^{-12}$.",
+        "$27 × 10^{-12} = 2{,}7 × 10 × 10^{-12} = 2{,}7 × 10^{-11}$.",
+        "**$n = -11$**."
+      ],
+      "hint": "Élève au cube chacun des deux facteurs de l'arête."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F076",
+      "statement": "Quelle est la masse totale des cristaux de la boîte, en grammes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3840,
+        "unit": "g",
+        "accepted": [
+          "3 840 g",
+          "3840 g",
+          "3 840 grammes",
+          "3,84 × 10^3",
+          "3,84 × 10^3 g",
+          "3,84 × 10^3 grammes"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "$(ab)^n = a^n b^n$ et $(a^n)^m = a^{nm}$ : $N = \\dfrac{1{,}2^3 × 10^{-3}}{3^3 × 10^{-12}} = \\left(\\dfrac{1{,}2}{3}\\right)^3 × 10^{-3 - (-12)} = 0{,}4^3 × 10^{9}$.",
+        "$0{,}4^3 = 0{,}064 = 6{,}4 × 10^{-2}$, donc $N = 6{,}4 × 10^{-2} × 10^{9} = 6{,}4 × 10^{7}$.",
+        "Masse totale : $6{,}4 × 10^{7} × 6 × 10^{-5} = 38{,}4 × 10^{2} = 3\\,840$.",
+        "Les cristaux de la boîte pèsent **3 840 g**, soit 3,84 kg."
+      ],
+      "hint": "Applique $(ab)^n = a^n b^n$ au numérateur et au dénominateur de $N$."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Règles de calcul sur les puissances entières relatives, sur les racines carrées. Relation √a2 = |a|."
+}

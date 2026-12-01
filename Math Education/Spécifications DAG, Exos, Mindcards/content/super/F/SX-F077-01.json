@@ -1,0 +1,103 @@
+{
+  "id": "SX-F077-01",
+  "skill_id": "F077",
+  "skill_ids": [
+    "F077",
+    "E036",
+    "P028"
+  ],
+  "school_level": "2nde",
+  "title": "Les rampes du skatepark",
+  "contexte": "Un skatepark installe trois rampes droites. Vue de côté, chaque rampe forme avec le sol et un mur vertical un triangle rectangle, dont le flanc est fermé par un panneau de bois.\n\nLa rampe A s'élève de 22 dm sur une longueur au sol de 55 dm. La rampe B s'élève de 7 dm sur une longueur au sol de 26 dm. La rampe C s'élève de 8 dm sur une longueur au sol de 20 dm.\n\nLa pente d'une rampe est le quotient de sa hauteur par sa longueur au sol, exprimé en pourcentage.\n\nL'entrée du skatepark coûte 6 €, et il ouvre à 10 h. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E036",
+      "statement": "Quelle est la pente de la rampe B, en pourcentage, arrondie au dixième ?",
+      "type": "numerique",
+      "answer": {
+        "value": 26.9,
+        "unit": "%",
+        "tolerance": 0.05,
+        "accepted": [
+          "26,9 %",
+          "26,9%",
+          "26,9 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La pente de la rampe B est $\\dfrac{7}{26}$.",
+        "$7 ÷ 26 ≈ 0{,}2692$, soit environ 26,92 %.",
+        "Au dixième, le chiffre des centièmes, 2, est inférieur à 5 : la pente de la rampe B est d'environ **26,9 %**."
+      ],
+      "hint": "Divise la hauteur de la rampe B par sa longueur au sol, puis écris le quotient en pourcentage."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P028",
+      "statement": "Quelle est l'aire du panneau de bois qui ferme le flanc de la rampe A, en dm² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 605,
+        "unit": "dm²",
+        "accepted": [
+          "605 dm²",
+          "605 dm2"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le panneau est un triangle rectangle dont les côtés de l'angle droit mesurent 22 dm et 55 dm.",
+        "Aire = $22 × 55 ÷ 2 = 1\\,210 ÷ 2$.",
+        "Le panneau a une aire de **605 dm²**."
+      ],
+      "hint": "Les côtés de l'angle droit sont une base et sa hauteur."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F077",
+      "statement": "La longueur de la rampe B, mesurée le long de sa pente, s'écrit $a\\sqrt{29}$ dm, avec $a$ entier. Que vaut $a$ ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5,
+        "accepted": [
+          "a = 5",
+          "a=5"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Pythagore : la longueur de la rampe B vaut $\\sqrt{7^2 + 26^2} = \\sqrt{49 + 676} = \\sqrt{725}$.",
+        "$725 = 25 × 29$, et 25 est un carré : $\\sqrt{725} = \\sqrt{25} × \\sqrt{29} = 5\\sqrt{29}$.",
+        "**$a = 5$**."
+      ],
+      "hint": "Cherche un carré parfait qui divise le nombre sous la racine."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F077",
+      "statement": "Les longueurs des rampes A et C, mesurées le long de leur pente, ont pour somme $b\\sqrt{29}$ dm, avec $b$ entier. Que vaut $b$ ?",
+      "type": "numerique",
+      "answer": {
+        "value": 15,
+        "accepted": [
+          "b = 15",
+          "b=15"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Rampe A : $\\sqrt{22^2 + 55^2} = \\sqrt{484 + 3\\,025} = \\sqrt{3\\,509}$, et $3\\,509 = 121 × 29$, donc $\\sqrt{3\\,509} = 11\\sqrt{29}$.",
+        "Rampe C : $\\sqrt{8^2 + 20^2} = \\sqrt{64 + 400} = \\sqrt{464}$, et $464 = 16 × 29$, donc $\\sqrt{464} = 4\\sqrt{29}$.",
+        "Total : $11\\sqrt{29} + 4\\sqrt{29} = 15\\sqrt{29}$, comme $11x + 4x = 15x$.",
+        "**$b = 15$**. Ce n'est pas $\\sqrt{3\\,509 + 464} = \\sqrt{3\\,973}$ : la racine d'une somme n'est pas la somme des racines."
+      ],
+      "hint": "Simplifie chaque longueur avant de les additionner."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Règles de calcul sur les puissances entières relatives, sur les racines carrées. Relation √a2 = |a|."
+}

@@ -1,0 +1,110 @@
+{
+  "id": "SX-F028-01",
+  "skill_id": "F028",
+  "skill_ids": [
+    "F028",
+    "E040",
+    "P031"
+  ],
+  "school_level": "2nde",
+  "title": "La boisson de la buvette",
+  "contexte": "Pour la buvette d'un gymnase, un bénévole prépare une boisson dans un bidon : il mélange 3 L de sirop et 12 L d'eau, soit 1 volume de sirop pour 4 volumes d'eau. Il peut ensuite ajouter $x$ litres de sirop pur. La part de sirop dans la boisson est alors $r(x) = \\dfrac{3 + x}{15 + x}$.\n\nLa boisson est servie dans des gobelets de 25 cL, vendus 1,50 € l'un. Un second bidon contient une boisson plus sucrée : 10 L de sirop et 20 L d'eau. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E040",
+      "statement": "Pour une fête, le bénévole prépare 45 L de boisson en gardant 1 volume de sirop pour 4 volumes d'eau. Combien de litres de sirop utilise-t-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9,
+        "unit": "L",
+        "accepted": [
+          "9 L",
+          "9 litres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1 volume de sirop pour 4 volumes d'eau : la boisson compte 5 parts égales, dont 1 de sirop.",
+        "Une part vaut $45 ÷ 5 = 9$ L.",
+        "Il utilise **9 L** de sirop (et 36 L d'eau)."
+      ],
+      "hint": "Compte le nombre de parts égales dans la boisson."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P031",
+      "statement": "Combien de gobelets pleins peut-on servir avec le bidon, avant tout ajout de sirop ?",
+      "type": "numerique",
+      "answer": {
+        "value": 60,
+        "accepted": [
+          "60 gobelets"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le bidon contient $3 + 12 = 15$ L, soit 1 500 cL.",
+        "$1\\,500 ÷ 25 = 60$.",
+        "On peut servir **60** gobelets."
+      ],
+      "hint": "Exprime le contenu du bidon et celui d'un gobelet dans la même unité."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F028",
+      "statement": "Combien de litres de sirop pur faut-il ajouter pour que la boisson contienne 36 % de sirop ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3.75,
+        "unit": "L",
+        "accepted": [
+          "3,75 L",
+          "3,75 litres",
+          "3.75 L",
+          "x = 3,75",
+          "15/4 L",
+          "3,75 L de sirop"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On résout $\\dfrac{3 + x}{15 + x} = 0{,}36$, avec $x$ positif, donc $15 + x$ non nul.",
+        "On multiplie les deux membres par $15 + x$ : $3 + x = 0{,}36(15 + x) = 5{,}4 + 0{,}36x$.",
+        "$0{,}64x = 2{,}4$, donc $x = 2{,}4 ÷ 0{,}64 = 240 ÷ 64 = 3{,}75$, qui n'est pas la valeur interdite $-15$.",
+        "Il faut ajouter **3,75 L** de sirop. Contrôle : $\\dfrac{6{,}75}{18{,}75} = 0{,}36$."
+      ],
+      "hint": "Écris l'équation qui traduit « 36 % de sirop », puis multiplie par le dénominateur."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F028",
+      "statement": "Le bénévole ajoute la même quantité $x$ de sirop pur, en litres, dans chacun des deux bidons. Pour quelle valeur de $x$ les deux boissons ont-elles alors la même part de sirop ?",
+      "type": "numerique",
+      "answer": {
+        "value": 7.5,
+        "unit": "L",
+        "accepted": [
+          "7,5 L",
+          "7,5 litres",
+          "7.5 L",
+          "x = 7,5",
+          "15/2 L",
+          "7,5 L de sirop"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Dans le second bidon, la part de sirop devient $\\dfrac{10 + x}{30 + x}$ : on résout $\\dfrac{3 + x}{15 + x} = \\dfrac{10 + x}{30 + x}$, avec $x$ positif, donc les deux dénominateurs non nuls.",
+        "On multiplie les deux membres par $(15 + x)(30 + x)$, non nul : $(3 + x)(30 + x) = (10 + x)(15 + x)$.",
+        "On développe : $90 + 33x + x^2 = 150 + 25x + x^2$, donc $8x = 60$ et $x = 7{,}5$, qui n'est ni $-15$ ni $-30$.",
+        "Il faut ajouter **7,5 L** de sirop dans chaque bidon. Contrôle : $\\dfrac{10{,}5}{22{,}5} = \\dfrac{7}{15}$ et $\\dfrac{17{,}5}{37{,}5} = \\dfrac{7}{15}$."
+      ],
+      "hint": "Écris la part de sirop du second bidon, puis multiplie les deux membres par le produit des deux dénominateurs."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "B(𝑥) = k (équation quotient) en lien avec l’ensemble de définition d’une expression."
+}

@@ -1,0 +1,97 @@
+{
+  "id": "SX-F081-01",
+  "skill_id": "F081",
+  "skill_ids": [
+    "F081",
+    "J002",
+    "E039"
+  ],
+  "school_level": "2nde",
+  "title": "L'entreprise de vélos",
+  "contexte": "Une entreprise fabrique des vélos électriques. Pour $x$ centaines de vélos vendus dans l'année, avec $x$ entre 1 et 15, son bénéfice, en milliers d'euros, est $B(x) = 36 - (x - 8)^2$.\n\nOn admet que, pour tout réel $x$, $B(x) = -x^2 + 16x - 28 = (x - 2)(14 - x)$. Le bénéfice est la recette des ventes moins tous les coûts de l'année.\n\nL'an dernier, l'entreprise a vendu 900 vélos ; son bénéfice a été de 35 milliers d'euros, et elle en a reversé 14 % à ses salariés sous forme de primes. L'entreprise emploie 45 salariés. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "J002",
+      "statement": "Calcule $B(5)$.",
+      "type": "numerique",
+      "answer": {
+        "value": 27,
+        "accepted": [
+          "B(5) = 27",
+          "27 milliers d'euros",
+          "27 000 €"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Avec la forme factorisée : $B(5) = (5 - 2)(14 - 5) = 3 × 9 = 27$.",
+        "Contrôle avec la première forme : $36 - (5 - 8)^2 = 36 - 9 = 27$.",
+        "**$B(5) = 27$** : 500 vélos rapportent 27 milliers d'euros."
+      ],
+      "hint": "Choisis la forme où le calcul est le plus simple."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E039",
+      "statement": "Quel a été le montant total des primes, en euros ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4900,
+        "unit": "€",
+        "accepted": [
+          "4 900 €",
+          "4900 €",
+          "4 900 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le bénéfice a été de 35 milliers d'euros, soit 35 000 €.",
+        "14 % de 35 000 € : $35\\,000 × \\dfrac{14}{100} = 350 × 14 = 4\\,900$.",
+        "Les primes se sont élevées à **4 900 €**."
+      ],
+      "hint": "Convertis d'abord le bénéfice en euros."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F081",
+      "statement": "Sans tenir compte de la situation, pour quelles valeurs du réel $c$ l'équation $B(x) = c$, d'inconnue $x$ réelle, n'a-t-elle aucune solution ? Donne-les sous la forme d'un intervalle.",
+      "type": "texte",
+      "answer": {
+        "value": "]36 ; +∞[",
+        "forme": "intervalle"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Avec la première forme, $B(x) = c$ équivaut à $36 - (x - 8)^2 = c$, soit $(x - 8)^2 = 36 - c$.",
+        "Un carré est toujours positif ou nul : si $36 - c < 0$, c'est-à-dire si $c > 36$, aucun réel $x$ ne convient.",
+        "Si $c \\leqslant 36$, le nombre $36 - c$ est positif ou nul : c'est le carré d'un réel $r$, et $x = 8 + r$ est une solution.",
+        "L'équation n'a aucune solution pour $c > 36$, soit **$]36 ; +\\infty[$** : crochet ouvert en 36, car $B(8) = 36$."
+      ],
+      "hint": "Un carré peut-il être négatif ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "F081",
+      "statement": "Résous l'équation $B(x) = 20$.",
+      "type": "texte",
+      "answer": {
+        "value": "4 ; 12",
+        "forme": "solutions"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Avec la première forme : $36 - (x - 8)^2 = 20$ équivaut à $(x - 8)^2 = 16$.",
+        "$(x - 8)^2 - 4^2 = 0$, soit $(x - 8 - 4)(x - 8 + 4) = 0$, c'est-à-dire $(x - 12)(x - 4) = 0$.",
+        "Les solutions sont **4 et 12**, toutes deux entre 1 et 15.",
+        "La forme développée mène à $-x^2 + 16x - 48 = 0$, qu'on ne sait pas factoriser directement."
+      ],
+      "hint": "Compare les trois formes : avec laquelle l'équation se ramène-t-elle à un carré égal à un nombre ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Choisir la forme la plus adaptée (factorisée, développée réduite) d’une expression en vue de la résolution d’un problème."
+}

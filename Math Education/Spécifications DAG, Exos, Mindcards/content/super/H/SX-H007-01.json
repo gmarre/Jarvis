@@ -1,0 +1,125 @@
+{
+  "id": "SX-H007-01",
+  "skill_id": "H007",
+  "skill_ids": [
+    "H007",
+    "E038",
+    "P030"
+  ],
+  "school_level": "2nde",
+  "title": "Le plan du jardin",
+  "contexte": "Le plan d'un jardin est dessiné sur un quadrillage. Sur le plan, un carreau mesure 5 mm de côté ; dans le jardin, il représente 1,5 m.\n\nDepuis la borne D, l'érable E est à 6 carreaux vers la droite et 14 vers le haut, et le figuier F à 9 carreaux vers la droite et 17 vers le haut. Une haie va du grenadier G au houx H : le houx est à 3 carreaux vers la gauche et 7 vers le bas du grenadier.\n\nLe massif de rosiers est un rectangle dont les côtés suivent le quadrillage et dont [DE] est une diagonale. Le jardin compte 23 arbres fruitiers. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E038",
+      "statement": "À quelle échelle le plan est-il dessiné ? Donne-la sous la forme d'une fraction de numérateur 1.",
+      "type": "texte",
+      "answer": {
+        "value": "1/300",
+        "accepted": [
+          "1/300",
+          "1 / 300",
+          "1:300",
+          "1 : 300",
+          "échelle 1/300",
+          "échelle 1:300"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1,5 m = 1 500 mm : 5 mm sur le plan représentent 1 500 mm dans le jardin.",
+        "$\\dfrac{5}{1\\,500} = \\dfrac{1}{300}$, car $1\\,500 = 5 × 300$.",
+        "Le plan est à l'échelle **$\\dfrac{1}{300}$**."
+      ],
+      "hint": "Exprime les deux longueurs dans la même unité."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P030",
+      "statement": "Quelle est l'aire réelle du massif de rosiers, en m² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 189,
+        "unit": "m²",
+        "accepted": [
+          "189 m²",
+          "189 m2",
+          "189 mètres carrés"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le massif a pour côtés 6 carreaux et 14 carreaux, les déplacements de D à E.",
+        "En mètres : $6 × 1{,}5 = 9$ m et $14 × 1{,}5 = 21$ m.",
+        "Son aire est $9 × 21 =$ **189 m²**."
+      ],
+      "hint": "Convertis chaque côté en mètres avant de calculer l'aire."
+    },
+    {
+      "key": "q3",
+      "skill_id": "H007",
+      "statement": "On veut planter un pommier P sur la droite (DE), à 35 carreaux vers le haut de la borne D. De combien de carreaux vers la droite de D faut-il le placer ?",
+      "type": "numerique",
+      "answer": {
+        "value": 15,
+        "accepted": [
+          "15 carreaux",
+          "15 vers la droite",
+          "15 carreaux vers la droite"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "P est sur (DE) si et seulement si $\\overrightarrow{DP}$ et $\\overrightarrow{DE}$ sont colinéaires : $\\overrightarrow{DP} = k\\overrightarrow{DE}$, avec le même $k$ pour les deux déplacements.",
+        "Verticalement : $35 = k × 14$, donc $k = \\dfrac{35}{14} = 2{,}5$.",
+        "Horizontalement : $2{,}5 × 6 = 15$.",
+        "Il faut placer le pommier **15 carreaux** vers la droite de D."
+      ],
+      "hint": "Les deux déplacements de $\\overrightarrow{DP}$ sont ceux de $\\overrightarrow{DE}$ multipliés par un même réel."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H007",
+      "statement": "Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "D, E et F sont alignés, et (DE) est parallèle à (GH).",
+          "misconception": "Ajouter 3 carreaux aux deux déplacements de $\\overrightarrow{DE}$ ne donne pas un vecteur colinéaire : il faut multiplier les deux par un même réel."
+        },
+        {
+          "key": "b",
+          "text": "D, E et F ne sont pas alignés, et (DE) est parallèle à (GH).",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "D, E et F sont alignés, et (DE) n'est pas parallèle à (GH).",
+          "misconception": "Deux erreurs : ajouter 3 aux deux déplacements ne garde pas la direction, et des vecteurs de sens contraires peuvent être colinéaires."
+        },
+        {
+          "key": "d",
+          "text": "D, E et F ne sont pas alignés, et (DE) n'est pas parallèle à (GH).",
+          "misconception": "Des vecteurs de sens contraires peuvent être colinéaires : $\\overrightarrow{GH} = -0{,}5\\overrightarrow{DE}$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "$\\overrightarrow{DF}$ et $\\overrightarrow{DE}$ : $9 = 1{,}5 × 6$, mais $1{,}5 × 14 = 21$, pas 17 ; aucun réel ne convient, ils ne sont pas colinéaires : D, E et F ne sont pas alignés.",
+        "$\\overrightarrow{GH}$ fait 3 carreaux vers la gauche et 7 vers le bas : $3 = 0{,}5 × 6$ et $7 = 0{,}5 × 14$, en sens contraires, donc $\\overrightarrow{GH} = -0{,}5\\overrightarrow{DE}$.",
+        "$\\overrightarrow{GH}$ et $\\overrightarrow{DE}$ sont colinéaires : (DE) et (GH) sont parallèles.",
+        "**D, E et F ne sont pas alignés, et (DE) est parallèle à (GH)** (réponse b)."
+      ],
+      "hint": "Pour chaque paire de vecteurs, cherche un même réel qui multiplie les deux déplacements."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Produit d’un vecteur par un nombre réel. Colinéarité de deux vecteurs."
+}

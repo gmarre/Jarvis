@@ -1,0 +1,141 @@
+{
+  "id": "SX-A049-01",
+  "skill_id": "A049",
+  "skill_ids": [
+    "A049",
+    "L003",
+    "K004"
+  ],
+  "school_level": "2nde",
+  "title": "Les jetons de la kermesse",
+  "contexte": "Au stand d'une kermesse, un sac contient 25 jetons numérotés de 1 à 25. Le joueur tire un jeton au hasard ; si son numéro est $n$, son score est $S = n^2 + 4n + 7$. Le joueur gagne une peluche quand son score est pair. Les jetons, tous de la même taille, sont remis dans le sac et mélangés avant chaque tirage.\n\nLe premier jour, 160 parties ont été jouées et 92 ont été gagnées. Une partie coûte 2 €, et le stand a acheté 150 peluches. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "L003",
+      "statement": "Quelle est la probabilité de tirer un jeton dont le numéro est un multiple de 3 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.32,
+        "accepted": [
+          "8/25",
+          "32 %",
+          "32%",
+          "32 pour cent",
+          "P = 8/25",
+          "p = 0,32"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les multiples de 3 de 1 à 25 sont 3, 6, 9, …, 24 : il y en a 8, car $24 = 3 × 8$ et $27 > 25$.",
+        "Les 25 jetons ont la même chance d'être tirés : la probabilité vaut $\\dfrac{8}{25}$.",
+        "$\\dfrac{8}{25} = \\dfrac{32}{100} =$ **0,32**."
+      ],
+      "hint": "Compte les multiples de 3 parmi les numéros de 1 à 25."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K004",
+      "statement": "Quelle a été, le premier jour, la fréquence des parties gagnées ? Donne-la en pourcentage.",
+      "type": "numerique",
+      "answer": {
+        "value": 57.5,
+        "unit": "%",
+        "accepted": [
+          "57,5 %",
+          "57,5%",
+          "57,5 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La fréquence est $\\dfrac{92}{160}$ : parties gagnées sur parties jouées.",
+        "$\\dfrac{92}{160} = \\dfrac{23}{40} = \\dfrac{57{,}5}{100}$.",
+        "La fréquence des parties gagnées est **57,5 %**."
+      ],
+      "hint": "Divise le nombre de parties gagnées par le nombre de parties jouées."
+    },
+    {
+      "key": "q3",
+      "skill_id": "A049",
+      "statement": "Deux joueurs ont tiré des jetons de numéros impairs $p$ et $q$. Pour prouver que $p^2 + q^2$ est pair, Léa écrit : « $p = 2k + 1$ et $q = 2k + 1$, avec $k$ entier, donc $p^2 + q^2 = 2(4k^2 + 4k + 1)$ est pair. » Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Sa conclusion est juste, mais sa démonstration ne traite que le cas $p = q$.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Sa démonstration est juste.",
+          "misconception": "Avec la même lettre $k$ pour les deux numéros, Léa suppose $p = q$ : elle ne traite que le cas où les deux joueurs ont tiré le même numéro."
+        },
+        {
+          "key": "c",
+          "text": "Sa conclusion est fausse : $p^2 + q^2$ peut être impair.",
+          "misconception": "Avec deux lettres, $p = 2k + 1$ et $q = 2j + 1$, on trouve $p^2 + q^2 = 2(2k^2 + 2k + 2j^2 + 2j + 1)$ : c'est toujours pair."
+        },
+        {
+          "key": "d",
+          "text": "Sa démonstration est juste, mais il fallait prendre $k$ réel pour couvrir tous les numéros.",
+          "misconception": "$k$ doit être entier : pour $k = 0{,}5$, $2k + 1 = 2$ n'est pas impair. L'erreur de Léa est ailleurs : une seule lettre pour deux numéros."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 3,
+      "solution_steps": [
+        "La conclusion est juste : avec $p = 2k + 1$ et $q = 2j + 1$, où $k$ et $j$ sont entiers, $p^2 + q^2 = 4k^2 + 4k + 4j^2 + 4j + 2 = 2(2k^2 + 2k + 2j^2 + 2j + 1)$, un nombre pair.",
+        "Mais Léa écrit les deux numéros avec la même lettre $k$ : elle suppose $p = q$. Son calcul ne dit rien de deux numéros différents, comme 3 et 7.",
+        "**Sa conclusion est juste, mais sa démonstration ne traite que le cas $p = q$** (réponse a)."
+      ],
+      "hint": "Regarde ce que l'écriture de Léa suppose sur les deux numéros $p$ et $q$."
+    },
+    {
+      "key": "q4",
+      "skill_id": "A049",
+      "statement": "Quels jetons font gagner une peluche ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Exactement les jetons de numéro pair.",
+          "misconception": "Pour $n = 2k$, $S = 2(2k^2 + 4k + 3) + 1$ est impair : ces jetons font perdre."
+        },
+        {
+          "key": "b",
+          "text": "Exactement les jetons de numéro impair.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Aucun jeton, car $n^2 + 4n$ est toujours pair.",
+          "misconception": "$n^2 + 4n$ n'est pas toujours pair : pour $n$ impair, $n^2$ est impair et $4n$ pair, donc $n^2 + 4n$ est impair, et $S$ est pair."
+        },
+        {
+          "key": "d",
+          "text": "Tous les jetons, car pour $n = 1$ le score vaut 12.",
+          "misconception": "Un exemple ne prouve rien pour tous les jetons : pour $n = 2$, $S = 4 + 8 + 7 = 19$ est impair."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "On distingue deux cas, $n$ pair et $n$ impair, avec $k$ entier.",
+        "Si $n = 2k$ : $S = 4k^2 + 8k + 7 = 2(2k^2 + 4k + 3) + 1$, impair : le joueur perd.",
+        "Si $n = 2k + 1$ : $S = 4k^2 + 4k + 1 + 8k + 4 + 7 = 4k^2 + 12k + 12 = 2(2k^2 + 6k + 6)$, pair : il gagne.",
+        "**Exactement les jetons de numéro impair** font gagner (réponse b)."
+      ],
+      "hint": "Distingue deux cas selon la parité de $n$, et écris $S$ sous la forme $2 × (…)$ ou $2 × (…) + 1$."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Le carré d’un nombre impair est impair."
+}

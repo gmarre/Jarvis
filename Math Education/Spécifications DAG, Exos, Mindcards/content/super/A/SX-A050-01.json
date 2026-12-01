@@ -1,0 +1,125 @@
+{
+  "id": "SX-A050-01",
+  "skill_id": "A050",
+  "skill_ids": [
+    "A050",
+    "K005",
+    "E036"
+  ],
+  "school_level": "2nde",
+  "title": "Le refuge de montagne",
+  "contexte": "Un refuge perché à 2 180 m reste ouvert 138 nuits cet été, numérotées de 1 à 138. Cinq gardiens assurent la nuit à tour de rôle, toujours dans le même ordre : Ana, Bilal, Chloé, Dario, Emma. Ana garde la nuit 1, Bilal la nuit 2, et ainsi de suite.\n\nUn hélicoptère livre les vivres toutes les 14 nuits, à partir de la nuit 14.\n\nLe refuge compte 50 couchettes. Pendant les cinq premières nuits, il a accueilli 27, 45, 24, 47 et 22 randonneurs. Une nuitée coûte 24 €. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K005",
+      "statement": "Quel est le nombre moyen de randonneurs accueillis par nuit pendant les cinq premières nuits ?",
+      "type": "numerique",
+      "answer": {
+        "value": 33,
+        "accepted": [
+          "33 randonneurs"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On additionne : $27 + 45 + 24 + 47 + 22 = 165$.",
+        "On divise par le nombre de nuits : $165 ÷ 5 = 33$.",
+        "En moyenne, le refuge a accueilli **33** randonneurs par nuit."
+      ],
+      "hint": "Additionne les cinq nombres, puis divise par leur nombre."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E036",
+      "statement": "Pendant la nuit gardée par Dario, parmi les cinq premières, quel pourcentage des couchettes était occupé ?",
+      "type": "numerique",
+      "answer": {
+        "value": 94,
+        "unit": "%",
+        "accepted": [
+          "94 %",
+          "94%",
+          "94 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Dario garde la quatrième nuit, où 47 randonneurs ont dormi au refuge.",
+        "$\\dfrac{47}{50} = \\dfrac{94}{100}$.",
+        "**94 %** des couchettes étaient occupées."
+      ],
+      "hint": "Repère d'abord quelle nuit garde Dario."
+    },
+    {
+      "key": "q3",
+      "skill_id": "A050",
+      "statement": "Qui garde la nuit 138, la dernière de l'été ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Bilal",
+          "misconception": "Le quotient 27 a été pris à la place du reste : c'est le reste 3 de $138 = 5 × 27 + 3$ qui donne le gardien."
+        },
+        {
+          "key": "b",
+          "text": "Chloé",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Dario",
+          "misconception": "Le reste 3 a été compté à partir de 0 (Ana 0, Bilal 1, Chloé 2, Dario 3) : or Ana garde les nuits de reste 1."
+        },
+        {
+          "key": "d",
+          "text": "Emma",
+          "misconception": "La dernière nuit n'est pas forcément celle du dernier gardien : Emma garde les nuits multiples de 5, et 138 n'en est pas un."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les gardiens reviennent tous les 5 nuits : on fait la division euclidienne de 138 par 5.",
+        "$138 = 5 × 27 + 3$, avec un reste 3 plus petit que 5.",
+        "Les nuits 1, 6, 11… ont pour reste 1 et reviennent à Ana ; le reste 3 correspond au troisième gardien.",
+        "La nuit 138 est gardée par **Chloé** (réponse b)."
+      ],
+      "hint": "Cherche le reste de la division euclidienne du numéro de la nuit par le nombre de gardiens."
+    },
+    {
+      "key": "q4",
+      "skill_id": "A050",
+      "statement": "Quelle est la première nuit de livraison gardée par Ana ?",
+      "type": "numerique",
+      "answer": {
+        "value": 56,
+        "accepted": [
+          "nuit 56",
+          "la nuit 56",
+          "56e nuit",
+          "la 56e nuit",
+          "nuit n° 56",
+          "la nuit n° 56",
+          "nuit n°56",
+          "la nuit n°56"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Ana garde les nuits dont le reste dans la division par 5 vaut 1 : 1, 6, 11, 16, …, 51, 56…",
+        "Les livraisons ont lieu les nuits multiples de 14 : 14, 28, 42, 56…",
+        "$14 = 5 × 2 + 4$, $28 = 5 × 5 + 3$ et $42 = 5 × 8 + 2$ : ces nuits ne sont pas à Ana ; $56 = 5 × 11 + 1$ l'est.",
+        "La première livraison gardée par Ana est la nuit **56**. Ce n'est pas 70, la première nuit multiple de 14 et de 5, gardée par Emma."
+      ],
+      "hint": "Écris la liste des nuits de livraison, et cherche pour chacune le reste de sa division par 5."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Modéliser et résoudre des problèmes mobilisant les notions de multiple, de diviseur, de nombre pair, de nombre impair."
+}

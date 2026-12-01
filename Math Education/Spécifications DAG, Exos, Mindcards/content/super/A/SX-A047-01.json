@@ -1,0 +1,122 @@
+{
+  "id": "SX-A047-01",
+  "skill_id": "A047",
+  "skill_ids": [
+    "A047",
+    "B045",
+    "P036"
+  ],
+  "school_level": "2nde",
+  "title": "La mine visitable",
+  "contexte": "Une ancienne mine de charbon se visite. L'altitude d'un lieu de la mine est un entier relatif, en mètres, mesuré par rapport à l'entrée du puits, qui est à l'altitude 0 : un lieu situé 40 m sous l'entrée est à l'altitude $-40$.\n\nLa cage d'ascenseur ne s'arrête qu'aux altitudes qui sont des multiples de 17 : 0, $-17$, $-34$, et ainsi de suite jusqu'au fond du puits, à l'altitude $-340$. Elle descend à la vitesse constante de 2,5 m par seconde.\n\nLa visite passe par la galerie des Lampes (altitude $-119$), la salle des Machines ($-187$) et le lac souterrain ($-254$).\n\nLa mine a fermé en 1962, et la visite dure 1 h 30. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "B045",
+      "statement": "Quel dénivelé, en mètres, sépare la galerie des Lampes du lac souterrain ?",
+      "type": "numerique",
+      "answer": {
+        "value": 135,
+        "unit": "m",
+        "accepted": [
+          "135 m",
+          "135 mètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le dénivelé est la différence entre l'altitude la plus haute et la plus basse : $-119 - (-254)$.",
+        "Soustraire $-254$, c'est ajouter 254 : $-119 + 254 = 135$.",
+        "Le lac est **135 m** plus bas que la galerie des Lampes."
+      ],
+      "hint": "Soustrais l'altitude la plus basse de la plus haute, en tenant compte des signes."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P036",
+      "statement": "La cage descend de l'entrée au fond du puits sans s'arrêter. Combien de secondes met-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 136,
+        "unit": "s",
+        "accepted": [
+          "136 s",
+          "136 secondes",
+          "2 min 16 s",
+          "2 min 16"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "De l'altitude 0 à l'altitude $-340$, la cage parcourt 340 m.",
+        "Durée = distance ÷ vitesse : $340 ÷ 2{,}5 = 3\\,400 ÷ 25 = 136$.",
+        "La descente dure **136 s**, soit 2 min 16 s."
+      ],
+      "hint": "Cherche d'abord la distance parcourue par la cage, puis divise-la par la vitesse."
+    },
+    {
+      "key": "q3",
+      "skill_id": "A047",
+      "statement": "Combien d'arrêts la cage dessert-elle de l'entrée du puits jusqu'au fond, l'entrée et le fond compris ?",
+      "type": "numerique",
+      "answer": {
+        "value": 21,
+        "accepted": [
+          "21 arrêts",
+          "21 arrets"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La cage s'arrête aux altitudes $17k$, avec $k$ entier ; de l'entrée au fond, $-340 \\leqslant 17k \\leqslant 0$.",
+        "$17 × 20 = 340$ : le fond est l'arrêt $-340 = 17 × (-20)$, et l'entrée l'arrêt $0 = 17 × 0$, car 0 est un multiple de 17.",
+        "$k$ prend toutes les valeurs entières de $-20$ à 0 : il y en a $20 + 1 = 21$.",
+        "La cage dessert **21 arrêts**. Ce n'est pas 20 : l'entrée, à l'altitude 0, en est un."
+      ],
+      "hint": "Écris l'altitude du fond sous la forme $17k$, puis compte les valeurs possibles de $k$."
+    },
+    {
+      "key": "q4",
+      "skill_id": "A047",
+      "statement": "Le guide veut emmener un groupe en cage jusqu'à la salle des Machines, puis un autre jusqu'au lac souterrain. Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Aucun des deux arrêts n'est possible, car un entier négatif n'est jamais un multiple de 17.",
+          "misconception": "Un entier négatif peut être un multiple de 17 : $-17 = 17 × (-1)$, et $-187 = 17 × (-11)$."
+        },
+        {
+          "key": "b",
+          "text": "Les deux arrêts sont possibles : $-254 ÷ 17 ≈ -14{,}9$, qu'on arrondit à $-15$.",
+          "misconception": "Un quotient arrondi ne suffit pas : il faut un entier $k$ exact, et $17 × (-15) = -255$, pas $-254$."
+        },
+        {
+          "key": "c",
+          "text": "L'arrêt au lac souterrain est possible, mais pas celui de la salle des Machines, car 187 est impair.",
+          "misconception": "La parité ne décide rien ici : 17 est impair, et $187 = 17 × 11$ est un multiple de 17 ; 254 est pair, mais il n'en est pas un."
+        },
+        {
+          "key": "d",
+          "text": "L'arrêt à la salle des Machines est possible, car $-187 = 17 × (-11)$, mais pas celui du lac.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 4,
+      "solution_steps": [
+        "La cage s'arrête à l'altitude $a$ si et seulement s'il existe un entier $k$ tel que $a = 17k$.",
+        "Salle des Machines : $17 × 11 = 187$, donc $-187 = 17 × (-11)$ : c'est un multiple de 17, la cage s'y arrête.",
+        "Lac : $17 × 14 = 238$ et $17 × 15 = 255$ ; 254 est strictement entre les deux, donc aucun entier $k$ ne vérifie $-254 = 17k$.",
+        "**La cage dessert la salle des Machines, mais pas le lac** (réponse d)."
+      ],
+      "hint": "Pour chaque altitude, cherche un entier $k$ qui convient, ou montre qu'il n'en existe pas."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Définition des notions de multiple, de diviseur, de nombre pair, de nombre impair : a est multiple de b s’il existe un entier k tel que a = kb."
+}

@@ -1,0 +1,104 @@
+{
+  "id": "SX-F080-01",
+  "skill_id": "F080",
+  "skill_ids": [
+    "F080",
+    "P030",
+    "E016"
+  ],
+  "school_level": "2nde",
+  "title": "L'atelier du peintre",
+  "contexte": "Un peintre réalise des toiles carrées. Pour une toile de côté $x$ dm, la peinture coûte 3 € par dm² de toile. Le cadre est fait d'une baguette qui fait tout le tour de la toile et qui coûte 4,50 € par dm.\n\nPour une toile B, le peintre remarque qu'en agrandissant de 5 dm le côté, l'aire est multipliée par 9 : le côté $x$ de la toile B vérifie $(x + 5)^2 = 9x^2$.\n\nIl vend ses toiles dans une galerie qui prend une commission de 30 %, et son atelier mesure 28 m². Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P030",
+      "statement": "Combien coûte la peinture d'une toile carrée de 1,5 m de côté ?",
+      "type": "numerique",
+      "answer": {
+        "value": 675,
+        "unit": "€",
+        "accepted": [
+          "675 €",
+          "675 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1,5 m = 15 dm : la toile a une aire de $15 × 15 = 225$ dm².",
+        "La peinture coûte 3 € par dm² : $225 × 3 = 675$.",
+        "La peinture coûte **675 €**."
+      ],
+      "hint": "Convertis le côté en décimètres avant de calculer l'aire."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E016",
+      "statement": "Si le prix de la baguette augmentait de 20 %, quel serait son nouveau prix, en euros par dm ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5.4,
+        "unit": "€",
+        "accepted": [
+          "5,40 €",
+          "5,4 €",
+          "5,40",
+          "5,40 € par dm",
+          "5,4 € par dm",
+          "5,40 €/dm",
+          "5,4 €/dm",
+          "5,40 euros",
+          "5,40 euros par dm",
+          "5,4 euros par dm"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Augmenter de 20 %, c'est multiplier par $1 + 0{,}2 = 1{,}2$.",
+        "$4{,}50 × 1{,}2 = 5{,}40$.",
+        "La baguette coûterait **5,40 €** par dm."
+      ],
+      "hint": "Cherche le coefficient multiplicateur d'une hausse de 20 %."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F080",
+      "statement": "Pour quelles valeurs de $x$ le prix de la peinture d'une toile est-il égal au prix de son cadre ? Sans tenir compte de la situation, donne toutes les solutions de l'équation obtenue.",
+      "type": "texte",
+      "answer": {
+        "value": "0 ; 6",
+        "forme": "solutions"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Peinture : $3x^2$ euros. Cadre : périmètre $4x$ dm, à 4,50 € le dm, soit $4x × 4{,}5 = 18x$ euros.",
+        "On résout $3x^2 = 18x$ sans diviser par $x$ : $3x^2 - 18x = 0$, soit $3x(x - 6) = 0$.",
+        "Produit nul : $3x = 0$ ou $x - 6 = 0$.",
+        "Les solutions sont **0 et 6**."
+      ],
+      "hint": "Écris les deux prix en fonction de $x$, passe tout dans un membre, puis factorise."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F080",
+      "statement": "Sans tenir compte de la situation, résous l'équation $(x + 5)^2 = 9x^2$.",
+      "type": "texte",
+      "answer": {
+        "value": "-1,25 ; 2,5",
+        "forme": "solutions"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Tout dans un membre : $(x + 5)^2 - (3x)^2 = 0$, car $9x^2 = (3x)^2$.",
+        "Identité $a^2 - b^2 = (a - b)(a + b)$ : $(x + 5 - 3x)(x + 5 + 3x) = 0$, soit $(5 - 2x)(4x + 5) = 0$.",
+        "$5 - 2x = 0$ donne $x = 2{,}5$ ; $4x + 5 = 0$ donne $x = -1{,}25$.",
+        "Les solutions sont **$-1{,}25$ et 2,5**."
+      ],
+      "hint": "Écris $9x^2$ comme un carré, puis factorise la différence de deux carrés."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Équation de la forme A(𝑥)B(𝑥) = 0 (équation produit nul)."
+}

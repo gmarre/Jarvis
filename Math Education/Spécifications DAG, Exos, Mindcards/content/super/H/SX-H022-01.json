@@ -1,0 +1,109 @@
+{
+  "id": "SX-H022-01",
+  "skill_id": "H022",
+  "skill_ids": [
+    "H022",
+    "G040",
+    "P028"
+  ],
+  "school_level": "2nde",
+  "title": "La voile du catamaran",
+  "contexte": "La voile d'un catamaran est un triangle ABC rectangle en A, avec AB = 4,8 m et AC = 5,5 m. On note $\\vec{u} = \\overrightarrow{AB}$ et $\\vec{v} = \\overrightarrow{AC}$.\n\nPour la renforcer, la voilerie coud des bandes de tissu. I est le milieu de [BC], et K est le point de [AI] tel que $\\overrightarrow{AK} = \\dfrac{2}{5}\\overrightarrow{AI}$. Une bande droite part de B, passe par K et s'arrête en un point L du côté [AC].\n\nLe tissu pèse 280 g par mètre carré, et la voile a coûté 1 900 €. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G040",
+      "statement": "Quelle est la longueur BC, en mètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 7.3,
+        "unit": "m",
+        "accepted": [
+          "7,3 m",
+          "7,30 m",
+          "BC = 7,3"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le triangle ABC est rectangle en A : $BC^2 = AB^2 + AC^2$.",
+        "$BC^2 = 4{,}8^2 + 5{,}5^2 = 23{,}04 + 30{,}25 = 53{,}29$.",
+        "$7{,}3^2 = 53{,}29$, donc BC = **7,3 m**."
+      ],
+      "hint": "Le côté [BC] est l'hypoténuse."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P028",
+      "statement": "Quelle est l'aire de la voile, en m² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 13.2,
+        "unit": "m²",
+        "accepted": [
+          "13,2 m²",
+          "13,2 m2",
+          "13,20 m²"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Dans un triangle rectangle, les côtés de l'angle droit sont une base et la hauteur associée.",
+        "Aire = $4{,}8 × 5{,}5 ÷ 2 = 26{,}4 ÷ 2$.",
+        "L'aire de la voile est **13,2 m²**."
+      ],
+      "hint": "Choisis une base et la hauteur qui lui correspond."
+    },
+    {
+      "key": "q3",
+      "skill_id": "H022",
+      "statement": "On écrit $\\overrightarrow{CK} = a\\vec{u} + b\\vec{v}$. Que vaut $b$ ?",
+      "type": "numerique",
+      "answer": {
+        "value": -0.8,
+        "accepted": [
+          "-4/5",
+          "b = -0,8",
+          "b=-0,8",
+          "b = -4/5",
+          "-8/10"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "I est le milieu de [BC] : $\\overrightarrow{AI} = \\overrightarrow{AB} + \\dfrac{1}{2}\\overrightarrow{BC} = \\vec{u} + \\dfrac{1}{2}(\\vec{v} - \\vec{u}) = \\dfrac{1}{2}\\vec{u} + \\dfrac{1}{2}\\vec{v}$.",
+        "$\\overrightarrow{AK} = \\dfrac{2}{5}\\overrightarrow{AI} = \\dfrac{1}{5}\\vec{u} + \\dfrac{1}{5}\\vec{v}$.",
+        "Chasles : $\\overrightarrow{CK} = \\overrightarrow{CA} + \\overrightarrow{AK} = -\\vec{v} + \\dfrac{1}{5}\\vec{u} + \\dfrac{1}{5}\\vec{v} = \\dfrac{1}{5}\\vec{u} - \\dfrac{4}{5}\\vec{v}$.",
+        "**$b = -0{,}8$**."
+      ],
+      "hint": "Passe par A avec la relation de Chasles, et exprime d'abord $\\overrightarrow{AI}$."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H022",
+      "statement": "On écrit $\\overrightarrow{AL} = t\\vec{v}$, avec $t$ réel. Que vaut $t$ ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.25,
+        "accepted": [
+          "1/4",
+          "t = 0,25",
+          "t=0,25",
+          "t = 1/4"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "$\\overrightarrow{AK} = \\dfrac{2}{5}\\overrightarrow{AI} = \\dfrac{2}{5} × \\dfrac{1}{2}(\\vec{u} + \\vec{v}) = \\dfrac{1}{5}\\vec{u} + \\dfrac{1}{5}\\vec{v}$, car I est le milieu de [BC].",
+        "$\\overrightarrow{BK} = \\overrightarrow{BA} + \\overrightarrow{AK} = -\\dfrac{4}{5}\\vec{u} + \\dfrac{1}{5}\\vec{v}$ et $\\overrightarrow{BL} = \\overrightarrow{BA} + \\overrightarrow{AL} = -\\vec{u} + t\\vec{v}$.",
+        "B, K et L sont alignés : $\\overrightarrow{BL}$ et $\\overrightarrow{BK}$ sont colinéaires. Le coefficient de $\\vec{u}$ passe de $-\\dfrac{4}{5}$ à $-1$, il est multiplié par $\\dfrac{5}{4}$ ; $\\vec{u}$ et $\\vec{v}$ n'étant pas colinéaires, celui de $\\vec{v}$ l'est aussi : $t = \\dfrac{5}{4} × \\dfrac{1}{5} = \\dfrac{1}{4}$.",
+        "**$t = 0{,}25$** : L est au quart de [AC] en partant de A."
+      ],
+      "hint": "Écris $\\overrightarrow{BK}$ et $\\overrightarrow{BL}$ en fonction de $\\vec{u}$ et de $\\vec{v}$, puis compare-les."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Représentation d’un vecteur comme combinaison de deux vecteurs non colinéaires."
+}

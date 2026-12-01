@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 523
+    "total_super": 539
   },
   "super": [
     {
@@ -6777,6 +6777,535 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Contenus : « Notation en valeur absolue |a| pour la distance de a à 0. Distance entre deux nombres réels. »"
+    },
+    {
+      "id": "SX-A047-01",
+      "skill_id": "A047",
+      "skill_ids": [
+        "A047",
+        "B045",
+        "P036"
+      ],
+      "school_level": "2nde",
+      "title": "La mine visitable",
+      "contexte": "Une ancienne mine de charbon se visite. L'altitude d'un lieu de la mine est un entier relatif, en mètres, mesuré par rapport à l'entrée du puits, qui est à l'altitude 0 : un lieu situé 40 m sous l'entrée est à l'altitude $-40$.\n\nLa cage d'ascenseur ne s'arrête qu'aux altitudes qui sont des multiples de 17 : 0, $-17$, $-34$, et ainsi de suite jusqu'au fond du puits, à l'altitude $-340$. Elle descend à la vitesse constante de 2,5 m par seconde.\n\nLa visite passe par la galerie des Lampes (altitude $-119$), la salle des Machines ($-187$) et le lac souterrain ($-254$).\n\nLa mine a fermé en 1962, et la visite dure 1 h 30. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "B045",
+          "statement": "Quel dénivelé, en mètres, sépare la galerie des Lampes du lac souterrain ?",
+          "type": "numerique",
+          "answer": {
+            "value": 135,
+            "unit": "m",
+            "accepted": [
+              "135 m",
+              "135 mètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le dénivelé est la différence entre l'altitude la plus haute et la plus basse : $-119 - (-254)$.",
+            "Soustraire $-254$, c'est ajouter 254 : $-119 + 254 = 135$.",
+            "Le lac est **135 m** plus bas que la galerie des Lampes."
+          ],
+          "hint": "Soustrais l'altitude la plus basse de la plus haute, en tenant compte des signes."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P036",
+          "statement": "La cage descend de l'entrée au fond du puits sans s'arrêter. Combien de secondes met-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 136,
+            "unit": "s",
+            "accepted": [
+              "136 s",
+              "136 secondes",
+              "2 min 16 s",
+              "2 min 16"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "De l'altitude 0 à l'altitude $-340$, la cage parcourt 340 m.",
+            "Durée = distance ÷ vitesse : $340 ÷ 2{,}5 = 3\\,400 ÷ 25 = 136$.",
+            "La descente dure **136 s**, soit 2 min 16 s."
+          ],
+          "hint": "Cherche d'abord la distance parcourue par la cage, puis divise-la par la vitesse."
+        },
+        {
+          "key": "q3",
+          "skill_id": "A047",
+          "statement": "Combien d'arrêts la cage dessert-elle de l'entrée du puits jusqu'au fond, l'entrée et le fond compris ?",
+          "type": "numerique",
+          "answer": {
+            "value": 21,
+            "accepted": [
+              "21 arrêts",
+              "21 arrets"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La cage s'arrête aux altitudes $17k$, avec $k$ entier ; de l'entrée au fond, $-340 \\leqslant 17k \\leqslant 0$.",
+            "$17 × 20 = 340$ : le fond est l'arrêt $-340 = 17 × (-20)$, et l'entrée l'arrêt $0 = 17 × 0$, car 0 est un multiple de 17.",
+            "$k$ prend toutes les valeurs entières de $-20$ à 0 : il y en a $20 + 1 = 21$.",
+            "La cage dessert **21 arrêts**. Ce n'est pas 20 : l'entrée, à l'altitude 0, en est un."
+          ],
+          "hint": "Écris l'altitude du fond sous la forme $17k$, puis compte les valeurs possibles de $k$."
+        },
+        {
+          "key": "q4",
+          "skill_id": "A047",
+          "statement": "Le guide veut emmener un groupe en cage jusqu'à la salle des Machines, puis un autre jusqu'au lac souterrain. Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Aucun des deux arrêts n'est possible, car un entier négatif n'est jamais un multiple de 17.",
+              "misconception": "Un entier négatif peut être un multiple de 17 : $-17 = 17 × (-1)$, et $-187 = 17 × (-11)$."
+            },
+            {
+              "key": "b",
+              "text": "Les deux arrêts sont possibles : $-254 ÷ 17 ≈ -14{,}9$, qu'on arrondit à $-15$.",
+              "misconception": "Un quotient arrondi ne suffit pas : il faut un entier $k$ exact, et $17 × (-15) = -255$, pas $-254$."
+            },
+            {
+              "key": "c",
+              "text": "L'arrêt au lac souterrain est possible, mais pas celui de la salle des Machines, car 187 est impair.",
+              "misconception": "La parité ne décide rien ici : 17 est impair, et $187 = 17 × 11$ est un multiple de 17 ; 254 est pair, mais il n'en est pas un."
+            },
+            {
+              "key": "d",
+              "text": "L'arrêt à la salle des Machines est possible, car $-187 = 17 × (-11)$, mais pas celui du lac.",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 4,
+          "solution_steps": [
+            "La cage s'arrête à l'altitude $a$ si et seulement s'il existe un entier $k$ tel que $a = 17k$.",
+            "Salle des Machines : $17 × 11 = 187$, donc $-187 = 17 × (-11)$ : c'est un multiple de 17, la cage s'y arrête.",
+            "Lac : $17 × 14 = 238$ et $17 × 15 = 255$ ; 254 est strictement entre les deux, donc aucun entier $k$ ne vérifie $-254 = 17k$.",
+            "**La cage dessert la salle des Machines, mais pas le lac** (réponse d)."
+          ],
+          "hint": "Pour chaque altitude, cherche un entier $k$ qui convient, ou montre qu'il n'en existe pas."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Définition des notions de multiple, de diviseur, de nombre pair, de nombre impair : a est multiple de b s’il existe un entier k tel que a = kb."
+    },
+    {
+      "id": "SX-A048-01",
+      "skill_id": "A048",
+      "skill_ids": [
+        "A048",
+        "P031",
+        "E005"
+      ],
+      "school_level": "2nde",
+      "title": "Les caisses de jus de pomme",
+      "contexte": "Une coopérative fruitière vend son jus de pomme en bouteilles de 37,5 cL. Elle ne livre que des caisses pleines : une petite caisse contient 12 bouteilles, une grande caisse en contient 18.\n\nIl faut 16 kg de pommes pour remplir les 12 bouteilles d'une petite caisse. Une bouteille est vendue 3,40 €, et la coopérative a été fondée en 1987.\n\nPour une livraison de $a$ petites caisses et de $b$ grandes caisses, où $a$ et $b$ sont des entiers positifs ou nuls, le nombre total de bouteilles est $12a + 18b$. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P031",
+          "statement": "Combien de litres de jus contient une grande caisse ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6.75,
+            "unit": "L",
+            "accepted": [
+              "6,75 L",
+              "6,75 litres",
+              "6.75 L",
+              "27/4 L",
+              "27/4 litres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Une bouteille contient 37,5 cL, soit 0,375 L (1 L = 100 cL).",
+            "Une grande caisse contient 18 bouteilles : $18 × 0{,}375 = 6{,}75$.",
+            "Une grande caisse contient **6,75 L** de jus."
+          ],
+          "hint": "Convertis d'abord la contenance d'une bouteille en litres."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E005",
+          "statement": "Combien de kilogrammes de pommes faut-il pour remplir une grande caisse ?",
+          "type": "numerique",
+          "answer": {
+            "value": 24,
+            "unit": "kg",
+            "accepted": [
+              "24 kg",
+              "24 kilogrammes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La masse de pommes est proportionnelle au nombre de bouteilles : 12 bouteilles demandent 16 kg.",
+            "6 bouteilles, la moitié, demandent $16 ÷ 2 = 8$ kg ; 18 bouteilles, c'est 12 + 6.",
+            "Il faut $16 + 8 =$ **24 kg** de pommes."
+          ],
+          "hint": "Passe par la masse de pommes qu'il faut pour 6 bouteilles."
+        },
+        {
+          "key": "q3",
+          "skill_id": "A048",
+          "statement": "L'affirmation « pour tous entiers $a$ et $b$ positifs ou nuls, $12a + 18b$ est un multiple de 12 » est fausse. Quelle livraison (petites caisses, grandes caisses) suffit à le prouver ?",
+          "type": "qcm",
+          "answer": {
+            "value": "c"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Un seul contre-exemple suffit à prouver qu'une affirmation « pour tous » est fausse : il faut une livraison dont le total n'est pas un multiple de 12.",
+            "a : $12 × 5 = 60$ ; b : $12 + 2 × 18 = 48 = 12 × 4$ ; d : $4 × 18 = 72 = 12 × 6$. Ces trois totaux sont des multiples de 12.",
+            "c : $4 × 12 + 3 × 18 = 102 = 12 × 8 + 6$ : 102 n'est pas un multiple de 12.",
+            "**4 petites caisses et 3 grandes caisses** prouvent que l'affirmation est fausse (réponse c)."
+          ],
+          "hint": "Calcule le nombre de bouteilles de chaque livraison, et cherche un total qui n'est pas un multiple de 12.",
+          "choices": [
+            {
+              "key": "a",
+              "text": "5 petites, aucune grande",
+              "misconception": "5 petites caisses font $12 × 5 = 60$ bouteilles, un multiple de 12 : cette livraison ne contredit pas l'affirmation."
+            },
+            {
+              "key": "b",
+              "text": "1 petite, 2 grandes",
+              "misconception": "Elle fait $12 + 36 = 48 = 12 × 4$ bouteilles, un multiple de 12 : deux grandes caisses font déjà 36 bouteilles, un multiple de 12."
+            },
+            {
+              "key": "c",
+              "text": "4 petites, 3 grandes",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "aucune petite, 4 grandes",
+              "misconception": "Elles font $18 × 4 = 72 = 12 × 6$ bouteilles, un multiple de 12 : un nombre pair de grandes caisses donne toujours un multiple de 12."
+            }
+          ]
+        },
+        {
+          "key": "q4",
+          "skill_id": "A048",
+          "statement": "Un restaurant affirme avoir reçu 160 bouteilles de la coopérative, en caisses pleines. Quel raisonnement est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "C'est impossible : $12a + 18b = 6(2a + 3b)$ est un multiple de 6, et 160 n'en est pas un.",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "C'est possible : 160 est pair, comme 12 et 18, donc il s'écrit $12a + 18b$.",
+              "misconception": "Être pair ne suffit pas : le total est toujours un multiple de 6, et $160 = 6 × 26 + 4$."
+            },
+            {
+              "key": "c",
+              "text": "C'est impossible : 160 n'est un multiple ni de 12 ni de 18, donc pas de la forme $12a + 18b$.",
+              "misconception": "La conclusion est juste, mais pas la raison : $12 + 18 = 30$ s'écrit $12a + 18b$ sans être un multiple de 12 ni de 18."
+            },
+            {
+              "key": "d",
+              "text": "C'est possible : avec $a = 8$ et $b = 4$, on trouve $12 × 8 + 18 × 4 = 160$.",
+              "misconception": "Le calcul est faux : $12 × 8 + 18 × 4 = 96 + 72 = 168$, pas 160."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 4,
+          "solution_steps": [
+            "$12a = 6 × 2a$ et $18b = 6 × 3b$ sont deux multiples de 6.",
+            "Leur somme aussi : $12a + 18b = 6(2a + 3b)$, et $2a + 3b$ est un entier, car $a$ et $b$ le sont.",
+            "Or $160 = 6 × 26 + 4$ : 160 n'est pas un multiple de 6.",
+            "**C'est impossible** : le total d'une livraison est toujours un multiple de 6 (réponse a)."
+          ],
+          "hint": "Cherche un entier qui divise à la fois 12 et 18, puis écris le total comme un produit."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Pour une valeur numérique de a, la somme de deux multiples de a est multiple de a."
+    },
+    {
+      "id": "SX-A049-01",
+      "skill_id": "A049",
+      "skill_ids": [
+        "A049",
+        "L003",
+        "K004"
+      ],
+      "school_level": "2nde",
+      "title": "Les jetons de la kermesse",
+      "contexte": "Au stand d'une kermesse, un sac contient 25 jetons numérotés de 1 à 25. Le joueur tire un jeton au hasard ; si son numéro est $n$, son score est $S = n^2 + 4n + 7$. Le joueur gagne une peluche quand son score est pair. Les jetons, tous de la même taille, sont remis dans le sac et mélangés avant chaque tirage.\n\nLe premier jour, 160 parties ont été jouées et 92 ont été gagnées. Une partie coûte 2 €, et le stand a acheté 150 peluches. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "L003",
+          "statement": "Quelle est la probabilité de tirer un jeton dont le numéro est un multiple de 3 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.32,
+            "accepted": [
+              "8/25",
+              "32 %",
+              "32%",
+              "32 pour cent",
+              "P = 8/25",
+              "p = 0,32"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les multiples de 3 de 1 à 25 sont 3, 6, 9, …, 24 : il y en a 8, car $24 = 3 × 8$ et $27 > 25$.",
+            "Les 25 jetons ont la même chance d'être tirés : la probabilité vaut $\\dfrac{8}{25}$.",
+            "$\\dfrac{8}{25} = \\dfrac{32}{100} =$ **0,32**."
+          ],
+          "hint": "Compte les multiples de 3 parmi les numéros de 1 à 25."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K004",
+          "statement": "Quelle a été, le premier jour, la fréquence des parties gagnées ? Donne-la en pourcentage.",
+          "type": "numerique",
+          "answer": {
+            "value": 57.5,
+            "unit": "%",
+            "accepted": [
+              "57,5 %",
+              "57,5%",
+              "57,5 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La fréquence est $\\dfrac{92}{160}$ : parties gagnées sur parties jouées.",
+            "$\\dfrac{92}{160} = \\dfrac{23}{40} = \\dfrac{57{,}5}{100}$.",
+            "La fréquence des parties gagnées est **57,5 %**."
+          ],
+          "hint": "Divise le nombre de parties gagnées par le nombre de parties jouées."
+        },
+        {
+          "key": "q3",
+          "skill_id": "A049",
+          "statement": "Deux joueurs ont tiré des jetons de numéros impairs $p$ et $q$. Pour prouver que $p^2 + q^2$ est pair, Léa écrit : « $p = 2k + 1$ et $q = 2k + 1$, avec $k$ entier, donc $p^2 + q^2 = 2(4k^2 + 4k + 1)$ est pair. » Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Sa conclusion est juste, mais sa démonstration ne traite que le cas $p = q$.",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "Sa démonstration est juste.",
+              "misconception": "Avec la même lettre $k$ pour les deux numéros, Léa suppose $p = q$ : elle ne traite que le cas où les deux joueurs ont tiré le même numéro."
+            },
+            {
+              "key": "c",
+              "text": "Sa conclusion est fausse : $p^2 + q^2$ peut être impair.",
+              "misconception": "Avec deux lettres, $p = 2k + 1$ et $q = 2j + 1$, on trouve $p^2 + q^2 = 2(2k^2 + 2k + 2j^2 + 2j + 1)$ : c'est toujours pair."
+            },
+            {
+              "key": "d",
+              "text": "Sa démonstration est juste, mais il fallait prendre $k$ réel pour couvrir tous les numéros.",
+              "misconception": "$k$ doit être entier : pour $k = 0{,}5$, $2k + 1 = 2$ n'est pas impair. L'erreur de Léa est ailleurs : une seule lettre pour deux numéros."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 3,
+          "solution_steps": [
+            "La conclusion est juste : avec $p = 2k + 1$ et $q = 2j + 1$, où $k$ et $j$ sont entiers, $p^2 + q^2 = 4k^2 + 4k + 4j^2 + 4j + 2 = 2(2k^2 + 2k + 2j^2 + 2j + 1)$, un nombre pair.",
+            "Mais Léa écrit les deux numéros avec la même lettre $k$ : elle suppose $p = q$. Son calcul ne dit rien de deux numéros différents, comme 3 et 7.",
+            "**Sa conclusion est juste, mais sa démonstration ne traite que le cas $p = q$** (réponse a)."
+          ],
+          "hint": "Regarde ce que l'écriture de Léa suppose sur les deux numéros $p$ et $q$."
+        },
+        {
+          "key": "q4",
+          "skill_id": "A049",
+          "statement": "Quels jetons font gagner une peluche ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Exactement les jetons de numéro pair.",
+              "misconception": "Pour $n = 2k$, $S = 2(2k^2 + 4k + 3) + 1$ est impair : ces jetons font perdre."
+            },
+            {
+              "key": "b",
+              "text": "Exactement les jetons de numéro impair.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Aucun jeton, car $n^2 + 4n$ est toujours pair.",
+              "misconception": "$n^2 + 4n$ n'est pas toujours pair : pour $n$ impair, $n^2$ est impair et $4n$ pair, donc $n^2 + 4n$ est impair, et $S$ est pair."
+            },
+            {
+              "key": "d",
+              "text": "Tous les jetons, car pour $n = 1$ le score vaut 12.",
+              "misconception": "Un exemple ne prouve rien pour tous les jetons : pour $n = 2$, $S = 4 + 8 + 7 = 19$ est impair."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "On distingue deux cas, $n$ pair et $n$ impair, avec $k$ entier.",
+            "Si $n = 2k$ : $S = 4k^2 + 8k + 7 = 2(2k^2 + 4k + 3) + 1$, impair : le joueur perd.",
+            "Si $n = 2k + 1$ : $S = 4k^2 + 4k + 1 + 8k + 4 + 7 = 4k^2 + 12k + 12 = 2(2k^2 + 6k + 6)$, pair : il gagne.",
+            "**Exactement les jetons de numéro impair** font gagner (réponse b)."
+          ],
+          "hint": "Distingue deux cas selon la parité de $n$, et écris $S$ sous la forme $2 × (…)$ ou $2 × (…) + 1$."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Le carré d’un nombre impair est impair."
+    },
+    {
+      "id": "SX-A050-01",
+      "skill_id": "A050",
+      "skill_ids": [
+        "A050",
+        "K005",
+        "E036"
+      ],
+      "school_level": "2nde",
+      "title": "Le refuge de montagne",
+      "contexte": "Un refuge perché à 2 180 m reste ouvert 138 nuits cet été, numérotées de 1 à 138. Cinq gardiens assurent la nuit à tour de rôle, toujours dans le même ordre : Ana, Bilal, Chloé, Dario, Emma. Ana garde la nuit 1, Bilal la nuit 2, et ainsi de suite.\n\nUn hélicoptère livre les vivres toutes les 14 nuits, à partir de la nuit 14.\n\nLe refuge compte 50 couchettes. Pendant les cinq premières nuits, il a accueilli 27, 45, 24, 47 et 22 randonneurs. Une nuitée coûte 24 €. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K005",
+          "statement": "Quel est le nombre moyen de randonneurs accueillis par nuit pendant les cinq premières nuits ?",
+          "type": "numerique",
+          "answer": {
+            "value": 33,
+            "accepted": [
+              "33 randonneurs"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On additionne : $27 + 45 + 24 + 47 + 22 = 165$.",
+            "On divise par le nombre de nuits : $165 ÷ 5 = 33$.",
+            "En moyenne, le refuge a accueilli **33** randonneurs par nuit."
+          ],
+          "hint": "Additionne les cinq nombres, puis divise par leur nombre."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E036",
+          "statement": "Pendant la nuit gardée par Dario, parmi les cinq premières, quel pourcentage des couchettes était occupé ?",
+          "type": "numerique",
+          "answer": {
+            "value": 94,
+            "unit": "%",
+            "accepted": [
+              "94 %",
+              "94%",
+              "94 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Dario garde la quatrième nuit, où 47 randonneurs ont dormi au refuge.",
+            "$\\dfrac{47}{50} = \\dfrac{94}{100}$.",
+            "**94 %** des couchettes étaient occupées."
+          ],
+          "hint": "Repère d'abord quelle nuit garde Dario."
+        },
+        {
+          "key": "q3",
+          "skill_id": "A050",
+          "statement": "Qui garde la nuit 138, la dernière de l'été ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Bilal",
+              "misconception": "Le quotient 27 a été pris à la place du reste : c'est le reste 3 de $138 = 5 × 27 + 3$ qui donne le gardien."
+            },
+            {
+              "key": "b",
+              "text": "Chloé",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Dario",
+              "misconception": "Le reste 3 a été compté à partir de 0 (Ana 0, Bilal 1, Chloé 2, Dario 3) : or Ana garde les nuits de reste 1."
+            },
+            {
+              "key": "d",
+              "text": "Emma",
+              "misconception": "La dernière nuit n'est pas forcément celle du dernier gardien : Emma garde les nuits multiples de 5, et 138 n'en est pas un."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Les gardiens reviennent tous les 5 nuits : on fait la division euclidienne de 138 par 5.",
+            "$138 = 5 × 27 + 3$, avec un reste 3 plus petit que 5.",
+            "Les nuits 1, 6, 11… ont pour reste 1 et reviennent à Ana ; le reste 3 correspond au troisième gardien.",
+            "La nuit 138 est gardée par **Chloé** (réponse b)."
+          ],
+          "hint": "Cherche le reste de la division euclidienne du numéro de la nuit par le nombre de gardiens."
+        },
+        {
+          "key": "q4",
+          "skill_id": "A050",
+          "statement": "Quelle est la première nuit de livraison gardée par Ana ?",
+          "type": "numerique",
+          "answer": {
+            "value": 56,
+            "accepted": [
+              "nuit 56",
+              "la nuit 56",
+              "56e nuit",
+              "la 56e nuit",
+              "nuit n° 56",
+              "la nuit n° 56",
+              "nuit n°56",
+              "la nuit n°56"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Ana garde les nuits dont le reste dans la division par 5 vaut 1 : 1, 6, 11, 16, …, 51, 56…",
+            "Les livraisons ont lieu les nuits multiples de 14 : 14, 28, 42, 56…",
+            "$14 = 5 × 2 + 4$, $28 = 5 × 5 + 3$ et $42 = 5 × 8 + 2$ : ces nuits ne sont pas à Ana ; $56 = 5 × 11 + 1$ l'est.",
+            "La première livraison gardée par Ana est la nuit **56**. Ce n'est pas 70, la première nuit multiple de 14 et de 5, gardée par Emma."
+          ],
+          "hint": "Écris la liste des nuits de livraison, et cherche pour chacune le reste de sa division par 5."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Modéliser et résoudre des problèmes mobilisant les notions de multiple, de diviseur, de nombre pair, de nombre impair."
     },
     {
       "id": "SX-B001-01",
@@ -29435,6 +29964,116 @@
       "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Résoudre une équation produit nul. »"
     },
     {
+      "id": "SX-F028-01",
+      "skill_id": "F028",
+      "skill_ids": [
+        "F028",
+        "E040",
+        "P031"
+      ],
+      "school_level": "2nde",
+      "title": "La boisson de la buvette",
+      "contexte": "Pour la buvette d'un gymnase, un bénévole prépare une boisson dans un bidon : il mélange 3 L de sirop et 12 L d'eau, soit 1 volume de sirop pour 4 volumes d'eau. Il peut ensuite ajouter $x$ litres de sirop pur. La part de sirop dans la boisson est alors $r(x) = \\dfrac{3 + x}{15 + x}$.\n\nLa boisson est servie dans des gobelets de 25 cL, vendus 1,50 € l'un. Un second bidon contient une boisson plus sucrée : 10 L de sirop et 20 L d'eau. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E040",
+          "statement": "Pour une fête, le bénévole prépare 45 L de boisson en gardant 1 volume de sirop pour 4 volumes d'eau. Combien de litres de sirop utilise-t-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 9,
+            "unit": "L",
+            "accepted": [
+              "9 L",
+              "9 litres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "1 volume de sirop pour 4 volumes d'eau : la boisson compte 5 parts égales, dont 1 de sirop.",
+            "Une part vaut $45 ÷ 5 = 9$ L.",
+            "Il utilise **9 L** de sirop (et 36 L d'eau)."
+          ],
+          "hint": "Compte le nombre de parts égales dans la boisson."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P031",
+          "statement": "Combien de gobelets pleins peut-on servir avec le bidon, avant tout ajout de sirop ?",
+          "type": "numerique",
+          "answer": {
+            "value": 60,
+            "accepted": [
+              "60 gobelets"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le bidon contient $3 + 12 = 15$ L, soit 1 500 cL.",
+            "$1\\,500 ÷ 25 = 60$.",
+            "On peut servir **60** gobelets."
+          ],
+          "hint": "Exprime le contenu du bidon et celui d'un gobelet dans la même unité."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F028",
+          "statement": "Combien de litres de sirop pur faut-il ajouter pour que la boisson contienne 36 % de sirop ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3.75,
+            "unit": "L",
+            "accepted": [
+              "3,75 L",
+              "3,75 litres",
+              "3.75 L",
+              "x = 3,75",
+              "15/4 L",
+              "3,75 L de sirop"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On résout $\\dfrac{3 + x}{15 + x} = 0{,}36$, avec $x$ positif, donc $15 + x$ non nul.",
+            "On multiplie les deux membres par $15 + x$ : $3 + x = 0{,}36(15 + x) = 5{,}4 + 0{,}36x$.",
+            "$0{,}64x = 2{,}4$, donc $x = 2{,}4 ÷ 0{,}64 = 240 ÷ 64 = 3{,}75$, qui n'est pas la valeur interdite $-15$.",
+            "Il faut ajouter **3,75 L** de sirop. Contrôle : $\\dfrac{6{,}75}{18{,}75} = 0{,}36$."
+          ],
+          "hint": "Écris l'équation qui traduit « 36 % de sirop », puis multiplie par le dénominateur."
+        },
+        {
+          "key": "q4",
+          "skill_id": "F028",
+          "statement": "Le bénévole ajoute la même quantité $x$ de sirop pur, en litres, dans chacun des deux bidons. Pour quelle valeur de $x$ les deux boissons ont-elles alors la même part de sirop ?",
+          "type": "numerique",
+          "answer": {
+            "value": 7.5,
+            "unit": "L",
+            "accepted": [
+              "7,5 L",
+              "7,5 litres",
+              "7.5 L",
+              "x = 7,5",
+              "15/2 L",
+              "7,5 L de sirop"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Dans le second bidon, la part de sirop devient $\\dfrac{10 + x}{30 + x}$ : on résout $\\dfrac{3 + x}{15 + x} = \\dfrac{10 + x}{30 + x}$, avec $x$ positif, donc les deux dénominateurs non nuls.",
+            "On multiplie les deux membres par $(15 + x)(30 + x)$, non nul : $(3 + x)(30 + x) = (10 + x)(15 + x)$.",
+            "On développe : $90 + 33x + x^2 = 150 + 25x + x^2$, donc $8x = 60$ et $x = 7{,}5$, qui n'est ni $-15$ ni $-30$.",
+            "Il faut ajouter **7,5 L** de sirop dans chaque bidon. Contrôle : $\\dfrac{10{,}5}{22{,}5} = \\dfrac{7}{15}$ et $\\dfrac{17{,}5}{37{,}5} = \\dfrac{7}{15}$."
+          ],
+          "hint": "Écris la part de sirop du second bidon, puis multiplie les deux membres par le produit des deux dénominateurs."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "B(𝑥) = k (équation quotient) en lien avec l’ensemble de définition d’une expression."
+    },
+    {
       "id": "SX-F031-01",
       "skill_id": "F031",
       "skill_ids": [
@@ -32837,6 +33476,767 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Capacités attendues : « Modéliser un problème par une inéquation. »"
+    },
+    {
+      "id": "SX-F076-01",
+      "skill_id": "F076",
+      "skill_ids": [
+        "F076",
+        "A038",
+        "P032"
+      ],
+      "school_level": "2nde",
+      "title": "Les cristaux de sel",
+      "contexte": "Un cristal de sel a la forme d'un cube d'arête $3 × 10^{-4}$ m, et sa masse est de 0,000 06 g.\n\nUne boîte cubique d'arête $1{,}2 × 10^{-1}$ m est remplie de cristaux identiques, rangés sans laisser de vide (c'est un modèle simplifié) : les arêtes des cristaux sont parallèles à celles de la boîte, et les cristaux remplissent exactement la boîte. Le nombre de cristaux dans la boîte est donc\n\n$N = \\dfrac{(1{,}2 × 10^{-1})^3}{(3 × 10^{-4})^3}$.\n\nCe sel est récolté dans des marais salants de 14 hectares et vendu 8 € le kilogramme. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "A038",
+          "statement": "Quelle est l'écriture scientifique de la masse d'un cristal, en grammes ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$60 × 10^{-6}$",
+              "misconception": "C'est égal, mais pas scientifique : 60 n'est pas compris entre 1 et 10."
+            },
+            {
+              "key": "b",
+              "text": "$0{,}6 × 10^{-4}$",
+              "misconception": "C'est égal, mais pas scientifique : 0,6 n'est pas compris entre 1 et 10."
+            },
+            {
+              "key": "c",
+              "text": "$6 × 10^{-4}$",
+              "misconception": "Seuls les quatre zéros après la virgule ont été comptés : la virgule se déplace de 5 rangs pour arriver après le chiffre 6."
+            },
+            {
+              "key": "d",
+              "text": "$6 × 10^{-5}$",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'écriture scientifique est $a × 10^n$, avec $a$ supérieur ou égal à 1 et strictement inférieur à 10.",
+            "Pour passer de 0,000 06 à 6, on déplace la virgule de 5 rangs vers la droite : on a multiplié par $10^5$.",
+            "Donc $0{,}000\\,06 = 6 × 10^{-5}$ (réponse d)."
+          ],
+          "hint": "Écris d'abord le nombre compris entre 1 et 10, puis compte les rangs."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P032",
+          "statement": "Quel est le volume de la boîte, en cm³ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1728,
+            "unit": "cm³",
+            "accepted": [
+              "1 728 cm³",
+              "1728 cm³",
+              "1 728 cm3",
+              "1728 cm3",
+              "12^3",
+              "12^3 cm3",
+              "1,728 × 10^3",
+              "1,728 × 10^3 cm3"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'arête de la boîte vaut $1{,}2 × 10^{-1}$ m = 0,12 m = 12 cm.",
+            "Volume d'un cube : $12 × 12 × 12 = 144 × 12 = 1\\,728$.",
+            "La boîte a un volume de **1 728 cm³**."
+          ],
+          "hint": "Convertis d'abord l'arête en centimètres."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F076",
+          "statement": "Le volume d'un cristal, en m³, s'écrit $2{,}7 × 10^n$, avec $n$ entier. Que vaut $n$ ?",
+          "type": "numerique",
+          "answer": {
+            "value": -11,
+            "accepted": [
+              "n = -11",
+              "n=-11",
+              "n = −11"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Volume d'un cube : $(3 × 10^{-4})^3 = 3^3 × (10^{-4})^3$, car $(ab)^n = a^n b^n$.",
+            "$3^3 = 27$ et $(10^{-4})^3 = 10^{-12}$, car $(a^n)^m = a^{nm}$ : le volume vaut $27 × 10^{-12}$.",
+            "$27 × 10^{-12} = 2{,}7 × 10 × 10^{-12} = 2{,}7 × 10^{-11}$.",
+            "**$n = -11$**."
+          ],
+          "hint": "Élève au cube chacun des deux facteurs de l'arête."
+        },
+        {
+          "key": "q4",
+          "skill_id": "F076",
+          "statement": "Quelle est la masse totale des cristaux de la boîte, en grammes ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3840,
+            "unit": "g",
+            "accepted": [
+              "3 840 g",
+              "3840 g",
+              "3 840 grammes",
+              "3,84 × 10^3",
+              "3,84 × 10^3 g",
+              "3,84 × 10^3 grammes"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "$(ab)^n = a^n b^n$ et $(a^n)^m = a^{nm}$ : $N = \\dfrac{1{,}2^3 × 10^{-3}}{3^3 × 10^{-12}} = \\left(\\dfrac{1{,}2}{3}\\right)^3 × 10^{-3 - (-12)} = 0{,}4^3 × 10^{9}$.",
+            "$0{,}4^3 = 0{,}064 = 6{,}4 × 10^{-2}$, donc $N = 6{,}4 × 10^{-2} × 10^{9} = 6{,}4 × 10^{7}$.",
+            "Masse totale : $6{,}4 × 10^{7} × 6 × 10^{-5} = 38{,}4 × 10^{2} = 3\\,840$.",
+            "Les cristaux de la boîte pèsent **3 840 g**, soit 3,84 kg."
+          ],
+          "hint": "Applique $(ab)^n = a^n b^n$ au numérateur et au dénominateur de $N$."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Règles de calcul sur les puissances entières relatives, sur les racines carrées. Relation √a2 = |a|."
+    },
+    {
+      "id": "SX-F077-01",
+      "skill_id": "F077",
+      "skill_ids": [
+        "F077",
+        "E036",
+        "P028"
+      ],
+      "school_level": "2nde",
+      "title": "Les rampes du skatepark",
+      "contexte": "Un skatepark installe trois rampes droites. Vue de côté, chaque rampe forme avec le sol et un mur vertical un triangle rectangle, dont le flanc est fermé par un panneau de bois.\n\nLa rampe A s'élève de 22 dm sur une longueur au sol de 55 dm. La rampe B s'élève de 7 dm sur une longueur au sol de 26 dm. La rampe C s'élève de 8 dm sur une longueur au sol de 20 dm.\n\nLa pente d'une rampe est le quotient de sa hauteur par sa longueur au sol, exprimé en pourcentage.\n\nL'entrée du skatepark coûte 6 €, et il ouvre à 10 h. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E036",
+          "statement": "Quelle est la pente de la rampe B, en pourcentage, arrondie au dixième ?",
+          "type": "numerique",
+          "answer": {
+            "value": 26.9,
+            "unit": "%",
+            "tolerance": 0.05,
+            "accepted": [
+              "26,9 %",
+              "26,9%",
+              "26,9 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La pente de la rampe B est $\\dfrac{7}{26}$.",
+            "$7 ÷ 26 ≈ 0{,}2692$, soit environ 26,92 %.",
+            "Au dixième, le chiffre des centièmes, 2, est inférieur à 5 : la pente de la rampe B est d'environ **26,9 %**."
+          ],
+          "hint": "Divise la hauteur de la rampe B par sa longueur au sol, puis écris le quotient en pourcentage."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P028",
+          "statement": "Quelle est l'aire du panneau de bois qui ferme le flanc de la rampe A, en dm² ?",
+          "type": "numerique",
+          "answer": {
+            "value": 605,
+            "unit": "dm²",
+            "accepted": [
+              "605 dm²",
+              "605 dm2"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le panneau est un triangle rectangle dont les côtés de l'angle droit mesurent 22 dm et 55 dm.",
+            "Aire = $22 × 55 ÷ 2 = 1\\,210 ÷ 2$.",
+            "Le panneau a une aire de **605 dm²**."
+          ],
+          "hint": "Les côtés de l'angle droit sont une base et sa hauteur."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F077",
+          "statement": "La longueur de la rampe B, mesurée le long de sa pente, s'écrit $a\\sqrt{29}$ dm, avec $a$ entier. Que vaut $a$ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 5,
+            "accepted": [
+              "a = 5",
+              "a=5"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Pythagore : la longueur de la rampe B vaut $\\sqrt{7^2 + 26^2} = \\sqrt{49 + 676} = \\sqrt{725}$.",
+            "$725 = 25 × 29$, et 25 est un carré : $\\sqrt{725} = \\sqrt{25} × \\sqrt{29} = 5\\sqrt{29}$.",
+            "**$a = 5$**."
+          ],
+          "hint": "Cherche un carré parfait qui divise le nombre sous la racine."
+        },
+        {
+          "key": "q4",
+          "skill_id": "F077",
+          "statement": "Les longueurs des rampes A et C, mesurées le long de leur pente, ont pour somme $b\\sqrt{29}$ dm, avec $b$ entier. Que vaut $b$ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 15,
+            "accepted": [
+              "b = 15",
+              "b=15"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Rampe A : $\\sqrt{22^2 + 55^2} = \\sqrt{484 + 3\\,025} = \\sqrt{3\\,509}$, et $3\\,509 = 121 × 29$, donc $\\sqrt{3\\,509} = 11\\sqrt{29}$.",
+            "Rampe C : $\\sqrt{8^2 + 20^2} = \\sqrt{64 + 400} = \\sqrt{464}$, et $464 = 16 × 29$, donc $\\sqrt{464} = 4\\sqrt{29}$.",
+            "Total : $11\\sqrt{29} + 4\\sqrt{29} = 15\\sqrt{29}$, comme $11x + 4x = 15x$.",
+            "**$b = 15$**. Ce n'est pas $\\sqrt{3\\,509 + 464} = \\sqrt{3\\,973}$ : la racine d'une somme n'est pas la somme des racines."
+          ],
+          "hint": "Simplifie chaque longueur avant de les additionner."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Règles de calcul sur les puissances entières relatives, sur les racines carrées. Relation √a2 = |a|."
+    },
+    {
+      "id": "SX-F078-01",
+      "skill_id": "F078",
+      "skill_ids": [
+        "F078",
+        "P036",
+        "C013"
+      ],
+      "school_level": "2nde",
+      "title": "Les deux pompes du bassin",
+      "contexte": "Pour vider un bassin de 92 m³, un jardinier dispose de deux pompes. Seule, la pompe A vide le bassin en $x$ heures ; seule, la pompe B, moins puissante, le vide en $x + 7$ heures. En une heure, la pompe A vide donc $\\dfrac{1}{x}$ du bassin, et la pompe B en vide $\\dfrac{1}{x + 7}$.\n\nQuand les deux pompes fonctionnent ensemble, la durée de vidange, en heures, est $T = \\dfrac{1}{\\dfrac{1}{x} + \\dfrac{1}{x + 7}}$.\n\nPour les pompes du jardinier, $x = 4$. Le bassin mesure 6 m de long, et la pompe A a coûté 249 €. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P036",
+          "statement": "Quel est le débit de la pompe A, en m³ par heure ?",
+          "type": "numerique",
+          "answer": {
+            "value": 23,
+            "unit": "m³/h",
+            "accepted": [
+              "23 m³/h",
+              "23 m3/h",
+              "23 m³ par heure"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Pour les pompes du jardinier, la pompe A vide les 92 m³ en 4 heures.",
+            "Débit = volume ÷ durée = $92 ÷ 4 = 23$.",
+            "La pompe A débite **23 m³ par heure**."
+          ],
+          "hint": "Le débit est le volume vidé en une heure."
+        },
+        {
+          "key": "q2",
+          "skill_id": "C013",
+          "statement": "Lundi, la pompe A a fonctionné seule pendant 1 h 30 min, puis la pompe B seule pendant 2 h. Quelle fraction du bassin a été vidée lundi ? Donne-la sous forme irréductible.",
+          "type": "texte",
+          "answer": {
+            "value": "49/88",
+            "accepted": [
+              "49/88"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Avec $x = 4$ : la pompe A vide $\\dfrac{1}{4}$ du bassin par heure, la pompe B $\\dfrac{1}{11}$.",
+            "En 1,5 h, A vide $1{,}5 × \\dfrac{1}{4} = \\dfrac{3}{8}$ ; en 2 h, B vide $\\dfrac{2}{11}$.",
+            "$\\dfrac{3}{8} + \\dfrac{2}{11} = \\dfrac{33}{88} + \\dfrac{16}{88} = \\dfrac{49}{88}$, irréductible car $49 = 7 × 7$ et $88 = 8 × 11$ n'ont aucun diviseur commun autre que 1.",
+            "Lundi, **$\\dfrac{49}{88}$** du bassin a été vidé."
+          ],
+          "hint": "Calcule la part vidée par chaque pompe, puis mets les deux fractions au même dénominateur."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F078",
+          "statement": "Pour $x$ strictement positif, quelle expression est égale à $T$ ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$\\dfrac{2x + 7}{x(x + 7)}$",
+              "misconception": "C'est la somme $\\dfrac{1}{x} + \\dfrac{1}{x + 7}$ ; $T$ en est l'inverse."
+            },
+            {
+              "key": "b",
+              "text": "$2x + 7$",
+              "misconception": "L'inverse d'une somme n'est pas la somme des inverses : on n'a pas le droit de remplacer $\\dfrac{1}{1/x}$ par $x$ terme à terme."
+            },
+            {
+              "key": "c",
+              "text": "$\\dfrac{x(x + 7)}{2x + 7}$",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "$\\dfrac{x(x + 7)}{2}$",
+              "misconception": "Les numérateurs ont été additionnés sans mettre au même dénominateur : $\\dfrac{1}{x} + \\dfrac{1}{x + 7}$ n'est pas $\\dfrac{2}{x(x + 7)}$."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Même dénominateur $x(x + 7)$ : $\\dfrac{1}{x} + \\dfrac{1}{x + 7} = \\dfrac{x + 7}{x(x + 7)} + \\dfrac{x}{x(x + 7)} = \\dfrac{2x + 7}{x(x + 7)}$.",
+            "$T$ est l'inverse de cette somme, non nulle : $T = \\dfrac{x(x + 7)}{2x + 7}$.",
+            "Réponse **c**."
+          ],
+          "hint": "Écris d'abord la somme du dénominateur de $T$ comme un seul quotient."
+        },
+        {
+          "key": "q4",
+          "skill_id": "F078",
+          "statement": "Sans tenir compte de la situation, pour quelles valeurs de $x$ l'expression $T$ n'est-elle pas définie ?",
+          "type": "texte",
+          "answer": {
+            "value": "0 ; -7 ; -3,5",
+            "forme": "solutions"
+          },
+          "points": 4,
+          "solution_steps": [
+            "$T$ contient les quotients $\\dfrac{1}{x}$ et $\\dfrac{1}{x + 7}$ : il faut $x \\neq 0$ et $x \\neq -7$.",
+            "$T$ est aussi l'inverse de la somme $\\dfrac{1}{x} + \\dfrac{1}{x + 7} = \\dfrac{2x + 7}{x(x + 7)}$ : cette somme ne doit pas être nulle, donc $2x + 7 \\neq 0$, soit $x \\neq -3{,}5$.",
+            "La forme simplifiée $\\dfrac{x(x + 7)}{2x + 7}$ cache 0 et $-7$ : ces valeurs restent interdites, car $\\dfrac{1}{x}$ et $\\dfrac{1}{x + 7}$ n'y sont pas définis.",
+            "$T$ n'est pas défini pour **$x = 0$, $x = -7$ et $x = -3{,}5$**."
+          ],
+          "hint": "Cherche les réels qui annulent un dénominateur, y compris celui de $T$ lui-même."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Exemples simples de calcul sur des expressions algébriques, en particulier sur des expressions fractionnaires."
+    },
+    {
+      "id": "SX-F079-01",
+      "skill_id": "F079",
+      "skill_ids": [
+        "F079",
+        "P037",
+        "E013"
+      ],
+      "school_level": "2nde",
+      "title": "Le remplissage de la piscine",
+      "contexte": "Un club nautique remplit sa piscine rectangulaire. Le volume d'eau, en litres, d'une piscine de longueur $a$ m et de largeur $b$ m, remplie sur une hauteur $h$ m, est $V = 1\\,000abh$.\n\nPour la remplir, le club utilise un tuyau, qui débite 14 L par minute, et une pompe, qui débite 50 L par minute. Un jour, le tuyau a coulé pendant $x$ minutes et la pompe pendant $y$ minutes : ensemble, ils ont versé 1 500 L.\n\nLe club compte 86 adhérents. Un tuyau neuf, qui débitera 16,24 L par minute, est commandé. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P037",
+          "statement": "Quel est le débit de la pompe, en m³ par heure ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3,
+            "unit": "m³/h",
+            "accepted": [
+              "3 m³/h",
+              "3 m3/h",
+              "3 m³ par heure"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "En une heure, soit 60 minutes, la pompe verse $50 × 60 = 3\\,000$ L.",
+            "1 m³ = 1 000 L, donc 3 000 L = 3 m³.",
+            "La pompe débite **3 m³ par heure**."
+          ],
+          "hint": "Calcule d'abord le volume versé en une heure, en litres."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E013",
+          "statement": "De quel pourcentage le débit du tuyau va-t-il augmenter avec le tuyau neuf ?",
+          "type": "numerique",
+          "answer": {
+            "value": 16,
+            "unit": "%",
+            "accepted": [
+              "16 %",
+              "16%",
+              "+16 %",
+              "+16%",
+              "+16",
+              "16 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'augmentation vaut $16{,}24 - 14 = 2{,}24$ L par minute.",
+            "On la rapporte au débit de départ : $\\dfrac{2{,}24}{14} = 0{,}16 = \\dfrac{16}{100}$.",
+            "Le débit va augmenter de **16 %**."
+          ],
+          "hint": "Compare l'augmentation au débit d'avant le changement."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F079",
+          "statement": "La pompe coule seule pendant $t$ minutes et remplit une piscine de longueur $a$ m et de largeur $b$ m sur une hauteur $h$ m. Exprime $h$ en fonction de $t$, $a$ et $b$ ($a$ et $b$ non nuls). Mets entre parenthèses un dénominateur qui est un produit : $1/(2x)$, pas $1/2x$.",
+          "type": "texte",
+          "answer": {
+            "value": "t/(20ab)",
+            "forme": "expression",
+            "variables": [
+              "t",
+              "a",
+              "b"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "En $t$ minutes, la pompe verse $50t$ litres, et ce volume vaut $1\\,000abh$ litres : $1\\,000abh = 50t$.",
+            "On divise les deux membres par $1\\,000ab$, non nul : $h = \\dfrac{50t}{1\\,000ab}$.",
+            "On simplifie par 50 : $h = \\dfrac{t}{20ab}$. Contrôle : $1\\,000ab × \\dfrac{t}{20ab} = 50t$.",
+            "**$h = \\dfrac{t}{20ab}$**."
+          ],
+          "hint": "Écris de deux façons le volume d'eau versé par la pompe, puis isole $h$."
+        },
+        {
+          "key": "q4",
+          "skill_id": "F079",
+          "statement": "Exprime $y$ en fonction de $x$.",
+          "type": "texte",
+          "answer": {
+            "value": "30 - 0,28x",
+            "forme": "expression",
+            "variables": [
+              "x"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le tuyau a versé $14x$ litres et la pompe $50y$ litres : $14x + 50y = 1\\,500$.",
+            "On isole d'abord le terme en $y$ : $50y = 1\\,500 - 14x$.",
+            "On divise **tout** le membre de droite par 50 : $y = \\dfrac{1\\,500 - 14x}{50} = 30 - 0{,}28x$.",
+            "Contrôle pour $x = 50$ : $y = 30 - 14 = 16$, et $14 × 50 + 50 × 16 = 700 + 800 = 1\\,500$.",
+            "**$y = 30 - 0{,}28x$**."
+          ],
+          "hint": "Écris d'abord l'égalité qui traduit les 1 500 L versés, puis isole le terme qui contient $y$."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Sur des cas simples de relations entre variables (par exemple U = RI, d =vt, S = πr², V = abc, V = πr²h, exprimer une variable en fonction des autres. Cas d’une relation du premier degré a𝑥 + b𝑦 = c."
+    },
+    {
+      "id": "SX-F080-01",
+      "skill_id": "F080",
+      "skill_ids": [
+        "F080",
+        "P030",
+        "E016"
+      ],
+      "school_level": "2nde",
+      "title": "L'atelier du peintre",
+      "contexte": "Un peintre réalise des toiles carrées. Pour une toile de côté $x$ dm, la peinture coûte 3 € par dm² de toile. Le cadre est fait d'une baguette qui fait tout le tour de la toile et qui coûte 4,50 € par dm.\n\nPour une toile B, le peintre remarque qu'en agrandissant de 5 dm le côté, l'aire est multipliée par 9 : le côté $x$ de la toile B vérifie $(x + 5)^2 = 9x^2$.\n\nIl vend ses toiles dans une galerie qui prend une commission de 30 %, et son atelier mesure 28 m². Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P030",
+          "statement": "Combien coûte la peinture d'une toile carrée de 1,5 m de côté ?",
+          "type": "numerique",
+          "answer": {
+            "value": 675,
+            "unit": "€",
+            "accepted": [
+              "675 €",
+              "675 euros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "1,5 m = 15 dm : la toile a une aire de $15 × 15 = 225$ dm².",
+            "La peinture coûte 3 € par dm² : $225 × 3 = 675$.",
+            "La peinture coûte **675 €**."
+          ],
+          "hint": "Convertis le côté en décimètres avant de calculer l'aire."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E016",
+          "statement": "Si le prix de la baguette augmentait de 20 %, quel serait son nouveau prix, en euros par dm ?",
+          "type": "numerique",
+          "answer": {
+            "value": 5.4,
+            "unit": "€",
+            "accepted": [
+              "5,40 €",
+              "5,4 €",
+              "5,40",
+              "5,40 € par dm",
+              "5,4 € par dm",
+              "5,40 €/dm",
+              "5,4 €/dm",
+              "5,40 euros",
+              "5,40 euros par dm",
+              "5,4 euros par dm"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Augmenter de 20 %, c'est multiplier par $1 + 0{,}2 = 1{,}2$.",
+            "$4{,}50 × 1{,}2 = 5{,}40$.",
+            "La baguette coûterait **5,40 €** par dm."
+          ],
+          "hint": "Cherche le coefficient multiplicateur d'une hausse de 20 %."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F080",
+          "statement": "Pour quelles valeurs de $x$ le prix de la peinture d'une toile est-il égal au prix de son cadre ? Sans tenir compte de la situation, donne toutes les solutions de l'équation obtenue.",
+          "type": "texte",
+          "answer": {
+            "value": "0 ; 6",
+            "forme": "solutions"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Peinture : $3x^2$ euros. Cadre : périmètre $4x$ dm, à 4,50 € le dm, soit $4x × 4{,}5 = 18x$ euros.",
+            "On résout $3x^2 = 18x$ sans diviser par $x$ : $3x^2 - 18x = 0$, soit $3x(x - 6) = 0$.",
+            "Produit nul : $3x = 0$ ou $x - 6 = 0$.",
+            "Les solutions sont **0 et 6**."
+          ],
+          "hint": "Écris les deux prix en fonction de $x$, passe tout dans un membre, puis factorise."
+        },
+        {
+          "key": "q4",
+          "skill_id": "F080",
+          "statement": "Sans tenir compte de la situation, résous l'équation $(x + 5)^2 = 9x^2$.",
+          "type": "texte",
+          "answer": {
+            "value": "-1,25 ; 2,5",
+            "forme": "solutions"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Tout dans un membre : $(x + 5)^2 - (3x)^2 = 0$, car $9x^2 = (3x)^2$.",
+            "Identité $a^2 - b^2 = (a - b)(a + b)$ : $(x + 5 - 3x)(x + 5 + 3x) = 0$, soit $(5 - 2x)(4x + 5) = 0$.",
+            "$5 - 2x = 0$ donne $x = 2{,}5$ ; $4x + 5 = 0$ donne $x = -1{,}25$.",
+            "Les solutions sont **$-1{,}25$ et 2,5**."
+          ],
+          "hint": "Écris $9x^2$ comme un carré, puis factorise la différence de deux carrés."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Équation de la forme A(𝑥)B(𝑥) = 0 (équation produit nul)."
+    },
+    {
+      "id": "SX-F081-01",
+      "skill_id": "F081",
+      "skill_ids": [
+        "F081",
+        "J002",
+        "E039"
+      ],
+      "school_level": "2nde",
+      "title": "L'entreprise de vélos",
+      "contexte": "Une entreprise fabrique des vélos électriques. Pour $x$ centaines de vélos vendus dans l'année, avec $x$ entre 1 et 15, son bénéfice, en milliers d'euros, est $B(x) = 36 - (x - 8)^2$.\n\nOn admet que, pour tout réel $x$, $B(x) = -x^2 + 16x - 28 = (x - 2)(14 - x)$. Le bénéfice est la recette des ventes moins tous les coûts de l'année.\n\nL'an dernier, l'entreprise a vendu 900 vélos ; son bénéfice a été de 35 milliers d'euros, et elle en a reversé 14 % à ses salariés sous forme de primes. L'entreprise emploie 45 salariés. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "J002",
+          "statement": "Calcule $B(5)$.",
+          "type": "numerique",
+          "answer": {
+            "value": 27,
+            "accepted": [
+              "B(5) = 27",
+              "27 milliers d'euros",
+              "27 000 €"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Avec la forme factorisée : $B(5) = (5 - 2)(14 - 5) = 3 × 9 = 27$.",
+            "Contrôle avec la première forme : $36 - (5 - 8)^2 = 36 - 9 = 27$.",
+            "**$B(5) = 27$** : 500 vélos rapportent 27 milliers d'euros."
+          ],
+          "hint": "Choisis la forme où le calcul est le plus simple."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E039",
+          "statement": "Quel a été le montant total des primes, en euros ?",
+          "type": "numerique",
+          "answer": {
+            "value": 4900,
+            "unit": "€",
+            "accepted": [
+              "4 900 €",
+              "4900 €",
+              "4 900 euros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le bénéfice a été de 35 milliers d'euros, soit 35 000 €.",
+            "14 % de 35 000 € : $35\\,000 × \\dfrac{14}{100} = 350 × 14 = 4\\,900$.",
+            "Les primes se sont élevées à **4 900 €**."
+          ],
+          "hint": "Convertis d'abord le bénéfice en euros."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F081",
+          "statement": "Sans tenir compte de la situation, pour quelles valeurs du réel $c$ l'équation $B(x) = c$, d'inconnue $x$ réelle, n'a-t-elle aucune solution ? Donne-les sous la forme d'un intervalle.",
+          "type": "texte",
+          "answer": {
+            "value": "]36 ; +∞[",
+            "forme": "intervalle"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Avec la première forme, $B(x) = c$ équivaut à $36 - (x - 8)^2 = c$, soit $(x - 8)^2 = 36 - c$.",
+            "Un carré est toujours positif ou nul : si $36 - c < 0$, c'est-à-dire si $c > 36$, aucun réel $x$ ne convient.",
+            "Si $c \\leqslant 36$, le nombre $36 - c$ est positif ou nul : c'est le carré d'un réel $r$, et $x = 8 + r$ est une solution.",
+            "L'équation n'a aucune solution pour $c > 36$, soit **$]36 ; +\\infty[$** : crochet ouvert en 36, car $B(8) = 36$."
+          ],
+          "hint": "Un carré peut-il être négatif ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "F081",
+          "statement": "Résous l'équation $B(x) = 20$.",
+          "type": "texte",
+          "answer": {
+            "value": "4 ; 12",
+            "forme": "solutions"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Avec la première forme : $36 - (x - 8)^2 = 20$ équivaut à $(x - 8)^2 = 16$.",
+            "$(x - 8)^2 - 4^2 = 0$, soit $(x - 8 - 4)(x - 8 + 4) = 0$, c'est-à-dire $(x - 12)(x - 4) = 0$.",
+            "Les solutions sont **4 et 12**, toutes deux entre 1 et 15.",
+            "La forme développée mène à $-x^2 + 16x - 48 = 0$, qu'on ne sait pas factoriser directement."
+          ],
+          "hint": "Compare les trois formes : avec laquelle l'équation se ramène-t-elle à un carré égal à un nombre ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Choisir la forme la plus adaptée (factorisée, développée réduite) d’une expression en vue de la résolution d’un problème."
+    },
+    {
+      "id": "SX-F082-01",
+      "skill_id": "F082",
+      "skill_ids": [
+        "F082",
+        "C035",
+        "E013"
+      ],
+      "school_level": "2nde",
+      "title": "L'imprimante 3D",
+      "contexte": "Un atelier fabrique des pièces avec une imprimante 3D. Chaque série commence par un réglage qui coûte 240 €, puis chaque pièce demande 4 € de matière. Pour une série de $x$ pièces, le coût moyen d'une pièce, en euros, est $m(x) = \\dfrac{240 + 4x}{x}$.\n\nAu réglage, 2 pièces sont toujours ratées. Le coût moyen d'une pièce réussie, en euros, est donc $r(x) = \\dfrac{240 + 4x}{x - 2}$.\n\nLe client paie les $\\dfrac{3}{8}$ du réglage. L'imprimante produit 12 pièces par heure. Le prix de la matière va passer de 4 € à 4,52 € par pièce. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "C035",
+          "statement": "Combien le client paie-t-il pour le réglage ?",
+          "type": "numerique",
+          "answer": {
+            "value": 90,
+            "unit": "€",
+            "accepted": [
+              "90 €",
+              "90 euros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "$\\dfrac{3}{8}$ de 240 € : $240 ÷ 8 × 3$.",
+            "$240 ÷ 8 = 30$, et $30 × 3 = 90$.",
+            "Le client paie **90 €**."
+          ],
+          "hint": "Prendre les trois huitièmes, c'est diviser par 8, puis multiplier par 3."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E013",
+          "statement": "De quel pourcentage le prix de la matière va-t-il augmenter ?",
+          "type": "numerique",
+          "answer": {
+            "value": 13,
+            "unit": "%",
+            "accepted": [
+              "13 %",
+              "13%",
+              "+13 %",
+              "+13%",
+              "+13",
+              "13 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'augmentation vaut $4{,}52 - 4 = 0{,}52$ €.",
+            "On la rapporte au prix de départ : $\\dfrac{0{,}52}{4} = 0{,}13 = \\dfrac{13}{100}$.",
+            "Le prix va augmenter de **13 %**."
+          ],
+          "hint": "Compare l'augmentation au prix de départ."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F082",
+          "statement": "Sans tenir compte de la situation, résous l'inéquation $m(x) \\leqslant 6$. Donne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+          "type": "texte",
+          "answer": {
+            "value": "]-∞ ; 0[ ∪ [120 ; +∞[",
+            "forme": "intervalle"
+          },
+          "points": 3,
+          "solution_steps": [
+            "On ne multiplie pas par $x$, dont le signe dépend de $x$ : on retranche 6. $m(x) - 6 = \\dfrac{240 + 4x - 6x}{x} = \\dfrac{240 - 2x}{x}$.",
+            "$240 - 2x$ s'annule en 120 (positif avant, négatif après) ; $x$ s'annule en 0, valeur interdite.",
+            "Le quotient est négatif ou nul pour $x < 0$ et pour $x \\geqslant 120$ : crochet ouvert en 0, fermé en 120.",
+            "**$]-\\infty ; 0[ \\cup [120 ; +\\infty[$**."
+          ],
+          "hint": "Retranche 6 aux deux membres, réduis au même dénominateur, puis dresse un tableau de signes."
+        },
+        {
+          "key": "q4",
+          "skill_id": "F082",
+          "statement": "Sans tenir compte de la situation, résous l'inéquation $r(x) < 5$. Donne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+          "type": "texte",
+          "answer": {
+            "value": "]-∞ ; 2[ ∪ ]250 ; +∞[",
+            "forme": "intervalle"
+          },
+          "points": 4,
+          "solution_steps": [
+            "On retranche 5 : $r(x) - 5 = \\dfrac{240 + 4x - 5(x - 2)}{x - 2} = \\dfrac{250 - x}{x - 2}$.",
+            "$250 - x$ est positif avant 250, nul en 250, négatif après ; $x - 2$ est négatif avant 2, positif après.",
+            "Le quotient est strictement négatif pour $x < 2$ et pour $x > 250$ ; en 250 il est nul, et 2 est une valeur interdite.",
+            "**$]-\\infty ; 2[ \\cup ]250 ; +\\infty[$** : crochets ouverts en 2 et en 250."
+          ],
+          "hint": "Retranche 5 aux deux membres, avec des parenthèses autour de $5(x - 2)$."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient."
     },
     {
       "id": "SX-G002-01",
@@ -43567,6 +44967,452 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Visualiser et réaliser des sections de pavé parallèlement à une face, de cylindre parallèlement ou perpendiculairement à son axe, d'une boule. »"
+    },
+    {
+      "id": "SX-H005-01",
+      "skill_id": "H005",
+      "skill_ids": [
+        "H005",
+        "G040",
+        "P037"
+      ],
+      "school_level": "2nde",
+      "title": "Le drone du parc",
+      "contexte": "Un drone de surveillance survole un parc dont le plan est quadrillé : chaque carreau représente 20 m.\n\nLe drone décolle du kiosque K. Il suit d'abord le vecteur $\\vec{u}$, qui fait aller de 17 carreaux vers la droite et de 6 carreaux vers le haut, puis le vecteur $\\vec{v}$, qui fait aller de 15 carreaux vers le bas. Il doit ensuite rejoindre la balise B, située à 21 carreaux vers la droite et 20 carreaux vers le bas du kiosque.\n\nLe trajet qui représente $\\vec{v}$ dure 45 secondes, à vitesse constante. La batterie du drone pèse 350 g, et le parc a ouvert en 1998. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G040",
+          "statement": "Quelle distance, en mètres, sépare le kiosque K de la balise B à vol d'oiseau ?",
+          "type": "numerique",
+          "answer": {
+            "value": 580,
+            "unit": "m",
+            "accepted": [
+              "580 m",
+              "580 mètres",
+              "KB = 580"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les déplacements de 21 carreaux vers la droite et de 20 vers le bas forment les côtés de l'angle droit d'un triangle rectangle d'hypoténuse [KB].",
+            "Pythagore : $KB^2 = 21^2 + 20^2 = 441 + 400 = 841$, et $29^2 = 841$, donc $KB = 29$ carreaux.",
+            "$29 × 20 = 580$ : K et B sont à **580 m** l'un de l'autre."
+          ],
+          "hint": "Les deux déplacements sont perpendiculaires : pense au triangle rectangle qu'ils forment."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P037",
+          "statement": "Quelle est la vitesse du drone pendant le trajet qui représente $\\vec{v}$, en km/h ?",
+          "type": "numerique",
+          "answer": {
+            "value": 24,
+            "unit": "km/h",
+            "accepted": [
+              "24 km/h",
+              "24 km par heure"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le trajet $\\vec{v}$ mesure $15 × 20 = 300$ m, parcourus en 45 s.",
+            "En 1 h, soit 3 600 s, c'est-à-dire 80 fois 45 s, le drone parcourt $300 × 80 = 24\\,000$ m.",
+            "Sa vitesse est de **24 km/h**."
+          ],
+          "hint": "Calcule la distance parcourue en une heure."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H005",
+          "statement": "Après $\\vec{u}$ puis $\\vec{v}$, le drone suit un vecteur $\\vec{w}$ qui le mène à la balise B. De combien de carreaux vers la droite $\\vec{w}$ fait-il aller ?",
+          "type": "numerique",
+          "answer": {
+            "value": 4,
+            "accepted": [
+              "4 carreaux",
+              "4 vers la droite",
+              "4 carreaux vers la droite"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Par Chasles, $\\vec{u} + \\vec{v} + \\vec{w} = \\overrightarrow{KB}$, donc $\\vec{w} = \\overrightarrow{KB} - (\\vec{u} + \\vec{v})$.",
+            "Horizontalement : $\\vec{u}$ fait 17 carreaux vers la droite et $\\vec{v}$ aucun ; B est à 21 carreaux vers la droite de K : il reste $21 - 17 = 4$.",
+            "$\\vec{w}$ fait aller de **4 carreaux** vers la droite."
+          ],
+          "hint": "Compare la position atteinte après $\\vec{u}$ puis $\\vec{v}$ à celle de la balise, à l'horizontale."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H005",
+          "statement": "De combien de carreaux vers le bas le vecteur $\\vec{w}$ fait-il aller ?",
+          "type": "numerique",
+          "answer": {
+            "value": 11,
+            "accepted": [
+              "11 carreaux",
+              "11 vers le bas",
+              "11 carreaux vers le bas"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "$\\vec{w} = \\overrightarrow{KB} - (\\vec{u} + \\vec{v})$ (relation de Chasles).",
+            "Verticalement, $\\vec{u} + \\vec{v}$ fait 6 carreaux vers le haut puis 15 vers le bas : $15 - 6 = 9$ carreaux vers le bas.",
+            "B est à 20 carreaux vers le bas de K : il reste $20 - 9 = 11$.",
+            "$\\vec{w}$ fait aller de **11 carreaux** vers le bas. Ce n'est pas $20 - 15 = 5$ : le déplacement vers le haut de $\\vec{u}$ compte aussi."
+          ],
+          "hint": "Enchaîne les déplacements verticaux en tenant compte de leurs sens."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Égalité de deux vecteurs. Notation 𝑢⃗ . Vecteur nul."
+    },
+    {
+      "id": "SX-H007-01",
+      "skill_id": "H007",
+      "skill_ids": [
+        "H007",
+        "E038",
+        "P030"
+      ],
+      "school_level": "2nde",
+      "title": "Le plan du jardin",
+      "contexte": "Le plan d'un jardin est dessiné sur un quadrillage. Sur le plan, un carreau mesure 5 mm de côté ; dans le jardin, il représente 1,5 m.\n\nDepuis la borne D, l'érable E est à 6 carreaux vers la droite et 14 vers le haut, et le figuier F à 9 carreaux vers la droite et 17 vers le haut. Une haie va du grenadier G au houx H : le houx est à 3 carreaux vers la gauche et 7 vers le bas du grenadier.\n\nLe massif de rosiers est un rectangle dont les côtés suivent le quadrillage et dont [DE] est une diagonale. Le jardin compte 23 arbres fruitiers. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E038",
+          "statement": "À quelle échelle le plan est-il dessiné ? Donne-la sous la forme d'une fraction de numérateur 1.",
+          "type": "texte",
+          "answer": {
+            "value": "1/300",
+            "accepted": [
+              "1/300",
+              "1 / 300",
+              "1:300",
+              "1 : 300",
+              "échelle 1/300",
+              "échelle 1:300"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "1,5 m = 1 500 mm : 5 mm sur le plan représentent 1 500 mm dans le jardin.",
+            "$\\dfrac{5}{1\\,500} = \\dfrac{1}{300}$, car $1\\,500 = 5 × 300$.",
+            "Le plan est à l'échelle **$\\dfrac{1}{300}$**."
+          ],
+          "hint": "Exprime les deux longueurs dans la même unité."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P030",
+          "statement": "Quelle est l'aire réelle du massif de rosiers, en m² ?",
+          "type": "numerique",
+          "answer": {
+            "value": 189,
+            "unit": "m²",
+            "accepted": [
+              "189 m²",
+              "189 m2",
+              "189 mètres carrés"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le massif a pour côtés 6 carreaux et 14 carreaux, les déplacements de D à E.",
+            "En mètres : $6 × 1{,}5 = 9$ m et $14 × 1{,}5 = 21$ m.",
+            "Son aire est $9 × 21 =$ **189 m²**."
+          ],
+          "hint": "Convertis chaque côté en mètres avant de calculer l'aire."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H007",
+          "statement": "On veut planter un pommier P sur la droite (DE), à 35 carreaux vers le haut de la borne D. De combien de carreaux vers la droite de D faut-il le placer ?",
+          "type": "numerique",
+          "answer": {
+            "value": 15,
+            "accepted": [
+              "15 carreaux",
+              "15 vers la droite",
+              "15 carreaux vers la droite"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "P est sur (DE) si et seulement si $\\overrightarrow{DP}$ et $\\overrightarrow{DE}$ sont colinéaires : $\\overrightarrow{DP} = k\\overrightarrow{DE}$, avec le même $k$ pour les deux déplacements.",
+            "Verticalement : $35 = k × 14$, donc $k = \\dfrac{35}{14} = 2{,}5$.",
+            "Horizontalement : $2{,}5 × 6 = 15$.",
+            "Il faut placer le pommier **15 carreaux** vers la droite de D."
+          ],
+          "hint": "Les deux déplacements de $\\overrightarrow{DP}$ sont ceux de $\\overrightarrow{DE}$ multipliés par un même réel."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H007",
+          "statement": "Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "D, E et F sont alignés, et (DE) est parallèle à (GH).",
+              "misconception": "Ajouter 3 carreaux aux deux déplacements de $\\overrightarrow{DE}$ ne donne pas un vecteur colinéaire : il faut multiplier les deux par un même réel."
+            },
+            {
+              "key": "b",
+              "text": "D, E et F ne sont pas alignés, et (DE) est parallèle à (GH).",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "D, E et F sont alignés, et (DE) n'est pas parallèle à (GH).",
+              "misconception": "Deux erreurs : ajouter 3 aux deux déplacements ne garde pas la direction, et des vecteurs de sens contraires peuvent être colinéaires."
+            },
+            {
+              "key": "d",
+              "text": "D, E et F ne sont pas alignés, et (DE) n'est pas parallèle à (GH).",
+              "misconception": "Des vecteurs de sens contraires peuvent être colinéaires : $\\overrightarrow{GH} = -0{,}5\\overrightarrow{DE}$."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "$\\overrightarrow{DF}$ et $\\overrightarrow{DE}$ : $9 = 1{,}5 × 6$, mais $1{,}5 × 14 = 21$, pas 17 ; aucun réel ne convient, ils ne sont pas colinéaires : D, E et F ne sont pas alignés.",
+            "$\\overrightarrow{GH}$ fait 3 carreaux vers la gauche et 7 vers le bas : $3 = 0{,}5 × 6$ et $7 = 0{,}5 × 14$, en sens contraires, donc $\\overrightarrow{GH} = -0{,}5\\overrightarrow{DE}$.",
+            "$\\overrightarrow{GH}$ et $\\overrightarrow{DE}$ sont colinéaires : (DE) et (GH) sont parallèles.",
+            "**D, E et F ne sont pas alignés, et (DE) est parallèle à (GH)** (réponse b)."
+          ],
+          "hint": "Pour chaque paire de vecteurs, cherche un même réel qui multiplie les deux déplacements."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Produit d’un vecteur par un nombre réel. Colinéarité de deux vecteurs."
+    },
+    {
+      "id": "SX-H021-01",
+      "skill_id": "H021",
+      "skill_ids": [
+        "H021",
+        "E005",
+        "C035"
+      ],
+      "school_level": "2nde",
+      "title": "La ligne de tramway",
+      "contexte": "Une ligne de tramway est rectiligne. Ses quatre stations sont, dans cet ordre : la Gare (G), la Mairie (M), le Parc (P) et le Stade (S). On a GM = 450 m, MP = 750 m et PS = 600 m.\n\nPour parcourir les 750 m qui séparent la Mairie du Parc, une rame consomme 6 kWh d'électricité ; sa consommation est proportionnelle à la distance parcourue. Les $\\dfrac{7}{15}$ de la longueur de la ligne, de la Gare au Stade, sont en voie engazonnée.\n\nLa ligne compte 14 rames et a ouvert en 2021. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E005",
+          "statement": "Combien de kWh une rame consomme-t-elle pour parcourir la ligne de la Gare au Stade ?",
+          "type": "numerique",
+          "answer": {
+            "value": 14.4,
+            "unit": "kWh",
+            "accepted": [
+              "14,4 kWh",
+              "14.4 kWh"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La ligne mesure $450 + 750 + 600 = 1\\,800$ m.",
+            "750 m demandent 6 kWh, donc 150 m demandent $6 ÷ 5 = 1{,}2$ kWh, et $1\\,800 = 150 × 12$.",
+            "La rame consomme $1{,}2 × 12 =$ **14,4 kWh**."
+          ],
+          "hint": "Calcule d'abord la longueur de la ligne, puis passe par une distance plus petite."
+        },
+        {
+          "key": "q2",
+          "skill_id": "C035",
+          "statement": "Quelle longueur de la ligne, en mètres, est en voie engazonnée ?",
+          "type": "numerique",
+          "answer": {
+            "value": 840,
+            "unit": "m",
+            "accepted": [
+              "840 m",
+              "840 mètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La ligne mesure $450 + 750 + 600 = 1\\,800$ m.",
+            "$\\dfrac{7}{15}$ de 1 800 m : $1\\,800 ÷ 15 × 7 = 120 × 7 = 840$.",
+            "**840 m** de la ligne sont en voie engazonnée."
+          ],
+          "hint": "Prendre les sept quinzièmes d'une longueur, c'est la diviser par 15, puis multiplier par 7."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H021",
+          "statement": "Donne le réel $k$ tel que $\\overrightarrow{SM} + \\overrightarrow{GP} = k\\,\\overrightarrow{MP}$.",
+          "type": "numerique",
+          "answer": {
+            "value": -0.2,
+            "accepted": [
+              "-1/5",
+              "k = -0,2",
+              "k=-0,2",
+              "k = -1/5",
+              "-2/10"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Les quatre stations sont alignées : chaque vecteur de la ligne est un multiple de $\\overrightarrow{MP}$, qui va vers le Stade et mesure 750 m.",
+            "$\\overrightarrow{GP}$ va dans le même sens et mesure $450 + 750 = 1\\,200$ m : $\\overrightarrow{GP} = \\dfrac{1\\,200}{750}\\overrightarrow{MP} = 1{,}6\\,\\overrightarrow{MP}$.",
+            "$\\overrightarrow{SM}$ va vers la Gare, en sens contraire, et mesure $600 + 750 = 1\\,350$ m : $\\overrightarrow{SM} = -\\dfrac{1\\,350}{750}\\overrightarrow{MP} = -1{,}8\\,\\overrightarrow{MP}$.",
+            "Comme $(k + k')\\vec{u} = k\\vec{u} + k'\\vec{u}$ : $\\overrightarrow{SM} + \\overrightarrow{GP} = (-1{,}8 + 1{,}6)\\overrightarrow{MP} = -0{,}2\\,\\overrightarrow{MP}$.",
+            "**$k = -0{,}2$**."
+          ],
+          "hint": "Écris chacun des deux vecteurs comme un multiple de $\\overrightarrow{MP}$, en tenant compte de son sens."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H021",
+          "statement": "Une nouvelle station T est placée sur la ligne de sorte que $\\overrightarrow{MT} = -\\dfrac{1}{3}\\overrightarrow{PS}$. À quelle distance de la Gare, en mètres, se trouve T ?",
+          "type": "numerique",
+          "answer": {
+            "value": 250,
+            "unit": "m",
+            "accepted": [
+              "250 m",
+              "250 mètres",
+              "GT = 250"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "$-\\dfrac{1}{3}$ est négatif : $\\overrightarrow{MT}$ a le sens contraire de $\\overrightarrow{PS}$, qui va vers le Stade. T est donc du côté de la Gare par rapport à M.",
+            "MT = $\\dfrac{1}{3} × 600 = 200$ m.",
+            "T est entre G et M, à 200 m de M : GT = 450 − 200 = 250.",
+            "La station T est à **250 m** de la Gare."
+          ],
+          "hint": "Le signe du réel donne le sens : de quel côté de la Mairie la station T se trouve-t-elle ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Produit d’un vecteur par un nombre réel. Colinéarité de deux vecteurs."
+    },
+    {
+      "id": "SX-H022-01",
+      "skill_id": "H022",
+      "skill_ids": [
+        "H022",
+        "G040",
+        "P028"
+      ],
+      "school_level": "2nde",
+      "title": "La voile du catamaran",
+      "contexte": "La voile d'un catamaran est un triangle ABC rectangle en A, avec AB = 4,8 m et AC = 5,5 m. On note $\\vec{u} = \\overrightarrow{AB}$ et $\\vec{v} = \\overrightarrow{AC}$.\n\nPour la renforcer, la voilerie coud des bandes de tissu. I est le milieu de [BC], et K est le point de [AI] tel que $\\overrightarrow{AK} = \\dfrac{2}{5}\\overrightarrow{AI}$. Une bande droite part de B, passe par K et s'arrête en un point L du côté [AC].\n\nLe tissu pèse 280 g par mètre carré, et la voile a coûté 1 900 €. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G040",
+          "statement": "Quelle est la longueur BC, en mètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 7.3,
+            "unit": "m",
+            "accepted": [
+              "7,3 m",
+              "7,30 m",
+              "BC = 7,3"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le triangle ABC est rectangle en A : $BC^2 = AB^2 + AC^2$.",
+            "$BC^2 = 4{,}8^2 + 5{,}5^2 = 23{,}04 + 30{,}25 = 53{,}29$.",
+            "$7{,}3^2 = 53{,}29$, donc BC = **7,3 m**."
+          ],
+          "hint": "Le côté [BC] est l'hypoténuse."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P028",
+          "statement": "Quelle est l'aire de la voile, en m² ?",
+          "type": "numerique",
+          "answer": {
+            "value": 13.2,
+            "unit": "m²",
+            "accepted": [
+              "13,2 m²",
+              "13,2 m2",
+              "13,20 m²"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Dans un triangle rectangle, les côtés de l'angle droit sont une base et la hauteur associée.",
+            "Aire = $4{,}8 × 5{,}5 ÷ 2 = 26{,}4 ÷ 2$.",
+            "L'aire de la voile est **13,2 m²**."
+          ],
+          "hint": "Choisis une base et la hauteur qui lui correspond."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H022",
+          "statement": "On écrit $\\overrightarrow{CK} = a\\vec{u} + b\\vec{v}$. Que vaut $b$ ?",
+          "type": "numerique",
+          "answer": {
+            "value": -0.8,
+            "accepted": [
+              "-4/5",
+              "b = -0,8",
+              "b=-0,8",
+              "b = -4/5",
+              "-8/10"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "I est le milieu de [BC] : $\\overrightarrow{AI} = \\overrightarrow{AB} + \\dfrac{1}{2}\\overrightarrow{BC} = \\vec{u} + \\dfrac{1}{2}(\\vec{v} - \\vec{u}) = \\dfrac{1}{2}\\vec{u} + \\dfrac{1}{2}\\vec{v}$.",
+            "$\\overrightarrow{AK} = \\dfrac{2}{5}\\overrightarrow{AI} = \\dfrac{1}{5}\\vec{u} + \\dfrac{1}{5}\\vec{v}$.",
+            "Chasles : $\\overrightarrow{CK} = \\overrightarrow{CA} + \\overrightarrow{AK} = -\\vec{v} + \\dfrac{1}{5}\\vec{u} + \\dfrac{1}{5}\\vec{v} = \\dfrac{1}{5}\\vec{u} - \\dfrac{4}{5}\\vec{v}$.",
+            "**$b = -0{,}8$**."
+          ],
+          "hint": "Passe par A avec la relation de Chasles, et exprime d'abord $\\overrightarrow{AI}$."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H022",
+          "statement": "On écrit $\\overrightarrow{AL} = t\\vec{v}$, avec $t$ réel. Que vaut $t$ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.25,
+            "accepted": [
+              "1/4",
+              "t = 0,25",
+              "t=0,25",
+              "t = 1/4"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "$\\overrightarrow{AK} = \\dfrac{2}{5}\\overrightarrow{AI} = \\dfrac{2}{5} × \\dfrac{1}{2}(\\vec{u} + \\vec{v}) = \\dfrac{1}{5}\\vec{u} + \\dfrac{1}{5}\\vec{v}$, car I est le milieu de [BC].",
+            "$\\overrightarrow{BK} = \\overrightarrow{BA} + \\overrightarrow{AK} = -\\dfrac{4}{5}\\vec{u} + \\dfrac{1}{5}\\vec{v}$ et $\\overrightarrow{BL} = \\overrightarrow{BA} + \\overrightarrow{AL} = -\\vec{u} + t\\vec{v}$.",
+            "B, K et L sont alignés : $\\overrightarrow{BL}$ et $\\overrightarrow{BK}$ sont colinéaires. Le coefficient de $\\vec{u}$ passe de $-\\dfrac{4}{5}$ à $-1$, il est multiplié par $\\dfrac{5}{4}$ ; $\\vec{u}$ et $\\vec{v}$ n'étant pas colinéaires, celui de $\\vec{v}$ l'est aussi : $t = \\dfrac{5}{4} × \\dfrac{1}{5} = \\dfrac{1}{4}$.",
+            "**$t = 0{,}25$** : L est au quart de [AC] en partant de A."
+          ],
+          "hint": "Écris $\\overrightarrow{BK}$ et $\\overrightarrow{BL}$ en fonction de $\\vec{u}$ et de $\\vec{v}$, puis compare-les."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Représentation d’un vecteur comme combinaison de deux vecteurs non colinéaires."
     },
     {
       "id": "SX-J001-01",

@@ -1,0 +1,108 @@
+{
+  "id": "SX-H021-01",
+  "skill_id": "H021",
+  "skill_ids": [
+    "H021",
+    "E005",
+    "C035"
+  ],
+  "school_level": "2nde",
+  "title": "La ligne de tramway",
+  "contexte": "Une ligne de tramway est rectiligne. Ses quatre stations sont, dans cet ordre : la Gare (G), la Mairie (M), le Parc (P) et le Stade (S). On a GM = 450 m, MP = 750 m et PS = 600 m.\n\nPour parcourir les 750 m qui séparent la Mairie du Parc, une rame consomme 6 kWh d'électricité ; sa consommation est proportionnelle à la distance parcourue. Les $\\dfrac{7}{15}$ de la longueur de la ligne, de la Gare au Stade, sont en voie engazonnée.\n\nLa ligne compte 14 rames et a ouvert en 2021. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E005",
+      "statement": "Combien de kWh une rame consomme-t-elle pour parcourir la ligne de la Gare au Stade ?",
+      "type": "numerique",
+      "answer": {
+        "value": 14.4,
+        "unit": "kWh",
+        "accepted": [
+          "14,4 kWh",
+          "14.4 kWh"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La ligne mesure $450 + 750 + 600 = 1\\,800$ m.",
+        "750 m demandent 6 kWh, donc 150 m demandent $6 ÷ 5 = 1{,}2$ kWh, et $1\\,800 = 150 × 12$.",
+        "La rame consomme $1{,}2 × 12 =$ **14,4 kWh**."
+      ],
+      "hint": "Calcule d'abord la longueur de la ligne, puis passe par une distance plus petite."
+    },
+    {
+      "key": "q2",
+      "skill_id": "C035",
+      "statement": "Quelle longueur de la ligne, en mètres, est en voie engazonnée ?",
+      "type": "numerique",
+      "answer": {
+        "value": 840,
+        "unit": "m",
+        "accepted": [
+          "840 m",
+          "840 mètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La ligne mesure $450 + 750 + 600 = 1\\,800$ m.",
+        "$\\dfrac{7}{15}$ de 1 800 m : $1\\,800 ÷ 15 × 7 = 120 × 7 = 840$.",
+        "**840 m** de la ligne sont en voie engazonnée."
+      ],
+      "hint": "Prendre les sept quinzièmes d'une longueur, c'est la diviser par 15, puis multiplier par 7."
+    },
+    {
+      "key": "q3",
+      "skill_id": "H021",
+      "statement": "Donne le réel $k$ tel que $\\overrightarrow{SM} + \\overrightarrow{GP} = k\\,\\overrightarrow{MP}$.",
+      "type": "numerique",
+      "answer": {
+        "value": -0.2,
+        "accepted": [
+          "-1/5",
+          "k = -0,2",
+          "k=-0,2",
+          "k = -1/5",
+          "-2/10"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les quatre stations sont alignées : chaque vecteur de la ligne est un multiple de $\\overrightarrow{MP}$, qui va vers le Stade et mesure 750 m.",
+        "$\\overrightarrow{GP}$ va dans le même sens et mesure $450 + 750 = 1\\,200$ m : $\\overrightarrow{GP} = \\dfrac{1\\,200}{750}\\overrightarrow{MP} = 1{,}6\\,\\overrightarrow{MP}$.",
+        "$\\overrightarrow{SM}$ va vers la Gare, en sens contraire, et mesure $600 + 750 = 1\\,350$ m : $\\overrightarrow{SM} = -\\dfrac{1\\,350}{750}\\overrightarrow{MP} = -1{,}8\\,\\overrightarrow{MP}$.",
+        "Comme $(k + k')\\vec{u} = k\\vec{u} + k'\\vec{u}$ : $\\overrightarrow{SM} + \\overrightarrow{GP} = (-1{,}8 + 1{,}6)\\overrightarrow{MP} = -0{,}2\\,\\overrightarrow{MP}$.",
+        "**$k = -0{,}2$**."
+      ],
+      "hint": "Écris chacun des deux vecteurs comme un multiple de $\\overrightarrow{MP}$, en tenant compte de son sens."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H021",
+      "statement": "Une nouvelle station T est placée sur la ligne de sorte que $\\overrightarrow{MT} = -\\dfrac{1}{3}\\overrightarrow{PS}$. À quelle distance de la Gare, en mètres, se trouve T ?",
+      "type": "numerique",
+      "answer": {
+        "value": 250,
+        "unit": "m",
+        "accepted": [
+          "250 m",
+          "250 mètres",
+          "GT = 250"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "$-\\dfrac{1}{3}$ est négatif : $\\overrightarrow{MT}$ a le sens contraire de $\\overrightarrow{PS}$, qui va vers le Stade. T est donc du côté de la Gare par rapport à M.",
+        "MT = $\\dfrac{1}{3} × 600 = 200$ m.",
+        "T est entre G et M, à 200 m de M : GT = 450 − 200 = 250.",
+        "La station T est à **250 m** de la Gare."
+      ],
+      "hint": "Le signe du réel donne le sens : de quel côté de la Mairie la station T se trouve-t-elle ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Produit d’un vecteur par un nombre réel. Colinéarité de deux vecteurs."
+}

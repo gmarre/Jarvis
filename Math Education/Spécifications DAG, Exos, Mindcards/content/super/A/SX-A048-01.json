@@ -1,0 +1,141 @@
+{
+  "id": "SX-A048-01",
+  "skill_id": "A048",
+  "skill_ids": [
+    "A048",
+    "P031",
+    "E005"
+  ],
+  "school_level": "2nde",
+  "title": "Les caisses de jus de pomme",
+  "contexte": "Une coopérative fruitière vend son jus de pomme en bouteilles de 37,5 cL. Elle ne livre que des caisses pleines : une petite caisse contient 12 bouteilles, une grande caisse en contient 18.\n\nIl faut 16 kg de pommes pour remplir les 12 bouteilles d'une petite caisse. Une bouteille est vendue 3,40 €, et la coopérative a été fondée en 1987.\n\nPour une livraison de $a$ petites caisses et de $b$ grandes caisses, où $a$ et $b$ sont des entiers positifs ou nuls, le nombre total de bouteilles est $12a + 18b$. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P031",
+      "statement": "Combien de litres de jus contient une grande caisse ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6.75,
+        "unit": "L",
+        "accepted": [
+          "6,75 L",
+          "6,75 litres",
+          "6.75 L",
+          "27/4 L",
+          "27/4 litres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une bouteille contient 37,5 cL, soit 0,375 L (1 L = 100 cL).",
+        "Une grande caisse contient 18 bouteilles : $18 × 0{,}375 = 6{,}75$.",
+        "Une grande caisse contient **6,75 L** de jus."
+      ],
+      "hint": "Convertis d'abord la contenance d'une bouteille en litres."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E005",
+      "statement": "Combien de kilogrammes de pommes faut-il pour remplir une grande caisse ?",
+      "type": "numerique",
+      "answer": {
+        "value": 24,
+        "unit": "kg",
+        "accepted": [
+          "24 kg",
+          "24 kilogrammes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La masse de pommes est proportionnelle au nombre de bouteilles : 12 bouteilles demandent 16 kg.",
+        "6 bouteilles, la moitié, demandent $16 ÷ 2 = 8$ kg ; 18 bouteilles, c'est 12 + 6.",
+        "Il faut $16 + 8 =$ **24 kg** de pommes."
+      ],
+      "hint": "Passe par la masse de pommes qu'il faut pour 6 bouteilles."
+    },
+    {
+      "key": "q3",
+      "skill_id": "A048",
+      "statement": "L'affirmation « pour tous entiers $a$ et $b$ positifs ou nuls, $12a + 18b$ est un multiple de 12 » est fausse. Quelle livraison (petites caisses, grandes caisses) suffit à le prouver ?",
+      "type": "qcm",
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Un seul contre-exemple suffit à prouver qu'une affirmation « pour tous » est fausse : il faut une livraison dont le total n'est pas un multiple de 12.",
+        "a : $12 × 5 = 60$ ; b : $12 + 2 × 18 = 48 = 12 × 4$ ; d : $4 × 18 = 72 = 12 × 6$. Ces trois totaux sont des multiples de 12.",
+        "c : $4 × 12 + 3 × 18 = 102 = 12 × 8 + 6$ : 102 n'est pas un multiple de 12.",
+        "**4 petites caisses et 3 grandes caisses** prouvent que l'affirmation est fausse (réponse c)."
+      ],
+      "hint": "Calcule le nombre de bouteilles de chaque livraison, et cherche un total qui n'est pas un multiple de 12.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "5 petites, aucune grande",
+          "misconception": "5 petites caisses font $12 × 5 = 60$ bouteilles, un multiple de 12 : cette livraison ne contredit pas l'affirmation."
+        },
+        {
+          "key": "b",
+          "text": "1 petite, 2 grandes",
+          "misconception": "Elle fait $12 + 36 = 48 = 12 × 4$ bouteilles, un multiple de 12 : deux grandes caisses font déjà 36 bouteilles, un multiple de 12."
+        },
+        {
+          "key": "c",
+          "text": "4 petites, 3 grandes",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "aucune petite, 4 grandes",
+          "misconception": "Elles font $18 × 4 = 72 = 12 × 6$ bouteilles, un multiple de 12 : un nombre pair de grandes caisses donne toujours un multiple de 12."
+        }
+      ]
+    },
+    {
+      "key": "q4",
+      "skill_id": "A048",
+      "statement": "Un restaurant affirme avoir reçu 160 bouteilles de la coopérative, en caisses pleines. Quel raisonnement est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "C'est impossible : $12a + 18b = 6(2a + 3b)$ est un multiple de 6, et 160 n'en est pas un.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "C'est possible : 160 est pair, comme 12 et 18, donc il s'écrit $12a + 18b$.",
+          "misconception": "Être pair ne suffit pas : le total est toujours un multiple de 6, et $160 = 6 × 26 + 4$."
+        },
+        {
+          "key": "c",
+          "text": "C'est impossible : 160 n'est un multiple ni de 12 ni de 18, donc pas de la forme $12a + 18b$.",
+          "misconception": "La conclusion est juste, mais pas la raison : $12 + 18 = 30$ s'écrit $12a + 18b$ sans être un multiple de 12 ni de 18."
+        },
+        {
+          "key": "d",
+          "text": "C'est possible : avec $a = 8$ et $b = 4$, on trouve $12 × 8 + 18 × 4 = 160$.",
+          "misconception": "Le calcul est faux : $12 × 8 + 18 × 4 = 96 + 72 = 168$, pas 160."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "$12a = 6 × 2a$ et $18b = 6 × 3b$ sont deux multiples de 6.",
+        "Leur somme aussi : $12a + 18b = 6(2a + 3b)$, et $2a + 3b$ est un entier, car $a$ et $b$ le sont.",
+        "Or $160 = 6 × 26 + 4$ : 160 n'est pas un multiple de 6.",
+        "**C'est impossible** : le total d'une livraison est toujours un multiple de 6 (réponse a)."
+      ],
+      "hint": "Cherche un entier qui divise à la fois 12 et 18, puis écris le total comme un produit."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Pour une valeur numérique de a, la somme de deux multiples de a est multiple de a."
+}

@@ -1,0 +1,116 @@
+{
+  "id": "SX-F078-01",
+  "skill_id": "F078",
+  "skill_ids": [
+    "F078",
+    "P036",
+    "C013"
+  ],
+  "school_level": "2nde",
+  "title": "Les deux pompes du bassin",
+  "contexte": "Pour vider un bassin de 92 m³, un jardinier dispose de deux pompes. Seule, la pompe A vide le bassin en $x$ heures ; seule, la pompe B, moins puissante, le vide en $x + 7$ heures. En une heure, la pompe A vide donc $\\dfrac{1}{x}$ du bassin, et la pompe B en vide $\\dfrac{1}{x + 7}$.\n\nQuand les deux pompes fonctionnent ensemble, la durée de vidange, en heures, est $T = \\dfrac{1}{\\dfrac{1}{x} + \\dfrac{1}{x + 7}}$.\n\nPour les pompes du jardinier, $x = 4$. Le bassin mesure 6 m de long, et la pompe A a coûté 249 €. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P036",
+      "statement": "Quel est le débit de la pompe A, en m³ par heure ?",
+      "type": "numerique",
+      "answer": {
+        "value": 23,
+        "unit": "m³/h",
+        "accepted": [
+          "23 m³/h",
+          "23 m3/h",
+          "23 m³ par heure"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Pour les pompes du jardinier, la pompe A vide les 92 m³ en 4 heures.",
+        "Débit = volume ÷ durée = $92 ÷ 4 = 23$.",
+        "La pompe A débite **23 m³ par heure**."
+      ],
+      "hint": "Le débit est le volume vidé en une heure."
+    },
+    {
+      "key": "q2",
+      "skill_id": "C013",
+      "statement": "Lundi, la pompe A a fonctionné seule pendant 1 h 30 min, puis la pompe B seule pendant 2 h. Quelle fraction du bassin a été vidée lundi ? Donne-la sous forme irréductible.",
+      "type": "texte",
+      "answer": {
+        "value": "49/88",
+        "accepted": [
+          "49/88"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Avec $x = 4$ : la pompe A vide $\\dfrac{1}{4}$ du bassin par heure, la pompe B $\\dfrac{1}{11}$.",
+        "En 1,5 h, A vide $1{,}5 × \\dfrac{1}{4} = \\dfrac{3}{8}$ ; en 2 h, B vide $\\dfrac{2}{11}$.",
+        "$\\dfrac{3}{8} + \\dfrac{2}{11} = \\dfrac{33}{88} + \\dfrac{16}{88} = \\dfrac{49}{88}$, irréductible car $49 = 7 × 7$ et $88 = 8 × 11$ n'ont aucun diviseur commun autre que 1.",
+        "Lundi, **$\\dfrac{49}{88}$** du bassin a été vidé."
+      ],
+      "hint": "Calcule la part vidée par chaque pompe, puis mets les deux fractions au même dénominateur."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F078",
+      "statement": "Pour $x$ strictement positif, quelle expression est égale à $T$ ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\dfrac{2x + 7}{x(x + 7)}$",
+          "misconception": "C'est la somme $\\dfrac{1}{x} + \\dfrac{1}{x + 7}$ ; $T$ en est l'inverse."
+        },
+        {
+          "key": "b",
+          "text": "$2x + 7$",
+          "misconception": "L'inverse d'une somme n'est pas la somme des inverses : on n'a pas le droit de remplacer $\\dfrac{1}{1/x}$ par $x$ terme à terme."
+        },
+        {
+          "key": "c",
+          "text": "$\\dfrac{x(x + 7)}{2x + 7}$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$\\dfrac{x(x + 7)}{2}$",
+          "misconception": "Les numérateurs ont été additionnés sans mettre au même dénominateur : $\\dfrac{1}{x} + \\dfrac{1}{x + 7}$ n'est pas $\\dfrac{2}{x(x + 7)}$."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Même dénominateur $x(x + 7)$ : $\\dfrac{1}{x} + \\dfrac{1}{x + 7} = \\dfrac{x + 7}{x(x + 7)} + \\dfrac{x}{x(x + 7)} = \\dfrac{2x + 7}{x(x + 7)}$.",
+        "$T$ est l'inverse de cette somme, non nulle : $T = \\dfrac{x(x + 7)}{2x + 7}$.",
+        "Réponse **c**."
+      ],
+      "hint": "Écris d'abord la somme du dénominateur de $T$ comme un seul quotient."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F078",
+      "statement": "Sans tenir compte de la situation, pour quelles valeurs de $x$ l'expression $T$ n'est-elle pas définie ?",
+      "type": "texte",
+      "answer": {
+        "value": "0 ; -7 ; -3,5",
+        "forme": "solutions"
+      },
+      "points": 4,
+      "solution_steps": [
+        "$T$ contient les quotients $\\dfrac{1}{x}$ et $\\dfrac{1}{x + 7}$ : il faut $x \\neq 0$ et $x \\neq -7$.",
+        "$T$ est aussi l'inverse de la somme $\\dfrac{1}{x} + \\dfrac{1}{x + 7} = \\dfrac{2x + 7}{x(x + 7)}$ : cette somme ne doit pas être nulle, donc $2x + 7 \\neq 0$, soit $x \\neq -3{,}5$.",
+        "La forme simplifiée $\\dfrac{x(x + 7)}{2x + 7}$ cache 0 et $-7$ : ces valeurs restent interdites, car $\\dfrac{1}{x}$ et $\\dfrac{1}{x + 7}$ n'y sont pas définis.",
+        "$T$ n'est pas défini pour **$x = 0$, $x = -7$ et $x = -3{,}5$**."
+      ],
+      "hint": "Cherche les réels qui annulent un dénominateur, y compris celui de $T$ lui-même."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Exemples simples de calcul sur des expressions algébriques, en particulier sur des expressions fractionnaires."
+}
