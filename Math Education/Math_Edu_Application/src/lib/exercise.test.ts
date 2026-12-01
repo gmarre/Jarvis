@@ -404,6 +404,24 @@ describe('checkAnswer, accents et unites en toutes lettres', () => {
     for (const saisie of ['f(1,5) = 26', 'f(27)', '1,5 = 27 = 27']) expect(checkAnswer(image, saisie).isCorrect).toBe(false)
   })
 
+  it('retire « P_T(C) = » et « P(R ∩ D) = » devant une probabilite (etape 14)', () => {
+    const proba: Exercise = { ...byType('numerique'), answer: { value: 0.375 } }
+    const c = (n: number) => String.fromCharCode(n)
+    for (const saisie of [
+      'P_T(C) = 0,375',
+      'PT(C)=0,375',
+      'P_T (C) = 0.375',
+      `P(R ${c(0x2229)} D) = 0,375`,
+      `P(A ${c(0x222a)} B) = 0,375`,
+      `P(A${c(0x304)}) = 0,375`,
+      'P(A|B) = 0,375',
+      '0,375',
+    ]) {
+      expect(checkAnswer(proba, saisie).isCorrect).toBe(true)
+    }
+    for (const saisie of ['P_T(C) = 0,625', 'P(0,375) = 0,4', 'P_T(C)']) expect(checkAnswer(proba, saisie).isCorrect).toBe(false)
+  })
+
   it('lit « pi » tape apres un nombre comme le symbole (etape 8)', () => {
     const base = byType('numerique')
     const pi = String.fromCharCode(0x3c0)

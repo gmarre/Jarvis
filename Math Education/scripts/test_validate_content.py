@@ -113,6 +113,12 @@ class MotifsLycee(unittest.TestCase):
         "determinant": ([r"$\det(\vec u, \vec v)$", "det(u⃗, v⃗) = 0", "det (AB, AC)"],
                         ["le déterminant", "en détail", r"$\detokenize$", "codet(x)", "Det"]),
         "proba_cond": ([r"$P_A(B)$", r"$P_{B}(A)$", r"$P_{\overline{A}}(B)$"], ["P(A)", r"$P(A \cap B)$", "$x_A$"]),
+        # Etape 14 (2nde) : Card(A), Python, ses boucles et le hasard.
+        "cardinal": (["Card(A)", r"$\mathrm{Card}(\Omega)$", "Card (B)"], ["une carte", "Cardinal", "Cardiff (A)"]),
+        "python": (["```python\nx = 3\n```", "print(x)", "def f(x):"], ["imprimer", "le défi", "un programme"]),
+        "boucle_for": (["for i in range(5):", "for k in range(1, n + 1)"], ["for i in L", "pour i allant de 1 à 5"]),
+        "boucle_while": (["while x < 10:", "while n > 0 :"], ["tant que", "awhile"]),
+        "aleatoire": (["randint(1, 6)", "from random import randint", "random()"], ["au hasard", "aléatoire"]),
         "suite": ([r"$u_n$", r"$u_{n+1}$", r"$v_0 = 3$", "uₙ"], ["$x_1$", "$y_A$", "un nombre"]),
         "derivee": (["$f'(x)$", "$g'(2)$", r"$f^{\prime}$", "$F'(x) = f(x)$", "f′(a)"],
                     ["l'aire", "qu'il", "d'un", "$A'B'$", "[G'H']", "G' est l'image de G"]),

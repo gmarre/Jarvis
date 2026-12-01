@@ -125,9 +125,16 @@ const ENVIRON = car(0x2248)
 // « Aire = », « [AB] = », « (d) = » (releve au lot M4), « L'N' = » (lot M2).
 // Etape 9 : l'image ecrite comme au cours, « f(1,5) = 27 », « g(-2) = 4 »
 // (releve au lot Q6) ; le nombre entre parentheses n'est pas verifie.
+// Etape 14 (probabilites de seconde) : la probabilite ecrite comme au cours,
+// « P_T(C) = 0,375 », « PT(C) = », « P(R ∩ D) = 0,024 », « P(A ∪ B) = »,
+// « P(Ā) = » (barre combinante). Seuls des noms d'evenements entre les
+// parentheses : « P(0,3) = » n'est pas une ecriture de probabilite.
+const EVENEMENTS = `[\\p{L}\\s|${car(0x2229, 0x222a, 0x304, 0x305)}]{1,15}`
 const PREFIXE_NOMME = new RegExp(
   `^\\s*(?:[\\p{L}\\[\\]()'${car(0x2019)}]{1,10}\\s*[=${ENVIRON}]` +
-    `|\\p{L}\\s*\\(\\s*[-+${car(0x2212)}]?[\\d,.]+\\s*\\)\\s*=|${ENVIRON}|environ)\\s*`,
+    `|\\p{L}\\s*\\(\\s*[-+${car(0x2212)}]?[\\d,.]+\\s*\\)\\s*=` +
+    `|P\\s*(?:_\\s*)?\\p{L}?\\s*\\(${EVENEMENTS}\\)\\s*=` +
+    `|${ENVIRON}|environ)\\s*`,
   'iu',
 )
 

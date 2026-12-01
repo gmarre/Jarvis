@@ -540,7 +540,10 @@ NOTATIONS = {
     # Le symbole % est introduit en 6e avec la definition du pourcentage (E032,
     # etape 3). Dans une formule KaTeX il s'ecrit \% (sinon il ouvre un
     # commentaire) : le motif reconnait les deux ecritures.
-    "E032": (re.compile(r"%"), "le symbole %"),
+    # Etape 14 : le reste de Python (« n % 3 », « L[i] % 2 ») n'est pas un
+    # pourcentage ; un % colle ou separe d'un espace apres un nom, un crochet ou
+    # une parenthese fermante ne compte pas (arbitrage 23 du cartographe).
+    "E032": (re.compile(r"(?<![A-Za-z_\])\]])(?<![A-Za-z_\])\]]\s)%"), "le symbole %"),
     # Unites d'aire et de volume (etape 4a, domaine P) : cm² arrive avec l'aire
     # mesuree au CM1 (P017), cm³ avec le volume en 6e (P026). Dans une formule
     # KaTeX, ^2 et ^3 sur une unite comptent aussi.
@@ -617,7 +620,9 @@ NOTATIONS = {
     "K047": (re.compile(r"effectifs?\s+cumulés?", re.I), "« effectifs cumulés »"),
     ("K006", "G053"): (re.compile(r"\bmédianes?\b", re.I), "« médiane »"),
     "K009": (re.compile(r"\bétendues?\b", re.I), "« étendue »"),
-    "K044": (re.compile(r"pondér", re.I), "« moyenne pondérée »"),
+    # « Construire un arbre pondéré » (2nde, L041, etape 14) : le mot vient de
+    # la moyenne ponderee (K044) ou de l'arbre (L041).
+    ("K044", "L041"): (re.compile(r"pondér", re.I), "« moyenne pondérée », « arbre pondéré »"),
     "K008": (re.compile(r"quartiles?|\bQ[13]\b", re.I), "« quartile », Q1, Q3"),
     "K013": (re.compile(r"bo[iî]tes?\s+à\s+moustaches?", re.I), "« boîte à moustaches »"),
     # Notations ensemblistes de 4e : « Definir : complementaire, reunion,
@@ -742,7 +747,19 @@ NOTATIONS_LYCEE = {
     # PB(A) = Card(A∩B)/Card(B) » (programme 2026 ; en 2019, c'etait en 1re).
     # 1re : « Distinguer P(A ∩ B), PA (B), PB (A). »
     "proba_cond": (re.compile(r"(?<![A-Za-z\\])P_\s*\{?\s*(?:\\overline\s*\{?\s*|\\bar\s*\{?\s*)?[A-Z]"),
-                   "la notation P_A(B) d'une probabilité conditionnelle", "2nde", ()),
+                   "la notation P_A(B) d'une probabilité conditionnelle", "2nde", ("L014",)),
+    # Etape 14 (2nde, cartographe, arbitrage 24) : « P(A) = Card(A)/Card(Ω) ».
+    "cardinal": (re.compile(r"(?<![A-Za-z\\])Card\s*\}?\s*\("), "la notation Card(A)", "2nde", ("L014",)),
+    # Algorithmique et programmation de 2nde : « le langage choisi est Python ».
+    # Un bloc de code Python, print, def : introduits par Q012 ; les boucles
+    # par Q014 (for ... in range) et Q015 (while) ; le hasard par Q019.
+    "python": (re.compile(r"```\s*python|(?<![A-Za-z_])print\s*\(|(?<![A-Za-z_])def\s+[A-Za-z_]\w*\s*\("),
+               "un programme Python", "2nde", ("Q012",)),
+    "boucle_for": (re.compile(r"(?<![A-Za-z_])for\s+[A-Za-z_]\w*\s+in\s+range\b"),
+                   "la boucle for ... in range", "2nde", ("Q014",)),
+    "boucle_while": (re.compile(r"(?<![A-Za-z_])while\s"), "la boucle while", "2nde", ("Q015",)),
+    "aleatoire": (re.compile(r"(?<![A-Za-z_])(?:random|randint|randrange)\s*\(|import\s+random|from\s+random\s+import"),
+                  "le module random", "2nde", ("Q019",)),
     # 1re : « Notations : u(n), u_n, (u(n)), (u_n). » (u(n) seul est deja
     # employe en 2nde : « La notation u(n) est alors utilisée. »)
     "suite": (re.compile(r"(?<![A-Za-z\\])[uvw](?:_\s*\{?\s*(?:[nkp]|\d)|[ₙₖₚ₀₁₂₃₄₅₆₇₈₉])"),
