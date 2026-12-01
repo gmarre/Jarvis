@@ -4,6 +4,21 @@
 
 ---
 
+## Priorité depuis le 1er décembre 2026 : les 21 cases restantes de la liste du 25/11
+
+> Validée par Gauthier le 1/12/2026 (`DECISIONS.md`). Source des cases : `RETOURS_25NOV.md` (77 cases, 56 cochées). Deux pistes en parallèle : **A, design** (Gauthier choisit sur maquettes et fait les essais) ; **B, lycée** (agents, un à la fois à cause des limites d'usage). Fin visée : fin janvier 2027, puis recette et bloc D.
+
+| Semaine | A, design (U1 à U7, V3, V4) | B, lycée (L3 à L9) |
+|---|---|---|
+| S1, 2 au 6 déc. | Audit de l'accueil et de la finition (agent `ui-designer`), audit critique du socle technique ; Gauthier choisit l'accueil et la place de Messages ; essais n° 80, 81, 82, D7 | Étape 14 : fin de la seconde (statistiques, probabilités, information chiffrée, Python) |
+| S2, 7 au 13 déc. | Code de l'accueil choisi (U2), liens du mentorat (U4), règles de finition (grilles, boutons) | Étape 15 : 1re, suites, second degré |
+| S3, 14 au 20 déc. | Cartable et écran d'exercice (U7, V4) ; 5 animations générées par le code (V3) | Étape 16 : 1re, dérivation, exponentielle, trigonométrie |
+| S4 et S5, jusqu'au 3 janv. | Graphe, leçon, Profil, Messages et Mentorat (U7) | Étape 17 : fin de la 1re ; sujets façon épreuve anticipée (L8, première partie) |
+| S6 à S8, janvier | Espaces parent et professeur (U7), fin de V4 | Étapes 18 à 20 : terminale |
+| S9, fin janvier | Relecture finale de tous les écrans | Gros problèmes, devoirs blancs (L6, L7), bacs blancs (L8), synthèse après un bac blanc (L9) |
+
+Règles : la 1re avant la terminale ; 6 exercices par compétence au lycée, 12 après la terminale ; animations par le code, pas de vidéo ; finition « professionnelle » (aucune cellule qui change de taille, boutons normalisés).
+
 ## Bloc A : contenu (le « mathématique pur »)
 
 Chaque étape suit le circuit du skill `etape-contenu`. Le DAG v1 (`skills_dag.json`, 414 compétences, niveaux souvent faux) ne sert que de mémoire : chaque étape repart du programme officiel (`_travail/programmes/5eme.txt`, `3eme-4eme.txt`), avec les mêmes lettres de domaine que le v1 quand elles correspondent.
