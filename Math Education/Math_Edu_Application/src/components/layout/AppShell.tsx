@@ -1,8 +1,9 @@
 import { BoutonMessages } from '@/components/layout/BoutonMessages'
 import { BanniereMessage } from '@/components/layout/BanniereMessage'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
-import type { ComponentType, ReactNode, SVGProps } from 'react'
+import { useEffect, useState, type ComponentType, type ReactNode, type SVGProps } from 'react'
 
+import { barreVisible } from '@/lib/barreAuDefilement'
 import { cn } from '@/lib/cn'
 import { avecHistorique } from '@/lib/historique'
 import { MOTS } from '@/lib/mots'
@@ -164,6 +165,33 @@ interface AppShellProps {
   pleinEcranMobile?: boolean
 }
 
+/**
+ * Barre du bas visible ou non selon le defilement (regle dans
+ * lib/barreAuDefilement). Elle revient a chaque changement d'ecran : on ne doit
+ * jamais arriver sur une page sans navigation.
+ */
+function useBarreAuDefilement(chemin: string): boolean {
+  const [visible, setVisible] = useState(true)
+  useEffect(() => {
+    setVisible(true)
+    let yAvant = window.scrollY
+    let prevu = false
+    const surDefilement = () => {
+      if (prevu) return
+      prevu = true
+      window.requestAnimationFrame(() => {
+        prevu = false
+        const y = window.scrollY
+        setVisible((v) => barreVisible(v, yAvant, y))
+        yAvant = y
+      })
+    }
+    window.addEventListener('scroll', surDefilement, { passive: true })
+    return () => window.removeEventListener('scroll', surDefilement)
+  }, [chemin])
+  return visible
+}
+
 export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShellProps) {
   const { session } = useSession()
   const location = useLocation()
@@ -173,6 +201,7 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
   const nav =
     relecteur && profile?.role === 'eleve' ? [...navFor('eleve', palier), RECETTE_NAV] : navFor(profile?.role, palier)
   const current = nav.find((item) => location.pathname.startsWith(item.to))
+  const barreDuBas = useBarreAuDefilement(location.pathname)
   // Eleve (hors primaire), professeur et parent ont des fils ; pas le visiteur.
   const aDesMessages = Boolean(profile) && !(profile?.role === 'eleve' && palier === 'primaire')
 
@@ -236,7 +265,9 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
         <nav
           aria-label="Navigation principale"
           className={cn(
-            'fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-nav-line bg-nav px-2 pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5 md:hidden',
+            'fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-nav-line bg-nav px-2 pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5 transition-transform duration-200 motion-reduce:transition-none md:hidden',
+            // Cachee en descendant, de retour en remontant (retour du 1/12/2026).
+            !barreDuBas && 'translate-y-full',
             pleinEcranMobile && 'hidden',
           )}
         >

@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { EmptyState, LoadingScreen, Notice } from '@/components/ui/Misc'
 import { useAuthenticatedSession } from '@/state/session'
+import { useNonLus } from '@/state/useNonLus'
 import type { MessageSuivi, Suivi, SuiviProf } from '@/types/domain'
 
 // Fil de messages d'un suivi (sprint 5, migration 0020), le meme ecran pour
@@ -32,6 +33,7 @@ export default function SuiviPage() {
   // Messages seulement dans un mentorat actif (0053) ; avant la migration, la
   // lecture des mentorats peut echouer : le fil reste alors lisible seulement.
   const [mentore, setMentore] = useState(false)
+  const { relire: relireNonLus } = useNonLus()
 
   useEffect(() => {
     let annule = false
@@ -49,7 +51,12 @@ export default function SuiviPage() {
         setMessages(m)
         setMentore(mentoratActifDuSuivi(mentorats, suiviId))
         // Le fil ouvert est lu (pastille des non-lus, R14) ; sans 0053, rien.
-        void repository.marquerFilLu(suiviId).catch(() => undefined)
+        // Relire aussitot le compte : sans cela, la pastille et la banniere
+        // restaient jusqu'au releve suivant (une minute, retour du 1/12/2026).
+        void repository
+          .marquerFilLu(suiviId)
+          .then(relireNonLus)
+          .catch(() => undefined)
       })
       .catch((cause) => {
         if (annule) return
@@ -59,7 +66,7 @@ export default function SuiviPage() {
     return () => {
       annule = true
     }
-  }, [suiviId, moi.id, moi.role])
+  }, [suiviId, moi.id, moi.role, relireNonLus])
 
   if (suivi === undefined) return <LoadingScreen label="Ouverture du fil…" />
 
