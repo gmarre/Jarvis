@@ -1,0 +1,173 @@
+[
+  {
+    "id": "EX-Q013-D-01",
+    "skill_id": "Q013",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "```python\nt = 23\nif t < 10:\n    print(\"froid\")\nelif t < 25:\n    print(\"doux\")\nelse:\n    print(\"chaud\")\n```\n\nQu'affiche ce programme ? Tape le mot affiché, sans guillemets.",
+    "image": null,
+    "answer": {
+      "value": "doux"
+    },
+    "solution_steps": [
+      "Première condition : 23 < 10 est fausse, on passe à elif.",
+      "Deuxième condition : 23 < 25 est vraie : le programme affiche **doux** et saute la branche else.",
+      "Une seule branche s'exécute.",
+      "Erreur à éviter : afficher aussi chaud, comme si else s'exécutait après elif."
+    ],
+    "hint": "Teste les conditions dans l'ordre, de haut en bas.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Instruction conditionnelle. »"
+  },
+  {
+    "id": "EX-Q013-D-02",
+    "skill_id": "Q013",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "```python\nr = 17\nif not r % 5 == 0:\n    print(\"gagné\")\nelse:\n    print(\"perdu\")\n```\n\nVrai ou faux : ce programme affiche perdu.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "`r % 5` est le reste de la division de 17 par 5 : 17 = 5 × 3 + 2, le reste vaut 2.",
+      "`r % 5 == 0` est donc faux, et `not` le rend vrai : la première branche s'exécute.",
+      "Le programme affiche gagné : l'affirmation est **fausse**.",
+      "Erreur à éviter : oublier le `not` et lire la condition comme « r est un multiple de 5 »."
+    ],
+    "hint": "Évalue d'abord ce qui suit not, puis prends le contraire.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Instruction conditionnelle. »"
+  },
+  {
+    "id": "EX-Q013-E-01",
+    "skill_id": "Q013",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "```python\nif x > 30 or x % 5 == 0:\n    print(\"rouge\")\nelif x % 2 == 0:\n    print(\"vert\")\nelse:\n    print(\"bleu\")\n```\n\nPour quelle valeur de x ce programme affiche-t-il vert ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "20",
+        "misconception": "L'élève oublie que 20 est un multiple de 5 : la première condition est vraie et le programme affiche rouge."
+      },
+      {
+        "key": "b",
+        "text": "16",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "38",
+        "misconception": "L'élève lit or comme and : 38 n'est pas un multiple de 5, il croit la première condition fausse ; or 38 > 30 suffit, le programme affiche rouge."
+      },
+      {
+        "key": "d",
+        "text": "17",
+        "misconception": "L'élève croit que `x % 2 == 0` teste un nombre impair ; 17 est impair, le programme affiche bleu."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Pour afficher vert, la première condition doit être fausse (x inférieur ou égal à 30 et x pas multiple de 5), puis x doit être pair.",
+      "16 : 16 > 30 est faux et le reste de 16 par 5 vaut 1 ; puis le reste de 16 par 2 vaut 0 : le programme affiche vert.",
+      "20 et 38 rendent la première condition vraie (multiple de 5, plus grand que 30) : rouge ; 17 est impair : bleu. La réponse est **16**."
+    ],
+    "hint": "Avec or, une seule des deux conditions vraie suffit.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Instruction conditionnelle. »"
+  },
+  {
+    "id": "EX-Q013-E-02",
+    "skill_id": "Q013",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le programme doit afficher oui exactement quand l'entier n est un multiple de 6 qui n'est pas un multiple de 4. Que mettre à la place de « ... » ?\n\n```python\nif ...:\n    print(\"oui\")\nelse:\n    print(\"non\")\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`n % 6 == 0 or n % 4 != 0`",
+        "misconception": "L'élève confond and et or : avec or, 21 (pas multiple de 4) afficherait oui alors qu'il n'est pas multiple de 6."
+      },
+      {
+        "key": "b",
+        "text": "`n % 6 == 0 and n % 4 == 0`",
+        "misconception": "L'élève confond « == » et « != » : cette condition sélectionne les multiples de 6 qui sont aussi multiples de 4, comme 36."
+      },
+      {
+        "key": "c",
+        "text": "`n % 6 == 0 and n % 4 != 0`",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "`n / 6 == 0 and n / 4 != 0`",
+        "misconception": "L'élève confond le quotient et le reste : n / 6 vaut 0 seulement pour n = 0, et alors n / 4 vaut 0 aussi ; le programme n'affiche jamais oui."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "« n est un multiple de 6 » s'écrit `n % 6 == 0` : le reste de la division de n par 6 est nul.",
+      "« n n'est pas un multiple de 4 » s'écrit `n % 4 != 0`.",
+      "Les deux doivent être vraies en même temps : on les relie par **and**. Par exemple 30 affiche oui, 36 et 21 affichent non."
+    ],
+    "hint": "Traduis chaque morceau de la phrase, puis choisis le mot qui les relie.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Exemples d'algorithme : « Déterminer si un entier naturel a est multiple d’un entier naturel b. »"
+  },
+  {
+    "id": "EX-Q013-M-01",
+    "skill_id": "Q013",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "```python\nif n % 3 == 0:\n    print(\"A\")\nelif n % 7 == 0:\n    print(\"B\")\nelse:\n    print(\"C\")\n```\n\nPour combien d'entiers n de 1 à 30 ce programme affiche-t-il C ?",
+    "image": null,
+    "answer": {
+      "value": 17,
+      "accepted": [
+        "17 entiers"
+      ]
+    },
+    "solution_steps": [
+      "Le programme affiche C quand n n'est ni un multiple de 3 ni un multiple de 7.",
+      "De 1 à 30 : 10 multiples de 3 et 4 multiples de 7, dont 21 compté deux fois : 10 + 4 − 1 = 13 entiers affichent A ou B.",
+      "Il reste 30 − 13 = **17** entiers qui affichent C.",
+      "Erreur à éviter : retirer 10 + 4 entiers sans voir que 21 est compté deux fois (on trouverait 16)."
+    ],
+    "hint": "Compte d'abord les entiers qui affichent A ou B.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues : « Dans des cas plus complexes : lire, comprendre, modifier ou compléter un algorithme ou un programme. »"
+  },
+  {
+    "id": "EX-Q013-M-02",
+    "skill_id": "Q013",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : pour tout entier x, les conditions `not (x > 3 and x < 8)` et `x <= 3 or x >= 8` ont toujours la même valeur, True ou False.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "`x > 3 and x < 8` est vraie pour x = 4, 5, 6 ou 7 seulement.",
+      "Sa négation `not (...)` est vraie pour tous les autres entiers : ceux qui sont inférieurs ou égaux à 3, ou supérieurs ou égaux à 8.",
+      "`x <= 3 or x >= 8` est vraie exactement pour ces mêmes entiers, 3 et 8 compris, 4 à 7 exclus : les deux conditions ont toujours la même valeur. L'affirmation est **vraie**.",
+      "Erreur à éviter : écrire `x < 3 or x > 8`, qui oublie 3 et 8."
+    ],
+    "hint": "Teste x = 3 et x = 8 dans les deux conditions.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Vocabulaire ensembliste et logique : « formuler la négation de propositions simples (sans implication ni quantificateurs) ; »"
+  }
+]

@@ -1,0 +1,198 @@
+[
+  {
+    "id": "EX-Q018-D-01",
+    "skill_id": "Q018",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "La fonction `al` teste l'alignement des points (x1 ; y1), (x2 ; y2) et (x3 ; y3).\n\n```python\ndef al(x1, y1, x2, y2, x3, y3):\n    u = (x2 - x1) * (y3 - y1)\n    v = (y2 - y1) * (x3 - x1)\n    return u - v == 0\n```\n\nVrai ou faux : pendant l'appel `al(4, 0, 7, 5, 9, 10)`, u vaut 30.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "L'appel donne, dans l'ordre des paramètres : x1 = 4, y1 = 0, x2 = 7, y2 = 5, x3 = 9 et y3 = 10.",
+      "u = (x2 − x1) × (y3 − y1) = (7 − 4) × (10 − 0) = 3 × 10 = 30 : l'affirmation est **vraie**.",
+      "Erreur à éviter : calculer v à la place de u, (5 − 0) × (9 − 4) = 25."
+    ],
+    "hint": "Écris d'abord la valeur de chacun des six paramètres.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Droites du plan, Exemples d'algorithme : « Étudier l’alignement de trois points dans le plan. »"
+  },
+  {
+    "id": "EX-Q018-D-02",
+    "skill_id": "Q018",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "```python\ndef pente(x1, y1, x2, y2):\n    return (y2 - y1) / (x2 - x1)\n```\n\nQue renvoie l'appel `pente(5, 12, 10, 6)` ?",
+    "image": null,
+    "answer": {
+      "value": -1.2,
+      "accepted": [
+        "m = -1,2"
+      ]
+    },
+    "solution_steps": [
+      "x1 = 5, y1 = 12, x2 = 10, y2 = 6.",
+      "La fonction renvoie (6 − 12) ÷ (10 − 5) = −6 ÷ 5 = **−1,2** (Python affiche -1.2).",
+      "C'est la pente de la droite qui passe par (5 ; 12) et (10 ; 6).",
+      "Erreur à éviter : échanger les différences et calculer 5 ÷ (−6), environ −0,83."
+    ],
+    "hint": "Remplace chaque paramètre par sa valeur, dans l'ordre de l'appel.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Droites du plan, Exemples d'algorithme : « Déterminer une équation de droite passant par deux points donnés. »"
+  },
+  {
+    "id": "EX-Q018-E-01",
+    "skill_id": "Q018",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "La fonction renvoie la pente m et l'ordonnée à l'origine p de la droite y = mx + p passant par (x1 ; y1) et (x2 ; y2). Que mettre à la place de « ... » ?\n\n```python\ndef droite(x1, y1, x2, y2):\n    m = (y2 - y1) / (x2 - x1)\n    ...\n    return m, p\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`p = m * x1 - y1`",
+        "misconception": "L'élève inverse la soustraction : il obtient l'opposé de l'ordonnée à l'origine."
+      },
+      {
+        "key": "b",
+        "text": "`p = y1 + m * x1`",
+        "misconception": "L'élève oublie de retrancher m × x1 : de y1 = m × x1 + p, on tire p = y1 − m × x1."
+      },
+      {
+        "key": "c",
+        "text": "`p = y1 - m * x1`",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "`p = (y1 - x1) / m`",
+        "misconception": "L'élève isole p comme s'il fallait diviser par m ; p n'est multiplié par rien."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le point (x1 ; y1) est sur la droite : y1 = m × x1 + p.",
+      "On isole p : p = y1 − m × x1, d'où la ligne `p = y1 - m * x1`.",
+      "Vérification avec (2 ; 1) et (4 ; 7) : m = 6 ÷ 2 = 3.0 et p = 1 − 3 × 2 = −5.0, et 7 = 3 × 4 − 5."
+    ],
+    "hint": "Écris que le premier point vérifie y = mx + p.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Droites du plan, Exemples d'algorithme : « Déterminer une équation de droite passant par deux points donnés. »"
+  },
+  {
+    "id": "EX-Q018-E-02",
+    "skill_id": "Q018",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Ce programme approche la longueur de la courbe de x ↦ x²/4 entre 0 et 6 par trois segments.\n\n```python\nfrom math import sqrt\ndef f(x):\n    return x * x / 4\n\nL = 0\nfor k in range(3):\n    a = 2 * k\n    b = a + 2\n    dx = b - a\n    dy = f(b) - f(a)\n    d = sqrt(dx * dx + dy * dy)\n    L = L + d\n```\n\nQue vaut L à la fin, arrondi au dixième ?",
+    "image": null,
+    "answer": {
+      "value": 11.2,
+      "tolerance": 0.005,
+      "accepted": [
+        "L = 11,2"
+      ]
+    },
+    "solution_steps": [
+      "Les points de la courbe utilisés sont (0 ; 0), (2 ; 1), (4 ; 4) et (6 ; 9).",
+      "Segments : √(2² + 1²) = √5 ; √(2² + 3²) = √13 ; √(2² + 5²) = √29.",
+      "L = √5 + √13 + √29 ≈ 2,236 + 3,606 + 5,385 ≈ 11,227, soit **11,2** au dixième.",
+      "Erreur à éviter : ajouter seulement les écarts dy (1 + 3 + 5 = 9) en oubliant dx."
+    ],
+    "hint": "Quels points de la courbe le programme relie-t-il ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Exemples d'algorithme : « Algorithme de calcul approché de longueur d’une portion de courbe représentative de fonction. »"
+  },
+  {
+    "id": "EX-Q018-M-01",
+    "skill_id": "Q018",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "```python\ndef pente(x1, y1, x2, y2):\n    return (y2 - y1) / (x2 - x1)\n\ndef al2(x1, y1, x2, y2, x3, y3):\n    a = pente(x1, y1, x2, y2)\n    b = pente(x1, y1, x3, y3)\n    return a == b\n```\n\nLes points (9 ; 10), (9 ; 3) et (9 ; −5) sont alignés. Que fait l'appel `al2(9, 10, 9, 3, 9, -5)` ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "L'appel commence par pente(9, 10, 9, 3), qui calcule (3 − 10) ÷ (9 − 9) = −7 ÷ 0.",
+      "On ne peut pas diviser par 0 : Python s'arrête sur une erreur de division par zéro, et al2 ne renvoie rien.",
+      "Les trois points sont pourtant alignés, sur la droite d'équation x = 9 : une droite parallèle à l'axe des ordonnées n'a pas de pente, et ce test par les pentes ne peut pas conclure.",
+      "Erreur à éviter : calculer une pente sans vérifier que les deux abscisses sont différentes."
+    ],
+    "hint": "Calcule le dénominateur de la première pente.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Droites du plan, Exemples d'algorithme : « Étudier l’alignement de trois points dans le plan. »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il renvoie True : les points sont alignés.",
+        "misconception": "L'élève conclut sur l'alignement sans suivre le calcul : la fonction calcule d'abord une pente, et x2 − x1 vaut 0."
+      },
+      {
+        "key": "b",
+        "text": "Il renvoie False : les pentes diffèrent.",
+        "misconception": "L'élève croit que deux pentes sont calculées ; aucune ne l'est, car la première division se fait par 0."
+      },
+      {
+        "key": "c",
+        "text": "Il s'arrête sur une division par zéro.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Il renvoie 0, valeur d'une division par 0.",
+        "misconception": "L'élève croit qu'une division par 0 donne 0 ; elle est impossible et arrête le programme."
+      }
+    ]
+  },
+  {
+    "id": "EX-Q018-M-02",
+    "skill_id": "Q018",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "```python\ndef al(x1, y1, x2, y2, x3, y3):\n    u = (x2 - x1) * (y3 - y1)\n    v = (y2 - y1) * (x3 - x1)\n    return u - v == 0\n```\n\nLes points (0 ; 0), (0,1 ; 0,3) et (0,3 ; 0,9) sont alignés, pourtant `al(0, 0, 0.1, 0.3, 0.3, 0.9)` renvoie False. Pourquoi ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Les flottants sont arrondis : u − v n'est pas exactement 0.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Les points ne sont pas alignés, la fonction a raison.",
+        "misconception": "L'élève fait confiance au programme : les points sont sur la droite y = 3x, ils sont alignés."
+      },
+      {
+        "key": "c",
+        "text": "Les deux différences de la formule sont écrites dans le mauvais ordre.",
+        "misconception": "L'élève cherche une erreur dans la formule ; elle est juste, et échanger u et v ne change pas un résultat nul."
+      },
+      {
+        "key": "d",
+        "text": "Le test échoue dès qu'un des points a une abscisse nulle.",
+        "misconception": "L'élève accuse le point (0 ; 0) ; une abscisse nulle ne gêne pas : al(0, 0, 1, 3, 3, 9) renvoie True."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Les trois points sont sur la droite d'équation y = 3x : ils sont alignés, et u − v vaut 0 en calcul exact (0,1 × 0,9 = 0,3 × 0,3 = 0,09).",
+      "Mais 0.1, 0.3 et 0.9 ne s'écrivent pas exactement en machine : les deux produits diffèrent d'un tout petit nombre.",
+      "`u - v == 0` est donc faux : **un test d'égalité à 0 sur des flottants n'est pas fiable**."
+    ],
+    "hint": "Les points sont-ils alignés en calcul exact ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Droites du plan, Exemples d'algorithme : « Étudier l’alignement de trois points dans le plan. »"
+  }
+]

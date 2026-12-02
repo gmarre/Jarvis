@@ -1,0 +1,177 @@
+[
+  {
+    "id": "EX-Q015-D-01",
+    "skill_id": "Q015",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "```python\nx = 50\nn = 0\nwhile x > 8:\n    x = x - 6\n    n = n + 1\nprint(n)\n```\n\nQu'affiche ce programme ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "n = 7"
+      ]
+    },
+    "solution_steps": [
+      "La condition x > 8 est testée avant chaque tour. x prend les valeurs 50, 44, 38, 32, 26, 20, 14, 8.",
+      "Quand x vaut 8, la condition 8 > 8 est fausse : la boucle s'arrête.",
+      "Elle a fait 7 tours : le programme affiche **7**.",
+      "Erreur à éviter : faire un tour de plus avec x = 8 (on trouverait 8)."
+    ],
+    "hint": "Écris les valeurs de x et de n après chaque tour.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Boucle bornée (for), boucle non bornée (while). »"
+  },
+  {
+    "id": "EX-Q015-D-02",
+    "skill_id": "Q015",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "```python\na = 1\nwhile a != 12:\n    a = a + 2\nprint(a)\n```\n\nVrai ou faux : ce programme finit par afficher un nombre.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "a vaut 1 puis 3, 5, 7, 9, 11, 13… : il reste toujours impair.",
+      "a ne vaut donc jamais 12 : la condition `a != 12` reste vraie et la boucle ne s'arrête jamais.",
+      "La ligne `print(a)` n'est jamais atteinte : l'affirmation est **fausse**.",
+      "Erreur à éviter : croire que la boucle s'arrête quand a dépasse 12."
+    ],
+    "hint": "Quelles valeurs a peut-il prendre ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Boucle bornée (for), boucle non bornée (while). »"
+  },
+  {
+    "id": "EX-Q015-E-01",
+    "skill_id": "Q015",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "```python\ns = 0\nk = 0\nwhile s < 90:\n    k = k + 1\n    s = s + 2 * k + 3\nprint(k)\n```\n\nCombien de fois la condition `s < 90` est-elle testée ?",
+    "image": null,
+    "answer": {
+      "value": 9,
+      "accepted": [
+        "9 fois"
+      ]
+    },
+    "solution_steps": [
+      "La condition est testée avant chaque tour, et une dernière fois quand elle devient fausse.",
+      "Aux tests successifs, s vaut 0, 5, 12, 21, 32, 45, 60, 77 : la condition est vraie 8 fois, la boucle fait 8 tours.",
+      "Au neuvième test, s vaut 96 : `96 < 90` est faux, la boucle s'arrête. La condition est testée **9** fois.",
+      "Erreur à éviter : compter seulement les tours (8) et oublier le dernier test, celui qui arrête la boucle."
+    ],
+    "hint": "Écris la valeur de s à chaque test de la condition.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues : « Programmer, dans des cas simples, une boucle bornée, une boucle non bornée. »"
+  },
+  {
+    "id": "EX-Q015-E-02",
+    "skill_id": "Q015",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Ce programme doit afficher le plus grand multiple de 19 inférieur ou égal à 171. Que mettre à la place de « ... » ?\n\n```python\nm = 0\nwhile ...:\n    m = m + 19\nprint(m)\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`m + 19 < 171`",
+        "misconception": "L'élève oublie le cas d'égalité : quand m vaut 152, m + 19 = 171 n'est pas strictement inférieur à 171 ; la boucle s'arrête et affiche 152, alors que 171 est lui-même un multiple de 19."
+      },
+      {
+        "key": "b",
+        "text": "`m <= 171`",
+        "misconception": "L'élève teste m au lieu de la valeur suivante : la boucle fait un tour de trop et affiche 190."
+      },
+      {
+        "key": "c",
+        "text": "`m + 19 >= 171`",
+        "misconception": "L'élève lit while comme le « répéter jusqu'à » de Scratch : la condition est fausse dès le départ, aucun tour, le programme affiche 0."
+      },
+      {
+        "key": "d",
+        "text": "`m + 19 <= 171`",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "La boucle ajoute 19 tant que le multiple suivant, m + 19, reste inférieur ou égal à 171.",
+      "m prend les valeurs 0, 19, 38, …, 171. Avec m = 171, m + 19 = 190 dépasse 171 : la boucle s'arrête.",
+      "La condition est `m + 19 <= 171` ; le programme affiche 171, qui est bien un multiple de 19 (19 × 9)."
+    ],
+    "hint": "Le nombre 171 peut-il lui-même être affiché ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Exemples d'algorithme : « Pour des entiers a et b donnés, déterminer le plus grand multiple de a inférieur ou égal à b. »"
+  },
+  {
+    "id": "EX-Q015-M-01",
+    "skill_id": "Q015",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Une cuve contient 160 L ; chaque heure, on ajoute 60 L.\n\n```python\nc = 160\nwhile c < 400:\n    c = c + 60\nprint(c)\n```\n\nVrai ou faux : si l'on remplace `c < 400` par `c <= 400`, le programme affiche le même nombre.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Avec `c < 400` : c vaut 160, 220, 280, 340, 400. Pour c = 400, `400 < 400` est faux : la boucle s'arrête et le programme affiche 400.",
+      "Avec `c <= 400` : pour c = 400, `400 <= 400` est vrai : un tour de plus donne 460, puis la boucle s'arrête et le programme affiche 460.",
+      "Les deux programmes affichent 400 et 460 : l'affirmation est **fausse**.",
+      "Erreur à éviter : croire que `<` et `<=` donnent toujours la même sortie ; elles diffèrent quand c atteint exactement 400."
+    ],
+    "hint": "Écris les valeurs successives de c avec chacune des deux conditions.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Boucle bornée (for), boucle non bornée (while). »"
+  },
+  {
+    "id": "EX-Q015-M-02",
+    "skill_id": "Q015",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "```python\nn = 1\nwhile n * n <= 400:\n    n = n + 1\nprint(n)\n```\n\nQue représente le nombre affiché ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "le plus grand entier dont le carré est inférieur ou égal à 400",
+        "misconception": "L'élève donne la dernière valeur qui vérifie la condition (20) au lieu de la valeur de sortie."
+      },
+      {
+        "key": "b",
+        "text": "le nombre de tours de la boucle",
+        "misconception": "L'élève confond la valeur de n et le nombre de tours : n part de 1, la boucle fait 20 tours."
+      },
+      {
+        "key": "c",
+        "text": "le plus petit entier positif dont le carré dépasse 400",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "la racine carrée de 400",
+        "misconception": "L'élève croit que la boucle s'arrête à √400 = 20 ; or 20 × 20 = 400 vérifie encore la condition."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "La boucle continue tant que n × n est inférieur ou égal à 400. Pour n = 20, 20 × 20 = 400 : elle continue.",
+      "Pour n = 21, 21 × 21 = 441 dépasse 400 : elle s'arrête et le programme affiche 21.",
+      "C'est **le plus petit entier positif dont le carré dépasse 400**.",
+      "Erreur à éviter : s'arrêter à 20, dernière valeur qui vérifie la condition."
+    ],
+    "hint": "Quand n × n vaut exactement 400, la condition est-elle vraie ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Boucle bornée (for), boucle non bornée (while). »"
+  }
+]

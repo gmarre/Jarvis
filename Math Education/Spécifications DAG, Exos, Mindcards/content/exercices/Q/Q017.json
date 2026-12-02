@@ -1,0 +1,202 @@
+[
+  {
+    "id": "EX-Q017-D-01",
+    "skill_id": "Q017",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "```python\nv = 1\nn = 0\nwhile v > 0.3:\n    v = v * 0.8\n    n = n + 1\nprint(n)\n```\n\nQu'affiche ce programme ?",
+    "image": null,
+    "answer": {
+      "value": 6,
+      "accepted": [
+        "n = 6"
+      ]
+    },
+    "solution_steps": [
+      "À chaque tour, v est multiplié par 0,8 : après n tours, v vaut 0,8 puissance n.",
+      "0,8⁵ = 0,32768 est encore plus grand que 0,3 : la boucle continue. 0,8⁶ = 0,262144 est plus petit que 0,3 : elle s'arrête.",
+      "Le programme affiche **6** : 0,8⁶ est la première puissance de 0,8 inférieure à 0,3.",
+      "Erreur à éviter : donner 5, dernier exposant pour lequel v dépasse 0,3."
+    ],
+    "hint": "Calcule 0,8², puis 0,8³, et ainsi de suite.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Exemple d'algorithme : « Déterminer la première puissance d’un nombre positif donné supérieure ou inférieure à une valeur donnée. »"
+  },
+  {
+    "id": "EX-Q017-D-02",
+    "skill_id": "Q017",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "En partant de 3 et en avançant de 0,1, ce programme doit s'arrêter au premier x dont le carré dépasse 10. Que mettre à la place de « ... » ?\n\n```python\nx = 3\nwhile ...:\n    x = x + 0.1\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`x * x > 10`",
+        "misconception": "L'élève lit while comme « jusqu'à » : avec x = 3, la condition est fausse dès le départ et la boucle ne fait aucun tour."
+      },
+      {
+        "key": "b",
+        "text": "`x * x <= 10`",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "`x <= 10`",
+        "misconception": "L'élève compare x à 10 au lieu de son carré : la boucle irait jusqu'à x = 10,1 environ."
+      },
+      {
+        "key": "d",
+        "text": "`x * x == 10`",
+        "misconception": "L'élève écrit une égalité : 3 × 3 = 9 ne vaut pas 10, la condition est fausse dès le départ et la boucle ne fait aucun tour."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "La boucle doit continuer tant que le carré de x ne dépasse pas 10, c'est-à-dire tant que x × x est inférieur ou égal à 10.",
+      "Avec `x * x <= 10` : 3,1² = 9,61 et la boucle continue ; 3,2² = 10,24 dépasse 10 : elle s'arrête avec x = 3,2 (environ, à cause des flottants).",
+      "On en déduit 3,1 < √10 < 3,2."
+    ],
+    "hint": "La boucle tourne tant que la condition est vraie, pas jusqu'à ce qu'elle le devienne.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Nombres réels, Exemple d'algorithme : « Déterminer par balayage un encadrement de √2 d’amplitude inférieure ou égale à 10 – n. »"
+  },
+  {
+    "id": "EX-Q017-E-01",
+    "skill_id": "Q017",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "f est croissante puis décroissante sur [0 ; 8]. Ce programme encadre par dichotomie le nombre où f atteint son maximum.\n\n```python\ndef f(x):\n    return 2 + x * (10 - x)\n\na = 0\nb = 8\nfor k in range(2):\n    m = (a + b) / 2\n    if f(m) < f(m + 0.1):\n        a = m\n    else:\n        b = m\n```\n\nQue valent a et b après les deux tours ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "a = 4 et b = 8",
+        "misconception": "L'élève ne fait qu'un tour : après le premier tour, a = 4 et b = 8."
+      },
+      {
+        "key": "b",
+        "text": "a = 0 et b = 2",
+        "misconception": "L'élève garde la mauvaise moitié à chaque tour : celle qui ne contient pas le maximum."
+      },
+      {
+        "key": "c",
+        "text": "a = 6 et b = 8",
+        "misconception": "L'élève garde la bonne moitié au premier tour, puis la mauvaise au second."
+      },
+      {
+        "key": "d",
+        "text": "a = 4 et b = 6",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Tour 1 : m = 4 ; f(4) = 26 et f(4,1) = 26,19. f(m) < f(m + 0,1) : f croît encore, le maximum est à droite, a devient 4. a = 4 et b = 8.",
+      "Tour 2 : m = 6 ; f(6) = 26 et f(6,1) = 25,79. f décroît : le maximum est à gauche, b devient 6.",
+      "Après deux tours, **a = 4 et b = 6** : le nombre où f atteint son maximum est entre 4 et 6.",
+      "Erreur à éviter : garder la moitié où f est plus petite."
+    ],
+    "hint": "À chaque tour, compare f(m) et f(m + 0,1) pour savoir de quel côté f augmente.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Exemples d'algorithme : « Pour une fonction dont le tableau de variations est donné, algorithmes d’approximation numérique d’un extrémum (balayage, dichotomie). »"
+  },
+  {
+    "id": "EX-Q017-E-02",
+    "skill_id": "Q017",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "f est croissante puis décroissante sur [0 ; 30].\n\n```python\ndef f(x):\n    return 4 + 20 * x - x * x\n\nm = f(0)\nfor x in range(1, 31):\n    if f(x) > m:\n        m = f(x)\nprint(m)\n```\n\nQu'affiche ce programme ?",
+    "image": null,
+    "answer": {
+      "value": 104,
+      "accepted": [
+        "m = 104"
+      ]
+    },
+    "solution_steps": [
+      "Le programme calcule f(0), f(1), …, f(30) et garde dans m la plus grande valeur rencontrée : c'est un balayage de pas 1.",
+      "f(9) = 4 + 180 − 81 = 103 ; f(10) = 4 + 200 − 100 = 104 ; f(11) = 4 + 220 − 121 = 103. Avant 10, f augmente ; après 10, elle diminue.",
+      "La plus grande valeur est f(10) = 104 : le programme affiche **104**.",
+      "Erreur à éviter : donner 10, l'abscisse où le maximum est atteint, au lieu de la valeur de m."
+    ],
+    "hint": "Que contient m : une abscisse ou une valeur de f ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Exemples d'algorithme : « Pour une fonction dont le tableau de variations est donné, algorithmes d’approximation numérique d’un extrémum (balayage, dichotomie). »"
+  },
+  {
+    "id": "EX-Q017-M-01",
+    "skill_id": "Q017",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Léo veut afficher la plus grande puissance de 7 inférieure ou égale à 2 300. Que mettre à la place de « ... » ?\n\n```python\np = 1\nwhile ...:\n    p = p * 7\nprint(p)\n```",
+    "image": null,
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "La boucle doit multiplier p par 7 tant que la puissance suivante, p × 7, reste inférieure ou égale à 2 300 : la condition est `p * 7 <= 2300`.",
+      "p prend les valeurs 1, 7, 49, 343. Avec p = 343, p × 7 = 2 401 dépasse 2 300 : la boucle s'arrête et affiche 343.",
+      "Avec `p <= 2300`, elle ferait un tour de plus et afficherait 2 401, la première puissance de 7 qui dépasse 2 300.",
+      "Erreur à éviter : tester p au lieu de la puissance suivante, ce qui donne la valeur de sortie d'une boucle de seuil."
+    ],
+    "hint": "Suis la boucle avec chaque condition proposée, jusqu'à ce qu'elle s'arrête.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Exemple d'algorithme : « Déterminer la première puissance d’un nombre positif donné supérieure ou inférieure à une valeur donnée. »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "`p <= 2300`",
+        "misconception": "L'élève écrit la condition d'une boucle de seuil : avec p = 343, 343 ⩽ 2 300 est vrai, la boucle fait un tour de plus et affiche 2 401, la première puissance qui dépasse 2 300."
+      },
+      {
+        "key": "b",
+        "text": "`p + 7 <= 2300`",
+        "misconception": "L'élève ajoute 7 au lieu de multiplier, comme pour un plus grand multiple : avec p = 343, 350 ⩽ 2 300 est vrai, et la boucle affiche 2 401."
+      },
+      {
+        "key": "c",
+        "text": "`p * 7 > 2300`",
+        "misconception": "L'élève lit while comme « jusqu'à » : avec p = 1, 7 > 2 300 est faux, la boucle ne fait aucun tour et affiche 1."
+      },
+      {
+        "key": "d",
+        "text": "`p * 7 <= 2300`",
+        "misconception": null
+      }
+    ]
+  },
+  {
+    "id": "EX-Q017-M-02",
+    "skill_id": "Q017",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "f est décroissante puis croissante sur [0 ; 3]. Ce programme encadre par dichotomie le nombre où f atteint son minimum.\n\n```python\ndef f(x):\n    return x * x - 3 * x\n\na = 0\nb = 3\nn = 0\nwhile b - a > 0.2:\n    m = (a + b) / 2\n    if f(m) > f(m + 0.01):\n        a = m\n    else:\n        b = m\n    n = n + 1\nprint(n)\n```\n\nQu'affiche ce programme ?",
+    "image": null,
+    "answer": {
+      "value": 4,
+      "accepted": [
+        "n = 4"
+      ]
+    },
+    "solution_steps": [
+      "À chaque tour, l'intervalle [a ; b] garde une moitié : son amplitude b − a est divisée par 2, quelle que soit la moitié gardée.",
+      "Amplitudes : 3, puis 1,5 ; 0,75 ; 0,375 ; 0,1875. La boucle continue tant que l'amplitude dépasse 0,2.",
+      "Après 4 tours, l'amplitude vaut 0,1875 : la boucle s'arrête et le programme affiche **4**.",
+      "Erreur à éviter : s'arrêter à 0,375 (on trouverait 3)."
+    ],
+    "hint": "Suis seulement l'amplitude b − a à chaque tour.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Exemples d'algorithme : « Pour une fonction dont le tableau de variations est donné, algorithmes d’approximation numérique d’un extrémum (balayage, dichotomie). »"
+  }
+]

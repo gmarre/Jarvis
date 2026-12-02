@@ -1,0 +1,173 @@
+[
+  {
+    "id": "EX-Q019-D-01",
+    "skill_id": "Q019",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "```python\nfrom random import random\n\ndef sim(n):\n    c = 0\n    for k in range(n):\n        if random() < 0.6:\n            c = c + 1\n    return c / n\n```\n\nVrai ou faux : deux appels `sim(500)` renvoient toujours la même valeur.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "À chaque appel, random() tire 500 nouveaux nombres au hasard : le compteur c change d'un appel à l'autre.",
+      "Deux appels renvoient donc en général deux fréquences différentes : c'est la fluctuation d'échantillonnage.",
+      "L'affirmation est **fausse**.",
+      "Erreur à éviter : croire qu'une fonction renvoie toujours la même valeur pour le même paramètre ; c'est faux dès qu'elle fait appel au hasard."
+    ],
+    "hint": "Les nombres tirés par random() sont-ils les mêmes à chaque appel ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Contenus : « Fonction renvoyant un nombre aléatoire. Série statistique obtenue par la répétition de l’appel d’une telle fonction. »"
+  },
+  {
+    "id": "EX-Q019-D-02",
+    "skill_id": "Q019",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "```python\nfrom random import randint\n\ndef partie(n):\n    g = 0\n    for k in range(n):\n        a = randint(1, 6)\n        b = randint(1, 6)\n        if a + b > 9:\n            g = g + 1\n    return g\n```\n\nCombien de fois randint est-elle appelée pendant l'appel `partie(310)` ?",
+    "image": null,
+    "answer": {
+      "value": 620,
+      "accepted": [
+        "620 fois"
+      ]
+    },
+    "solution_steps": [
+      "La boucle fait 310 tours, pour k = 0, 1, …, 309.",
+      "À chaque tour, randint est appelée deux fois (pour a et pour b).",
+      "En tout : 310 × 2 = **620** appels.",
+      "Erreur à éviter : compter un seul appel par tour (310)."
+    ],
+    "hint": "Combien de tours, et combien d'appels par tour ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Capacités attendues : « Écrire des fonctions renvoyant le résultat numérique d’une expérience aléatoire, d’une répétition d’expériences aléatoires indépendantes. »"
+  },
+  {
+    "id": "EX-Q019-E-01",
+    "skill_id": "Q019",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Une urne contient 10 boules dont 3 rouges ; on tire une boule au hasard, n fois avec remise. La fonction doit renvoyer la fréquence des boules rouges. Que mettre à la place de « ... » ?\n\n```python\nfrom random import randint\n\ndef freq(n):\n    c = 0\n    for k in range(n):\n        if randint(1, 10) <= 3:\n            c = c + 1\n    ...\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`return c / 10`",
+        "misconception": "L'élève divise par le nombre de boules de l'urne au lieu du nombre de tirages."
+      },
+      {
+        "key": "b",
+        "text": "`return c / n`",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "`return n / c`",
+        "misconception": "L'élève renverse le quotient : il obtient un nombre plus grand que 1, pas une fréquence."
+      },
+      {
+        "key": "d",
+        "text": "`return c`",
+        "misconception": "L'élève renvoie l'effectif des boules rouges, pas leur fréquence."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "randint(1, 10) <= 3 simule le tirage d'une boule rouge (boules numérotées 1 à 10, les rouges de 1 à 3) ; c compte les rouges.",
+      "La fréquence est l'effectif des rouges divisé par le nombre de tirages, n : `return c / n`.",
+      "Le résultat est entre 0 et 1, et change d'un appel à l'autre."
+    ],
+    "hint": "Une fréquence se calcule avec quel effectif total ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Contenus : « Fonction renvoyant un nombre aléatoire. Série statistique obtenue par la répétition de l’appel d’une telle fonction. »"
+  },
+  {
+    "id": "EX-Q019-E-02",
+    "skill_id": "Q019",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "```python\nfrom random import random\n\ndef essai():\n    if random() < 0.11:\n        return 4\n    return 0\n\ndef moyenne(n):\n    s = 0\n    for k in range(n):\n        s = s + essai()\n    return s / n\n```\n\nDe quel nombre la valeur renvoyée par `moyenne(100000)` est-elle très probablement proche ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "0,11",
+        "misconception": "L'élève donne la probabilité que essai() renvoie 4, pas la moyenne des valeurs renvoyées."
+      },
+      {
+        "key": "b",
+        "text": "3,56",
+        "misconception": "L'élève lit « random() < 0.11 » comme une probabilité de 0,89 : 4 × 0,89 = 3,56."
+      },
+      {
+        "key": "c",
+        "text": "44 000",
+        "misconception": "L'élève oublie la division par n : il donne la somme attendue des valeurs, pas leur moyenne."
+      },
+      {
+        "key": "d",
+        "text": "0,44",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "random() renvoie un nombre au hasard entre 0 et 1 : essai() renvoie 4 avec la probabilité 0,11, et 0 sinon.",
+      "moyenne(n) additionne les valeurs renvoyées puis divise par n : c'est 4 × (fréquence des 4) + 0 × (fréquence des 0).",
+      "Pour n grand, sauf exception, la fréquence des 4 est proche de 0,11 : la moyenne est proche de 4 × 0,11 = **0,44**, sans lui être forcément égale."
+    ],
+    "hint": "Que vaut s à la fin, si k essais ont renvoyé 4 ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Capacités attendues : « Lire et comprendre une fonction renvoyant une moyenne, un écart type. Aucune connaissance sur les listes n’est exigée. »"
+  },
+  {
+    "id": "EX-Q019-M-01",
+    "skill_id": "Q019",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "```python\nfrom random import randint\n\ndef moy():\n    s = 0\n    for k in range(4):\n        s = s + randint(1, 6)\n    return s / 4\n```\n\nVrai ou faux : `moy()` peut renvoyer 2.75.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "moy() renvoie la moyenne de quatre lancers de dé : la somme s des quatre faces, divisée par 4.",
+      "2,75 × 4 = 11 : il suffit que la somme vaille 11, par exemple 2 + 3 + 3 + 3.",
+      "C'est possible : l'affirmation est **vraie**.",
+      "Erreur à éviter : croire qu'une moyenne de nombres entiers est toujours un nombre entier."
+    ],
+    "hint": "Quelle somme des quatre faces donnerait 2,75 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Capacités attendues : « Lire et comprendre une fonction renvoyant une moyenne, un écart type. Aucune connaissance sur les listes n’est exigée. »"
+  },
+  {
+    "id": "EX-Q019-M-02",
+    "skill_id": "Q019",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "```python\nfrom random import randint\n\ndef fr(n):\n    c = 0\n    for k in range(n):\n        if randint(1, 5) == 1:\n            c = c + 1\n    return c / n\n```\n\nVrai ou faux : `fr(12000)` a plus de chances que `fr(20)` de renvoyer une valeur comprise entre 0,15 et 0,25, bornes comprises.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "randint(1, 5) == 1 est vrai avec la probabilité 1/5 = 0,2 : fr(n) renvoie la fréquence de cet évènement sur n tirages.",
+      "Lorsque n est grand, sauf exception, la fréquence observée est proche de la probabilité 0,2.",
+      "Avec 20 tirages, seules les fréquences 0,15, 0,2 et 0,25 sont dans l'intervalle : la fréquence en sort souvent (0,1 ou 0,3, par exemple). Avec 12 000 tirages, elle n'en sort presque jamais. L'affirmation est **vraie**.",
+      "Erreur à éviter : croire que la taille n de l'échantillon ne change rien."
+    ],
+    "hint": "Avec 20 tirages, quelles fréquences fr(20) peut-elle renvoyer ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Contenus : « Version vulgarisée de la loi des grands nombres : « Lorsque n est grand, sauf exception, la fréquence observée est proche de la probabilité. » »"
+  }
+]

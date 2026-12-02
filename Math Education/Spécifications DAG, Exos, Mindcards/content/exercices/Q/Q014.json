@@ -1,0 +1,179 @@
+[
+  {
+    "id": "EX-Q014-D-01",
+    "skill_id": "Q014",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "```python\nfor k in range(4, 13):\n    print(k * k)\nprint(\"fin\")\n```\n\nCombien de fois la ligne `print(k * k)` est-elle exécutée ?",
+    "image": null,
+    "answer": {
+      "value": 9,
+      "accepted": [
+        "9 fois"
+      ]
+    },
+    "solution_steps": [
+      "`range(4, 13)` donne à k les valeurs 4, 5, 6, …, 12 : on s'arrête **avant** 13.",
+      "De 4 à 12, il y a 12 − 4 + 1 = 9 valeurs, donc 9 tours : la ligne est exécutée **9** fois.",
+      "La ligne `print(\"fin\")` n'est pas indentée : elle s'exécute une seule fois, après la boucle.",
+      "Erreur à éviter : compter un tour pour k = 13 (on trouverait 10)."
+    ],
+    "hint": "Écris la première et la dernière valeur de k.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Boucle bornée (for), boucle non bornée (while). »"
+  },
+  {
+    "id": "EX-Q014-D-02",
+    "skill_id": "Q014",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "```python\nfor k in range(5):\n    print(2 * k)\n```\n\nQuels nombres ce programme affiche-t-il, dans l'ordre ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "0 ; 2 ; 4 ; 6 ; 8",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "2 ; 4 ; 6 ; 8 ; 10",
+        "misconception": "L'élève fait commencer range(5) à 1 : k irait de 1 à 5."
+      },
+      {
+        "key": "c",
+        "text": "0 ; 2 ; 4 ; 6 ; 8 ; 10",
+        "misconception": "L'élève croit que range(5) va jusqu'à 5 : un tour de trop."
+      },
+      {
+        "key": "d",
+        "text": "2 ; 4 ; 6 ; 8",
+        "misconception": "L'élève fait aller k de 1 à 4 : il commence à 1 et s'arrête avant 5."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "`range(5)` donne à k les valeurs 0, 1, 2, 3, 4 : cinq tours, en commençant à 0.",
+      "À chaque tour, le programme affiche le double de k : **0 ; 2 ; 4 ; 6 ; 8**.",
+      "Erreur à éviter : commencer à k = 1."
+    ],
+    "hint": "Quelle est la première valeur de k avec range(5) ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Boucle bornée (for), boucle non bornée (while). »"
+  },
+  {
+    "id": "EX-Q014-E-01",
+    "skill_id": "Q014",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "```python\ns = 0\nfor k in range(1, 20):\n    if k % 4 == 0:\n        s = s + k\nprint(s)\n```\n\nQu'affiche ce programme ?",
+    "image": null,
+    "answer": {
+      "value": 40,
+      "accepted": [
+        "s = 40"
+      ]
+    },
+    "solution_steps": [
+      "k prend les valeurs 1, 2, …, 19 ; s n'augmente que lorsque k est un multiple de 4.",
+      "Multiples de 4 entre 1 et 19 : 4, 8, 12, 16.",
+      "s vaut 4 + 8 + 12 + 16 = **40**.",
+      "Erreur à éviter : faire aller k jusqu'à 20 et ajouter 20 (on trouverait 60)."
+    ],
+    "hint": "Pour quelles valeurs de k la ligne s = s + k s'exécute-t-elle ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues : « Programmer, dans des cas simples, une boucle bornée, une boucle non bornée. »"
+  },
+  {
+    "id": "EX-Q014-E-02",
+    "skill_id": "Q014",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "```python\nc = 0\nfor k in range(5):\n    c = c + 4\nc = c + 1\nprint(c)\n```\n\nVrai ou faux : ce programme affiche 21.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La ligne `c = c + 4` est indentée : elle est dans la boucle et s'exécute 5 fois. c vaut 5 × 4 = 20.",
+      "La ligne `c = c + 1` n'est pas indentée : elle s'exécute une fois, après la boucle. c vaut 21.",
+      "Le programme affiche 21 : l'affirmation est **vraie**.",
+      "Erreur à éviter : exécuter `c = c + 1` dans la boucle (on trouverait 25)."
+    ],
+    "hint": "Repère les lignes indentées sous la ligne for.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Boucle bornée (for), boucle non bornée (while). »"
+  },
+  {
+    "id": "EX-Q014-M-01",
+    "skill_id": "Q014",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "```python\nc = 0\nfor k in range(30, 80):\n    if k % 5 == 0 and k % 3 != 0:\n        c = c + 1\nprint(c)\n```\n\nQu'affiche ce programme ?",
+    "image": null,
+    "answer": {
+      "value": 6,
+      "accepted": [
+        "c = 6"
+      ]
+    },
+    "solution_steps": [
+      "k va de 30 à 79. c augmente quand k est un multiple de 5 qui n'est pas un multiple de 3.",
+      "Multiples de 5 de 30 à 79 : 30, 35, 40, 45, 50, 55, 60, 65, 70, 75. Parmi eux, 30, 45, 60 et 75 sont des multiples de 3.",
+      "Restent 35, 40, 50, 55, 65, 70 : le programme affiche **6**.",
+      "Erreur à éviter : oublier `k % 3 != 0` et compter les 10 multiples de 5."
+    ],
+    "hint": "Liste les multiples de 5 que prend k, puis barre ceux qui ne conviennent pas.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues : « Programmer, dans des cas simples, une boucle bornée, une boucle non bornée. »"
+  },
+  {
+    "id": "EX-Q014-M-02",
+    "skill_id": "Q014",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Ce programme doit afficher la somme 1 + 3 + 5 + … + 21. Que mettre à la place de « ... » ?\n\n```python\ns = 0\nfor k in range(11):\n    ...\nprint(s)\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`s = s + 2 * k - 1`",
+        "misconception": "L'élève croit que range(11) donne 1, 2, …, 11 ; en réalité k va de 0 à 10 : le programme ajoute −1, 1, 3, …, 19 et affiche 99."
+      },
+      {
+        "key": "b",
+        "text": "`s = s + 2 * k + 1`",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "`s = s + 2 * (k + 1)`",
+        "misconception": "L'élève ajoute les nombres pairs 2, 4, …, 22 : le programme affiche 132."
+      },
+      {
+        "key": "d",
+        "text": "`s = 2 * k + 1`",
+        "misconception": "L'élève oublie d'accumuler : s garde seulement le dernier nombre et le programme affiche 21."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "`range(11)` donne à k les valeurs 0, 1, …, 10.",
+      "Le nombre impair à ajouter au tour k est 2k + 1 : 1 pour k = 0, 3 pour k = 1, …, 21 pour k = 10.",
+      "Il faut l'ajouter à s : `s = s + 2 * k + 1`. Le programme affiche 121."
+    ],
+    "hint": "Quel nombre impair faut-il ajouter au premier tour, quand k vaut 0 ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues : « Programmer, dans des cas simples, une boucle bornée, une boucle non bornée. »"
+  }
+]

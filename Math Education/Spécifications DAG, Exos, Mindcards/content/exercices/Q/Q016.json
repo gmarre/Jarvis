@@ -1,0 +1,157 @@
+[
+  {
+    "id": "EX-Q016-D-01",
+    "skill_id": "Q016",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "```python\ndef cout(n, p):\n    return 3 * n + p\n```\n\nQue renvoie l'appel `cout(7, 5)` ?",
+    "image": null,
+    "answer": {
+      "value": 26
+    },
+    "solution_steps": [
+      "L'appel cout(7, 5) donne au premier paramètre n la valeur 7 et au second, p, la valeur 5 : l'ordre compte.",
+      "La fonction renvoie 3 × 7 + 5 = 21 + 5 = **26**.",
+      "Erreur à éviter : échanger les paramètres (3 × 5 + 7 = 22)."
+    ],
+    "hint": "Quelle valeur reçoit n ? et p ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Contenus : « Fonctions à un ou plusieurs arguments. »"
+  },
+  {
+    "id": "EX-Q016-D-02",
+    "skill_id": "Q016",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "```python\ndef carre(x):\n    return x * x\ncarre(7)\n```\n\nVrai ou faux : ce programme n'affiche rien.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "L'appel carre(7) calcule et renvoie 49, mais return **renvoie** une valeur sans l'afficher.",
+      "Le programme ne contient aucun print : il n'affiche rien. L'affirmation est **vraie**.",
+      "Pour voir le résultat, il faudrait écrire `print(carre(7))`.",
+      "Erreur à éviter : confondre return et print."
+    ],
+    "hint": "Suis le programme ligne par ligne : une ligne écrit-elle quelque chose à l'écran ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Capacités attendues : « Écrire des fonctions simples ; lire, comprendre, modifier, compléter des fonctions plus complexes. Appeler une fonction. »"
+  },
+  {
+    "id": "EX-Q016-E-01",
+    "skill_id": "Q016",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "```python\ndef g(x):\n    y = x + 2\n    return y * y - 4\n```\n\ng traduit une fonction mathématique. Écris l'expression de g(x) en fonction de x seulement.",
+    "image": null,
+    "answer": {
+      "value": "(x + 2)^2 - 4",
+      "forme": "expression",
+      "variables": [
+        "x"
+      ],
+      "accepted": [
+        "(x+2)(x+2) - 4",
+        "x^2 + 4x"
+      ]
+    },
+    "solution_steps": [
+      "y vaut x + 2 : la fonction renvoie y × y − 4.",
+      "En remplaçant y par x + 2 : g(x) = (x + 2) × (x + 2) − 4 = **(x + 2)² − 4**.",
+      "Vérification pour x = 3 : g(3) renvoie 5 × 5 − 4 = 21, et (3 + 2)² − 4 = 25 − 4 = 21.",
+      "Erreur à éviter : laisser y dans l'expression ; g(x) ne doit dépendre que de x."
+    ],
+    "hint": "Remplace y par ce qu'il vaut dans la ligne return.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Capacités attendues : « Écrire des fonctions simples ; lire, comprendre, modifier, compléter des fonctions plus complexes. Appeler une fonction. »"
+  },
+  {
+    "id": "EX-Q016-E-02",
+    "skill_id": "Q016",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "frais(m) donne les frais d'envoi, en euros, d'un colis de m kg.\n\n```python\ndef frais(m):\n    if m < 3:\n        return 9\n    elif m < 8:\n        return 16\n    else:\n        return 27\n```\n\nQue vaut `frais(3) + frais(9)` ?",
+    "image": null,
+    "answer": {
+      "value": 43,
+      "unit": "€"
+    },
+    "solution_steps": [
+      "frais(3) : 3 < 3 est faux ; 3 < 8 est vrai : la fonction renvoie 16.",
+      "frais(9) : 9 < 3 et 9 < 8 sont faux : elle renvoie 27.",
+      "Somme : 16 + 27 = **43**.",
+      "Erreur à éviter : croire que 3 < 3 est vrai (on trouverait 9 + 27 = 36)."
+    ],
+    "hint": "Pour frais(3), teste les conditions une à une.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Contenus : « Fonctions à un ou plusieurs arguments. »"
+  },
+  {
+    "id": "EX-Q016-M-01",
+    "skill_id": "Q016",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "```python\ndef f(x):\n    return 3 * x - 2\n\ndef g(x):\n    return f(x) + f(x + 1)\n```\n\nQue renvoie l'appel `g(5)` ?",
+    "image": null,
+    "answer": {
+      "value": 29
+    },
+    "solution_steps": [
+      "g(5) appelle f(5) puis f(6), chacun avec sa propre valeur de x.",
+      "f(5) = 3 × 5 − 2 = 13 et f(6) = 3 × 6 − 2 = 16.",
+      "g(5) renvoie 13 + 16 = **29**.",
+      "Erreur à éviter : garder la valeur du premier appel et renvoyer 13 + 13 = 26."
+    ],
+    "hint": "Calcule séparément les deux appels de f.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Capacités attendues : « Écrire des fonctions simples ; lire, comprendre, modifier, compléter des fonctions plus complexes. Appeler une fonction. »"
+  },
+  {
+    "id": "EX-Q016-M-02",
+    "skill_id": "Q016",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "La fonction doit renvoyer le prix de n cahiers à p € l'un, avec une remise de r € sur chaque cahier. Que mettre à la place de « ... » ?\n\n```python\ndef prix(n, p, r):\n    ...\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`return n * (p - r)`",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "`return n * p - r`",
+        "misconception": "L'élève oublie les parenthèses : la remise n'est retirée qu'une fois, pas sur chaque cahier."
+      },
+      {
+        "key": "c",
+        "text": "`print(n * (p - r))`",
+        "misconception": "L'élève confond print et return : la fonction afficherait le prix mais ne le renverrait pas."
+      },
+      {
+        "key": "d",
+        "text": "`return (p - r) / n`",
+        "misconception": "L'élève divise par le nombre de cahiers au lieu de multiplier : il obtient une part du prix d'un seul cahier."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Après la remise, un cahier coûte p − r euros ; n cahiers coûtent n fois plus : n × (p − r). Les parenthèses font la soustraction avant la multiplication.",
+      "La fonction doit **renvoyer** ce nombre : `return n * (p - r)`.",
+      "Vérification : prix(5, 8, 3) renvoie 5 × 5 = 25, alors que `n * p - r` donnerait 37."
+    ],
+    "hint": "Combien coûte un cahier après la remise ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Capacités attendues : « Écrire des fonctions simples ; lire, comprendre, modifier, compléter des fonctions plus complexes. Appeler une fonction. »"
+  }
+]

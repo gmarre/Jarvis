@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 4572,
+    "total_exercises": 4626,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -136891,6 +136891,1658 @@
       "estimated_duration_s": 180,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+    },
+    {
+      "id": "EX-Q012-D-01",
+      "skill_id": "Q012",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Après ces deux lignes, quel est le type de la variable `q` ?\n\n```python\nn = 42\nq = n / 6\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "entier (int)",
+          "misconception": "L'élève voit que 42 ÷ 6 = 7 tombe juste et croit que q est un entier ; or « / » donne toujours un flottant : q vaut 7.0."
+        },
+        {
+          "key": "b",
+          "text": "chaîne de caractères (str)",
+          "misconception": "L'élève croit que q, nom écrit avec une lettre, contient du texte ; une chaîne s'écrit entre guillemets, comme \"7\"."
+        },
+        {
+          "key": "c",
+          "text": "flottant (float)",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "booléen (bool)",
+          "misconception": "L'élève lit « = » comme un test d'égalité, qui vaudrait True ou False ; « = » range une valeur dans q."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Ligne 2 : « / » calcule le quotient 42 ÷ 6 et donne **toujours un flottant**, même quand la division tombe juste.",
+        "q vaut 7.0 (écrit avec un point) : son type est **flottant (float)**.",
+        "Erreur à éviter : croire que q est un entier parce que 42 est un multiple de 6."
+      ],
+      "hint": "Écris la valeur de q telle que Python l'afficherait.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Variables informatiques de type entier, booléen, flottant, chaine de caractères. »"
+    },
+    {
+      "id": "EX-Q012-D-02",
+      "skill_id": "Q012",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "```python\nt = 9\nt = t + 7\nu = t\nt = t + 7\nprint(u)\n```\n\nVrai ou faux : ce programme affiche 23.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Ligne 2 : t vaut 9 + 7 = 16. Ligne 3 : u reçoit la valeur de t, soit 16.",
+        "Ligne 4 : t vaut 16 + 7 = 23, mais **u ne change pas** : « u = t » a copié la valeur 16, pas la variable t.",
+        "Le programme affiche 16, pas 23 : l'affirmation est **fausse**.",
+        "Erreur à éviter : croire que u suit les changements de t."
+      ],
+      "hint": "Écris la valeur de t et de u après chaque ligne.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Affectation (notée ← en langage naturel). »"
+    },
+    {
+      "id": "EX-Q012-E-01",
+      "skill_id": "Q012",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "L'algorithme « u ← 3 ; v ← u + 8 ; u ← v × u ; afficher u » est traduit en Python. Que mettre à la place de « ... » ?\n\n```python\nu = 3\nv = u + 8\n...\nprint(u)\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`u = v * u`",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "`v * u = u`",
+          "misconception": "L'élève écrit la flèche à l'envers : à gauche de « = » il faut un nom de variable, la ligne provoque une erreur."
+        },
+        {
+          "key": "c",
+          "text": "`u == v * u`",
+          "misconception": "L'élève confond affectation et test d'égalité : « == » compare sans rien ranger, u garde 3 et le programme affiche 3."
+        },
+        {
+          "key": "d",
+          "text": "`v = v * u`",
+          "misconception": "L'élève range le résultat dans v au lieu de u : u garde 3 et le programme affiche 3."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "« u ← v × u » range dans u la valeur de v × u : en Python, la variable qui reçoit est **à gauche** de « = ».",
+        "La ligne est `u = v * u` : v vaut 11, u devient 11 × 3 = 33 et le programme affiche 33.",
+        "Erreur à éviter : écrire `u == v * u`, un test d'égalité qui ne change pas u."
+      ],
+      "hint": "Quelle variable reçoit une nouvelle valeur dans « u ← v × u » ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, présentation : « Les élèves sont entrainés à passer du langage naturel à Python et inversement. »"
+    },
+    {
+      "id": "EX-Q012-E-02",
+      "skill_id": "Q012",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "```python\nn = 5\nm = \"n\"\nn = n + 8\nprint(m)\n```\n\nQu'affiche ce programme ? Tape ce qui s'affiche, sans guillemets.",
+      "image": null,
+      "answer": {
+        "value": "n"
+      },
+      "solution_steps": [
+        "Ligne 2 : m reçoit la chaîne de caractères \"n\" (entre guillemets), le texte n, pas la valeur de la variable n.",
+        "Ligne 3 : n devient 5 + 8 = 13 ; m ne change pas.",
+        "print affiche la chaîne sans ses guillemets : **n**.",
+        "Erreur à éviter : lire \"n\" comme la variable n et répondre 5 ou 13."
+      ],
+      "hint": "Les guillemets disent-ils que m contient la variable n ou un texte ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Variables informatiques de type entier, booléen, flottant, chaine de caractères. »"
+    },
+    {
+      "id": "EX-Q012-M-01",
+      "skill_id": "Q012",
+      "level": "maitrise",
+      "type": "ordre",
+      "statement": "Remets ces quatre lignes dans l'ordre pour que le programme affiche 70.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`s = r - 9`",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "`r = 4`",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "`print(s * r)`",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "`r = r * 3 + 2`",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "b,d,a,c"
+      },
+      "solution_steps": [
+        "`r = 4` (b) vient en premier, car les trois autres lignes utilisent r ; `s = r - 9` (a) vient avant `print(s * r)` (c).",
+        "Avec l'ordre b, d, a, c : r vaut 4, puis 4 × 3 + 2 = 14 ; s vaut 14 − 9 = 5 ; le programme affiche 5 × 14 = 70.",
+        "Les deux autres ordres possibles : b, a, d, c affiche −5 × 14 = −70 ; b, a, c, d affiche −5 × 4 = −20. L'ordre juste est **b, d, a, c**."
+      ],
+      "hint": "Essaie les deux places possibles pour la ligne qui modifie r.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Séquence d’instructions. »"
+    },
+    {
+      "id": "EX-Q012-M-02",
+      "skill_id": "Q012",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "```python\na = 8\nb = a / 4\na = a + b\nb = a - b\nprint(b)\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "8",
+          "misconception": "L'élève oublie que « / » donne un flottant : b vaut 2.0, et tout le calcul reste en flottants."
+        },
+        {
+          "key": "b",
+          "text": "2.0",
+          "misconception": "L'élève lit « b = a - b » comme une égalité impossible et croit que b garde sa valeur 2.0."
+        },
+        {
+          "key": "c",
+          "text": "6.0",
+          "misconception": "L'élève calcule a − b avec l'ancienne valeur de a (8) : 8 − 2.0 = 6.0."
+        },
+        {
+          "key": "d",
+          "text": "8.0",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Ligne 2 : b = 8 / 4 = 2.0, un flottant (« / » donne toujours un flottant).",
+        "Ligne 3 : a = 8 + 2.0 = 10.0. Ligne 4 : b = 10.0 − 2.0 = 8.0, avec la nouvelle valeur de a.",
+        "Le programme affiche **8.0**.",
+        "Erreur à éviter : garder l'ancienne valeur de a à la ligne 4."
+      ],
+      "hint": "Fais un tableau : une ligne par instruction, une colonne par variable.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues : « Choisir ou déterminer le type d’une variable (entier, flottant ou chaine de caractères). »"
+    },
+    {
+      "id": "EX-Q013-D-01",
+      "skill_id": "Q013",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "```python\nt = 23\nif t < 10:\n    print(\"froid\")\nelif t < 25:\n    print(\"doux\")\nelse:\n    print(\"chaud\")\n```\n\nQu'affiche ce programme ? Tape le mot affiché, sans guillemets.",
+      "image": null,
+      "answer": {
+        "value": "doux"
+      },
+      "solution_steps": [
+        "Première condition : 23 < 10 est fausse, on passe à elif.",
+        "Deuxième condition : 23 < 25 est vraie : le programme affiche **doux** et saute la branche else.",
+        "Une seule branche s'exécute.",
+        "Erreur à éviter : afficher aussi chaud, comme si else s'exécutait après elif."
+      ],
+      "hint": "Teste les conditions dans l'ordre, de haut en bas.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Instruction conditionnelle. »"
+    },
+    {
+      "id": "EX-Q013-D-02",
+      "skill_id": "Q013",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "```python\nr = 17\nif not r % 5 == 0:\n    print(\"gagné\")\nelse:\n    print(\"perdu\")\n```\n\nVrai ou faux : ce programme affiche perdu.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "`r % 5` est le reste de la division de 17 par 5 : 17 = 5 × 3 + 2, le reste vaut 2.",
+        "`r % 5 == 0` est donc faux, et `not` le rend vrai : la première branche s'exécute.",
+        "Le programme affiche gagné : l'affirmation est **fausse**.",
+        "Erreur à éviter : oublier le `not` et lire la condition comme « r est un multiple de 5 »."
+      ],
+      "hint": "Évalue d'abord ce qui suit not, puis prends le contraire.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Instruction conditionnelle. »"
+    },
+    {
+      "id": "EX-Q013-E-01",
+      "skill_id": "Q013",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "```python\nif x > 30 or x % 5 == 0:\n    print(\"rouge\")\nelif x % 2 == 0:\n    print(\"vert\")\nelse:\n    print(\"bleu\")\n```\n\nPour quelle valeur de x ce programme affiche-t-il vert ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "20",
+          "misconception": "L'élève oublie que 20 est un multiple de 5 : la première condition est vraie et le programme affiche rouge."
+        },
+        {
+          "key": "b",
+          "text": "16",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "38",
+          "misconception": "L'élève lit or comme and : 38 n'est pas un multiple de 5, il croit la première condition fausse ; or 38 > 30 suffit, le programme affiche rouge."
+        },
+        {
+          "key": "d",
+          "text": "17",
+          "misconception": "L'élève croit que `x % 2 == 0` teste un nombre impair ; 17 est impair, le programme affiche bleu."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Pour afficher vert, la première condition doit être fausse (x inférieur ou égal à 30 et x pas multiple de 5), puis x doit être pair.",
+        "16 : 16 > 30 est faux et le reste de 16 par 5 vaut 1 ; puis le reste de 16 par 2 vaut 0 : le programme affiche vert.",
+        "20 et 38 rendent la première condition vraie (multiple de 5, plus grand que 30) : rouge ; 17 est impair : bleu. La réponse est **16**."
+      ],
+      "hint": "Avec or, une seule des deux conditions vraie suffit.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Instruction conditionnelle. »"
+    },
+    {
+      "id": "EX-Q013-E-02",
+      "skill_id": "Q013",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Le programme doit afficher oui exactement quand l'entier n est un multiple de 6 qui n'est pas un multiple de 4. Que mettre à la place de « ... » ?\n\n```python\nif ...:\n    print(\"oui\")\nelse:\n    print(\"non\")\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`n % 6 == 0 or n % 4 != 0`",
+          "misconception": "L'élève confond and et or : avec or, 21 (pas multiple de 4) afficherait oui alors qu'il n'est pas multiple de 6."
+        },
+        {
+          "key": "b",
+          "text": "`n % 6 == 0 and n % 4 == 0`",
+          "misconception": "L'élève confond « == » et « != » : cette condition sélectionne les multiples de 6 qui sont aussi multiples de 4, comme 36."
+        },
+        {
+          "key": "c",
+          "text": "`n % 6 == 0 and n % 4 != 0`",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "`n / 6 == 0 and n / 4 != 0`",
+          "misconception": "L'élève confond le quotient et le reste : n / 6 vaut 0 seulement pour n = 0, et alors n / 4 vaut 0 aussi ; le programme n'affiche jamais oui."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "« n est un multiple de 6 » s'écrit `n % 6 == 0` : le reste de la division de n par 6 est nul.",
+        "« n n'est pas un multiple de 4 » s'écrit `n % 4 != 0`.",
+        "Les deux doivent être vraies en même temps : on les relie par **and**. Par exemple 30 affiche oui, 36 et 21 affichent non."
+      ],
+      "hint": "Traduis chaque morceau de la phrase, puis choisis le mot qui les relie.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Exemples d'algorithme : « Déterminer si un entier naturel a est multiple d’un entier naturel b. »"
+    },
+    {
+      "id": "EX-Q013-M-01",
+      "skill_id": "Q013",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "```python\nif n % 3 == 0:\n    print(\"A\")\nelif n % 7 == 0:\n    print(\"B\")\nelse:\n    print(\"C\")\n```\n\nPour combien d'entiers n de 1 à 30 ce programme affiche-t-il C ?",
+      "image": null,
+      "answer": {
+        "value": 17,
+        "accepted": [
+          "17 entiers"
+        ]
+      },
+      "solution_steps": [
+        "Le programme affiche C quand n n'est ni un multiple de 3 ni un multiple de 7.",
+        "De 1 à 30 : 10 multiples de 3 et 4 multiples de 7, dont 21 compté deux fois : 10 + 4 − 1 = 13 entiers affichent A ou B.",
+        "Il reste 30 − 13 = **17** entiers qui affichent C.",
+        "Erreur à éviter : retirer 10 + 4 entiers sans voir que 21 est compté deux fois (on trouverait 16)."
+      ],
+      "hint": "Compte d'abord les entiers qui affichent A ou B.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues : « Dans des cas plus complexes : lire, comprendre, modifier ou compléter un algorithme ou un programme. »"
+    },
+    {
+      "id": "EX-Q013-M-02",
+      "skill_id": "Q013",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : pour tout entier x, les conditions `not (x > 3 and x < 8)` et `x <= 3 or x >= 8` ont toujours la même valeur, True ou False.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "`x > 3 and x < 8` est vraie pour x = 4, 5, 6 ou 7 seulement.",
+        "Sa négation `not (...)` est vraie pour tous les autres entiers : ceux qui sont inférieurs ou égaux à 3, ou supérieurs ou égaux à 8.",
+        "`x <= 3 or x >= 8` est vraie exactement pour ces mêmes entiers, 3 et 8 compris, 4 à 7 exclus : les deux conditions ont toujours la même valeur. L'affirmation est **vraie**.",
+        "Erreur à éviter : écrire `x < 3 or x > 8`, qui oublie 3 et 8."
+      ],
+      "hint": "Teste x = 3 et x = 8 dans les deux conditions.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Vocabulaire ensembliste et logique : « formuler la négation de propositions simples (sans implication ni quantificateurs) ; »"
+    },
+    {
+      "id": "EX-Q014-D-01",
+      "skill_id": "Q014",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "```python\nfor k in range(4, 13):\n    print(k * k)\nprint(\"fin\")\n```\n\nCombien de fois la ligne `print(k * k)` est-elle exécutée ?",
+      "image": null,
+      "answer": {
+        "value": 9,
+        "accepted": [
+          "9 fois"
+        ]
+      },
+      "solution_steps": [
+        "`range(4, 13)` donne à k les valeurs 4, 5, 6, …, 12 : on s'arrête **avant** 13.",
+        "De 4 à 12, il y a 12 − 4 + 1 = 9 valeurs, donc 9 tours : la ligne est exécutée **9** fois.",
+        "La ligne `print(\"fin\")` n'est pas indentée : elle s'exécute une seule fois, après la boucle.",
+        "Erreur à éviter : compter un tour pour k = 13 (on trouverait 10)."
+      ],
+      "hint": "Écris la première et la dernière valeur de k.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Boucle bornée (for), boucle non bornée (while). »"
+    },
+    {
+      "id": "EX-Q014-D-02",
+      "skill_id": "Q014",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "```python\nfor k in range(5):\n    print(2 * k)\n```\n\nQuels nombres ce programme affiche-t-il, dans l'ordre ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "0 ; 2 ; 4 ; 6 ; 8",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "2 ; 4 ; 6 ; 8 ; 10",
+          "misconception": "L'élève fait commencer range(5) à 1 : k irait de 1 à 5."
+        },
+        {
+          "key": "c",
+          "text": "0 ; 2 ; 4 ; 6 ; 8 ; 10",
+          "misconception": "L'élève croit que range(5) va jusqu'à 5 : un tour de trop."
+        },
+        {
+          "key": "d",
+          "text": "2 ; 4 ; 6 ; 8",
+          "misconception": "L'élève fait aller k de 1 à 4 : il commence à 1 et s'arrête avant 5."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "`range(5)` donne à k les valeurs 0, 1, 2, 3, 4 : cinq tours, en commençant à 0.",
+        "À chaque tour, le programme affiche le double de k : **0 ; 2 ; 4 ; 6 ; 8**.",
+        "Erreur à éviter : commencer à k = 1."
+      ],
+      "hint": "Quelle est la première valeur de k avec range(5) ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Boucle bornée (for), boucle non bornée (while). »"
+    },
+    {
+      "id": "EX-Q014-E-01",
+      "skill_id": "Q014",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "```python\ns = 0\nfor k in range(1, 20):\n    if k % 4 == 0:\n        s = s + k\nprint(s)\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 40,
+        "accepted": [
+          "s = 40"
+        ]
+      },
+      "solution_steps": [
+        "k prend les valeurs 1, 2, …, 19 ; s n'augmente que lorsque k est un multiple de 4.",
+        "Multiples de 4 entre 1 et 19 : 4, 8, 12, 16.",
+        "s vaut 4 + 8 + 12 + 16 = **40**.",
+        "Erreur à éviter : faire aller k jusqu'à 20 et ajouter 20 (on trouverait 60)."
+      ],
+      "hint": "Pour quelles valeurs de k la ligne s = s + k s'exécute-t-elle ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues : « Programmer, dans des cas simples, une boucle bornée, une boucle non bornée. »"
+    },
+    {
+      "id": "EX-Q014-E-02",
+      "skill_id": "Q014",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "```python\nc = 0\nfor k in range(5):\n    c = c + 4\nc = c + 1\nprint(c)\n```\n\nVrai ou faux : ce programme affiche 21.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "La ligne `c = c + 4` est indentée : elle est dans la boucle et s'exécute 5 fois. c vaut 5 × 4 = 20.",
+        "La ligne `c = c + 1` n'est pas indentée : elle s'exécute une fois, après la boucle. c vaut 21.",
+        "Le programme affiche 21 : l'affirmation est **vraie**.",
+        "Erreur à éviter : exécuter `c = c + 1` dans la boucle (on trouverait 25)."
+      ],
+      "hint": "Repère les lignes indentées sous la ligne for.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Boucle bornée (for), boucle non bornée (while). »"
+    },
+    {
+      "id": "EX-Q014-M-01",
+      "skill_id": "Q014",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "```python\nc = 0\nfor k in range(30, 80):\n    if k % 5 == 0 and k % 3 != 0:\n        c = c + 1\nprint(c)\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 6,
+        "accepted": [
+          "c = 6"
+        ]
+      },
+      "solution_steps": [
+        "k va de 30 à 79. c augmente quand k est un multiple de 5 qui n'est pas un multiple de 3.",
+        "Multiples de 5 de 30 à 79 : 30, 35, 40, 45, 50, 55, 60, 65, 70, 75. Parmi eux, 30, 45, 60 et 75 sont des multiples de 3.",
+        "Restent 35, 40, 50, 55, 65, 70 : le programme affiche **6**.",
+        "Erreur à éviter : oublier `k % 3 != 0` et compter les 10 multiples de 5."
+      ],
+      "hint": "Liste les multiples de 5 que prend k, puis barre ceux qui ne conviennent pas.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues : « Programmer, dans des cas simples, une boucle bornée, une boucle non bornée. »"
+    },
+    {
+      "id": "EX-Q014-M-02",
+      "skill_id": "Q014",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Ce programme doit afficher la somme 1 + 3 + 5 + … + 21. Que mettre à la place de « ... » ?\n\n```python\ns = 0\nfor k in range(11):\n    ...\nprint(s)\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`s = s + 2 * k - 1`",
+          "misconception": "L'élève croit que range(11) donne 1, 2, …, 11 ; en réalité k va de 0 à 10 : le programme ajoute −1, 1, 3, …, 19 et affiche 99."
+        },
+        {
+          "key": "b",
+          "text": "`s = s + 2 * k + 1`",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "`s = s + 2 * (k + 1)`",
+          "misconception": "L'élève ajoute les nombres pairs 2, 4, …, 22 : le programme affiche 132."
+        },
+        {
+          "key": "d",
+          "text": "`s = 2 * k + 1`",
+          "misconception": "L'élève oublie d'accumuler : s garde seulement le dernier nombre et le programme affiche 21."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "`range(11)` donne à k les valeurs 0, 1, …, 10.",
+        "Le nombre impair à ajouter au tour k est 2k + 1 : 1 pour k = 0, 3 pour k = 1, …, 21 pour k = 10.",
+        "Il faut l'ajouter à s : `s = s + 2 * k + 1`. Le programme affiche 121."
+      ],
+      "hint": "Quel nombre impair faut-il ajouter au premier tour, quand k vaut 0 ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues : « Programmer, dans des cas simples, une boucle bornée, une boucle non bornée. »"
+    },
+    {
+      "id": "EX-Q015-D-01",
+      "skill_id": "Q015",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "```python\nx = 50\nn = 0\nwhile x > 8:\n    x = x - 6\n    n = n + 1\nprint(n)\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 7,
+        "accepted": [
+          "n = 7"
+        ]
+      },
+      "solution_steps": [
+        "La condition x > 8 est testée avant chaque tour. x prend les valeurs 50, 44, 38, 32, 26, 20, 14, 8.",
+        "Quand x vaut 8, la condition 8 > 8 est fausse : la boucle s'arrête.",
+        "Elle a fait 7 tours : le programme affiche **7**.",
+        "Erreur à éviter : faire un tour de plus avec x = 8 (on trouverait 8)."
+      ],
+      "hint": "Écris les valeurs de x et de n après chaque tour.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Boucle bornée (for), boucle non bornée (while). »"
+    },
+    {
+      "id": "EX-Q015-D-02",
+      "skill_id": "Q015",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "```python\na = 1\nwhile a != 12:\n    a = a + 2\nprint(a)\n```\n\nVrai ou faux : ce programme finit par afficher un nombre.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "a vaut 1 puis 3, 5, 7, 9, 11, 13… : il reste toujours impair.",
+        "a ne vaut donc jamais 12 : la condition `a != 12` reste vraie et la boucle ne s'arrête jamais.",
+        "La ligne `print(a)` n'est jamais atteinte : l'affirmation est **fausse**.",
+        "Erreur à éviter : croire que la boucle s'arrête quand a dépasse 12."
+      ],
+      "hint": "Quelles valeurs a peut-il prendre ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Boucle bornée (for), boucle non bornée (while). »"
+    },
+    {
+      "id": "EX-Q015-E-01",
+      "skill_id": "Q015",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "```python\ns = 0\nk = 0\nwhile s < 90:\n    k = k + 1\n    s = s + 2 * k + 3\nprint(k)\n```\n\nCombien de fois la condition `s < 90` est-elle testée ?",
+      "image": null,
+      "answer": {
+        "value": 9,
+        "accepted": [
+          "9 fois"
+        ]
+      },
+      "solution_steps": [
+        "La condition est testée avant chaque tour, et une dernière fois quand elle devient fausse.",
+        "Aux tests successifs, s vaut 0, 5, 12, 21, 32, 45, 60, 77 : la condition est vraie 8 fois, la boucle fait 8 tours.",
+        "Au neuvième test, s vaut 96 : `96 < 90` est faux, la boucle s'arrête. La condition est testée **9** fois.",
+        "Erreur à éviter : compter seulement les tours (8) et oublier le dernier test, celui qui arrête la boucle."
+      ],
+      "hint": "Écris la valeur de s à chaque test de la condition.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues : « Programmer, dans des cas simples, une boucle bornée, une boucle non bornée. »"
+    },
+    {
+      "id": "EX-Q015-E-02",
+      "skill_id": "Q015",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Ce programme doit afficher le plus grand multiple de 19 inférieur ou égal à 171. Que mettre à la place de « ... » ?\n\n```python\nm = 0\nwhile ...:\n    m = m + 19\nprint(m)\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`m + 19 < 171`",
+          "misconception": "L'élève oublie le cas d'égalité : quand m vaut 152, m + 19 = 171 n'est pas strictement inférieur à 171 ; la boucle s'arrête et affiche 152, alors que 171 est lui-même un multiple de 19."
+        },
+        {
+          "key": "b",
+          "text": "`m <= 171`",
+          "misconception": "L'élève teste m au lieu de la valeur suivante : la boucle fait un tour de trop et affiche 190."
+        },
+        {
+          "key": "c",
+          "text": "`m + 19 >= 171`",
+          "misconception": "L'élève lit while comme le « répéter jusqu'à » de Scratch : la condition est fausse dès le départ, aucun tour, le programme affiche 0."
+        },
+        {
+          "key": "d",
+          "text": "`m + 19 <= 171`",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "La boucle ajoute 19 tant que le multiple suivant, m + 19, reste inférieur ou égal à 171.",
+        "m prend les valeurs 0, 19, 38, …, 171. Avec m = 171, m + 19 = 190 dépasse 171 : la boucle s'arrête.",
+        "La condition est `m + 19 <= 171` ; le programme affiche 171, qui est bien un multiple de 19 (19 × 9)."
+      ],
+      "hint": "Le nombre 171 peut-il lui-même être affiché ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Exemples d'algorithme : « Pour des entiers a et b donnés, déterminer le plus grand multiple de a inférieur ou égal à b. »"
+    },
+    {
+      "id": "EX-Q015-M-01",
+      "skill_id": "Q015",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Une cuve contient 160 L ; chaque heure, on ajoute 60 L.\n\n```python\nc = 160\nwhile c < 400:\n    c = c + 60\nprint(c)\n```\n\nVrai ou faux : si l'on remplace `c < 400` par `c <= 400`, le programme affiche le même nombre.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Avec `c < 400` : c vaut 160, 220, 280, 340, 400. Pour c = 400, `400 < 400` est faux : la boucle s'arrête et le programme affiche 400.",
+        "Avec `c <= 400` : pour c = 400, `400 <= 400` est vrai : un tour de plus donne 460, puis la boucle s'arrête et le programme affiche 460.",
+        "Les deux programmes affichent 400 et 460 : l'affirmation est **fausse**.",
+        "Erreur à éviter : croire que `<` et `<=` donnent toujours la même sortie ; elles diffèrent quand c atteint exactement 400."
+      ],
+      "hint": "Écris les valeurs successives de c avec chacune des deux conditions.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Boucle bornée (for), boucle non bornée (while). »"
+    },
+    {
+      "id": "EX-Q015-M-02",
+      "skill_id": "Q015",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "```python\nn = 1\nwhile n * n <= 400:\n    n = n + 1\nprint(n)\n```\n\nQue représente le nombre affiché ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "le plus grand entier dont le carré est inférieur ou égal à 400",
+          "misconception": "L'élève donne la dernière valeur qui vérifie la condition (20) au lieu de la valeur de sortie."
+        },
+        {
+          "key": "b",
+          "text": "le nombre de tours de la boucle",
+          "misconception": "L'élève confond la valeur de n et le nombre de tours : n part de 1, la boucle fait 20 tours."
+        },
+        {
+          "key": "c",
+          "text": "le plus petit entier positif dont le carré dépasse 400",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "la racine carrée de 400",
+          "misconception": "L'élève croit que la boucle s'arrête à √400 = 20 ; or 20 × 20 = 400 vérifie encore la condition."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "La boucle continue tant que n × n est inférieur ou égal à 400. Pour n = 20, 20 × 20 = 400 : elle continue.",
+        "Pour n = 21, 21 × 21 = 441 dépasse 400 : elle s'arrête et le programme affiche 21.",
+        "C'est **le plus petit entier positif dont le carré dépasse 400**.",
+        "Erreur à éviter : s'arrêter à 20, dernière valeur qui vérifie la condition."
+      ],
+      "hint": "Quand n × n vaut exactement 400, la condition est-elle vraie ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Boucle bornée (for), boucle non bornée (while). »"
+    },
+    {
+      "id": "EX-Q016-D-01",
+      "skill_id": "Q016",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "```python\ndef cout(n, p):\n    return 3 * n + p\n```\n\nQue renvoie l'appel `cout(7, 5)` ?",
+      "image": null,
+      "answer": {
+        "value": 26
+      },
+      "solution_steps": [
+        "L'appel cout(7, 5) donne au premier paramètre n la valeur 7 et au second, p, la valeur 5 : l'ordre compte.",
+        "La fonction renvoie 3 × 7 + 5 = 21 + 5 = **26**.",
+        "Erreur à éviter : échanger les paramètres (3 × 5 + 7 = 22)."
+      ],
+      "hint": "Quelle valeur reçoit n ? et p ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Contenus : « Fonctions à un ou plusieurs arguments. »"
+    },
+    {
+      "id": "EX-Q016-D-02",
+      "skill_id": "Q016",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "```python\ndef carre(x):\n    return x * x\ncarre(7)\n```\n\nVrai ou faux : ce programme n'affiche rien.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "L'appel carre(7) calcule et renvoie 49, mais return **renvoie** une valeur sans l'afficher.",
+        "Le programme ne contient aucun print : il n'affiche rien. L'affirmation est **vraie**.",
+        "Pour voir le résultat, il faudrait écrire `print(carre(7))`.",
+        "Erreur à éviter : confondre return et print."
+      ],
+      "hint": "Suis le programme ligne par ligne : une ligne écrit-elle quelque chose à l'écran ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Capacités attendues : « Écrire des fonctions simples ; lire, comprendre, modifier, compléter des fonctions plus complexes. Appeler une fonction. »"
+    },
+    {
+      "id": "EX-Q016-E-01",
+      "skill_id": "Q016",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "```python\ndef g(x):\n    y = x + 2\n    return y * y - 4\n```\n\ng traduit une fonction mathématique. Écris l'expression de g(x) en fonction de x seulement.",
+      "image": null,
+      "answer": {
+        "value": "(x + 2)^2 - 4",
+        "forme": "expression",
+        "variables": [
+          "x"
+        ],
+        "accepted": [
+          "(x+2)(x+2) - 4",
+          "x^2 + 4x"
+        ]
+      },
+      "solution_steps": [
+        "y vaut x + 2 : la fonction renvoie y × y − 4.",
+        "En remplaçant y par x + 2 : g(x) = (x + 2) × (x + 2) − 4 = **(x + 2)² − 4**.",
+        "Vérification pour x = 3 : g(3) renvoie 5 × 5 − 4 = 21, et (3 + 2)² − 4 = 25 − 4 = 21.",
+        "Erreur à éviter : laisser y dans l'expression ; g(x) ne doit dépendre que de x."
+      ],
+      "hint": "Remplace y par ce qu'il vaut dans la ligne return.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Capacités attendues : « Écrire des fonctions simples ; lire, comprendre, modifier, compléter des fonctions plus complexes. Appeler une fonction. »"
+    },
+    {
+      "id": "EX-Q016-E-02",
+      "skill_id": "Q016",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "frais(m) donne les frais d'envoi, en euros, d'un colis de m kg.\n\n```python\ndef frais(m):\n    if m < 3:\n        return 9\n    elif m < 8:\n        return 16\n    else:\n        return 27\n```\n\nQue vaut `frais(3) + frais(9)` ?",
+      "image": null,
+      "answer": {
+        "value": 43,
+        "unit": "€"
+      },
+      "solution_steps": [
+        "frais(3) : 3 < 3 est faux ; 3 < 8 est vrai : la fonction renvoie 16.",
+        "frais(9) : 9 < 3 et 9 < 8 sont faux : elle renvoie 27.",
+        "Somme : 16 + 27 = **43**.",
+        "Erreur à éviter : croire que 3 < 3 est vrai (on trouverait 9 + 27 = 36)."
+      ],
+      "hint": "Pour frais(3), teste les conditions une à une.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Contenus : « Fonctions à un ou plusieurs arguments. »"
+    },
+    {
+      "id": "EX-Q016-M-01",
+      "skill_id": "Q016",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "```python\ndef f(x):\n    return 3 * x - 2\n\ndef g(x):\n    return f(x) + f(x + 1)\n```\n\nQue renvoie l'appel `g(5)` ?",
+      "image": null,
+      "answer": {
+        "value": 29
+      },
+      "solution_steps": [
+        "g(5) appelle f(5) puis f(6), chacun avec sa propre valeur de x.",
+        "f(5) = 3 × 5 − 2 = 13 et f(6) = 3 × 6 − 2 = 16.",
+        "g(5) renvoie 13 + 16 = **29**.",
+        "Erreur à éviter : garder la valeur du premier appel et renvoyer 13 + 13 = 26."
+      ],
+      "hint": "Calcule séparément les deux appels de f.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Capacités attendues : « Écrire des fonctions simples ; lire, comprendre, modifier, compléter des fonctions plus complexes. Appeler une fonction. »"
+    },
+    {
+      "id": "EX-Q016-M-02",
+      "skill_id": "Q016",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "La fonction doit renvoyer le prix de n cahiers à p € l'un, avec une remise de r € sur chaque cahier. Que mettre à la place de « ... » ?\n\n```python\ndef prix(n, p, r):\n    ...\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`return n * (p - r)`",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "`return n * p - r`",
+          "misconception": "L'élève oublie les parenthèses : la remise n'est retirée qu'une fois, pas sur chaque cahier."
+        },
+        {
+          "key": "c",
+          "text": "`print(n * (p - r))`",
+          "misconception": "L'élève confond print et return : la fonction afficherait le prix mais ne le renverrait pas."
+        },
+        {
+          "key": "d",
+          "text": "`return (p - r) / n`",
+          "misconception": "L'élève divise par le nombre de cahiers au lieu de multiplier : il obtient une part du prix d'un seul cahier."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Après la remise, un cahier coûte p − r euros ; n cahiers coûtent n fois plus : n × (p − r). Les parenthèses font la soustraction avant la multiplication.",
+        "La fonction doit **renvoyer** ce nombre : `return n * (p - r)`.",
+        "Vérification : prix(5, 8, 3) renvoie 5 × 5 = 25, alors que `n * p - r` donnerait 37."
+      ],
+      "hint": "Combien coûte un cahier après la remise ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Capacités attendues : « Écrire des fonctions simples ; lire, comprendre, modifier, compléter des fonctions plus complexes. Appeler une fonction. »"
+    },
+    {
+      "id": "EX-Q017-D-01",
+      "skill_id": "Q017",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "```python\nv = 1\nn = 0\nwhile v > 0.3:\n    v = v * 0.8\n    n = n + 1\nprint(n)\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 6,
+        "accepted": [
+          "n = 6"
+        ]
+      },
+      "solution_steps": [
+        "À chaque tour, v est multiplié par 0,8 : après n tours, v vaut 0,8 puissance n.",
+        "0,8⁵ = 0,32768 est encore plus grand que 0,3 : la boucle continue. 0,8⁶ = 0,262144 est plus petit que 0,3 : elle s'arrête.",
+        "Le programme affiche **6** : 0,8⁶ est la première puissance de 0,8 inférieure à 0,3.",
+        "Erreur à éviter : donner 5, dernier exposant pour lequel v dépasse 0,3."
+      ],
+      "hint": "Calcule 0,8², puis 0,8³, et ainsi de suite.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Exemple d'algorithme : « Déterminer la première puissance d’un nombre positif donné supérieure ou inférieure à une valeur donnée. »"
+    },
+    {
+      "id": "EX-Q017-D-02",
+      "skill_id": "Q017",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "En partant de 3 et en avançant de 0,1, ce programme doit s'arrêter au premier x dont le carré dépasse 10. Que mettre à la place de « ... » ?\n\n```python\nx = 3\nwhile ...:\n    x = x + 0.1\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`x * x > 10`",
+          "misconception": "L'élève lit while comme « jusqu'à » : avec x = 3, la condition est fausse dès le départ et la boucle ne fait aucun tour."
+        },
+        {
+          "key": "b",
+          "text": "`x * x <= 10`",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "`x <= 10`",
+          "misconception": "L'élève compare x à 10 au lieu de son carré : la boucle irait jusqu'à x = 10,1 environ."
+        },
+        {
+          "key": "d",
+          "text": "`x * x == 10`",
+          "misconception": "L'élève écrit une égalité : 3 × 3 = 9 ne vaut pas 10, la condition est fausse dès le départ et la boucle ne fait aucun tour."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "La boucle doit continuer tant que le carré de x ne dépasse pas 10, c'est-à-dire tant que x × x est inférieur ou égal à 10.",
+        "Avec `x * x <= 10` : 3,1² = 9,61 et la boucle continue ; 3,2² = 10,24 dépasse 10 : elle s'arrête avec x = 3,2 (environ, à cause des flottants).",
+        "On en déduit 3,1 < √10 < 3,2."
+      ],
+      "hint": "La boucle tourne tant que la condition est vraie, pas jusqu'à ce qu'elle le devienne.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Nombres et calculs, algèbre, Nombres réels, Exemple d'algorithme : « Déterminer par balayage un encadrement de √2 d’amplitude inférieure ou égale à 10 – n. »"
+    },
+    {
+      "id": "EX-Q017-E-01",
+      "skill_id": "Q017",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "f est croissante puis décroissante sur [0 ; 8]. Ce programme encadre par dichotomie le nombre où f atteint son maximum.\n\n```python\ndef f(x):\n    return 2 + x * (10 - x)\n\na = 0\nb = 8\nfor k in range(2):\n    m = (a + b) / 2\n    if f(m) < f(m + 0.1):\n        a = m\n    else:\n        b = m\n```\n\nQue valent a et b après les deux tours ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "a = 4 et b = 8",
+          "misconception": "L'élève ne fait qu'un tour : après le premier tour, a = 4 et b = 8."
+        },
+        {
+          "key": "b",
+          "text": "a = 0 et b = 2",
+          "misconception": "L'élève garde la mauvaise moitié à chaque tour : celle qui ne contient pas le maximum."
+        },
+        {
+          "key": "c",
+          "text": "a = 6 et b = 8",
+          "misconception": "L'élève garde la bonne moitié au premier tour, puis la mauvaise au second."
+        },
+        {
+          "key": "d",
+          "text": "a = 4 et b = 6",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Tour 1 : m = 4 ; f(4) = 26 et f(4,1) = 26,19. f(m) < f(m + 0,1) : f croît encore, le maximum est à droite, a devient 4. a = 4 et b = 8.",
+        "Tour 2 : m = 6 ; f(6) = 26 et f(6,1) = 25,79. f décroît : le maximum est à gauche, b devient 6.",
+        "Après deux tours, **a = 4 et b = 6** : le nombre où f atteint son maximum est entre 4 et 6.",
+        "Erreur à éviter : garder la moitié où f est plus petite."
+      ],
+      "hint": "À chaque tour, compare f(m) et f(m + 0,1) pour savoir de quel côté f augmente.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Exemples d'algorithme : « Pour une fonction dont le tableau de variations est donné, algorithmes d’approximation numérique d’un extrémum (balayage, dichotomie). »"
+    },
+    {
+      "id": "EX-Q017-E-02",
+      "skill_id": "Q017",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "f est croissante puis décroissante sur [0 ; 30].\n\n```python\ndef f(x):\n    return 4 + 20 * x - x * x\n\nm = f(0)\nfor x in range(1, 31):\n    if f(x) > m:\n        m = f(x)\nprint(m)\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 104,
+        "accepted": [
+          "m = 104"
+        ]
+      },
+      "solution_steps": [
+        "Le programme calcule f(0), f(1), …, f(30) et garde dans m la plus grande valeur rencontrée : c'est un balayage de pas 1.",
+        "f(9) = 4 + 180 − 81 = 103 ; f(10) = 4 + 200 − 100 = 104 ; f(11) = 4 + 220 − 121 = 103. Avant 10, f augmente ; après 10, elle diminue.",
+        "La plus grande valeur est f(10) = 104 : le programme affiche **104**.",
+        "Erreur à éviter : donner 10, l'abscisse où le maximum est atteint, au lieu de la valeur de m."
+      ],
+      "hint": "Que contient m : une abscisse ou une valeur de f ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Exemples d'algorithme : « Pour une fonction dont le tableau de variations est donné, algorithmes d’approximation numérique d’un extrémum (balayage, dichotomie). »"
+    },
+    {
+      "id": "EX-Q017-M-01",
+      "skill_id": "Q017",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Léo veut afficher la plus grande puissance de 7 inférieure ou égale à 2 300. Que mettre à la place de « ... » ?\n\n```python\np = 1\nwhile ...:\n    p = p * 7\nprint(p)\n```",
+      "image": null,
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "La boucle doit multiplier p par 7 tant que la puissance suivante, p × 7, reste inférieure ou égale à 2 300 : la condition est `p * 7 <= 2300`.",
+        "p prend les valeurs 1, 7, 49, 343. Avec p = 343, p × 7 = 2 401 dépasse 2 300 : la boucle s'arrête et affiche 343.",
+        "Avec `p <= 2300`, elle ferait un tour de plus et afficherait 2 401, la première puissance de 7 qui dépasse 2 300.",
+        "Erreur à éviter : tester p au lieu de la puissance suivante, ce qui donne la valeur de sortie d'une boucle de seuil."
+      ],
+      "hint": "Suis la boucle avec chaque condition proposée, jusqu'à ce qu'elle s'arrête.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Exemple d'algorithme : « Déterminer la première puissance d’un nombre positif donné supérieure ou inférieure à une valeur donnée. »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "`p <= 2300`",
+          "misconception": "L'élève écrit la condition d'une boucle de seuil : avec p = 343, 343 ⩽ 2 300 est vrai, la boucle fait un tour de plus et affiche 2 401, la première puissance qui dépasse 2 300."
+        },
+        {
+          "key": "b",
+          "text": "`p + 7 <= 2300`",
+          "misconception": "L'élève ajoute 7 au lieu de multiplier, comme pour un plus grand multiple : avec p = 343, 350 ⩽ 2 300 est vrai, et la boucle affiche 2 401."
+        },
+        {
+          "key": "c",
+          "text": "`p * 7 > 2300`",
+          "misconception": "L'élève lit while comme « jusqu'à » : avec p = 1, 7 > 2 300 est faux, la boucle ne fait aucun tour et affiche 1."
+        },
+        {
+          "key": "d",
+          "text": "`p * 7 <= 2300`",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "id": "EX-Q017-M-02",
+      "skill_id": "Q017",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "f est décroissante puis croissante sur [0 ; 3]. Ce programme encadre par dichotomie le nombre où f atteint son minimum.\n\n```python\ndef f(x):\n    return x * x - 3 * x\n\na = 0\nb = 3\nn = 0\nwhile b - a > 0.2:\n    m = (a + b) / 2\n    if f(m) > f(m + 0.01):\n        a = m\n    else:\n        b = m\n    n = n + 1\nprint(n)\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 4,
+        "accepted": [
+          "n = 4"
+        ]
+      },
+      "solution_steps": [
+        "À chaque tour, l'intervalle [a ; b] garde une moitié : son amplitude b − a est divisée par 2, quelle que soit la moitié gardée.",
+        "Amplitudes : 3, puis 1,5 ; 0,75 ; 0,375 ; 0,1875. La boucle continue tant que l'amplitude dépasse 0,2.",
+        "Après 4 tours, l'amplitude vaut 0,1875 : la boucle s'arrête et le programme affiche **4**.",
+        "Erreur à éviter : s'arrêter à 0,375 (on trouverait 3)."
+      ],
+      "hint": "Suis seulement l'amplitude b − a à chaque tour.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Exemples d'algorithme : « Pour une fonction dont le tableau de variations est donné, algorithmes d’approximation numérique d’un extrémum (balayage, dichotomie). »"
+    },
+    {
+      "id": "EX-Q018-D-01",
+      "skill_id": "Q018",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "La fonction `al` teste l'alignement des points (x1 ; y1), (x2 ; y2) et (x3 ; y3).\n\n```python\ndef al(x1, y1, x2, y2, x3, y3):\n    u = (x2 - x1) * (y3 - y1)\n    v = (y2 - y1) * (x3 - x1)\n    return u - v == 0\n```\n\nVrai ou faux : pendant l'appel `al(4, 0, 7, 5, 9, 10)`, u vaut 30.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "L'appel donne, dans l'ordre des paramètres : x1 = 4, y1 = 0, x2 = 7, y2 = 5, x3 = 9 et y3 = 10.",
+        "u = (x2 − x1) × (y3 − y1) = (7 − 4) × (10 − 0) = 3 × 10 = 30 : l'affirmation est **vraie**.",
+        "Erreur à éviter : calculer v à la place de u, (5 − 0) × (9 − 4) = 25."
+      ],
+      "hint": "Écris d'abord la valeur de chacun des six paramètres.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Droites du plan, Exemples d'algorithme : « Étudier l’alignement de trois points dans le plan. »"
+    },
+    {
+      "id": "EX-Q018-D-02",
+      "skill_id": "Q018",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "```python\ndef pente(x1, y1, x2, y2):\n    return (y2 - y1) / (x2 - x1)\n```\n\nQue renvoie l'appel `pente(5, 12, 10, 6)` ?",
+      "image": null,
+      "answer": {
+        "value": -1.2,
+        "accepted": [
+          "m = -1,2"
+        ]
+      },
+      "solution_steps": [
+        "x1 = 5, y1 = 12, x2 = 10, y2 = 6.",
+        "La fonction renvoie (6 − 12) ÷ (10 − 5) = −6 ÷ 5 = **−1,2** (Python affiche -1.2).",
+        "C'est la pente de la droite qui passe par (5 ; 12) et (10 ; 6).",
+        "Erreur à éviter : échanger les différences et calculer 5 ÷ (−6), environ −0,83."
+      ],
+      "hint": "Remplace chaque paramètre par sa valeur, dans l'ordre de l'appel.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Droites du plan, Exemples d'algorithme : « Déterminer une équation de droite passant par deux points donnés. »"
+    },
+    {
+      "id": "EX-Q018-E-01",
+      "skill_id": "Q018",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "La fonction renvoie la pente m et l'ordonnée à l'origine p de la droite y = mx + p passant par (x1 ; y1) et (x2 ; y2). Que mettre à la place de « ... » ?\n\n```python\ndef droite(x1, y1, x2, y2):\n    m = (y2 - y1) / (x2 - x1)\n    ...\n    return m, p\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`p = m * x1 - y1`",
+          "misconception": "L'élève inverse la soustraction : il obtient l'opposé de l'ordonnée à l'origine."
+        },
+        {
+          "key": "b",
+          "text": "`p = y1 + m * x1`",
+          "misconception": "L'élève oublie de retrancher m × x1 : de y1 = m × x1 + p, on tire p = y1 − m × x1."
+        },
+        {
+          "key": "c",
+          "text": "`p = y1 - m * x1`",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "`p = (y1 - x1) / m`",
+          "misconception": "L'élève isole p comme s'il fallait diviser par m ; p n'est multiplié par rien."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Le point (x1 ; y1) est sur la droite : y1 = m × x1 + p.",
+        "On isole p : p = y1 − m × x1, d'où la ligne `p = y1 - m * x1`.",
+        "Vérification avec (2 ; 1) et (4 ; 7) : m = 6 ÷ 2 = 3.0 et p = 1 − 3 × 2 = −5.0, et 7 = 3 × 4 − 5."
+      ],
+      "hint": "Écris que le premier point vérifie y = mx + p.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Droites du plan, Exemples d'algorithme : « Déterminer une équation de droite passant par deux points donnés. »"
+    },
+    {
+      "id": "EX-Q018-E-02",
+      "skill_id": "Q018",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Calculatrice permise. Ce programme approche la longueur de la courbe de x ↦ x²/4 entre 0 et 6 par trois segments.\n\n```python\nfrom math import sqrt\ndef f(x):\n    return x * x / 4\n\nL = 0\nfor k in range(3):\n    a = 2 * k\n    b = a + 2\n    dx = b - a\n    dy = f(b) - f(a)\n    d = sqrt(dx * dx + dy * dy)\n    L = L + d\n```\n\nQue vaut L à la fin, arrondi au dixième ?",
+      "image": null,
+      "answer": {
+        "value": 11.2,
+        "tolerance": 0.005,
+        "accepted": [
+          "L = 11,2"
+        ]
+      },
+      "solution_steps": [
+        "Les points de la courbe utilisés sont (0 ; 0), (2 ; 1), (4 ; 4) et (6 ; 9).",
+        "Segments : √(2² + 1²) = √5 ; √(2² + 3²) = √13 ; √(2² + 5²) = √29.",
+        "L = √5 + √13 + √29 ≈ 2,236 + 3,606 + 5,385 ≈ 11,227, soit **11,2** au dixième.",
+        "Erreur à éviter : ajouter seulement les écarts dy (1 + 3 + 5 = 9) en oubliant dx."
+      ],
+      "hint": "Quels points de la courbe le programme relie-t-il ?",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Exemples d'algorithme : « Algorithme de calcul approché de longueur d’une portion de courbe représentative de fonction. »"
+    },
+    {
+      "id": "EX-Q018-M-01",
+      "skill_id": "Q018",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "```python\ndef pente(x1, y1, x2, y2):\n    return (y2 - y1) / (x2 - x1)\n\ndef al2(x1, y1, x2, y2, x3, y3):\n    a = pente(x1, y1, x2, y2)\n    b = pente(x1, y1, x3, y3)\n    return a == b\n```\n\nLes points (9 ; 10), (9 ; 3) et (9 ; −5) sont alignés. Que fait l'appel `al2(9, 10, 9, 3, 9, -5)` ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "L'appel commence par pente(9, 10, 9, 3), qui calcule (3 − 10) ÷ (9 − 9) = −7 ÷ 0.",
+        "On ne peut pas diviser par 0 : Python s'arrête sur une erreur de division par zéro, et al2 ne renvoie rien.",
+        "Les trois points sont pourtant alignés, sur la droite d'équation x = 9 : une droite parallèle à l'axe des ordonnées n'a pas de pente, et ce test par les pentes ne peut pas conclure.",
+        "Erreur à éviter : calculer une pente sans vérifier que les deux abscisses sont différentes."
+      ],
+      "hint": "Calcule le dénominateur de la première pente.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Droites du plan, Exemples d'algorithme : « Étudier l’alignement de trois points dans le plan. »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il renvoie True : les points sont alignés.",
+          "misconception": "L'élève conclut sur l'alignement sans suivre le calcul : la fonction calcule d'abord une pente, et x2 − x1 vaut 0."
+        },
+        {
+          "key": "b",
+          "text": "Il renvoie False : les pentes diffèrent.",
+          "misconception": "L'élève croit que deux pentes sont calculées ; aucune ne l'est, car la première division se fait par 0."
+        },
+        {
+          "key": "c",
+          "text": "Il s'arrête sur une division par zéro.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Il renvoie 0, valeur d'une division par 0.",
+          "misconception": "L'élève croit qu'une division par 0 donne 0 ; elle est impossible et arrête le programme."
+        }
+      ]
+    },
+    {
+      "id": "EX-Q018-M-02",
+      "skill_id": "Q018",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "```python\ndef al(x1, y1, x2, y2, x3, y3):\n    u = (x2 - x1) * (y3 - y1)\n    v = (y2 - y1) * (x3 - x1)\n    return u - v == 0\n```\n\nLes points (0 ; 0), (0,1 ; 0,3) et (0,3 ; 0,9) sont alignés, pourtant `al(0, 0, 0.1, 0.3, 0.3, 0.9)` renvoie False. Pourquoi ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Les flottants sont arrondis : u − v n'est pas exactement 0.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Les points ne sont pas alignés, la fonction a raison.",
+          "misconception": "L'élève fait confiance au programme : les points sont sur la droite y = 3x, ils sont alignés."
+        },
+        {
+          "key": "c",
+          "text": "Les deux différences de la formule sont écrites dans le mauvais ordre.",
+          "misconception": "L'élève cherche une erreur dans la formule ; elle est juste, et échanger u et v ne change pas un résultat nul."
+        },
+        {
+          "key": "d",
+          "text": "Le test échoue dès qu'un des points a une abscisse nulle.",
+          "misconception": "L'élève accuse le point (0 ; 0) ; une abscisse nulle ne gêne pas : al(0, 0, 1, 3, 3, 9) renvoie True."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Les trois points sont sur la droite d'équation y = 3x : ils sont alignés, et u − v vaut 0 en calcul exact (0,1 × 0,9 = 0,3 × 0,3 = 0,09).",
+        "Mais 0.1, 0.3 et 0.9 ne s'écrivent pas exactement en machine : les deux produits diffèrent d'un tout petit nombre.",
+        "`u - v == 0` est donc faux : **un test d'égalité à 0 sur des flottants n'est pas fiable**."
+      ],
+      "hint": "Les points sont-ils alignés en calcul exact ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Droites du plan, Exemples d'algorithme : « Étudier l’alignement de trois points dans le plan. »"
+    },
+    {
+      "id": "EX-Q019-D-01",
+      "skill_id": "Q019",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "```python\nfrom random import random\n\ndef sim(n):\n    c = 0\n    for k in range(n):\n        if random() < 0.6:\n            c = c + 1\n    return c / n\n```\n\nVrai ou faux : deux appels `sim(500)` renvoient toujours la même valeur.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "À chaque appel, random() tire 500 nouveaux nombres au hasard : le compteur c change d'un appel à l'autre.",
+        "Deux appels renvoient donc en général deux fréquences différentes : c'est la fluctuation d'échantillonnage.",
+        "L'affirmation est **fausse**.",
+        "Erreur à éviter : croire qu'une fonction renvoie toujours la même valeur pour le même paramètre ; c'est faux dès qu'elle fait appel au hasard."
+      ],
+      "hint": "Les nombres tirés par random() sont-ils les mêmes à chaque appel ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Contenus : « Fonction renvoyant un nombre aléatoire. Série statistique obtenue par la répétition de l’appel d’une telle fonction. »"
+    },
+    {
+      "id": "EX-Q019-D-02",
+      "skill_id": "Q019",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "```python\nfrom random import randint\n\ndef partie(n):\n    g = 0\n    for k in range(n):\n        a = randint(1, 6)\n        b = randint(1, 6)\n        if a + b > 9:\n            g = g + 1\n    return g\n```\n\nCombien de fois randint est-elle appelée pendant l'appel `partie(310)` ?",
+      "image": null,
+      "answer": {
+        "value": 620,
+        "accepted": [
+          "620 fois"
+        ]
+      },
+      "solution_steps": [
+        "La boucle fait 310 tours, pour k = 0, 1, …, 309.",
+        "À chaque tour, randint est appelée deux fois (pour a et pour b).",
+        "En tout : 310 × 2 = **620** appels.",
+        "Erreur à éviter : compter un seul appel par tour (310)."
+      ],
+      "hint": "Combien de tours, et combien d'appels par tour ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Capacités attendues : « Écrire des fonctions renvoyant le résultat numérique d’une expérience aléatoire, d’une répétition d’expériences aléatoires indépendantes. »"
+    },
+    {
+      "id": "EX-Q019-E-01",
+      "skill_id": "Q019",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Une urne contient 10 boules dont 3 rouges ; on tire une boule au hasard, n fois avec remise. La fonction doit renvoyer la fréquence des boules rouges. Que mettre à la place de « ... » ?\n\n```python\nfrom random import randint\n\ndef freq(n):\n    c = 0\n    for k in range(n):\n        if randint(1, 10) <= 3:\n            c = c + 1\n    ...\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`return c / 10`",
+          "misconception": "L'élève divise par le nombre de boules de l'urne au lieu du nombre de tirages."
+        },
+        {
+          "key": "b",
+          "text": "`return c / n`",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "`return n / c`",
+          "misconception": "L'élève renverse le quotient : il obtient un nombre plus grand que 1, pas une fréquence."
+        },
+        {
+          "key": "d",
+          "text": "`return c`",
+          "misconception": "L'élève renvoie l'effectif des boules rouges, pas leur fréquence."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "randint(1, 10) <= 3 simule le tirage d'une boule rouge (boules numérotées 1 à 10, les rouges de 1 à 3) ; c compte les rouges.",
+        "La fréquence est l'effectif des rouges divisé par le nombre de tirages, n : `return c / n`.",
+        "Le résultat est entre 0 et 1, et change d'un appel à l'autre."
+      ],
+      "hint": "Une fréquence se calcule avec quel effectif total ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Contenus : « Fonction renvoyant un nombre aléatoire. Série statistique obtenue par la répétition de l’appel d’une telle fonction. »"
+    },
+    {
+      "id": "EX-Q019-E-02",
+      "skill_id": "Q019",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "```python\nfrom random import random\n\ndef essai():\n    if random() < 0.11:\n        return 4\n    return 0\n\ndef moyenne(n):\n    s = 0\n    for k in range(n):\n        s = s + essai()\n    return s / n\n```\n\nDe quel nombre la valeur renvoyée par `moyenne(100000)` est-elle très probablement proche ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "0,11",
+          "misconception": "L'élève donne la probabilité que essai() renvoie 4, pas la moyenne des valeurs renvoyées."
+        },
+        {
+          "key": "b",
+          "text": "3,56",
+          "misconception": "L'élève lit « random() < 0.11 » comme une probabilité de 0,89 : 4 × 0,89 = 3,56."
+        },
+        {
+          "key": "c",
+          "text": "44 000",
+          "misconception": "L'élève oublie la division par n : il donne la somme attendue des valeurs, pas leur moyenne."
+        },
+        {
+          "key": "d",
+          "text": "0,44",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "random() renvoie un nombre au hasard entre 0 et 1 : essai() renvoie 4 avec la probabilité 0,11, et 0 sinon.",
+        "moyenne(n) additionne les valeurs renvoyées puis divise par n : c'est 4 × (fréquence des 4) + 0 × (fréquence des 0).",
+        "Pour n grand, sauf exception, la fréquence des 4 est proche de 0,11 : la moyenne est proche de 4 × 0,11 = **0,44**, sans lui être forcément égale."
+      ],
+      "hint": "Que vaut s à la fin, si k essais ont renvoyé 4 ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Capacités attendues : « Lire et comprendre une fonction renvoyant une moyenne, un écart type. Aucune connaissance sur les listes n’est exigée. »"
+    },
+    {
+      "id": "EX-Q019-M-01",
+      "skill_id": "Q019",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "```python\nfrom random import randint\n\ndef moy():\n    s = 0\n    for k in range(4):\n        s = s + randint(1, 6)\n    return s / 4\n```\n\nVrai ou faux : `moy()` peut renvoyer 2.75.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "moy() renvoie la moyenne de quatre lancers de dé : la somme s des quatre faces, divisée par 4.",
+        "2,75 × 4 = 11 : il suffit que la somme vaille 11, par exemple 2 + 3 + 3 + 3.",
+        "C'est possible : l'affirmation est **vraie**.",
+        "Erreur à éviter : croire qu'une moyenne de nombres entiers est toujours un nombre entier."
+      ],
+      "hint": "Quelle somme des quatre faces donnerait 2,75 ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Algorithmique et programmation, Notion de fonction, Capacités attendues : « Lire et comprendre une fonction renvoyant une moyenne, un écart type. Aucune connaissance sur les listes n’est exigée. »"
+    },
+    {
+      "id": "EX-Q019-M-02",
+      "skill_id": "Q019",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "```python\nfrom random import randint\n\ndef fr(n):\n    c = 0\n    for k in range(n):\n        if randint(1, 5) == 1:\n            c = c + 1\n    return c / n\n```\n\nVrai ou faux : `fr(12000)` a plus de chances que `fr(20)` de renvoyer une valeur comprise entre 0,15 et 0,25, bornes comprises.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "randint(1, 5) == 1 est vrai avec la probabilité 1/5 = 0,2 : fr(n) renvoie la fréquence de cet évènement sur n tirages.",
+        "Lorsque n est grand, sauf exception, la fréquence observée est proche de la probabilité 0,2.",
+        "Avec 20 tirages, seules les fréquences 0,15, 0,2 et 0,25 sont dans l'intervalle : la fréquence en sort souvent (0,1 ou 0,3, par exemple). Avec 12 000 tirages, elle n'en sort presque jamais. L'affirmation est **vraie**.",
+        "Erreur à éviter : croire que la taille n de l'échantillon ne change rien."
+      ],
+      "hint": "Avec 20 tirages, quelles fréquences fr(20) peut-elle renvoyer ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Contenus : « Version vulgarisée de la loi des grands nombres : « Lorsque n est grand, sauf exception, la fréquence observée est proche de la probabilité. » »"
+    },
+    {
+      "id": "EX-Q020-D-01",
+      "skill_id": "Q020",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "La liste ext dit si l'élève i est externe. `range(len(L))` donne les positions d'une liste L, à partir de 0.\n\n```python\n# 1 : externe ; 0 : non\next = [1, 0, 0, 1, 1, 0, 1, 0, 1]\nc = 0\nfor i in range(len(ext)):\n    if not ext[i] == 1:\n        c = c + 1\nprint(c)\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 4,
+        "accepted": [
+          "c = 4"
+        ]
+      },
+      "solution_steps": [
+        "`not ext[i] == 1` est vrai quand ext[i] ne vaut pas 1, c'est-à-dire pour les élèves qui ne sont pas externes.",
+        "La liste contient 9 valeurs, dont 5 valent 1 (positions 0, 3, 4, 6, 8) et 4 valent 0 (positions 1, 2, 5, 7).",
+        "Le programme compte les 0 : il affiche **4**.",
+        "Erreur à éviter : oublier le not et compter les externes (5)."
+      ],
+      "hint": "Pour quelles valeurs de ext[i] la condition est-elle vraie ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Exemples d'algorithme : « À partir de deux listes représentant deux caractères d'individus, déterminer un sous-ensemble d'individus répondant à un critère (filtre, utilisation de ET, OU, NON). »"
+    },
+    {
+      "id": "EX-Q020-D-02",
+      "skill_id": "Q020",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "sport[i] vaut 1 si l'élève i fait du sport, 0 sinon ; inter[i] vaut 1 s'il est interne, 0 sinon. Quelle condition garde les sportifs non internes ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`sport[i] == 1 or inter[i] == 0`",
+          "misconception": "L'élève confond and et or : il sélectionne aussi les non-sportifs qui ne sont pas internes."
+        },
+        {
+          "key": "b",
+          "text": "`sport[i] == 0 and inter[i] == 1`",
+          "misconception": "L'élève échange les deux caractères : il sélectionne les internes qui ne font pas de sport."
+        },
+        {
+          "key": "c",
+          "text": "`sport[i] == 1 and inter[i] == 0`",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "`not (sport[i] == 1 and inter[i] == 1)`",
+          "misconception": "L'élève nie toute la phrase : il sélectionne tous les élèves sauf les internes sportifs."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "« fait du sport » : `sport[i] == 1` ; « n'est pas interne » : `inter[i] == 0`.",
+        "Les deux doivent être vrais en même temps : on les relie par and.",
+        "La condition est `sport[i] == 1 and inter[i] == 0`."
+      ],
+      "hint": "Traduis chacune des deux exigences, puis relie-les.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Exemples d'algorithme : « À partir de deux listes représentant deux caractères d'individus, déterminer un sous-ensemble d'individus répondant à un critère (filtre, utilisation de ET, OU, NON). »"
+    },
+    {
+      "id": "EX-Q020-E-01",
+      "skill_id": "Q020",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "La liste bus dit si l'élève i prend le bus, ret s'il est en retard. `range(len(L))` donne les positions d'une liste L, à partir de 0.\n\n```python\n# 1 : oui ; 0 : non\nbus = [1, 0, 1, 1, 0, 1, 1, 1]\nret = [0, 0, 1, 0, 1, 1, 0, 1]\na = 0\nb = 0\nfor i in range(len(bus)):\n    if bus[i] == 1:\n        b = b + 1\n        if ret[i] == 1:\n            a = a + 1\nprint(a / b)\n```\n\nQue représente le nombre affiché ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "la fréquence des élèves en retard parmi ceux qui prennent le bus",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "la fréquence des élèves qui prennent le bus parmi ceux en retard",
+          "misconception": "L'élève échange les deux sous-populations : il faudrait diviser par le nombre d'élèves en retard."
+        },
+        {
+          "key": "c",
+          "text": "la fréquence des élèves en retard et qui prennent le bus, parmi tous",
+          "misconception": "L'élève croit que b compte tous les élèves ; b ne compte que ceux qui prennent le bus."
+        },
+        {
+          "key": "d",
+          "text": "le nombre d'élèves en retard qui prennent le bus",
+          "misconception": "L'élève lit le compteur a sans voir la division par b."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "b augmente pour chaque élève qui prend le bus : b compte la sous-population de référence (6 élèves).",
+        "a n'augmente que pour un élève qui prend le bus **et** est en retard (positions 2, 5, 7) : a vaut 3.",
+        "a / b = 3/6 = 0.5 est la fréquence des retards parmi les élèves qui prennent le bus."
+      ],
+      "hint": "Quels élèves le compteur b compte-t-il ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Exemples d'algorithme : « Dresser le tableau croisé de deux variables qualitatives à partir du fichier des individus et calculer des fréquences conditionnelles ou marginales. »"
+    },
+    {
+      "id": "EX-Q020-E-02",
+      "skill_id": "Q020",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "`range(len(L))` donne les positions d'une liste L, à partir de 0.\n\n```python\n# ch : chorale ; th : théâtre\n# 1 : oui ; 0 : non\nch = [1, 0, 0, 1, 0, 1, 1]\nth = [0, 0, 1, 1, 0, 0, 1]\nn = 0\nfor i in range(len(ch)):\n    if ch[i] == 1 or th[i] == 1:\n        n = n + 1\nprint(n)\n```\n\nInès : « Ce programme compte les élèves qui font une seule des deux activités. » Vrai ou faux ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "La condition avec or est vraie dès qu'une des deux est vraie, et aussi quand les deux le sont.",
+        "Chorale : positions 0, 3, 5, 6 ; théâtre : positions 2, 3, 6. Le programme compte les positions 0, 2, 3, 5, 6 et affiche 5.",
+        "Les élèves des positions 3 et 6 font les deux activités et sont comptés : seuls 3 élèves font une seule activité. Inès a **tort**.",
+        "Erreur à éviter : lire or comme « l'un ou l'autre, mais pas les deux »."
+      ],
+      "hint": "Pour un élève qui fait les deux activités, la condition est-elle vraie ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Exemples d'algorithme : « À partir de deux listes représentant deux caractères d'individus, déterminer un sous-ensemble d'individus répondant à un critère (filtre, utilisation de ET, OU, NON). »",
+      "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-Q020-M-01",
+      "skill_id": "Q020",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "La liste c donne le club de l'élève i, e dit s'il est externe. `range(len(L))` donne les positions d'une liste L, à partir de 0.\n\n```python\n# 1 judo, 2 danse, 3 natation\nc = [2, 1, 3, 1, 2, 3, 3, 1, 3]\n# 1 : externe ; 0 : non\ne = [0, 1, 0, 0, 1, 0, 0, 0, 1]\nn = 0\nfor i in range(len(c)):\n    a = c[i] == 1 or c[i] == 3\n    if a and not e[i] == 1:\n        n = n + 1\nprint(n)\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 5,
+        "accepted": [
+          "n = 5"
+        ]
+      },
+      "solution_steps": [
+        "a est un booléen : True quand l'élève fait du judo ou de la natation (positions 1, 2, 3, 5, 6, 7, 8).",
+        "`not e[i] == 1` est vrai pour les élèves qui ne sont pas externes (positions 0, 2, 3, 5, 6, 7).",
+        "Les deux à la fois : positions 2, 3, 5, 6, 7. Le programme affiche **5**.",
+        "Erreur à éviter : oublier le not et compter les externes du judo ou de la natation (positions 1 et 8, on trouverait 2)."
+      ],
+      "hint": "Écris, position par position, la valeur de a puis celle de la condition.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Exemples d'algorithme : « À partir de deux listes représentant deux caractères d'individus, déterminer un sous-ensemble d'individus répondant à un critère (filtre, utilisation de ET, OU, NON). »"
+    },
+    {
+      "id": "EX-Q020-M-02",
+      "skill_id": "Q020",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "`range(len(L))` donne les positions d'une liste L, à partir de 0. Pour afficher la fréquence des demi-pensionnaires parmi les filles, que mettre à la place de « ... » ?\n\n```python\n# fi : fille ; dp : demi-pension\n# 1 : oui ; 0 : non\nfi = [1, 0, 1, 1, 0, 1, 0, 1]\ndp = [1, 1, 0, 1, 0, 1, 1, 1]\nf = 0\nd = 0\nfd = 0\nfor i in range(len(fi)):\n    if fi[i] == 1:\n        f = f + 1\n    if dp[i] == 1:\n        d = d + 1\n    if fi[i] == 1 and dp[i] == 1:\n        fd = fd + 1\nprint(fd / ...)\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`d`",
+          "misconception": "L'élève échange les deux sous-populations : il obtient la fréquence des filles parmi les demi-pensionnaires."
+        },
+        {
+          "key": "b",
+          "text": "`f`",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "`len(fi)`",
+          "misconception": "L'élève divise par l'effectif total : il obtient la fréquence de la case « fille et demi-pensionnaire »."
+        },
+        {
+          "key": "d",
+          "text": "`(f + d - fd)`",
+          "misconception": "L'élève divise par l'effectif des élèves filles ou demi-pensionnaires (7), qui n'est pas la sous-population de référence."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "« parmi les filles » désigne la sous-population de référence : on divise par le nombre de filles, compté par f.",
+        "f vaut 5 et fd, nombre de filles demi-pensionnaires, vaut 4.",
+        "La ligne est `print(fd / f)` : le programme affiche 0.8, fréquence conditionnelle des demi-pensionnaires parmi les filles."
+      ],
+      "hint": "Que compte chacun des compteurs f, d et fd ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Exemples d'algorithme : « Dresser le tableau croisé de deux variables qualitatives à partir du fichier des individus et calculer des fréquences conditionnelles ou marginales. »"
     }
   ]
 }

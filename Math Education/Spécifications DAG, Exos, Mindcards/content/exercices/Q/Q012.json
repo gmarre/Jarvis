@@ -1,0 +1,213 @@
+[
+  {
+    "id": "EX-Q012-D-01",
+    "skill_id": "Q012",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Après ces deux lignes, quel est le type de la variable `q` ?\n\n```python\nn = 42\nq = n / 6\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "entier (int)",
+        "misconception": "L'élève voit que 42 ÷ 6 = 7 tombe juste et croit que q est un entier ; or « / » donne toujours un flottant : q vaut 7.0."
+      },
+      {
+        "key": "b",
+        "text": "chaîne de caractères (str)",
+        "misconception": "L'élève croit que q, nom écrit avec une lettre, contient du texte ; une chaîne s'écrit entre guillemets, comme \"7\"."
+      },
+      {
+        "key": "c",
+        "text": "flottant (float)",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "booléen (bool)",
+        "misconception": "L'élève lit « = » comme un test d'égalité, qui vaudrait True ou False ; « = » range une valeur dans q."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Ligne 2 : « / » calcule le quotient 42 ÷ 6 et donne **toujours un flottant**, même quand la division tombe juste.",
+      "q vaut 7.0 (écrit avec un point) : son type est **flottant (float)**.",
+      "Erreur à éviter : croire que q est un entier parce que 42 est un multiple de 6."
+    ],
+    "hint": "Écris la valeur de q telle que Python l'afficherait.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Variables informatiques de type entier, booléen, flottant, chaine de caractères. »"
+  },
+  {
+    "id": "EX-Q012-D-02",
+    "skill_id": "Q012",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "```python\nt = 9\nt = t + 7\nu = t\nt = t + 7\nprint(u)\n```\n\nVrai ou faux : ce programme affiche 23.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Ligne 2 : t vaut 9 + 7 = 16. Ligne 3 : u reçoit la valeur de t, soit 16.",
+      "Ligne 4 : t vaut 16 + 7 = 23, mais **u ne change pas** : « u = t » a copié la valeur 16, pas la variable t.",
+      "Le programme affiche 16, pas 23 : l'affirmation est **fausse**.",
+      "Erreur à éviter : croire que u suit les changements de t."
+    ],
+    "hint": "Écris la valeur de t et de u après chaque ligne.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Affectation (notée ← en langage naturel). »"
+  },
+  {
+    "id": "EX-Q012-E-01",
+    "skill_id": "Q012",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "L'algorithme « u ← 3 ; v ← u + 8 ; u ← v × u ; afficher u » est traduit en Python. Que mettre à la place de « ... » ?\n\n```python\nu = 3\nv = u + 8\n...\nprint(u)\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`u = v * u`",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "`v * u = u`",
+        "misconception": "L'élève écrit la flèche à l'envers : à gauche de « = » il faut un nom de variable, la ligne provoque une erreur."
+      },
+      {
+        "key": "c",
+        "text": "`u == v * u`",
+        "misconception": "L'élève confond affectation et test d'égalité : « == » compare sans rien ranger, u garde 3 et le programme affiche 3."
+      },
+      {
+        "key": "d",
+        "text": "`v = v * u`",
+        "misconception": "L'élève range le résultat dans v au lieu de u : u garde 3 et le programme affiche 3."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "« u ← v × u » range dans u la valeur de v × u : en Python, la variable qui reçoit est **à gauche** de « = ».",
+      "La ligne est `u = v * u` : v vaut 11, u devient 11 × 3 = 33 et le programme affiche 33.",
+      "Erreur à éviter : écrire `u == v * u`, un test d'égalité qui ne change pas u."
+    ],
+    "hint": "Quelle variable reçoit une nouvelle valeur dans « u ← v × u » ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, présentation : « Les élèves sont entrainés à passer du langage naturel à Python et inversement. »"
+  },
+  {
+    "id": "EX-Q012-E-02",
+    "skill_id": "Q012",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "```python\nn = 5\nm = \"n\"\nn = n + 8\nprint(m)\n```\n\nQu'affiche ce programme ? Tape ce qui s'affiche, sans guillemets.",
+    "image": null,
+    "answer": {
+      "value": "n"
+    },
+    "solution_steps": [
+      "Ligne 2 : m reçoit la chaîne de caractères \"n\" (entre guillemets), le texte n, pas la valeur de la variable n.",
+      "Ligne 3 : n devient 5 + 8 = 13 ; m ne change pas.",
+      "print affiche la chaîne sans ses guillemets : **n**.",
+      "Erreur à éviter : lire \"n\" comme la variable n et répondre 5 ou 13."
+    ],
+    "hint": "Les guillemets disent-ils que m contient la variable n ou un texte ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Variables informatiques de type entier, booléen, flottant, chaine de caractères. »"
+  },
+  {
+    "id": "EX-Q012-M-01",
+    "skill_id": "Q012",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "Remets ces quatre lignes dans l'ordre pour que le programme affiche 70.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`s = r - 9`",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "`r = 4`",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "`print(s * r)`",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "`r = r * 3 + 2`",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "b,d,a,c"
+    },
+    "solution_steps": [
+      "`r = 4` (b) vient en premier, car les trois autres lignes utilisent r ; `s = r - 9` (a) vient avant `print(s * r)` (c).",
+      "Avec l'ordre b, d, a, c : r vaut 4, puis 4 × 3 + 2 = 14 ; s vaut 14 − 9 = 5 ; le programme affiche 5 × 14 = 70.",
+      "Les deux autres ordres possibles : b, a, d, c affiche −5 × 14 = −70 ; b, a, c, d affiche −5 × 4 = −20. L'ordre juste est **b, d, a, c**."
+    ],
+    "hint": "Essaie les deux places possibles pour la ligne qui modifie r.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Séquence d’instructions. »"
+  },
+  {
+    "id": "EX-Q012-M-02",
+    "skill_id": "Q012",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "```python\na = 8\nb = a / 4\na = a + b\nb = a - b\nprint(b)\n```\n\nQu'affiche ce programme ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "8",
+        "misconception": "L'élève oublie que « / » donne un flottant : b vaut 2.0, et tout le calcul reste en flottants."
+      },
+      {
+        "key": "b",
+        "text": "2.0",
+        "misconception": "L'élève lit « b = a - b » comme une égalité impossible et croit que b garde sa valeur 2.0."
+      },
+      {
+        "key": "c",
+        "text": "6.0",
+        "misconception": "L'élève calcule a − b avec l'ancienne valeur de a (8) : 8 − 2.0 = 6.0."
+      },
+      {
+        "key": "d",
+        "text": "8.0",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Ligne 2 : b = 8 / 4 = 2.0, un flottant (« / » donne toujours un flottant).",
+      "Ligne 3 : a = 8 + 2.0 = 10.0. Ligne 4 : b = 10.0 − 2.0 = 8.0, avec la nouvelle valeur de a.",
+      "Le programme affiche **8.0**.",
+      "Erreur à éviter : garder l'ancienne valeur de a à la ligne 4."
+    ],
+    "hint": "Fais un tableau : une ligne par instruction, une colonne par variable.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues : « Choisir ou déterminer le type d’une variable (entier, flottant ou chaine de caractères). »"
+  }
+]
