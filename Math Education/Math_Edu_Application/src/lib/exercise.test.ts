@@ -422,6 +422,11 @@ describe('checkAnswer, accents et unites en toutes lettres', () => {
       expect(checkAnswer(proba, saisie).isCorrect).toBe(true)
     }
     for (const saisie of ['P_T(C) = 0,625', 'P(0,375) = 0,4', 'P_T(C)']) expect(checkAnswer(proba, saisie).isCorrect).toBe(false)
+    const cardinal: Exercise = { ...byType('numerique'), answer: { value: 92 } }
+    for (const saisie of [`Card(A ${c(0x2229)} R) = 92`, 'Card(A) = 92', 'card(R)=92', '92']) {
+      expect(checkAnswer(cardinal, saisie).isCorrect).toBe(true)
+    }
+    expect(checkAnswer(cardinal, `Card(A ${c(0x2229)} R) = 29`).isCorrect).toBe(false)
   })
 
   it('lit « pi » tape apres un nombre comme le symbole (etape 8)', () => {

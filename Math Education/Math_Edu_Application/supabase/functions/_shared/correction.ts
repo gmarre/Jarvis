@@ -134,7 +134,8 @@ const PREFIXE_NOMME = new RegExp(
   `^\\s*(?:[\\p{L}\\[\\]()'${car(0x2019)}]{1,10}\\s*[=${ENVIRON}]` +
     `|\\p{L}\\s*\\(\\s*[-+${car(0x2212)}]?[\\d,.]+\\s*\\)\\s*=` +
     // L'indice peut etre barre : « P_S̄(G) = » (lettre + barre combinante, lot R2).
-    `|P\\s*(?:_\\s*)?(?:\\p{L}[${car(0x304, 0x305)}]?)?\\s*\\(${EVENEMENTS}\\)\\s*=` +
+    // « Card(A ∩ R) = 92 » : le cardinal s'ecrit comme une probabilite (lot R2).
+    `|(?:P|Card)\\s*(?:_\\s*)?(?:\\p{L}[${car(0x304, 0x305)}]?)?\\s*\\(${EVENEMENTS}\\)\\s*=` +
     `|${ENVIRON}|environ)\\s*`,
   'iu',
 )
