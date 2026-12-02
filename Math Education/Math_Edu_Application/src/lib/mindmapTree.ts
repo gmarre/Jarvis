@@ -51,7 +51,10 @@ export function renderInlineHtml(text: string): string {
         return `<strong>${renderInlineHtml(chunk.slice(2, -2))}</strong>`
       }
       if (chunk.startsWith('`') && chunk.endsWith('`') && chunk.length > 2) {
-        return `<code>${escapeHtml(chunk.slice(1, -1))}</code>`
+        // Une ligne de Python ne se coupe pas en fin de ligne (cartes de l'etape 14,
+        // 2 decembre 2026) : elle passe entiere a la ligne, et defile si elle est
+        // plus large que l'ecran.
+        return `<code class="inline-block max-w-full overflow-x-auto whitespace-nowrap align-bottom">${escapeHtml(chunk.slice(1, -1))}</code>`
       }
       return escapeHtml(chunk)
     })
