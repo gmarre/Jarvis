@@ -130,11 +130,36 @@ def _svg(largeur: float, hauteur: float, corps: list[str], titre: str) -> str:
     )
 
 
+BARRES_COMBINANTES = (chr(0x304), chr(0x305))
+
+
 def _texte(x: float, y: float, t: str, taille: int = 14, ancre: str = "middle",
            couleur: str = TRAIT, gras: bool = False) -> str:
     poids = ' font-weight="600"' if gras else ""
-    return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{taille}" text-anchor="{ancre}" '
-            f'fill="{couleur}"{poids}>{_echapper(t)}</text>')
+    if not any(b in t for b in BARRES_COMBINANTES):
+        return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{taille}" text-anchor="{ancre}" '
+                f'fill="{couleur}"{poids}>{_echapper(t)}</text>')
+    # Contraire d'un evenement (S̄, J̄ : lettre + barre combinante, etape 14) :
+    # la barre de la police est trop fine sur un ecran peu dense, et S̄ se lisait
+    # S. On ecrit les lettres seules et on trace la barre, a l'epaisseur d'un trait.
+    lettres, barrees = "", []
+    for c in t:
+        if c in BARRES_COMBINANTES:
+            if lettres:
+                barrees.append(len(lettres) - 1)
+        else:
+            lettres += c
+    w = _largeur_texte(lettres, taille)
+    debut = x - (w / 2 if ancre == "middle" else w if ancre == "end" else 0)
+    pas = w / max(len(lettres), 1)
+    morceaux = [f'<text x="{x:.1f}" y="{y:.1f}" font-size="{taille}" text-anchor="{ancre}" '
+                f'fill="{couleur}"{poids}>{_echapper(lettres)}</text>']
+    yb = y - 0.86 * taille
+    for i in barrees:
+        x1, x2 = debut + pas * i + 0.12 * pas, debut + pas * (i + 1) - 0.12 * pas
+        morceaux.append(f'<line x1="{x1:.1f}" y1="{yb:.1f}" x2="{x2:.1f}" y2="{yb:.1f}" '
+                        f'stroke="{couleur}" stroke-width="{max(1.4, taille / 10):.1f}"/>')
+    return "".join(morceaux)
 
 
 def _ligne(x1, y1, x2, y2, couleur=TRAIT, epaisseur=1.5) -> str:

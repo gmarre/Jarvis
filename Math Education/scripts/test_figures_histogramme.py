@@ -70,5 +70,20 @@ class TestHistogramme(unittest.TestCase):
                 dessiner(p)
 
 
+class TestBarreCombinante(unittest.TestCase):
+    """S̄ (lettre + barre combinante) : la barre est tracee, la lettre ecrite seule (lot R2, etape 14)."""
+
+    def test_barre_tracee_au_dessus_de_la_lettre(self):
+        from figures import _texte
+        svg = _texte(100, 50, "S" + chr(0x304), 14)
+        self.assertIn(">S</text>", svg)
+        self.assertNotIn(chr(0x304), svg)
+        self.assertEqual(svg.count("<line"), 1)
+
+    def test_texte_sans_barre_inchange(self):
+        from figures import _texte
+        self.assertNotIn("<line", _texte(100, 50, "S", 14))
+
+
 if __name__ == "__main__":
     unittest.main()
