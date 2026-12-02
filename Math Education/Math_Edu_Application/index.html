@@ -18,7 +18,8 @@
       // lib/themes.ts). Le compte la confirme une fois charge.
       try {
         var t = localStorage.getItem('racine.theme')
-        if (/^(clair|nuit|vif|ocean|foret)$/.test(t)) document.documentElement.dataset.theme = t
+        if (t === 'ocean') t = 'lagon' // Ocean remplacee par Lagon (U8, 2 decembre 2026)
+        if (/^(clair|nuit|vif|lagon|foret|cahier|ardoise|contraste)$/.test(t)) document.documentElement.dataset.theme = t
       } catch (e) {}
     </script>
   </head>

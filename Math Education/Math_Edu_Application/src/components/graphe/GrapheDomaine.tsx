@@ -26,11 +26,13 @@ import { IconCheck, IconClose } from '@/components/ui/icons'
 /** Le rond de chaque etat, celui de la legende (couleurs de maitrise de themes.css). */
 const ROND: Record<EtatPoint, string> = {
   acquis: 'border-2 border-mastered bg-mastered',
-  cours: 'border-2 border-progress bg-progress',
+  // U8 (2 decembre 2026) : la forme separe les etats sans la couleur, pour un
+  // eleve daltonien (acquis et en cours se confondaient) : plein, anneau, pointille.
+  cours: 'border-4 border-progress bg-surface',
   // Retours du 25 novembre 2026 (G1) : ce qui bloque, d'une classe passee, doit
   // sauter aux yeux. Rond plein de la couleur racine et un halo, plus un anneau pale.
   debloquer: 'border-[3px] border-racine bg-racine ring-4 ring-racine/30',
-  faire: 'border-2 border-locked bg-surface',
+  faire: 'border-2 border-dashed border-locked bg-surface',
 }
 
 /** Pastille d'etat ecrite (fiche, listes) : texte a l'encre fonce de chaque etat. */
@@ -45,7 +47,8 @@ const PASTILLE: Record<EtatPoint, string> = {
 /** Le chiffre du niveau dans le rond : blanc sur les ronds pleins, encre sur les clairs. */
 const CHIFFRE: Record<EtatPoint, string> = {
   acquis: 'text-surface',
-  cours: 'text-surface',
+  // Sur l'anneau, le chiffre est a l'encre foncee de l'etat (le blanc sur l'orange plein ne tenait pas 4,5).
+  cours: 'text-progress-900',
   // Blanc sur l'orange fonce (ambiances claires), encre sombre sur l'orange clair (sombre) : surface fait les deux.
   debloquer: 'text-surface',
   faire: 'text-ink-muted',

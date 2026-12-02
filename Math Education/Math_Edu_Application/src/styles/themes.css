@@ -1,6 +1,7 @@
 /*
- * Les cinq ambiances de Racine (sprint C9, decision de Gauthier du 3 novembre
- * 2026). Une seule source : tailwind.config.js lit ces variables, le SVG du
+ * Les huit ambiances de Racine (U8, decision de Gauthier du 2 decembre 2026 :
+ * « on va tout garder », palettes de `_travail/design/U8_couleurs/palettes.css`,
+ * contrastes et daltonisme verifies ; avant : cinq ambiances du sprint C9). Une seule source : tailwind.config.js lit ces variables, le SVG du
  * graphe aussi (lib/couleurs.ts), et lib/themes.test.ts verifie les
  * contrastes dans chaque ambiance. Une couleur s'ajoute ici dans les cinq
  * blocs a la fois, sinon le test echoue.
@@ -22,7 +23,7 @@
  * clair, faite pour le papier).
  */
 
-/* Racine clair : la palette d origine (Studio Clair, bleu du logo) */
+/* Racine (garder, corrigée) : Le blanc et le bleu du logo, sobre : par défaut de la 6e au lycée et pour les parents. */
 :root,
 [data-theme='clair'] {
   color-scheme: light;
@@ -35,16 +36,16 @@
   --c-ink: 15 23 42; /* #0F172A */
   --c-ink-soft: 51 65 85; /* #334155 */
   --c-ink-muted: 71 85 105; /* #475569 */
-  --c-ink-subtle: 100 116 139; /* #64748B */
-  --c-ink-faint: 105 114 130; /* #697282 */
+  --c-ink-subtle: 91 103 121; /* #5B6779 */
+  --c-ink-faint: 98 108 124; /* #626C7C */
   --c-on-ink: 255 255 255; /* #FFFFFF */
-  --c-accent-50: 234 243 252; /* #EAF3FC */
-  --c-accent-100: 211 229 248; /* #D3E5F8 */
-  --c-accent-200: 169 205 241; /* #A9CDF1 */
-  --c-accent-300: 92 159 226; /* #5C9FE2 */
+  --c-accent-50: 240 246 253; /* #F0F6FD */
+  --c-accent-100: 218 233 254; /* #DAE9FE */
+  --c-accent-200: 180 212 254; /* #B4D4FE */
+  --c-accent-300: 107 167 245; /* #6BA7F5 */
   --c-accent: 2 101 200; /* #0265C8 */
-  --c-accent-600: 2 87 173; /* #0257AD */
-  --c-accent-700: 3 74 143; /* #034A8F */
+  --c-accent-600: 0 87 175; /* #0057AF */
+  --c-accent-700: 1 71 145; /* #014791 */
   --c-on-accent: 255 255 255; /* #FFFFFF */
   --c-hero: 15 23 42; /* #0F172A */
   --c-on-hero: 255 255 255; /* #FFFFFF */
@@ -54,45 +55,42 @@
   --c-brand-orange: 252 114 67; /* #FC7243 */
   --c-brand-ciel: 136 208 248; /* #88D0F8 */
   --c-brand-jaune: 252 208 90; /* #FCD05A */
-  --c-mastered-50: 236 253 245; /* #ECFDF5 */
-  --c-mastered-200: 167 243 208; /* #A7F3D0 */
-  --c-mastered: 16 185 129; /* #10B981 */
-  --c-mastered-700: 4 120 87; /* #047857 */
-  --c-mastered-900: 6 95 70; /* #065F46 */
-  --c-progress-50: 255 251 235; /* #FFFBEB */
-  --c-progress-200: 253 230 138; /* #FDE68A */
-  --c-progress: 245 158 11; /* #F59E0B */
-  --c-progress-700: 180 83 9; /* #B45309 */
-  --c-progress-900: 146 64 14; /* #92400E */
-  --c-locked-50: 248 250 252; /* #F8FAFC */
+  --c-mastered-50: 231 245 239; /* #E7F5EF */
+  --c-mastered-200: 169 220 200; /* #A9DCC8 */
+  --c-mastered: 25 129 102; /* #198166 */
+  --c-mastered-700: 14 102 80; /* #0E6650 */
+  --c-mastered-900: 10 76 60; /* #0A4C3C */
+  --c-progress-50: 255 247 230; /* #FFF7E6 */
+  --c-progress-200: 249 212 138; /* #F9D48A */
+  --c-progress: 217 119 6; /* #D97706 */
+  --c-progress-700: 154 74 6; /* #9A4A06 */
+  --c-progress-900: 124 58 10; /* #7C3A0A */
+  --c-locked-50: 247 248 250; /* #F7F8FA */
   --c-locked-200: 203 213 225; /* #CBD5E1 */
-  --c-locked: 148 163 184; /* #94A3B8 */
+  --c-locked: 127 139 156; /* #7F8B9C */
   --c-wrong-50: 254 242 242; /* #FEF2F2 */
   --c-wrong-100: 254 226 226; /* #FEE2E2 */
-  --c-wrong: 239 68 68; /* #EF4444 */
-  --c-wrong-600: 200 30 30; /* #C81E1E */
-  --c-domaine-A: 43 143 224; /* #2B8FE0 */
-  --c-domaine-B: 47 91 216; /* #2F5BD8 */
-  --c-domaine-C: 112 72 232; /* #7048E8 */
-  --c-domaine-D: 15 163 177; /* #0FA3B1 */
-  --c-domaine-E: 240 123 43; /* #F07B2B */
-  --c-domaine-F: 161 66 217; /* #A142D9 */
-  --c-domaine-G: 229 72 77; /* #E5484D */
+  --c-wrong: 220 38 38; /* #DC2626 */
+  --c-wrong-600: 185 28 28; /* #B91C1C */
+  --c-domaine-A: 31 132 210; /* #1F84D2 */
+  --c-domaine-B: 47 85 212; /* #2F55D4 */
+  --c-domaine-C: 115 67 227; /* #7343E3 */
+  --c-domaine-D: 0 143 156; /* #008F9C */
+  --c-domaine-E: 221 86 23; /* #DD5617 */
+  --c-domaine-F: 178 49 200; /* #B231C8 */
+  --c-domaine-G: 227 67 75; /* #E3434B */
   --c-domaine-J: 214 64 159; /* #D6409F */
-  --c-domaine-K: 111 163 25; /* #6FA319 */
-  --c-domaine-L: 160 103 58; /* #A0673A */
-  --c-domaine-P: 201 154 6; /* #C99A06 */
-  /* Lycee (L0b) : geometrie reperee, trigonometrie, suites, analyse, espace. */
-  --c-domaine-H: 194 65 12; /* #C2410C */
-  --c-domaine-I: 3 105 161; /* #0369A1 */
-  --c-domaine-M: 15 118 110; /* #0F766E */
+  --c-domaine-K: 92 144 23; /* #5C9017 */
+  --c-domaine-L: 163 111 69; /* #A36F45 */
+  --c-domaine-P: 156 122 22; /* #9C7A16 */
+  --c-domaine-H: 143 74 30; /* #8F4A1E */
+  --c-domaine-I: 1 106 158; /* #016A9E */
+  --c-domaine-M: 14 125 116; /* #0E7D74 */
   --c-domaine-N: 190 24 93; /* #BE185D */
-  --c-domaine-O: 159 18 57; /* #9F1239 */
-  /* Programmation (A12, domaine Q, 0046) : indigo profond, plus sombre que B et C. */
-  --c-domaine-Q: 49 46 129; /* #312E81 */
+  --c-domaine-O: 126 27 46; /* #7E1B2E */
+  --c-domaine-Q: 54 52 135; /* #363487 */
   --c-racine-50: 255 241 232; /* #FFF1E8 */
   --c-racine: 194 65 12; /* #C2410C */
-  /* Prerequis dans un autre domaine (graphe par domaine, C17) : le violet des maquettes. */
   --c-lien-50: 243 232 255; /* #F3E8FF */
   --c-lien: 109 40 217; /* #6D28D9 */
   --c-sol-haut: 243 233 220; /* #F3E9DC */
@@ -119,7 +117,7 @@
   --radius-btn: 12px;
 }
 
-/* Nuit : bleu nuit, couleurs eclaircies pour rester lisibles sur fond sombre */
+/* Nuit (garder, corrigée) : Bleu nuit, doux le soir : la palette sombre de tous les âges. */
 [data-theme='nuit'] {
   color-scheme: dark;
   --etoiles: 1;
@@ -134,60 +132,58 @@
   --c-ink-subtle: 154 168 188; /* #9AA8BC */
   --c-ink-faint: 139 152 173; /* #8B98AD */
   --c-on-ink: 13 19 32; /* #0D1320 */
-  --c-accent-50: 22 39 63; /* #16273F */
-  --c-accent-100: 30 58 92; /* #1E3A5C */
-  --c-accent-200: 45 87 133; /* #2D5785 */
-  --c-accent-300: 74 134 200; /* #4A86C8 */
+  --c-accent-50: 20 40 60; /* #14283C */
+  --c-accent-100: 25 55 85; /* #193755 */
+  --c-accent-200: 37 79 122; /* #254F7A */
+  --c-accent-300: 73 132 191; /* #4984BF */
   --c-accent: 91 168 245; /* #5BA8F5 */
-  --c-accent-600: 125 187 247; /* #7DBBF7 */
-  --c-accent-700: 168 208 250; /* #A8D0FA */
+  --c-accent-600: 113 181 251; /* #71B5FB */
+  --c-accent-700: 144 196 251; /* #90C4FB */
   --c-on-accent: 7 17 31; /* #07111F */
-  --c-hero: 27 48 82; /* #1B3052 */
+  --c-hero: 31 63 115; /* #1F3F73 */
   --c-on-hero: 255 255 255; /* #FFFFFF */
-  --c-on-hero-soft: 188 203 224; /* #BCCBE0 */
+  --c-on-hero-soft: 196 211 234; /* #C4D3EA */
   --c-brand-pi: 248 184 16; /* #F8B810 */
   --c-brand-vert: 145 217 79; /* #91D94F */
   --c-brand-orange: 252 114 67; /* #FC7243 */
   --c-brand-ciel: 136 208 248; /* #88D0F8 */
   --c-brand-jaune: 252 208 90; /* #FCD05A */
-  --c-mastered-50: 14 42 34; /* #0E2A22 */
-  --c-mastered-200: 31 90 69; /* #1F5A45 */
-  --c-mastered: 52 211 153; /* #34D399 */
-  --c-mastered-700: 110 231 183; /* #6EE7B7 */
-  --c-mastered-900: 167 243 208; /* #A7F3D0 */
-  --c-progress-50: 43 35 18; /* #2B2312 */
-  --c-progress-200: 92 71 24; /* #5C4718 */
-  --c-progress: 251 191 36; /* #FBBF24 */
-  --c-progress-700: 252 211 77; /* #FCD34D */
-  --c-progress-900: 253 230 138; /* #FDE68A */
-  --c-locked-50: 24 32 49; /* #182031 */
+  --c-mastered-50: 15 42 36; /* #0F2A24 */
+  --c-mastered-200: 31 90 74; /* #1F5A4A */
+  --c-mastered: 60 207 160; /* #3CCFA0 */
+  --c-mastered-700: 123 227 192; /* #7BE3C0 */
+  --c-mastered-900: 180 240 218; /* #B4F0DA */
+  --c-progress-50: 46 37 18; /* #2E2512 */
+  --c-progress-200: 106 82 32; /* #6A5220 */
+  --c-progress: 247 197 72; /* #F7C548 */
+  --c-progress-700: 250 215 126; /* #FAD77E */
+  --c-progress-900: 252 230 174; /* #FCE6AE */
+  --c-locked-50: 28 34 48; /* #1C2230 */
   --c-locked-200: 58 69 88; /* #3A4558 */
-  --c-locked: 91 103 123; /* #5B677B */
+  --c-locked: 124 136 156; /* #7C889C */
   --c-wrong-50: 58 26 31; /* #3A1A1F */
   --c-wrong-100: 74 32 39; /* #4A2027 */
   --c-wrong: 248 113 113; /* #F87171 */
   --c-wrong-600: 252 165 165; /* #FCA5A5 */
-  --c-domaine-A: 90 174 240; /* #5AAEF0 */
-  --c-domaine-B: 125 152 242; /* #7D98F2 */
-  --c-domaine-C: 165 138 246; /* #A58AF6 */
-  --c-domaine-D: 44 197 211; /* #2CC5D3 */
-  --c-domaine-E: 247 154 85; /* #F79A55 */
-  --c-domaine-F: 192 122 232; /* #C07AE8 */
+  --c-domaine-A: 124 192 245; /* #7CC0F5 */
+  --c-domaine-B: 123 147 240; /* #7B93F0 */
+  --c-domaine-C: 174 140 247; /* #AE8CF7 */
+  --c-domaine-D: 46 197 211; /* #2EC5D3 */
+  --c-domaine-E: 252 178 122; /* #FCB27A */
+  --c-domaine-F: 212 119 230; /* #D477E6 */
   --c-domaine-G: 242 119 123; /* #F2777B */
-  --c-domaine-J: 235 116 187; /* #EB74BB */
+  --c-domaine-J: 242 123 193; /* #F27BC1 */
   --c-domaine-K: 155 203 69; /* #9BCB45 */
-  --c-domaine-L: 201 146 104; /* #C99268 */
-  --c-domaine-P: 226 185 53; /* #E2B935 */
-  /* Lycee (L0b) : geometrie reperee, trigonometrie, suites, analyse, espace. */
-  --c-domaine-H: 215 132 97; /* #D78461 */
-  --c-domaine-I: 91 158 194; /* #5B9EC2 */
-  --c-domaine-M: 99 166 161; /* #63A6A1 */
-  --c-domaine-N: 213 105 150; /* #D56996 */
-  --c-domaine-O: 193 101 126; /* #C1657E */
-  /* Programmation (A12, domaine Q, 0046) : indigo profond, plus sombre que B et C. */
+  --c-domaine-L: 205 175 147; /* #CDAF93 */
+  --c-domaine-P: 226 185 49; /* #E2B931 */
+  --c-domaine-H: 217 138 95; /* #D98A5F */
+  --c-domaine-I: 62 140 187; /* #3E8CBB */
+  --c-domaine-M: 79 168 159; /* #4FA89F */
+  --c-domaine-N: 232 80 138; /* #E8508A */
+  --c-domaine-O: 201 138 166; /* #C98AA6 */
   --c-domaine-Q: 199 210 254; /* #C7D2FE */
-  --c-racine-50: 58 34 22; /* #3A2216 */
-  --c-racine: 251 146 60; /* #FB923C */
+  --c-racine-50: 61 30 20; /* #3D1E14 */
+  --c-racine: 255 125 87; /* #FF7D57 */
   --c-lien-50: 40 31 70; /* #281F46 */
   --c-lien: 196 181 253; /* #C4B5FD */
   --c-sol-haut: 42 35 32; /* #2A2320 */
@@ -201,7 +197,7 @@
   --c-nav-active-ink: 168 208 250; /* #A8D0FA */
   --c-hero-btn: 91 168 245; /* #5BA8F5 */
   --c-on-hero-btn: 7 17 31; /* #07111F */
-  --c-deco-1: 34 64 107; /* #22406B */
+  --c-deco-1: 42 85 144; /* #2A5590 */
   --c-deco-2: 245 211 107; /* #F5D36B */
   --c-flamme: 255 138 91; /* #FF8A5B */
   --c-flamme-50: 51 32 26; /* #33201A */
@@ -214,30 +210,30 @@
   --radius-btn: 12px;
 }
 
-/* Vif et colore (CP a CM2) : creme ensoleille, violet, polices rondes, coins plus arrondis */
+/* Vif et coloré (garder pour le primaire, corrigée) : Crème ensoleillé, violet et jaune, lettres rondes : par défaut du CP au CM2, jamais proposé d'office après. */
 [data-theme='vif'] {
   color-scheme: light;
   --etoiles: 0;
-  --c-canvas: 255 246 229; /* #FFF6E5 */
+  --c-canvas: 255 244 222; /* #FFF4DE */
   --c-surface: 255 255 255; /* #FFFFFF */
   --c-muted: 255 235 199; /* #FFEBC7 */
-  --c-line: 242 215 166; /* #F2D7A6 */
+  --c-line: 240 211 160; /* #F0D3A0 */
   --c-divider: 248 230 195; /* #F8E6C3 */
   --c-ink: 36 22 74; /* #24164A */
   --c-ink-soft: 59 44 102; /* #3B2C66 */
   --c-ink-muted: 69 56 111; /* #45386F */
-  --c-ink-subtle: 94 82 135; /* #5E5287 */
-  --c-ink-faint: 110 99 150; /* #6E6396 */
+  --c-ink-subtle: 90 78 132; /* #5A4E84 */
+  --c-ink-faint: 98 87 138; /* #62578A */
   --c-on-ink: 255 255 255; /* #FFFFFF */
-  --c-accent-50: 241 233 254; /* #F1E9FE */
-  --c-accent-100: 226 211 252; /* #E2D3FC */
-  --c-accent-200: 196 167 248; /* #C4A7F8 */
-  --c-accent-300: 160 122 242; /* #A07AF2 */
+  --c-accent-50: 245 244 253; /* #F5F4FD */
+  --c-accent-100: 232 228 253; /* #E8E4FD */
+  --c-accent-200: 210 201 253; /* #D2C9FD */
+  --c-accent-300: 168 148 238; /* #A894EE */
   --c-accent: 124 58 237; /* #7C3AED */
-  --c-accent-600: 109 40 217; /* #6D28D9 */
-  --c-accent-700: 91 33 182; /* #5B21B6 */
+  --c-accent-600: 111 36 219; /* #6F24DB */
+  --c-accent-700: 94 9 193; /* #5E09C1 */
   --c-on-accent: 255 255 255; /* #FFFFFF */
-  --c-hero: 91 33 182; /* #5B21B6 */
+  --c-hero: 76 29 149; /* #4C1D95 */
   --c-on-hero: 255 255 255; /* #FFFFFF */
   --c-on-hero-soft: 228 213 253; /* #E4D5FD */
   --c-brand-pi: 248 184 16; /* #F8B810 */
@@ -245,53 +241,51 @@
   --c-brand-orange: 252 114 67; /* #FC7243 */
   --c-brand-ciel: 136 208 248; /* #88D0F8 */
   --c-brand-jaune: 252 208 90; /* #FCD05A */
-  --c-mastered-50: 220 252 231; /* #DCFCE7 */
-  --c-mastered-200: 134 239 172; /* #86EFAC */
-  --c-mastered: 22 163 74; /* #16A34A */
-  --c-mastered-700: 21 128 61; /* #15803D */
-  --c-mastered-900: 20 83 45; /* #14532D */
-  --c-progress-50: 254 243 199; /* #FEF3C7 */
-  --c-progress-200: 252 211 77; /* #FCD34D */
-  --c-progress: 245 158 11; /* #F59E0B */
-  --c-progress-700: 161 70 10; /* #A1460A */
-  --c-progress-900: 146 64 14; /* #92400E */
-  --c-locked-50: 255 249 238; /* #FFF9EE */
-  --c-locked-200: 234 221 196; /* #EADDC4 */
-  --c-locked: 199 184 160; /* #C7B8A0 */
-  --c-wrong-50: 255 237 237; /* #FFEDED */
+  --c-mastered-50: 231 245 239; /* #E7F5EF */
+  --c-mastered-200: 169 220 200; /* #A9DCC8 */
+  --c-mastered: 25 129 102; /* #198166 */
+  --c-mastered-700: 14 102 80; /* #0E6650 */
+  --c-mastered-900: 10 76 60; /* #0A4C3C */
+  --c-progress-50: 255 247 230; /* #FFF7E6 */
+  --c-progress-200: 249 212 138; /* #F9D48A */
+  --c-progress: 217 119 6; /* #D97706 */
+  --c-progress-700: 154 74 6; /* #9A4A06 */
+  --c-progress-900: 124 58 10; /* #7C3A0A */
+  --c-locked-50: 247 248 250; /* #F7F8FA */
+  --c-locked-200: 203 213 225; /* #CBD5E1 */
+  --c-locked: 127 139 156; /* #7F8B9C */
+  --c-wrong-50: 254 242 242; /* #FEF2F2 */
   --c-wrong-100: 254 226 226; /* #FEE2E2 */
-  --c-wrong: 239 68 68; /* #EF4444 */
-  --c-wrong-600: 200 30 30; /* #C81E1E */
-  --c-domaine-A: 30 144 255; /* #1E90FF */
-  --c-domaine-B: 59 91 219; /* #3B5BDB */
-  --c-domaine-C: 139 61 255; /* #8B3DFF */
-  --c-domaine-D: 15 181 196; /* #0FB5C4 */
-  --c-domaine-E: 255 122 26; /* #FF7A1A */
-  --c-domaine-F: 176 66 224; /* #B042E0 */
-  --c-domaine-G: 240 62 94; /* #F03E5E */
-  --c-domaine-J: 232 69 159; /* #E8459F */
-  --c-domaine-K: 95 174 18; /* #5FAE12 */
-  --c-domaine-L: 168 107 58; /* #A86B3A */
-  --c-domaine-P: 224 168 0; /* #E0A800 */
-  /* Lycee (L0b) : geometrie reperee, trigonometrie, suites, analyse, espace. */
-  --c-domaine-H: 194 65 12; /* #C2410C */
-  --c-domaine-I: 3 105 161; /* #0369A1 */
-  --c-domaine-M: 15 118 110; /* #0F766E */
+  --c-wrong: 220 38 38; /* #DC2626 */
+  --c-wrong-600: 185 28 28; /* #B91C1C */
+  --c-domaine-A: 31 132 210; /* #1F84D2 */
+  --c-domaine-B: 47 85 212; /* #2F55D4 */
+  --c-domaine-C: 115 67 227; /* #7343E3 */
+  --c-domaine-D: 0 143 156; /* #008F9C */
+  --c-domaine-E: 221 86 23; /* #DD5617 */
+  --c-domaine-F: 178 49 200; /* #B231C8 */
+  --c-domaine-G: 227 67 75; /* #E3434B */
+  --c-domaine-J: 214 64 159; /* #D6409F */
+  --c-domaine-K: 92 144 23; /* #5C9017 */
+  --c-domaine-L: 163 111 69; /* #A36F45 */
+  --c-domaine-P: 156 122 22; /* #9C7A16 */
+  --c-domaine-H: 143 74 30; /* #8F4A1E */
+  --c-domaine-I: 1 106 158; /* #016A9E */
+  --c-domaine-M: 14 125 116; /* #0E7D74 */
   --c-domaine-N: 190 24 93; /* #BE185D */
-  --c-domaine-O: 159 18 57; /* #9F1239 */
-  /* Programmation (A12, domaine Q, 0046) : indigo profond, plus sombre que B et C. */
-  --c-domaine-Q: 55 48 163; /* #3730A3 */
-  --c-racine-50: 255 233 219; /* #FFE9DB */
+  --c-domaine-O: 126 27 46; /* #7E1B2E */
+  --c-domaine-Q: 54 52 135; /* #363487 */
+  --c-racine-50: 255 241 232; /* #FFF1E8 */
   --c-racine: 194 65 12; /* #C2410C */
-  --c-lien-50: 243 232 255; /* #F3E8FF */
-  --c-lien: 109 40 217; /* #6D28D9 */
+  --c-lien-50: 227 238 255; /* #E3EEFF */
+  --c-lien: 29 95 200; /* #1D5FC8 */
   --c-sol-haut: 251 227 195; /* #FBE3C3 */
   --c-sol-bas: 242 207 158; /* #F2CF9E */
   --c-ciel: 255 240 212; /* #FFF0D4 */
   --c-nav: 255 255 255; /* #FFFFFF */
   --c-nav-ink: 36 22 74; /* #24164A */
   --c-nav-ink-soft: 69 56 111; /* #45386F */
-  --c-nav-line: 242 215 166; /* #F2D7A6 */
+  --c-nav-line: 240 211 160; /* #F0D3A0 */
   --c-nav-active: 241 233 254; /* #F1E9FE */
   --c-nav-active-ink: 91 33 182; /* #5B21B6 */
   --c-hero-btn: 255 201 60; /* #FFC93C */
@@ -309,30 +303,30 @@
   --radius-btn: 18px;
 }
 
-/* Ocean : bleu-vert doux, fond d eau claire */
-[data-theme='ocean'] {
+/* Lagon (remplace Océan) : Eau claire franchement teintée, bandeau pétrole, boutons bleu marine : calme et frais, du CM2 au lycée. */
+[data-theme='lagon'] {
   color-scheme: light;
   --etoiles: 0;
-  --c-canvas: 239 247 249; /* #EFF7F9 */
+  --c-canvas: 220 239 243; /* #DCEFF3 */
   --c-surface: 255 255 255; /* #FFFFFF */
-  --c-muted: 223 239 243; /* #DFEFF3 */
-  --c-line: 201 225 232; /* #C9E1E8 */
-  --c-divider: 220 235 239; /* #DCEBEF */
-  --c-ink: 10 42 53; /* #0A2A35 */
-  --c-ink-soft: 30 69 82; /* #1E4552 */
-  --c-ink-muted: 47 86 100; /* #2F5664 */
-  --c-ink-subtle: 68 105 122; /* #44697A */
-  --c-ink-faint: 79 114 128; /* #4F7280 */
+  --c-muted: 203 230 236; /* #CBE6EC */
+  --c-line: 178 214 222; /* #B2D6DE */
+  --c-divider: 211 234 239; /* #D3EAEF */
+  --c-ink: 8 42 54; /* #082A36 */
+  --c-ink-soft: 27 69 83; /* #1B4553 */
+  --c-ink-muted: 42 84 99; /* #2A5463 */
+  --c-ink-subtle: 58 99 114; /* #3A6372 */
+  --c-ink-faint: 63 102 118; /* #3F6676 */
   --c-on-ink: 255 255 255; /* #FFFFFF */
-  --c-accent-50: 224 242 246; /* #E0F2F6 */
-  --c-accent-100: 194 229 238; /* #C2E5EE */
-  --c-accent-200: 143 203 219; /* #8FCBDB */
-  --c-accent-300: 79 167 191; /* #4FA7BF */
-  --c-accent: 14 116 144; /* #0E7490 */
-  --c-accent-600: 12 102 128; /* #0C6680 */
-  --c-accent-700: 21 94 117; /* #155E75 */
+  --c-accent-50: 241 245 253; /* #F1F5FD */
+  --c-accent-100: 220 233 255; /* #DCE9FF */
+  --c-accent-200: 184 210 254; /* #B8D2FE */
+  --c-accent-300: 118 164 246; /* #76A4F6 */
+  --c-accent: 31 79 168; /* #1F4FA8 */
+  --c-accent-600: 16 64 152; /* #104098 */
+  --c-accent-700: 2 47 129; /* #022F81 */
   --c-on-accent: 255 255 255; /* #FFFFFF */
-  --c-hero: 11 61 78; /* #0B3D4E */
+  --c-hero: 6 56 74; /* #06384A */
   --c-on-hero: 255 255 255; /* #FFFFFF */
   --c-on-hero-soft: 181 220 230; /* #B5DCE6 */
   --c-brand-pi: 248 184 16; /* #F8B810 */
@@ -340,58 +334,56 @@
   --c-brand-orange: 252 114 67; /* #FC7243 */
   --c-brand-ciel: 136 208 248; /* #88D0F8 */
   --c-brand-jaune: 252 208 90; /* #FCD05A */
-  --c-mastered-50: 236 253 245; /* #ECFDF5 */
-  --c-mastered-200: 183 228 185; /* #B7E4B9 */
-  --c-mastered: 76 176 80; /* #4CB050 */
-  --c-mastered-700: 46 125 50; /* #2E7D32 */
-  --c-mastered-900: 27 94 32; /* #1B5E20 */
-  --c-progress-50: 255 251 235; /* #FFFBEB */
-  --c-progress-200: 253 230 138; /* #FDE68A */
-  --c-progress: 245 158 11; /* #F59E0B */
-  --c-progress-700: 180 83 9; /* #B45309 */
-  --c-progress-900: 146 64 14; /* #92400E */
-  --c-locked-50: 244 249 250; /* #F4F9FA */
-  --c-locked-200: 195 216 223; /* #C3D8DF */
-  --c-locked: 143 170 181; /* #8FAAB5 */
+  --c-mastered-50: 231 245 239; /* #E7F5EF */
+  --c-mastered-200: 169 220 200; /* #A9DCC8 */
+  --c-mastered: 25 129 102; /* #198166 */
+  --c-mastered-700: 14 102 80; /* #0E6650 */
+  --c-mastered-900: 10 76 60; /* #0A4C3C */
+  --c-progress-50: 255 247 230; /* #FFF7E6 */
+  --c-progress-200: 249 212 138; /* #F9D48A */
+  --c-progress: 217 119 6; /* #D97706 */
+  --c-progress-700: 154 74 6; /* #9A4A06 */
+  --c-progress-900: 124 58 10; /* #7C3A0A */
+  --c-locked-50: 247 248 250; /* #F7F8FA */
+  --c-locked-200: 203 213 225; /* #CBD5E1 */
+  --c-locked: 127 139 156; /* #7F8B9C */
   --c-wrong-50: 254 242 242; /* #FEF2F2 */
   --c-wrong-100: 254 226 226; /* #FEE2E2 */
-  --c-wrong: 239 68 68; /* #EF4444 */
-  --c-wrong-600: 200 30 30; /* #C81E1E */
-  --c-domaine-A: 28 134 209; /* #1C86D1 */
-  --c-domaine-B: 54 87 201; /* #3657C9 */
-  --c-domaine-C: 108 74 217; /* #6C4AD9 */
-  --c-domaine-D: 11 152 166; /* #0B98A6 */
-  --c-domaine-E: 232 121 47; /* #E8792F */
-  --c-domaine-F: 154 63 207; /* #9A3FCF */
-  --c-domaine-G: 217 71 79; /* #D9474F */
-  --c-domaine-J: 201 59 146; /* #C93B92 */
-  --c-domaine-K: 94 148 23; /* #5E9417 */
-  --c-domaine-L: 151 96 56; /* #976038 */
-  --c-domaine-P: 185 140 5; /* #B98C05 */
-  /* Lycee (L0b) : geometrie reperee, trigonometrie, suites, analyse, espace. */
-  --c-domaine-H: 180 60 11; /* #B43C0B */
-  --c-domaine-I: 3 98 150; /* #036296 */
-  --c-domaine-M: 14 110 102; /* #0E6E66 */
-  --c-domaine-N: 177 22 86; /* #B11656 */
-  --c-domaine-O: 148 17 53; /* #941135 */
-  /* Programmation (A12, domaine Q, 0046) : indigo profond, plus sombre que B et C. */
-  --c-domaine-Q: 49 46 129; /* #312E81 */
+  --c-wrong: 220 38 38; /* #DC2626 */
+  --c-wrong-600: 185 28 28; /* #B91C1C */
+  --c-domaine-A: 31 132 210; /* #1F84D2 */
+  --c-domaine-B: 47 85 212; /* #2F55D4 */
+  --c-domaine-C: 115 67 227; /* #7343E3 */
+  --c-domaine-D: 0 143 156; /* #008F9C */
+  --c-domaine-E: 221 86 23; /* #DD5617 */
+  --c-domaine-F: 178 49 200; /* #B231C8 */
+  --c-domaine-G: 227 67 75; /* #E3434B */
+  --c-domaine-J: 214 64 159; /* #D6409F */
+  --c-domaine-K: 92 144 23; /* #5C9017 */
+  --c-domaine-L: 163 111 69; /* #A36F45 */
+  --c-domaine-P: 156 122 22; /* #9C7A16 */
+  --c-domaine-H: 143 74 30; /* #8F4A1E */
+  --c-domaine-I: 1 106 158; /* #016A9E */
+  --c-domaine-M: 14 125 116; /* #0E7D74 */
+  --c-domaine-N: 190 24 93; /* #BE185D */
+  --c-domaine-O: 126 27 46; /* #7E1B2E */
+  --c-domaine-Q: 54 52 135; /* #363487 */
   --c-racine-50: 255 241 232; /* #FFF1E8 */
   --c-racine: 194 65 12; /* #C2410C */
   --c-lien-50: 243 232 255; /* #F3E8FF */
   --c-lien: 109 40 217; /* #6D28D9 */
-  --c-sol-haut: 220 235 232; /* #DCEBE8 */
-  --c-sol-bas: 194 218 214; /* #C2DAD6 */
-  --c-ciel: 230 243 248; /* #E6F3F8 */
+  --c-sol-haut: 211 231 227; /* #D3E7E3 */
+  --c-sol-bas: 183 214 208; /* #B7D6D0 */
+  --c-ciel: 230 244 248; /* #E6F4F8 */
   --c-nav: 255 255 255; /* #FFFFFF */
-  --c-nav-ink: 10 42 53; /* #0A2A35 */
-  --c-nav-ink-soft: 47 86 100; /* #2F5664 */
-  --c-nav-line: 201 225 232; /* #C9E1E8 */
-  --c-nav-active: 224 242 246; /* #E0F2F6 */
-  --c-nav-active-ink: 21 94 117; /* #155E75 */
-  --c-hero-btn: 136 208 248; /* #88D0F8 */
-  --c-on-hero-btn: 10 42 53; /* #0A2A35 */
-  --c-deco-1: 20 82 103; /* #145267 */
+  --c-nav-ink: 8 42 54; /* #082A36 */
+  --c-nav-ink-soft: 42 84 99; /* #2A5463 */
+  --c-nav-line: 178 214 222; /* #B2D6DE */
+  --c-nav-active: 221 240 246; /* #DDF0F6 */
+  --c-nav-active-ink: 26 67 143; /* #1A438F */
+  --c-hero-btn: 125 211 230; /* #7DD3E6 */
+  --c-on-hero-btn: 6 56 74; /* #06384A */
+  --c-deco-1: 14 90 114; /* #0E5A72 */
   --c-deco-2: 252 208 90; /* #FCD05A */
   --c-flamme: 249 115 82; /* #F97352 */
   --c-flamme-50: 253 235 230; /* #FDEBE6 */
@@ -404,30 +396,30 @@
   --radius-btn: 14px;
 }
 
-/* Foret : vert pin et mousse, ambre en accent du decor */
+/* Forêt (corrigée : bouton prune, plus vert) : Sauge, vert pin et ambre, boutons couleur prune : le vert reste réservé à « acquis ». */
 [data-theme='foret'] {
   color-scheme: light;
   --etoiles: 0;
-  --c-canvas: 243 245 238; /* #F3F5EE */
+  --c-canvas: 233 238 225; /* #E9EEE1 */
   --c-surface: 255 255 255; /* #FFFFFF */
-  --c-muted: 230 235 221; /* #E6EBDD */
-  --c-line: 211 219 198; /* #D3DBC6 */
-  --c-divider: 226 232 215; /* #E2E8D7 */
+  --c-muted: 221 229 210; /* #DDE5D2 */
+  --c-line: 198 210 182; /* #C6D2B6 */
+  --c-divider: 223 230 212; /* #DFE6D4 */
   --c-ink: 26 42 30; /* #1A2A1E */
   --c-ink-soft: 46 66 52; /* #2E4234 */
   --c-ink-muted: 62 82 68; /* #3E5244 */
-  --c-ink-subtle: 82 102 86; /* #526656 */
-  --c-ink-faint: 93 111 96; /* #5D6F60 */
+  --c-ink-subtle: 75 94 80; /* #4B5E50 */
+  --c-ink-faint: 78 97 82; /* #4E6152 */
   --c-on-ink: 255 255 255; /* #FFFFFF */
-  --c-accent-50: 227 240 232; /* #E3F0E8 */
-  --c-accent-100: 198 225 208; /* #C6E1D0 */
-  --c-accent-200: 152 199 170; /* #98C7AA */
-  --c-accent-300: 94 158 120; /* #5E9E78 */
-  --c-accent: 45 106 79; /* #2D6A4F */
-  --c-accent-600: 36 90 66; /* #245A42 */
-  --c-accent-700: 31 77 57; /* #1F4D39 */
+  --c-accent-50: 254 241 248; /* #FEF1F8 */
+  --c-accent-100: 255 221 240; /* #FFDDF0 */
+  --c-accent-200: 247 189 222; /* #F7BDDE */
+  --c-accent-300: 221 130 185; /* #DD82B9 */
+  --c-accent: 138 45 107; /* #8A2D6B */
+  --c-accent-600: 122 29 93; /* #7A1D5D */
+  --c-accent-700: 101 11 75; /* #650B4B */
   --c-on-accent: 255 255 255; /* #FFFFFF */
-  --c-hero: 35 64 47; /* #23402F */
+  --c-hero: 31 58 43; /* #1F3A2B */
   --c-on-hero: 255 255 255; /* #FFFFFF */
   --c-on-hero-soft: 196 216 201; /* #C4D8C9 */
   --c-brand-pi: 248 184 16; /* #F8B810 */
@@ -435,55 +427,53 @@
   --c-brand-orange: 252 114 67; /* #FC7243 */
   --c-brand-ciel: 136 208 248; /* #88D0F8 */
   --c-brand-jaune: 252 208 90; /* #FCD05A */
-  --c-mastered-50: 234 246 227; /* #EAF6E3 */
-  --c-mastered-200: 191 227 168; /* #BFE3A8 */
-  --c-mastered: 93 187 63; /* #5DBB3F */
-  --c-mastered-700: 47 122 31; /* #2F7A1F */
-  --c-mastered-900: 31 82 20; /* #1F5214 */
-  --c-progress-50: 253 244 226; /* #FDF4E2 */
-  --c-progress-200: 245 213 140; /* #F5D58C */
-  --c-progress: 227 155 11; /* #E39B0B */
-  --c-progress-700: 153 82 10; /* #99520A */
-  --c-progress-900: 122 65 6; /* #7A4106 */
-  --c-locked-50: 246 248 242; /* #F6F8F2 */
-  --c-locked-200: 201 210 189; /* #C9D2BD */
-  --c-locked: 152 163 139; /* #98A38B */
+  --c-mastered-50: 231 245 239; /* #E7F5EF */
+  --c-mastered-200: 169 220 200; /* #A9DCC8 */
+  --c-mastered: 25 129 102; /* #198166 */
+  --c-mastered-700: 14 102 80; /* #0E6650 */
+  --c-mastered-900: 10 76 60; /* #0A4C3C */
+  --c-progress-50: 255 247 230; /* #FFF7E6 */
+  --c-progress-200: 249 212 138; /* #F9D48A */
+  --c-progress: 217 119 6; /* #D97706 */
+  --c-progress-700: 154 74 6; /* #9A4A06 */
+  --c-progress-900: 124 58 10; /* #7C3A0A */
+  --c-locked-50: 247 248 250; /* #F7F8FA */
+  --c-locked-200: 203 213 225; /* #CBD5E1 */
+  --c-locked: 127 139 156; /* #7F8B9C */
   --c-wrong-50: 254 242 242; /* #FEF2F2 */
   --c-wrong-100: 254 226 226; /* #FEE2E2 */
-  --c-wrong: 239 68 68; /* #EF4444 */
-  --c-wrong-600: 200 30 30; /* #C81E1E */
-  --c-domaine-A: 46 134 193; /* #2E86C1 */
-  --c-domaine-B: 64 89 199; /* #4059C7 */
-  --c-domaine-C: 122 79 208; /* #7A4FD0 */
-  --c-domaine-D: 19 147 158; /* #13939E */
-  --c-domaine-E: 217 118 43; /* #D9762B */
-  --c-domaine-F: 148 71 194; /* #9447C2 */
-  --c-domaine-G: 201 71 75; /* #C9474B */
-  --c-domaine-J: 191 69 144; /* #BF4590 */
-  --c-domaine-K: 94 143 27; /* #5E8F1B */
-  --c-domaine-L: 142 94 54; /* #8E5E36 */
-  --c-domaine-P: 168 131 0; /* #A88300 */
-  /* Lycee (L0b) : geometrie reperee, trigonometrie, suites, analyse, espace. */
-  --c-domaine-H: 171 57 11; /* #AB390B */
-  --c-domaine-I: 3 92 142; /* #035C8E */
-  --c-domaine-M: 13 104 97; /* #0D6861 */
-  --c-domaine-N: 167 21 82; /* #A71552 */
-  --c-domaine-O: 140 16 50; /* #8C1032 */
-  /* Programmation (A12, domaine Q, 0046) : indigo profond, plus sombre que B et C. */
-  --c-domaine-Q: 46 42 120; /* #2E2A78 */
-  --c-racine-50: 251 235 221; /* #FBEBDD */
-  --c-racine: 180 65 12; /* #B4410C */
-  --c-lien-50: 243 232 255; /* #F3E8FF */
-  --c-lien: 109 40 217; /* #6D28D9 */
+  --c-wrong: 220 38 38; /* #DC2626 */
+  --c-wrong-600: 185 28 28; /* #B91C1C */
+  --c-domaine-A: 31 132 210; /* #1F84D2 */
+  --c-domaine-B: 47 85 212; /* #2F55D4 */
+  --c-domaine-C: 115 67 227; /* #7343E3 */
+  --c-domaine-D: 0 143 156; /* #008F9C */
+  --c-domaine-E: 221 86 23; /* #DD5617 */
+  --c-domaine-F: 178 49 200; /* #B231C8 */
+  --c-domaine-G: 227 67 75; /* #E3434B */
+  --c-domaine-J: 214 64 159; /* #D6409F */
+  --c-domaine-K: 92 144 23; /* #5C9017 */
+  --c-domaine-L: 163 111 69; /* #A36F45 */
+  --c-domaine-P: 156 122 22; /* #9C7A16 */
+  --c-domaine-H: 143 74 30; /* #8F4A1E */
+  --c-domaine-I: 1 106 158; /* #016A9E */
+  --c-domaine-M: 14 125 116; /* #0E7D74 */
+  --c-domaine-N: 190 24 93; /* #BE185D */
+  --c-domaine-O: 126 27 46; /* #7E1B2E */
+  --c-domaine-Q: 54 52 135; /* #363487 */
+  --c-racine-50: 255 241 232; /* #FFF1E8 */
+  --c-racine: 194 65 12; /* #C2410C */
+  --c-lien-50: 230 237 255; /* #E6EDFF */
+  --c-lien: 47 79 184; /* #2F4FB8 */
   --c-sol-haut: 234 223 201; /* #EADFC9 */
   --c-sol-bas: 214 195 162; /* #D6C3A2 */
   --c-ciel: 238 242 230; /* #EEF2E6 */
   --c-nav: 255 255 255; /* #FFFFFF */
   --c-nav-ink: 26 42 30; /* #1A2A1E */
   --c-nav-ink-soft: 62 82 68; /* #3E5244 */
-  --c-nav-line: 211 219 198; /* #D3DBC6 */
-  --c-nav-active: 227 240 232; /* #E3F0E8 */
-  --c-nav-active-ink: 31 77 57; /* #1F4D39 */
+  --c-nav-line: 198 210 182; /* #C6D2B6 */
+  --c-nav-active: 246 232 241; /* #F6E8F1 */
+  --c-nav-active-ink: 110 33 85; /* #6E2155 */
   --c-hero-btn: 233 196 106; /* #E9C46A */
   --c-on-hero-btn: 26 42 30; /* #1A2A1E */
   --c-deco-1: 47 84 64; /* #2F5440 */
@@ -497,4 +487,283 @@
   --radius-card: 18px;
   --radius-panel: 20px;
   --radius-btn: 14px;
+}
+
+/* Cahier (nouvelle) : Papier crème et encre indigo, bandeau brun d'encre : studieux et chaleureux, lycée et parents. */
+[data-theme='cahier'] {
+  color-scheme: light;
+  --etoiles: 0;
+  --c-canvas: 243 236 221; /* #F3ECDD */
+  --c-surface: 255 252 245; /* #FFFCF5 */
+  --c-muted: 234 224 204; /* #EAE0CC */
+  --c-line: 216 201 172; /* #D8C9AC */
+  --c-divider: 230 219 197; /* #E6DBC5 */
+  --c-ink: 42 33 24; /* #2A2118 */
+  --c-ink-soft: 64 53 42; /* #40352A */
+  --c-ink-muted: 77 66 53; /* #4D4235 */
+  --c-ink-subtle: 90 78 64; /* #5A4E40 */
+  --c-ink-faint: 94 82 67; /* #5E5243 */
+  --c-on-ink: 255 252 245; /* #FFFCF5 */
+  --c-accent-50: 242 245 253; /* #F2F5FD */
+  --c-accent-100: 225 231 255; /* #E1E7FF */
+  --c-accent-200: 195 206 254; /* #C3CEFE */
+  --c-accent-300: 140 157 246; /* #8C9DF6 */
+  --c-accent: 58 63 176; /* #3A3FB0 */
+  --c-accent-600: 47 47 159; /* #2F2F9F */
+  --c-accent-700: 35 29 136; /* #231D88 */
+  --c-on-accent: 255 255 255; /* #FFFFFF */
+  --c-hero: 46 36 26; /* #2E241A */
+  --c-on-hero: 255 252 245; /* #FFFCF5 */
+  --c-on-hero-soft: 224 211 190; /* #E0D3BE */
+  --c-brand-pi: 248 184 16; /* #F8B810 */
+  --c-brand-vert: 145 217 79; /* #91D94F */
+  --c-brand-orange: 252 114 67; /* #FC7243 */
+  --c-brand-ciel: 136 208 248; /* #88D0F8 */
+  --c-brand-jaune: 252 208 90; /* #FCD05A */
+  --c-mastered-50: 231 245 239; /* #E7F5EF */
+  --c-mastered-200: 169 220 200; /* #A9DCC8 */
+  --c-mastered: 25 129 102; /* #198166 */
+  --c-mastered-700: 14 102 80; /* #0E6650 */
+  --c-mastered-900: 10 76 60; /* #0A4C3C */
+  --c-progress-50: 255 247 230; /* #FFF7E6 */
+  --c-progress-200: 249 212 138; /* #F9D48A */
+  --c-progress: 217 119 6; /* #D97706 */
+  --c-progress-700: 154 74 6; /* #9A4A06 */
+  --c-progress-900: 124 58 10; /* #7C3A0A */
+  --c-locked-50: 247 248 250; /* #F7F8FA */
+  --c-locked-200: 203 213 225; /* #CBD5E1 */
+  --c-locked: 127 139 156; /* #7F8B9C */
+  --c-wrong-50: 254 242 242; /* #FEF2F2 */
+  --c-wrong-100: 254 226 226; /* #FEE2E2 */
+  --c-wrong: 220 38 38; /* #DC2626 */
+  --c-wrong-600: 185 28 28; /* #B91C1C */
+  --c-domaine-A: 31 132 210; /* #1F84D2 */
+  --c-domaine-B: 47 85 212; /* #2F55D4 */
+  --c-domaine-C: 115 67 227; /* #7343E3 */
+  --c-domaine-D: 0 143 156; /* #008F9C */
+  --c-domaine-E: 221 86 23; /* #DD5617 */
+  --c-domaine-F: 178 49 200; /* #B231C8 */
+  --c-domaine-G: 227 67 75; /* #E3434B */
+  --c-domaine-J: 214 64 159; /* #D6409F */
+  --c-domaine-K: 92 144 23; /* #5C9017 */
+  --c-domaine-L: 163 111 69; /* #A36F45 */
+  --c-domaine-P: 156 122 22; /* #9C7A16 */
+  --c-domaine-H: 143 74 30; /* #8F4A1E */
+  --c-domaine-I: 1 106 158; /* #016A9E */
+  --c-domaine-M: 14 125 116; /* #0E7D74 */
+  --c-domaine-N: 190 24 93; /* #BE185D */
+  --c-domaine-O: 126 27 46; /* #7E1B2E */
+  --c-domaine-Q: 54 52 135; /* #363487 */
+  --c-racine-50: 255 241 232; /* #FFF1E8 */
+  --c-racine: 194 65 12; /* #C2410C */
+  --c-lien-50: 246 230 243; /* #F6E6F3 */
+  --c-lien: 142 44 124; /* #8E2C7C */
+  --c-sol-haut: 234 220 196; /* #EADCC4 */
+  --c-sol-bas: 217 196 160; /* #D9C4A0 */
+  --c-ciel: 247 241 228; /* #F7F1E4 */
+  --c-nav: 255 252 245; /* #FFFCF5 */
+  --c-nav-ink: 42 33 24; /* #2A2118 */
+  --c-nav-ink-soft: 77 66 53; /* #4D4235 */
+  --c-nav-line: 216 201 172; /* #D8C9AC */
+  --c-nav-active: 236 236 250; /* #ECECFA */
+  --c-nav-active-ink: 44 48 144; /* #2C3090 */
+  --c-hero-btn: 255 241 207; /* #FFF1CF */
+  --c-on-hero-btn: 42 33 24; /* #2A2118 */
+  --c-deco-1: 74 59 42; /* #4A3B2A */
+  --c-deco-2: 248 184 16; /* #F8B810 */
+  --c-flamme: 232 102 58; /* #E8663A */
+  --c-flamme-50: 251 231 218; /* #FBE7DA */
+  --nav-logo-clair: block;
+  --nav-logo-fonce: none;
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --radius-card: 12px;
+  --radius-panel: 14px;
+  --radius-btn: 10px;
+}
+
+/* Ardoise (nouvelle) : Gris graphite neutre et pervenche : un sombre sans bleu, pour les ados et les écrans OLED. */
+[data-theme='ardoise'] {
+  color-scheme: dark;
+  --etoiles: 1;
+  --c-canvas: 18 19 22; /* #121316 */
+  --c-surface: 27 29 34; /* #1B1D22 */
+  --c-muted: 38 41 48; /* #262930 */
+  --c-line: 53 57 67; /* #353943 */
+  --c-divider: 42 45 53; /* #2A2D35 */
+  --c-ink: 243 243 245; /* #F3F3F5 */
+  --c-ink-soft: 217 218 224; /* #D9DAE0 */
+  --c-ink-muted: 188 190 200; /* #BCBEC8 */
+  --c-ink-subtle: 162 165 177; /* #A2A5B1 */
+  --c-ink-faint: 149 152 165; /* #9598A5 */
+  --c-on-ink: 18 19 22; /* #121316 */
+  --c-accent-50: 32 36 60; /* #20243C */
+  --c-accent-100: 44 50 87; /* #2C3257 */
+  --c-accent-200: 64 72 123; /* #40487B */
+  --c-accent-300: 109 122 194; /* #6D7AC2 */
+  --c-accent: 165 180 252; /* #A5B4FC */
+  --c-accent-600: 181 194 254; /* #B5C2FE */
+  --c-accent-700: 202 212 255; /* #CAD4FF */
+  --c-on-accent: 19 21 42; /* #13152A */
+  --c-hero: 45 49 104; /* #2D3168 */
+  --c-on-hero: 255 255 255; /* #FFFFFF */
+  --c-on-hero-soft: 203 208 245; /* #CBD0F5 */
+  --c-brand-pi: 248 184 16; /* #F8B810 */
+  --c-brand-vert: 145 217 79; /* #91D94F */
+  --c-brand-orange: 252 114 67; /* #FC7243 */
+  --c-brand-ciel: 136 208 248; /* #88D0F8 */
+  --c-brand-jaune: 252 208 90; /* #FCD05A */
+  --c-mastered-50: 15 42 36; /* #0F2A24 */
+  --c-mastered-200: 31 90 74; /* #1F5A4A */
+  --c-mastered: 60 207 160; /* #3CCFA0 */
+  --c-mastered-700: 123 227 192; /* #7BE3C0 */
+  --c-mastered-900: 180 240 218; /* #B4F0DA */
+  --c-progress-50: 46 37 18; /* #2E2512 */
+  --c-progress-200: 106 82 32; /* #6A5220 */
+  --c-progress: 247 197 72; /* #F7C548 */
+  --c-progress-700: 250 215 126; /* #FAD77E */
+  --c-progress-900: 252 230 174; /* #FCE6AE */
+  --c-locked-50: 28 34 48; /* #1C2230 */
+  --c-locked-200: 58 69 88; /* #3A4558 */
+  --c-locked: 124 136 156; /* #7C889C */
+  --c-wrong-50: 58 26 31; /* #3A1A1F */
+  --c-wrong-100: 74 32 39; /* #4A2027 */
+  --c-wrong: 248 113 113; /* #F87171 */
+  --c-wrong-600: 252 165 165; /* #FCA5A5 */
+  --c-domaine-A: 124 192 245; /* #7CC0F5 */
+  --c-domaine-B: 123 147 240; /* #7B93F0 */
+  --c-domaine-C: 174 140 247; /* #AE8CF7 */
+  --c-domaine-D: 46 197 211; /* #2EC5D3 */
+  --c-domaine-E: 252 178 122; /* #FCB27A */
+  --c-domaine-F: 212 119 230; /* #D477E6 */
+  --c-domaine-G: 242 119 123; /* #F2777B */
+  --c-domaine-J: 242 123 193; /* #F27BC1 */
+  --c-domaine-K: 155 203 69; /* #9BCB45 */
+  --c-domaine-L: 205 175 147; /* #CDAF93 */
+  --c-domaine-P: 226 185 49; /* #E2B931 */
+  --c-domaine-H: 217 138 95; /* #D98A5F */
+  --c-domaine-I: 62 140 187; /* #3E8CBB */
+  --c-domaine-M: 79 168 159; /* #4FA89F */
+  --c-domaine-N: 232 80 138; /* #E8508A */
+  --c-domaine-O: 201 138 166; /* #C98AA6 */
+  --c-domaine-Q: 199 210 254; /* #C7D2FE */
+  --c-racine-50: 61 30 20; /* #3D1E14 */
+  --c-racine: 255 125 87; /* #FF7D57 */
+  --c-lien-50: 51 32 58; /* #33203A */
+  --c-lien: 240 166 224; /* #F0A6E0 */
+  --c-sol-haut: 38 34 31; /* #26221F */
+  --c-sol-bas: 51 44 38; /* #332C26 */
+  --c-ciel: 23 24 28; /* #17181C */
+  --c-nav: 27 29 34; /* #1B1D22 */
+  --c-nav-ink: 243 243 245; /* #F3F3F5 */
+  --c-nav-ink-soft: 188 190 200; /* #BCBEC8 */
+  --c-nav-line: 53 57 67; /* #353943 */
+  --c-nav-active: 39 43 69; /* #272B45 */
+  --c-nav-active-ink: 199 208 254; /* #C7D0FE */
+  --c-hero-btn: 165 180 252; /* #A5B4FC */
+  --c-on-hero-btn: 19 21 42; /* #13152A */
+  --c-deco-1: 61 66 144; /* #3D4290 */
+  --c-deco-2: 245 211 107; /* #F5D36B */
+  --c-flamme: 255 138 91; /* #FF8A5B */
+  --c-flamme-50: 53 34 27; /* #35221B */
+  --nav-logo-clair: none;
+  --nav-logo-fonce: block;
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --radius-card: 14px;
+  --radius-panel: 16px;
+  --radius-btn: 12px;
+}
+
+/* Contraste fort (nouvelle (accessibilité)) : Noir sur blanc, bords marqués, tout texte à 7:1 : pour une vue faible ou une lecture difficile. */
+[data-theme='contraste'] {
+  color-scheme: light;
+  --etoiles: 0;
+  --c-canvas: 255 255 255; /* #FFFFFF */
+  --c-surface: 255 255 255; /* #FFFFFF */
+  --c-muted: 239 239 239; /* #EFEFEF */
+  --c-line: 92 92 92; /* #5C5C5C */
+  --c-divider: 154 154 154; /* #9A9A9A */
+  --c-ink: 0 0 0; /* #000000 */
+  --c-ink-soft: 17 17 17; /* #111111 */
+  --c-ink-muted: 31 31 31; /* #1F1F1F */
+  --c-ink-subtle: 46 46 46; /* #2E2E2E */
+  --c-ink-faint: 58 58 58; /* #3A3A3A */
+  --c-on-ink: 255 255 255; /* #FFFFFF */
+  --c-accent-50: 241 245 254; /* #F1F5FE */
+  --c-accent-100: 220 233 255; /* #DCE9FF */
+  --c-accent-200: 185 210 254; /* #B9D2FE */
+  --c-accent-300: 118 164 246; /* #76A4F6 */
+  --c-accent: 0 63 173; /* #003FAD */
+  --c-accent-600: 0 51 146; /* #003392 */
+  --c-accent-700: 0 38 115; /* #002673 */
+  --c-on-accent: 255 255 255; /* #FFFFFF */
+  --c-hero: 0 0 0; /* #000000 */
+  --c-on-hero: 255 255 255; /* #FFFFFF */
+  --c-on-hero-soft: 230 230 230; /* #E6E6E6 */
+  --c-brand-pi: 248 184 16; /* #F8B810 */
+  --c-brand-vert: 145 217 79; /* #91D94F */
+  --c-brand-orange: 252 114 67; /* #FC7243 */
+  --c-brand-ciel: 136 208 248; /* #88D0F8 */
+  --c-brand-jaune: 252 208 90; /* #FCD05A */
+  --c-mastered-50: 231 245 239; /* #E7F5EF */
+  --c-mastered-200: 169 220 200; /* #A9DCC8 */
+  --c-mastered: 13 110 84; /* #0D6E54 */
+  --c-mastered-700: 10 87 67; /* #0A5743 */
+  --c-mastered-900: 6 57 44; /* #06392C */
+  --c-progress-50: 255 247 230; /* #FFF7E6 */
+  --c-progress-200: 249 212 138; /* #F9D48A */
+  --c-progress: 184 98 0; /* #B86200 */
+  --c-progress-700: 122 63 0; /* #7A3F00 */
+  --c-progress-900: 92 47 0; /* #5C2F00 */
+  --c-locked-50: 247 248 250; /* #F7F8FA */
+  --c-locked-200: 176 176 176; /* #B0B0B0 */
+  --c-locked: 138 138 138; /* #8A8A8A */
+  --c-wrong-50: 254 242 242; /* #FEF2F2 */
+  --c-wrong-100: 254 226 226; /* #FEE2E2 */
+  --c-wrong: 220 38 38; /* #DC2626 */
+  --c-wrong-600: 155 28 28; /* #9B1C1C */
+  --c-domaine-A: 31 132 210; /* #1F84D2 */
+  --c-domaine-B: 47 85 212; /* #2F55D4 */
+  --c-domaine-C: 115 67 227; /* #7343E3 */
+  --c-domaine-D: 0 143 156; /* #008F9C */
+  --c-domaine-E: 221 86 23; /* #DD5617 */
+  --c-domaine-F: 178 49 200; /* #B231C8 */
+  --c-domaine-G: 227 67 75; /* #E3434B */
+  --c-domaine-J: 214 64 159; /* #D6409F */
+  --c-domaine-K: 92 144 23; /* #5C9017 */
+  --c-domaine-L: 163 111 69; /* #A36F45 */
+  --c-domaine-P: 156 122 22; /* #9C7A16 */
+  --c-domaine-H: 143 74 30; /* #8F4A1E */
+  --c-domaine-I: 1 106 158; /* #016A9E */
+  --c-domaine-M: 14 125 116; /* #0E7D74 */
+  --c-domaine-N: 190 24 93; /* #BE185D */
+  --c-domaine-O: 126 27 46; /* #7E1B2E */
+  --c-domaine-Q: 54 52 135; /* #363487 */
+  --c-racine-50: 255 241 232; /* #FFF1E8 */
+  --c-racine: 168 52 10; /* #A8340A */
+  --c-lien-50: 243 232 255; /* #F3E8FF */
+  --c-lien: 91 33 182; /* #5B21B6 */
+  --c-sol-haut: 239 239 239; /* #EFEFEF */
+  --c-sol-bas: 214 214 214; /* #D6D6D6 */
+  --c-ciel: 245 248 255; /* #F5F8FF */
+  --c-nav: 255 255 255; /* #FFFFFF */
+  --c-nav-ink: 0 0 0; /* #000000 */
+  --c-nav-ink-soft: 31 31 31; /* #1F1F1F */
+  --c-nav-line: 92 92 92; /* #5C5C5C */
+  --c-nav-active: 227 236 255; /* #E3ECFF */
+  --c-nav-active-ink: 0 42 120; /* #002A78 */
+  --c-hero-btn: 255 225 77; /* #FFE14D */
+  --c-on-hero-btn: 0 0 0; /* #000000 */
+  --c-deco-1: 51 51 51; /* #333333 */
+  --c-deco-2: 255 225 77; /* #FFE14D */
+  --c-flamme: 217 72 15; /* #D9480F */
+  --c-flamme-50: 255 232 220; /* #FFE8DC */
+  --nav-logo-clair: block;
+  --nav-logo-fonce: none;
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --radius-card: 12px;
+  --radius-panel: 14px;
+  --radius-btn: 10px;
 }

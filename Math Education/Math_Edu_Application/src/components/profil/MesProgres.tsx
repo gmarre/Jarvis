@@ -58,7 +58,8 @@ function Barre({ nom, part, valeur, aide, ton }: { nom: string; part: number; va
       title={aide}
       className="grid grid-cols-[116px_minmax(0,1fr)_56px] items-center gap-2 text-petit lg:grid-cols-[150px_minmax(0,1fr)_56px] lg:gap-2.5"
     >
-      <span className="text-ink">{nom}</span>
+      {/* Colonne fixe (barres alignees) : un nom long se coupe avec un trait d union a 120 % (U8). */}
+      <span className="min-w-0 hyphens-auto text-ink [overflow-wrap:anywhere]">{nom}</span>
       <span className="h-2.5 overflow-hidden rounded-r bg-divider">
         <span className={cn('block h-2.5 rounded-r', ton === 'accent' ? 'bg-accent' : 'bg-mastered')} style={{ width: `${Math.round(part * 100)}%` }} />
       </span>

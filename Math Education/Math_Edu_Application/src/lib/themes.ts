@@ -1,5 +1,6 @@
-// Ambiances (sprint C9, decisions de Gauthier du 3 novembre 2026) : cinq
-// ambiances gardees sur le compte (migration 0037). Depuis l'audit UX (C12),
+// Ambiances (sprint C9, decisions de Gauthier du 3 novembre 2026), huit depuis
+// le 2 decembre 2026 (U8 : « on va tout garder », migration 0054 ; Lagon
+// remplace Ocean). Gardees sur le compte. Depuis l'audit UX (C12),
 // elles se reglent dans Profil, plus en haut a droite ; les quatre tableaux de
 // bord de /travail sont supprimes (la colonne `tableau` reste en base, ignoree).
 //
@@ -16,12 +17,18 @@ export interface ThemeInfo {
 }
 
 export const THEMES: ThemeInfo[] = [
-  { id: 'clair', nom: 'Racine clair', description: 'Le blanc et le bleu de Racine' },
-  { id: 'nuit', nom: 'Nuit', description: 'Sombre, doux pour les yeux le soir' },
+  { id: 'clair', nom: 'Racine', description: 'Le blanc et le bleu de Racine' },
+  { id: 'nuit', nom: 'Nuit', description: 'Bleu nuit, doux pour les yeux le soir' },
   { id: 'vif', nom: 'Vif et coloré', description: 'Ensoleillé, lettres rondes' },
-  { id: 'ocean', nom: 'Océan', description: 'Bleu-vert, comme l’eau claire' },
-  { id: 'foret', nom: 'Forêt', description: 'Vert pin et mousse' },
+  { id: 'lagon', nom: 'Lagon', description: 'Eau claire, calme et frais' },
+  { id: 'foret', nom: 'Forêt', description: 'Sauge, vert pin et prune' },
+  { id: 'cahier', nom: 'Cahier', description: 'Papier crème et encre indigo' },
+  { id: 'ardoise', nom: 'Ardoise', description: 'Sombre et neutre, gris graphite' },
+  { id: 'contraste', nom: 'Contraste fort', description: 'Noir sur blanc, pour bien lire' },
 ]
+
+/** Ambiances retirees : l'eleve qui l'avait choisie passe a sa remplacante (0054). */
+const REMPLACEES: Record<string, ThemeId> = { ocean: 'lagon' }
 
 /**
  * L'ambiance a appliquer : celle choisie, sinon Vif et colore pour un eleve
@@ -29,7 +36,7 @@ export const THEMES: ThemeInfo[] = [
  * en base, pour suivre la classe tant que l'eleve n'a rien choisi.
  */
 export function themeDe(profile: Pick<Profile, 'theme' | 'role' | 'niveau_scolaire'> | null | undefined): ThemeId {
-  if (profile?.theme) return profile.theme
+  if (profile?.theme) return REMPLACEES[profile.theme] ?? profile.theme
   if (palierDe(profile) === 'primaire') return 'vif'
   return 'clair'
 }
@@ -46,6 +53,7 @@ const estTheme = (valeur: unknown): valeur is ThemeId => THEMES.some((t) => t.id
 export function themeEnCache(): ThemeId {
   try {
     const valeur = window.localStorage.getItem(CLE_THEME)
+    if (valeur && REMPLACEES[valeur]) return REMPLACEES[valeur]
     return estTheme(valeur) ? valeur : 'clair'
   } catch {
     return 'clair'

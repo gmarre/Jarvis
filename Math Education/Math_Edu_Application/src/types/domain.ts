@@ -51,7 +51,7 @@ export interface Profile {
 }
 
 /** Les cinq ambiances (decision de Gauthier du 3 novembre 2026). */
-export type ThemeId = 'clair' | 'nuit' | 'vif' | 'ocean' | 'foret'
+export type ThemeId = 'clair' | 'nuit' | 'vif' | 'lagon' | 'foret' | 'cahier' | 'ardoise' | 'contraste'
 
 /** Les quatre tableaux de bord de /travail. */
 export type TableauId = 'complet' | 'essentiel' | 'progres' | 'semaine'

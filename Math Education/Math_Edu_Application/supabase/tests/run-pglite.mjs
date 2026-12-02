@@ -76,6 +76,7 @@ const FICHIERS_DE_TEST = [
   ['Email du parent verrouille', '38_lien_parent_verrouille.sql'],
   ['Plan de revision apres un sujet', '39_plans_revision.sql'],
   ['Mentorat et cours ponctuels', '40_mentorat_cours_ponctuels.sql'],
+  ['Huit ambiances (U8)', '41_huit_ambiances.sql'],
 ]
 
 /**

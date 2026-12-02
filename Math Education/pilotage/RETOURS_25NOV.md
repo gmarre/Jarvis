@@ -147,7 +147,7 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 - [ ] **U5** La pastille et la bannière d'un message s'effacent dès que le message est lu. (codé le 1/12 : compteur relu à l'ouverture du fil ; essai n° 82)
 - [ ] **U6** La barre du bas (Accueil, Graphe, Cartable, Profil) s'efface au défilement vers le bas et revient en remontant. (codé le 1/12 ; essai n° 82)
 - [ ] **U7** Toute l'application « au niveau » : après l'accueil, chaque écran repassé par l'agent d'interface (mobile et web).
-- [ ] **U8** Jeux de couleurs retravaillés : plusieurs palettes proposées en maquettes, Gauthier en sélectionne. (« Travaille aussi les jeux de couleurs encore et on en sélectionnera », 2/12)
+- [ ] **U8** Jeux de couleurs retravaillés : plusieurs palettes proposées en maquettes, Gauthier en sélectionne. (« Travaille aussi les jeux de couleurs encore et on en sélectionnera », 2/12) (Gauthier garde les huit palettes le 2/12 ; codées, migration 0054 à coller, essai n° 86)
 
 ## 15. Hygiène de la liste
 
