@@ -141,9 +141,9 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 > « L'application mobile pour moi n'est pas au niveau, tout comme l'application web. » Ces cases comptent avec les 70 autres. Texte d'origine au §17.
 
 - [x] **U1** Un agent expert en interface : il audite les vrais écrans (téléphone et ordinateur), propose des maquettes, Gauthier choisit, puis on code. (agent `.claude/agents/ui-designer.md` créé le 1/12 ; audits de l'accueil et du socle rendus le 1/12, `_travail/design/` ; **toutes les recommandations acceptées par Gauthier le 2/12** : socle durci, texte jusqu'à 120 %, accueil A, Messages M2 et écran Mentorat unique, devoirs vers « Cette semaine », règles de finition partout)
-- [ ] **U2** Écran d'accueil beaucoup plus clair, sur téléphone comme sur ordinateur.
-- [ ] **U3** Place de Messages : pas forcément en haut, à décider sur maquettes.
-- [ ] **U4** Lien vers le mentorat bien fait : depuis l'accueil, une notification ou un message, on arrive au bon endroit.
+- [ ] **U2** Écran d'accueil beaucoup plus clair, sur téléphone comme sur ordinateur. (accueil A codé le 2/12, `af1a71b` ; socle et échelle de texte `9a1fae3`, `e92b1d2` ; essais n° 83 et 84)
+- [ ] **U3** Place de Messages : pas forcément en haut, à décider sur maquettes. (option M2 codée le 2/12 : plus d'icône pour l'élève, carte « Mon mentor » à l'accueil, pastille sur l'onglet Mentorat, fil ouvert depuis Mentorat ; reste l'écran Mentorat unique à trois onglets)
+- [ ] **U4** Lien vers le mentorat bien fait : depuis l'accueil, une notification ou un message, on arrive au bon endroit. (carte « Mon mentor » : non-lu vers le fil, sinon Mentorat ; reste : notifications de devoir vers « Cette semaine »)
 - [ ] **U5** La pastille et la bannière d'un message s'effacent dès que le message est lu. (codé le 1/12 : compteur relu à l'ouverture du fil ; essai n° 82)
 - [ ] **U6** La barre du bas (Accueil, Graphe, Cartable, Profil) s'efface au défilement vers le bas et revient en remontant. (codé le 1/12 ; essai n° 82)
 - [ ] **U7** Toute l'application « au niveau » : après l'accueil, chaque écran repassé par l'agent d'interface (mobile et web).

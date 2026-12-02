@@ -11,6 +11,7 @@ import { palierDe, type Palier } from '@/lib/palier'
 import type { UserRole } from '@/types/domain'
 import { useRecette } from '@/state/recette'
 import { useSession } from '@/state/session'
+import { useNonLus } from '@/state/useNonLus'
 import {
   IconArrowLeft,
   IconCalendar,
@@ -52,8 +53,10 @@ const STUDENT_NAV: NavItem[] = [
   // Retours de Gauthier du 9 novembre 2026 : un onglet en haut pour reserver
   // un cours (nom provisoire). Au primaire, c'est le parent qui reserve.
   { to: '/cours', label: MOTS.calendrier, shortLabel: MOTS.calendrier, icon: IconCalendar, college: true, ordinateurSeul: true },
-  // Mentorat (M1, decision 8 du 23 novembre 2026) : visible de tous ; au telephone, par le profil.
-  { to: '/mentorat', label: 'Mentorat', shortLabel: 'Mentorat', icon: IconCheck, ordinateurSeul: true },
+  // Mentorat (M1, decision 8 du 23 novembre 2026) : au telephone, par le profil
+  // et la carte « Mon mentor » de l'accueil. Cache au primaire comme Messages
+  // (choix du chef de projet du 2 decembre 2026, a confirmer par Gauthier).
+  { to: '/mentorat', label: 'Mentorat', shortLabel: 'Mentorat', icon: IconCheck, college: true, ordinateurSeul: true },
   { to: '/profil', label: MOTS.monProfil, shortLabel: MOTS.profil, icon: IconUser },
 ]
 
@@ -201,9 +204,21 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
   const nav =
     relecteur && profile?.role === 'eleve' ? [...navFor('eleve', palier), RECETTE_NAV] : navFor(profile?.role, palier)
   const current = nav.find((item) => location.pathname.startsWith(item.to))
+  // Messages, fil et Mentorat n'ont pas d'onglet au telephone : Profil s'allume,
+  // c'est par lui qu'on y arrive (audit de l'accueil du 1er decembre 2026).
+  const courantBas =
+    current && !current.ordinateurSeul
+      ? current
+      : /^\/(messages|suivi|mentorat)/.test(location.pathname)
+        ? nav.find((item) => item.to === '/profil')
+        : undefined
   const barreDuBas = useBarreAuDefilement(location.pathname)
   // Eleve (hors primaire), professeur et parent ont des fils ; pas le visiteur.
   const aDesMessages = Boolean(profile) && !(profile?.role === 'eleve' && palier === 'primaire')
+  // Option M2 (2 decembre 2026) : l'eleve n'a plus d'icone Messages dans l'en-tete ;
+  // ses non-lus sont sur la carte « Mon mentor » et sur l'onglet Mentorat.
+  const iconeMessages = aDesMessages && profile?.role !== 'eleve'
+  const { total: nonLus } = useNonLus()
 
   return (
     <div className="flex min-h-full flex-col bg-canvas">
@@ -232,11 +247,19 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
                 }
               >
                 {item.label}
+                {item.to === '/mentorat' && profile?.role === 'eleve' && nonLus > 0 && (
+                  <span
+                    aria-label={`${nonLus} non lu${nonLus > 1 ? 's' : ''}`}
+                    className="ml-2 grid h-5 min-w-5 place-items-center rounded-full bg-wrong px-1 text-petit font-bold leading-none text-on-accent"
+                  >
+                    {nonLus > 9 ? '9+' : nonLus}
+                  </span>
+                )}
               </NavLink>
             ))}
           </nav>
-          {/* Retours du 25 novembre 2026 (E2) : l'icone Messages et sa pastille. */}
-          {aDesMessages && <BoutonMessages />}
+          {/* Retours du 25 novembre 2026 (E2) : l'icone Messages et sa pastille (professeur, parent). */}
+          {iconeMessages && <BoutonMessages />}
           </div>
         </div>
       </header>
@@ -247,7 +270,7 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
             onglet ; la palette, le badge de classe et l'avatar sont retires. */}
         <header className={cn('flex items-center justify-between border-b border-nav-line bg-nav px-5 py-1.5 md:hidden', pleinEcranMobile && 'hidden')}>
           <Wordmark surNav className="text-base" />
-          {aDesMessages && <BoutonMessages />}
+          {iconeMessages && <BoutonMessages />}
         </header>
 
         {/* Les filtres que certains ecrans placaient dans le rail : en tete du contenu, sur ordinateur. */}
@@ -272,7 +295,7 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
           )}
         >
           {nav.filter((item) => !item.ordinateurSeul).map((item) => {
-            const isActive = current?.to === item.to
+            const isActive = courantBas?.to === item.to
             return (
               <NavLink
                 key={item.to}

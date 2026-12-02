@@ -6,8 +6,11 @@ import { activerNotificationsPoussees } from '@/lib/notificationsPoussees'
 import { mentoratOuvert, pointsSansReponse } from '@/lib/mentorat'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { CarteMentorat } from '@/components/mentorat/Mentorat'
+import { IconMessage } from '@/components/ui/icons'
+import { LigneLien } from '@/components/ui/LigneLien'
 import { Notice } from '@/components/ui/Misc'
 import { useAuthenticatedSession } from '@/state/session'
+import { useNonLus } from '@/state/useNonLus'
 import type { Mentorat, SuiviProf } from '@/types/domain'
 
 // « Mentorat » (M1, decision 8 de Gauthier du 23 novembre 2026) : l'onglet est
@@ -33,6 +36,7 @@ export default function MentoratPage() {
   const [suivis, setSuivis] = useState<SuiviProf[]>([])
   const [erreur, setErreur] = useState(false)
   const [version, setVersion] = useState(0)
+  const { parFil } = useNonLus()
 
   // La question du systeme (« Autoriser les notifications ? ») se pose ici,
   // la ou elle a un sens : le telephone sonnera pour un message ou un devoir.
@@ -90,6 +94,24 @@ export default function MentoratPage() {
                 {aMoi.some((m) => pointsSansReponse(m).length > 0) && ' Des points attendent ta réponse.'}
               </p>
             )}
+            {/* Option M2 (2 decembre 2026) : plus d'icone Messages dans l'en-tete de
+                l'eleve ; le fil s'ouvre d'ici et depuis la carte « Mon mentor » de l'accueil. */}
+            {!prof &&
+              aMoi
+                .filter((m) => m.etat === 'actif')
+                .map((m) => {
+                  const n = parFil.get(m.suivi_id) ?? 0
+                  return (
+                    <LigneLien
+                      key={`fil-${m.id}`}
+                      to={`/suivi/${m.suivi_id}`}
+                      icone={<IconMessage size={20} />}
+                      titre={`Messages avec ${nomDuProf(m.prof_id)}`}
+                      sous={n > 0 ? `${n} nouveau${n > 1 ? 'x' : ''} message${n > 1 ? 's' : ''}` : 'Écris à ton mentor'}
+                      className={n > 0 ? 'border-2 border-accent' : undefined}
+                    />
+                  )
+                })}
             {aMoi.map((m) => (
               <CarteMentorat
                 key={m.id}
