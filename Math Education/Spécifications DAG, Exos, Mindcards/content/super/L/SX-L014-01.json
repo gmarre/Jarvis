@@ -1,0 +1,118 @@
+{
+  "id": "SX-L014-01",
+  "skill_id": "L014",
+  "skill_ids": [
+    "L014",
+    "E042",
+    "K014"
+  ],
+  "school_level": "2nde",
+  "title": "La tombola du parc animalier",
+  "contexte": "Un dimanche, le parc animalier des Grands Chênes a vendu 1 875 billets d'entrée. Chaque billet est soit à tarif plein, soit à tarif réduit, et il a été acheté soit en ligne, soit au guichet.\n\n- 68 % des billets ont été achetés en ligne ;\n- parmi les billets achetés en ligne, 44 % sont à tarif réduit ;\n- 189 billets achetés au guichet sont à tarif réduit.\n\nLe soir, le parc organise une tombola : on tire au sort un des 1 875 billets de la journée, chacun ayant la même probabilité d'être tiré. Le billet à tarif plein coûte 21,40 €, et le parc accueille 47 espèces d'animaux. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E042",
+      "statement": "Combien de billets achetés en ligne sont à tarif plein ?",
+      "type": "numerique",
+      "answer": {
+        "value": 714,
+        "accepted": [
+          "714 billets"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Billets achetés en ligne : 68 % des 1 875 billets, $0{,}68 × 1\\,875 = 1\\,275$.",
+        "Les 44 % se rapportent aux billets achetés en ligne : parmi eux, $100 - 44 = 56$ % sont à tarif plein.",
+        "$0{,}56 × 1\\,275 = 714$ : **714 billets** achetés en ligne sont à tarif plein."
+      ],
+      "hint": "Les 44 % se rapportent à quels billets ? Commence par compter ces billets."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K014",
+      "statement": "Combien de billets achetés au guichet sont à tarif plein ?",
+      "type": "numerique",
+      "answer": {
+        "value": 411,
+        "accepted": [
+          "411 billets"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Billets achetés en ligne : $0{,}68 × 1\\,875 = 1\\,275$ ; billets achetés au guichet : $1\\,875 - 1\\,275 = 600$.",
+        "Au guichet, 189 billets sont à tarif réduit ; les autres sont à tarif plein : $600 - 189 = 411$.",
+        "**411 billets** achetés au guichet sont à tarif plein."
+      ],
+      "hint": "Compte d'abord tous les billets achetés au guichet."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L014",
+      "statement": "On note G : « le billet tiré a été acheté au guichet » et R : « le billet tiré est à tarif réduit ». Le parc affiche : « Au guichet, environ un billet sur dix est vendu à tarif réduit. » Que penser de cette affiche ?",
+      "type": "qcm",
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "L'affiche parle des billets du guichet : c'est la probabilité de R sachant G, $P_G(R)$, qu'il faut calculer, en ne gardant que les billets du guichet.",
+        "$\\text{Card}(G) = 1\\,875 - 0{,}68 × 1\\,875 = 600$ et $\\text{Card}(G \\cap R) = 189$ : $P_G(R) = \\dfrac{189}{600} = 0{,}315$, presque un billet du guichet sur trois.",
+        "$\\dfrac{189}{1\\,875} \\approx 0{,}10$ est $P(G \\cap R)$ : un billet sur dix de toute la journée est un billet du guichet à tarif réduit. L'affiche confond les deux : la réponse est **b**."
+      ],
+      "hint": "L'affiche parle-t-elle de tous les billets, ou seulement des billets du guichet ?",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle est juste : $\\dfrac{189}{1\\,875} \\approx 0{,}10$.",
+          "misconception": "L'élève divise par les 1 875 billets de la journée : $\\dfrac{189}{1\\,875}$ est $P(G \\cap R)$, la part des billets du guichet à tarif réduit parmi tous les billets, alors que l'affiche parle des seuls billets du guichet."
+        },
+        {
+          "key": "b",
+          "text": "Elle est fausse : $P_G(R) = 0{,}315$.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Elle est fausse : $P_G(R) = \\dfrac{189}{1\\,275} \\approx 0{,}15$.",
+          "misconception": "L'élève divise par les 1 275 billets achetés en ligne ; au guichet, il faut se limiter aux billets du guichet."
+        },
+        {
+          "key": "d",
+          "text": "Elle est fausse : au guichet comme en ligne, 44 % des billets sont à tarif réduit.",
+          "misconception": "L'élève croit que la part des billets à tarif réduit est la même au guichet qu'en ligne ; les 44 % ne portent que sur les billets achetés en ligne."
+        }
+      ]
+    },
+    {
+      "key": "q4",
+      "skill_id": "L014",
+      "statement": "Le billet tiré est à tarif réduit. Quelle est la probabilité qu'il ait été acheté au guichet ? Donne-la en écriture décimale.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.252,
+        "accepted": [
+          "25,2 %",
+          "189/750",
+          "63/250",
+          "P_R(G) = 0,252",
+          "P_R(G) = 25,2 %"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On cherche $P_R(G)$, probabilité de G sachant R : on ne garde que les billets à tarif réduit.",
+        "Billets à tarif réduit achetés en ligne : $0{,}44 × 1\\,275 = 561$, avec $0{,}68 × 1\\,875 = 1\\,275$ billets achetés en ligne.",
+        "$\\text{Card}(R) = 561 + 189 = 750$, et $\\text{Card}(R \\cap G) = 189$.",
+        "$P_R(G) = \\dfrac{189}{750} = 0{,}252$. Ce n'est pas $P_G(R)$ : la condition a changé, donc la population de référence aussi."
+      ],
+      "hint": "La condition est maintenant « tarif réduit » : compte tous les billets à tarif réduit."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Probabilité conditionnelle d’un évènement B sachant un évènement A de probabilité non nulle. Notation PA(B)."
+}

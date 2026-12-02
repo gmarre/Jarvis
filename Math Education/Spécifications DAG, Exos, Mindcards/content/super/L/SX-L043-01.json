@@ -1,0 +1,108 @@
+{
+  "id": "SX-L043-01",
+  "skill_id": "L043",
+  "skill_ids": [
+    "L043",
+    "K014",
+    "P036"
+  ],
+  "school_level": "2nde",
+  "title": "Le scanner à bagages",
+  "contexte": "Un aéroport essaie un nouveau scanner, qui signale les bagages qui semblent contenir un objet interdit. Pendant cinq jours, le scanner a fonctionné chaque jour de 6 h 30 à 23 h 00 et a contrôlé 12 210 bagages, tous fouillés ensuite à la main :\n\n- 100 bagages contenaient un objet interdit, dont 11 n'ont pas été signalés ;\n- 870 bagages ont été signalés alors qu'ils ne contenaient aucun objet interdit.\n\nOn note M : « le bagage contient un objet interdit » et T : « le scanner signale le bagage ». Un bagage signalé à tort est un faux positif. Le scanner pèse 1 450 kg, et l'aéroport compte 14 agents de sûreté. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K014",
+      "statement": "Combien de bagages le scanner a-t-il signalés pendant ces cinq jours ?",
+      "type": "numerique",
+      "answer": {
+        "value": 959,
+        "accepted": [
+          "959 bagages"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Bagages avec un objet interdit et signalés : $100 - 11 = 89$.",
+        "Bagages signalés sans objet interdit : 870.",
+        "Total de la colonne « signalé » : $89 + 870 = 959$ bagages."
+      ],
+      "hint": "Les bagages signalés sont de deux sortes : avec ou sans objet interdit."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P036",
+      "statement": "Combien de bagages le scanner a-t-il contrôlés, en moyenne, par heure de fonctionnement ?",
+      "type": "numerique",
+      "answer": {
+        "value": 148,
+        "accepted": [
+          "148 bagages par heure",
+          "148 bagages/h",
+          "148 par heure",
+          "148 bagages",
+          "148 bagages par h",
+          "148 bagages/heure",
+          "148/h",
+          "148 par h",
+          "148 bagages à l'heure"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Chaque jour, de 6 h 30 à 23 h 00 : 16 h 30 min, soit $16 + \\dfrac{30}{60} = 16{,}5$ h.",
+        "En cinq jours : $5 × 16{,}5 = 82{,}5$ h.",
+        "Débit moyen : $12\\,210 ÷ 82{,}5 = 148$ bagages par heure."
+      ],
+      "hint": "Calcule d'abord la durée totale de fonctionnement, en heures."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L043",
+      "statement": "Quelle a été la spécificité du scanner pendant ces cinq jours ? Donne-la en pourcentage, arrondie au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 92.8,
+        "unit": "%",
+        "tolerance": 0.05,
+        "accepted": [
+          "0,928",
+          "92,8 pour cent",
+          "P_M̄(T̄) = 0,928"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La spécificité est $P_{\\overline{M}}(\\overline{T})$, probabilité que le bagage ne soit pas signalé sachant qu'il ne contient aucun objet interdit : on se limite aux bagages sans objet interdit.",
+        "Bagages sans objet interdit : $12\\,210 - 100 = 12\\,110$ ; parmi eux, 870 ont été signalés, donc $12\\,110 - 870 = 11\\,240$ ne l'ont pas été.",
+        "$\\dfrac{11\\,240}{12\\,110} \\approx 0{,}92816$, soit **92,8 %** au dixième. Erreur à éviter : diviser par les 12 210 bagages, ce qui donne 92,1 % ou, par le complément, $1 - \\dfrac{870}{12\\,210} \\approx 92{,}9$ %."
+      ],
+      "hint": "La spécificité se mesure parmi les bagages qui ne contiennent aucun objet interdit."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L043",
+      "statement": "Le constructeur propose un nouveau réglage, qui garde la même sensibilité. Sur ces cinq jours, combien de faux positifs ce réglage devrait-il faire au plus pour que plus de la moitié des bagages signalés contiennent vraiment un objet interdit ?",
+      "type": "numerique",
+      "answer": {
+        "value": 88,
+        "accepted": [
+          "88 faux positifs",
+          "88 bagages",
+          "88 au plus"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Même sensibilité : parmi les 100 bagages interdits, $100 - 11 = 89$ seraient encore signalés.",
+        "Si le réglage fait f faux positifs, $P_T(M)$, probabilité qu'un bagage signalé contienne vraiment un objet interdit, vaut $\\dfrac{89}{89 + f}$.",
+        "Elle dépasse $\\dfrac{1}{2}$ quand $89 > f$ : le réglage doit faire au plus **88** faux positifs. Avec les 870 faux positifs actuels, $P_T(M)$ ne vaut qu'environ 0,09, bien moins que la sensibilité 0,89 : ce sont les faux positifs qui comptent."
+      ],
+      "hint": "Écris la part des bagages vraiment interdits parmi les bagages signalés, en fonction du nombre de faux positifs."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "introduire la notion de probabilité conditionnelle, sous-jacente dans toute modélisation probabiliste, et mettre en évidence la problématique de l’inversion des conditionnements ;"
+}

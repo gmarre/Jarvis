@@ -1,0 +1,99 @@
+{
+  "id": "SX-Q013-01",
+  "skill_id": "Q013",
+  "skill_ids": [
+    "Q013",
+    "A027",
+    "L006"
+  ],
+  "school_level": "2nde",
+  "title": "La loterie du club de football",
+  "contexte": "Pour sa fête, le club de football vend 96 billets de loterie, numérotés de 1 à 96, à 2 € le billet. Le soir, on tire au hasard un numéro n parmi les 96, chacun ayant la même probabilité d'être tiré, et ce programme annonce le résultat :\n\n```python\nif n % 9 == 0:\n    print(\"gros lot\")\nelif n % 7 == 0 or n > 71:\n    print(\"petit lot\")\nelse:\n    print(\"perdu\")\n```\n\nRappel : `n % 9` est le reste de la division euclidienne de n par 9. Le gros lot est un ballon signé, les petits lots sont des écharpes, et 140 supporters assistent au tirage. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A027",
+      "statement": "Combien de numéros de 1 à 96 sont des multiples de 9 ou des multiples de 7 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 22,
+        "accepted": [
+          "22 numéros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Multiples de 9 de 1 à 96 : 9, 18, 27, …, 90, soit 10 numéros.",
+        "Multiples de 7 de 1 à 96 : 7, 14, …, 91, soit 13 numéros.",
+        "63 est à la fois un multiple de 9 et de 7 : il est compté deux fois. $10 + 13 - 1 = 22$ numéros."
+      ],
+      "hint": "Un numéro peut-il être à la fois un multiple de 9 et un multiple de 7 ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "L006",
+      "statement": "Quelle est la probabilité que le numéro tiré soit pair et que le programme affiche gros lot ? Donne-la sous forme de fraction.",
+      "type": "texte",
+      "answer": {
+        "value": "5/96",
+        "accepted": [
+          "5 / 96",
+          "10/192",
+          "15/288",
+          "20/384",
+          "P = 5/96"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le programme affiche gros lot quand `n % 9 == 0`, c'est-à-dire quand n est un multiple de 9.",
+        "Les multiples de 9 pairs de 1 à 96 sont les multiples de 18 : 18, 36, 54, 72 et 90, soit 5 numéros.",
+        "Les 96 numéros ont la même probabilité : la probabilité est $\\dfrac{5}{96}$. Erreur à éviter : oublier la condition « pair » et compter tous les multiples de 9."
+      ],
+      "hint": "Quels numéros font afficher gros lot ? Lesquels sont pairs ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "Q013",
+      "statement": "Pour combien de numéros de 1 à 96 le programme affiche-t-il petit lot ?",
+      "type": "numerique",
+      "answer": {
+        "value": 31,
+        "accepted": [
+          "31 numéros"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le `elif` n'est testé que si `n % 9 == 0` est faux : les multiples de 9 affichent gros lot, jamais petit lot.",
+        "Multiples de 7 qui ne sont pas des multiples de 9 : les 13 multiples de 7, sauf 63, soit 12 numéros.",
+        "Numéros plus grands que 71 qui ne sont ni des multiples de 9, ni des multiples de 7 : de 72 à 96, sauf 72, 81 et 90 (gros lot) et 77, 84 et 91 (déjà comptés), soit $25 - 6 = 19$ numéros.",
+        "En tout : $12 + 19 = 31$ numéros affichent petit lot."
+      ],
+      "hint": "Une seule branche s'exécute : un numéro qui affiche gros lot n'affiche rien d'autre."
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q013",
+      "statement": "On échange les deux tests : le programme teste d'abord `n % 7 == 0 or n > 71` (il affiche alors petit lot), puis, dans un `elif`, `n % 9 == 0` (il affiche alors gros lot). Pour combien de numéros de 1 à 96 affiche-t-il gros lot ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6,
+        "accepted": [
+          "6 numéros"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le second test n'est fait que si le premier est faux : il faut que n ne soit pas un multiple de 7 et que n soit inférieur ou égal à 71.",
+        "Multiples de 9 de 1 à 96 : 9, 18, 27, 36, 45, 54, 63, 72, 81, 90.",
+        "63 est un multiple de 7, et 72, 81 et 90 sont plus grands que 71 : ils affichent petit lot. Restent 9, 18, 27, 36, 45 et 54 : **6** numéros affichent gros lot."
+      ],
+      "hint": "Pour un multiple de 9, demande-toi d'abord si le premier test est vrai."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Instruction conditionnelle."
+}

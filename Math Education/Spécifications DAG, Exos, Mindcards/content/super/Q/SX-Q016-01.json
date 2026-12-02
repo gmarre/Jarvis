@@ -1,0 +1,115 @@
+{
+  "id": "SX-Q016-01",
+  "skill_id": "Q016",
+  "skill_ids": [
+    "Q016",
+    "P024",
+    "J037"
+  ],
+  "school_level": "2nde",
+  "title": "L'enclos des poules",
+  "contexte": "Lina a 26 m de grillage pour construire un enclos rectangulaire pour ses poules, contre le mur du jardin : le côté le long du mur n'a pas besoin de grillage. Elle note x la longueur, en mètres, de chacun des deux côtés perpendiculaires au mur ; le côté parallèle au mur mesure alors 26 − 2x mètres, avec x entre 0 et 13. Le jardin mesure 30 m sur 18 m, et Lina a 7 poules.\n\nElle commence une fonction Python qui doit renvoyer l'aire de l'enclos, en m² :\n\n```python\ndef aire(x):\n    ...\n```\n\nCalculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P024",
+      "statement": "Quelle est l'aire de l'enclos, en m², si Lina choisit x = 4,4 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 75.68,
+        "unit": "m²",
+        "accepted": [
+          "75,68 m2"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Côté parallèle au mur : $26 - 2 × 4{,}4 = 26 - 8{,}8 = 17{,}2$ m.",
+        "Aire du rectangle : $4{,}4 × 17{,}2 = 75{,}68$.",
+        "L'aire de l'enclos est **75,68 m²**."
+      ],
+      "hint": "Calcule d'abord la longueur du côté parallèle au mur."
+    },
+    {
+      "key": "q2",
+      "skill_id": "J037",
+      "statement": "Pour quelles valeurs entières de x l'aire de l'enclos vaut-elle 72 m² ? Donne-les séparées par un point-virgule.",
+      "type": "texte",
+      "answer": {
+        "value": "4 ; 9",
+        "forme": "solutions",
+        "accepted": [
+          "x = 4 ; x = 9"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'aire vaut $x × (26 - 2x)$. On essaie les valeurs entières de x à partir de 1.",
+        "x = 4 : $4 × 18 = 72$. L'aire s'écrit aussi $2x × (13 - x)$ : x et $13 - x$ donnent la même aire, donc x = 9 aussi : $9 × 8 = 72$.",
+        "Avant 4 l'aire est plus petite que 72, de 5 à 8 elle est plus grande ($5 × 16 = 80$, $6 × 14 = 84$, puis les mêmes valeurs en sens inverse) : l'aire vaut 72 m² pour **x = 4 et x = 9** seulement."
+      ],
+      "hint": "Écris l'aire pour x = 1, 2, 3… et regarde quand elle vaut 72."
+    },
+    {
+      "key": "q3",
+      "skill_id": "Q016",
+      "statement": "Que faut-il écrire à la place de « ... » pour que la fonction renvoie l'aire de l'enclos ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "`return x * 26 - 2 * x`",
+          "misconception": "L'élève oublie les parenthèses : Python calcule $26x - 2x$, et non x fois le côté parallèle au mur."
+        },
+        {
+          "key": "b",
+          "text": "`return x * (26 - 2 * x)`",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "`print(x * (26 - 2 * x))`",
+          "misconception": "L'élève confond print et return : la fonction afficherait l'aire sans la renvoyer."
+        },
+        {
+          "key": "d",
+          "text": "`return x * (26 - x)`",
+          "misconception": "L'élève ne retire du grillage qu'un seul côté perpendiculaire au mur ; il y en a deux."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "L'enclos est un rectangle de côtés x et 26 − 2x : son aire est le produit $x × (26 - 2x)$.",
+        "Les parenthèses font la soustraction avant la multiplication, et la fonction doit **renvoyer** l'aire : `return x * (26 - 2 * x)`.",
+        "Contrôle : pour x = 4,4, la fonction renvoie $4{,}4 × 17{,}2 = 75{,}68$."
+      ],
+      "hint": "Quelle opération Python fait la multiplication avant la soustraction ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q016",
+      "statement": "On admet que la fonction aire est bien complétée. Lina la compare à un enclos carré :\n\n```python\ndef choix(x, c):\n    if aire(x) > c * c:\n        return \"mur\"\n    return \"carré\"\n```\n\nPour combien d'entiers x de 1 à 12 l'appel `choix(x, 6.7)` renvoie-t-il mur ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "accepted": [
+          "8 entiers"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "L'appel `choix(x, 6.7)` donne à c la valeur 6,7 : il compare aire(x) à $6{,}7 × 6{,}7 = 44{,}89$.",
+        "aire(x) vaut $x(26 - 2x)$ : 24 pour x = 1 et x = 12, 44 pour x = 2 et x = 11, moins que 44,89 ; pour x de 3 à 10, l'aire vaut au moins $3 × 20 = 60$.",
+        "aire(x) > 44,89 pour x de 3 à 10 : l'appel renvoie mur pour **8** entiers ; pour 1, 2, 11 et 12, le premier `return` n'est pas exécuté et la fonction renvoie carré."
+      ],
+      "hint": "Que vaut c * c pour cet appel ? Compare-le à l'aire pour chaque x, sans oublier x = 2."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Fonctions à un ou plusieurs arguments."
+}

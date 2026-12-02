@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 563
+    "total_super": 576
   },
   "super": [
     {
@@ -60347,6 +60347,124 @@
       "programme_ref": "Cycle 3, Cours moyen deuxième année, Les probabilités : « Dans une situation d'équiprobabilité, lors d'une expérience aléatoire simple, exprimer la probabilité d'un évènement sous la forme « a chances sur b » »"
     },
     {
+      "id": "SX-L014-01",
+      "skill_id": "L014",
+      "skill_ids": [
+        "L014",
+        "E042",
+        "K014"
+      ],
+      "school_level": "2nde",
+      "title": "La tombola du parc animalier",
+      "contexte": "Un dimanche, le parc animalier des Grands Chênes a vendu 1 875 billets d'entrée. Chaque billet est soit à tarif plein, soit à tarif réduit, et il a été acheté soit en ligne, soit au guichet.\n\n- 68 % des billets ont été achetés en ligne ;\n- parmi les billets achetés en ligne, 44 % sont à tarif réduit ;\n- 189 billets achetés au guichet sont à tarif réduit.\n\nLe soir, le parc organise une tombola : on tire au sort un des 1 875 billets de la journée, chacun ayant la même probabilité d'être tiré. Le billet à tarif plein coûte 21,40 €, et le parc accueille 47 espèces d'animaux. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E042",
+          "statement": "Combien de billets achetés en ligne sont à tarif plein ?",
+          "type": "numerique",
+          "answer": {
+            "value": 714,
+            "accepted": [
+              "714 billets"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Billets achetés en ligne : 68 % des 1 875 billets, $0{,}68 × 1\\,875 = 1\\,275$.",
+            "Les 44 % se rapportent aux billets achetés en ligne : parmi eux, $100 - 44 = 56$ % sont à tarif plein.",
+            "$0{,}56 × 1\\,275 = 714$ : **714 billets** achetés en ligne sont à tarif plein."
+          ],
+          "hint": "Les 44 % se rapportent à quels billets ? Commence par compter ces billets."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K014",
+          "statement": "Combien de billets achetés au guichet sont à tarif plein ?",
+          "type": "numerique",
+          "answer": {
+            "value": 411,
+            "accepted": [
+              "411 billets"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Billets achetés en ligne : $0{,}68 × 1\\,875 = 1\\,275$ ; billets achetés au guichet : $1\\,875 - 1\\,275 = 600$.",
+            "Au guichet, 189 billets sont à tarif réduit ; les autres sont à tarif plein : $600 - 189 = 411$.",
+            "**411 billets** achetés au guichet sont à tarif plein."
+          ],
+          "hint": "Compte d'abord tous les billets achetés au guichet."
+        },
+        {
+          "key": "q3",
+          "skill_id": "L014",
+          "statement": "On note G : « le billet tiré a été acheté au guichet » et R : « le billet tiré est à tarif réduit ». Le parc affiche : « Au guichet, environ un billet sur dix est vendu à tarif réduit. » Que penser de cette affiche ?",
+          "type": "qcm",
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "L'affiche parle des billets du guichet : c'est la probabilité de R sachant G, $P_G(R)$, qu'il faut calculer, en ne gardant que les billets du guichet.",
+            "$\\text{Card}(G) = 1\\,875 - 0{,}68 × 1\\,875 = 600$ et $\\text{Card}(G \\cap R) = 189$ : $P_G(R) = \\dfrac{189}{600} = 0{,}315$, presque un billet du guichet sur trois.",
+            "$\\dfrac{189}{1\\,875} \\approx 0{,}10$ est $P(G \\cap R)$ : un billet sur dix de toute la journée est un billet du guichet à tarif réduit. L'affiche confond les deux : la réponse est **b**."
+          ],
+          "hint": "L'affiche parle-t-elle de tous les billets, ou seulement des billets du guichet ?",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Elle est juste : $\\dfrac{189}{1\\,875} \\approx 0{,}10$.",
+              "misconception": "L'élève divise par les 1 875 billets de la journée : $\\dfrac{189}{1\\,875}$ est $P(G \\cap R)$, la part des billets du guichet à tarif réduit parmi tous les billets, alors que l'affiche parle des seuls billets du guichet."
+            },
+            {
+              "key": "b",
+              "text": "Elle est fausse : $P_G(R) = 0{,}315$.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Elle est fausse : $P_G(R) = \\dfrac{189}{1\\,275} \\approx 0{,}15$.",
+              "misconception": "L'élève divise par les 1 275 billets achetés en ligne ; au guichet, il faut se limiter aux billets du guichet."
+            },
+            {
+              "key": "d",
+              "text": "Elle est fausse : au guichet comme en ligne, 44 % des billets sont à tarif réduit.",
+              "misconception": "L'élève croit que la part des billets à tarif réduit est la même au guichet qu'en ligne ; les 44 % ne portent que sur les billets achetés en ligne."
+            }
+          ]
+        },
+        {
+          "key": "q4",
+          "skill_id": "L014",
+          "statement": "Le billet tiré est à tarif réduit. Quelle est la probabilité qu'il ait été acheté au guichet ? Donne-la en écriture décimale.",
+          "type": "numerique",
+          "answer": {
+            "value": 0.252,
+            "accepted": [
+              "25,2 %",
+              "189/750",
+              "63/250",
+              "P_R(G) = 0,252",
+              "P_R(G) = 25,2 %"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On cherche $P_R(G)$, probabilité de G sachant R : on ne garde que les billets à tarif réduit.",
+            "Billets à tarif réduit achetés en ligne : $0{,}44 × 1\\,275 = 561$, avec $0{,}68 × 1\\,875 = 1\\,275$ billets achetés en ligne.",
+            "$\\text{Card}(R) = 561 + 189 = 750$, et $\\text{Card}(R \\cap G) = 189$.",
+            "$P_R(G) = \\dfrac{189}{750} = 0{,}252$. Ce n'est pas $P_G(R)$ : la condition a changé, donc la population de référence aussi."
+          ],
+          "hint": "La condition est maintenant « tarif réduit » : compte tous les billets à tarif réduit."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Probabilité conditionnelle d’un évènement B sachant un évènement A de probabilité non nulle. Notation PA(B)."
+    },
+    {
       "id": "SX-L016-01",
       "skill_id": "L016",
       "skill_ids": [
@@ -62379,6 +62497,345 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la fluctuation des fréquences pour un nombre de répétitions fixé de l'expérience aléatoire. »"
+    },
+    {
+      "id": "SX-L041-01",
+      "skill_id": "L041",
+      "skill_ids": [
+        "L041",
+        "K052",
+        "E042"
+      ],
+      "school_level": "2nde",
+      "title": "La pépinière",
+      "contexte": "Une pépinière a semé 3 750 graines de tomates : 1 500 graines achetées chez le fournisseur Arnaud, les autres chez le fournisseur Bellet. Quelques semaines plus tard, chaque graine a donné un plant vendable, un plant trop faible pour être vendu, ou n'a pas germé.\n\n- 8 % des graines d'Arnaud n'ont pas germé, et 1 194 graines d'Arnaud ont donné un plant vendable ;\n- parmi les graines de Bellet, 6 % ont donné un plant trop faible, et 1 638 ont donné un plant vendable.\n\nOn tire au hasard une des 3 750 graines, chacune ayant la même probabilité d'être tirée. On note A : « la graine vient d'Arnaud », V : « elle a donné un plant vendable », F : « elle a donné un plant trop faible » et N : « elle n'a pas germé ». L'arbre pondéré part de la racine vers A et $\\overline{A}$, puis de chacun de ces deux nœuds vers V, F et N.\n\nUn sachet de 25 graines coûte 3,90 €, et la serre mesure 240 m². Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K052",
+          "statement": "Combien de graines de Bellet ont donné un plant trop faible pour être vendu ?",
+          "type": "numerique",
+          "answer": {
+            "value": 135,
+            "accepted": [
+              "135 graines"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Graines de Bellet : $3\\,750 - 1\\,500 = 2\\,250$.",
+            "Les 6 % se rapportent aux graines de Bellet : $0{,}06 × 2\\,250 = 135$.",
+            "**135 graines** de Bellet ont donné un plant trop faible."
+          ],
+          "hint": "Les 6 % sont pris parmi quelles graines ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E042",
+          "statement": "Quel pourcentage de l'ensemble des graines semées sont des graines d'Arnaud qui ont germé ?",
+          "type": "numerique",
+          "answer": {
+            "value": 36.8,
+            "unit": "%",
+            "accepted": [
+              "0,368",
+              "368/1000",
+              "36,8 pour cent",
+              "46/125",
+              "552/1500",
+              "1380/3750"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Part des graines d'Arnaud dans l'ensemble : $1\\,500 ÷ 3\\,750 = 0{,}4$.",
+            "Parmi les graines d'Arnaud, $100 - 8 = 92$ % ont germé.",
+            "Proportion d'une proportion : $0{,}4 × 0{,}92 = 0{,}368$, soit **36,8 %** de l'ensemble des graines."
+          ],
+          "hint": "Une graine qui a germé a donné un plant, vendable ou trop faible."
+        },
+        {
+          "key": "q3",
+          "skill_id": "L041",
+          "statement": "Les quatre phrases suivantes sont justes. Laquelle donne la probabilité que porte la branche qui va de $\\overline{A}$ à V ?",
+          "type": "qcm",
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "La branche qui va de $\\overline{A}$ à V part du nœud $\\overline{A}$ : elle porte $P_{\\overline{A}}(V)$, la probabilité de V sachant $\\overline{A}$. On ne garde que les graines de Bellet.",
+            "Graines de Bellet : $3\\,750 - 1\\,500 = 2\\,250$, dont 1 638 ont donné un plant vendable : $\\dfrac{1\\,638}{2\\,250} = 0{,}728$, soit 72,8 % : phrase **b**.",
+            "Les autres phrases sont justes, mais parlent d'autres probabilités : $P(\\overline{A} \\cap V) = \\dfrac{1\\,638}{3\\,750} = 0{,}4368$ (le chemin), $P_V(\\overline{A}) = \\dfrac{1\\,638}{1\\,194 + 1\\,638} \\approx 0{,}578$ et $P(V) = \\dfrac{2\\,832}{3\\,750} = 0{,}7552$."
+          ],
+          "hint": "De quel nœud part cette branche ? Quelles graines faut-il alors garder ?",
+          "choices": [
+            {
+              "key": "a",
+              "text": "43,68 % des graines semées viennent de Bellet et ont donné un plant vendable.",
+              "misconception": "L'élève porte sur la branche la probabilité du chemin, $P(\\overline{A} \\cap V) = \\dfrac{1\\,638}{3\\,750}$ ; la branche du second niveau porte une probabilité sachant $\\overline{A}$."
+            },
+            {
+              "key": "b",
+              "text": "72,8 % des graines de Bellet ont donné un plant vendable.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Environ 57,8 % des graines qui ont donné un plant vendable viennent de Bellet.",
+              "misconception": "L'élève échange les deux évènements : $\\dfrac{1\\,638}{2\\,832}$ est la probabilité de $\\overline{A}$ sachant V, qu'aucune branche de cet arbre ne porte."
+            },
+            {
+              "key": "d",
+              "text": "75,52 % des graines semées ont donné un plant vendable.",
+              "misconception": "L'élève porte sur la branche la probabilité de V parmi toutes les graines ; la branche part du nœud des graines de Bellet."
+            }
+          ]
+        },
+        {
+          "key": "q4",
+          "skill_id": "L041",
+          "statement": "On tire une graine d'Arnaud. Quelle est la probabilité qu'elle ait donné un plant trop faible ? Donne-la en écriture décimale.",
+          "type": "numerique",
+          "answer": {
+            "value": 0.124,
+            "accepted": [
+              "12,4 %",
+              "31/250",
+              "186/1500",
+              "P_A(F) = 12,4 %"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On cherche $P_A(F)$, la probabilité de F sachant A : sur l'arbre, c'est la branche qui va de A à F. Les trois branches issues du nœud A portent $P_A(V)$, $P_A(F)$ et $P_A(N)$ ; elles ont pour somme 1.",
+            "$P_A(N) = 0{,}08$ ; $P_A(V) = \\dfrac{1\\,194}{1\\,500} = 0{,}796$.",
+            "$P_A(F) = 1 - 0{,}08 - 0{,}796 = 0{,}124$.",
+            "Erreur à éviter : compléter avec les branches issues de $\\overline{A}$, ou diviser par 3 750 graines."
+          ],
+          "hint": "On se limite aux graines d'Arnaud : elles ont donné un plant vendable, un plant trop faible, ou n'ont pas germé."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Arbres de probabilité, application au calcul de probabilités."
+    },
+    {
+      "id": "SX-L042-01",
+      "skill_id": "L042",
+      "skill_ids": [
+        "L042",
+        "K044",
+        "E016"
+      ],
+      "school_level": "2nde",
+      "title": "Le permis de conduire",
+      "contexte": "En deux ans, une auto-école a présenté 2 000 candidats à l'examen du permis de conduire. Les trois cinquièmes d'entre eux ont pris leurs leçons sur une voiture à boîte manuelle (évènement M), les autres sur une voiture à boîte automatique.\n\n- 71 % des candidats en boîte manuelle ont réussi l'examen du premier coup (évènement R) ;\n- 15,8 % de l'ensemble des candidats ont pris la boîte automatique et n'ont pas réussi du premier coup.\n\nUn candidat en boîte manuelle prend en moyenne 32 heures de leçons, un candidat en boîte automatique 21 heures. L'heure de leçon en boîte manuelle coûte 52 €. L'auto-école emploie 9 moniteurs.\n\nOn tire au sort un des 2 000 candidats, chacun ayant la même probabilité d'être tiré. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K044",
+          "statement": "Quelle est la durée moyenne des leçons d'un candidat, en heures, pour l'ensemble des candidats de l'auto-école ?",
+          "type": "numerique",
+          "answer": {
+            "value": 27.6,
+            "unit": "h",
+            "accepted": [
+              "27,6 heures",
+              "27,6 h",
+              "138/5",
+              "27 h 36 min"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Candidats en boîte manuelle : $\\dfrac{3}{5} × 2\\,000 = 1\\,200$ ; en boîte automatique : $2\\,000 - 1\\,200 = 800$.",
+            "Chaque durée moyenne compte autant de fois que son effectif : $1\\,200 × 32 + 800 × 21 = 38\\,400 + 16\\,800 = 55\\,200$ heures.",
+            "Durée moyenne : $55\\,200 ÷ 2\\,000 = 27{,}6$, soit **27,6 heures**. La moyenne de 32 et 21, 26,5, oublierait que les deux groupes n'ont pas le même effectif."
+          ],
+          "hint": "Les deux groupes n'ont pas le même nombre de candidats."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E016",
+          "statement": "L'heure de leçon en boîte automatique coûte 13 % de plus que l'heure en boîte manuelle. Combien coûtent en moyenne les leçons d'un candidat en boîte automatique ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1233.96,
+            "unit": "€",
+            "accepted": [
+              "1 233,96 €",
+              "1233,96 euros",
+              "1 233,96 euros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Augmenter de 13 %, c'est multiplier par $1 + 0{,}13 = 1{,}13$ : l'heure en boîte automatique coûte $52 × 1{,}13 = 58{,}76$ €.",
+            "Un candidat en boîte automatique prend en moyenne 21 heures : $21 × 58{,}76 = 1\\,233{,}96$.",
+            "Ses leçons coûtent en moyenne **1 233,96 €**."
+          ],
+          "hint": "Commence par le prix d'une heure en boîte automatique."
+        },
+        {
+          "key": "q3",
+          "skill_id": "L042",
+          "statement": "Quelle est la probabilité que le candidat tiré ait pris la boîte manuelle et n'ait pas réussi du premier coup ? Donne-la en écriture décimale.",
+          "type": "numerique",
+          "answer": {
+            "value": 0.174,
+            "accepted": [
+              "17,4 %",
+              "87/500",
+              "P(M ∩ R̄) = 0,174",
+              "P(M ∩ R̄) = 17,4 %"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "L'issue cherchée est $M \\cap \\overline{R}$ : chemin M puis $\\overline{R}$.",
+            "$P(M) = \\dfrac{3}{5} = 0{,}6$ ; $P_M(\\overline{R})$, probabilité de $\\overline{R}$ sachant M, vaut $1 - 0{,}71 = 0{,}29$.",
+            "On multiplie les probabilités des branches du chemin : $P(M \\cap \\overline{R}) = 0{,}6 × 0{,}29 = 0{,}174$."
+          ],
+          "hint": "Suis le chemin de la racine jusqu'à l'issue cherchée ; complète d'abord la branche qui manque."
+        },
+        {
+          "key": "q4",
+          "skill_id": "L042",
+          "statement": "Quelle est la probabilité que le candidat tiré ait réussi l'examen du premier coup ? Donne-la en écriture décimale.",
+          "type": "numerique",
+          "answer": {
+            "value": 0.668,
+            "accepted": [
+              "66,8 %",
+              "167/250",
+              "P(R) = 0,668",
+              "P(R) = 66,8 %"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "R est réalisé par deux chemins, M puis R et $\\overline{M}$ puis R, qui ne peuvent pas se produire ensemble : on ajoutera leurs probabilités.",
+            "$P(M \\cap R) = 0{,}6 × 0{,}71 = 0{,}426$.",
+            "$P(\\overline{M}) = 1 - 0{,}6 = 0{,}4$ et $P(\\overline{M} \\cap \\overline{R}) = 0{,}158$ ; comme $P(\\overline{M} \\cap \\overline{R}) = P(\\overline{M}) × P_{\\overline{M}}(\\overline{R})$, $P_{\\overline{M}}(\\overline{R}) = 0{,}158 ÷ 0{,}4 = 0{,}395$, donc $P_{\\overline{M}}(R) = 0{,}605$.",
+            "$P(\\overline{M} \\cap R) = 0{,}4 × 0{,}605 = 0{,}242$, et $P(R) = 0{,}426 + 0{,}242 = 0{,}668$."
+          ],
+          "hint": "Deux chemins mènent à R ; pour le second, retrouve d'abord la probabilité de sa dernière branche."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Faire le lien entre la définition des probabilités conditionnelles et la multiplication des probabilités des branches du chemin correspondant."
+    },
+    {
+      "id": "SX-L043-01",
+      "skill_id": "L043",
+      "skill_ids": [
+        "L043",
+        "K014",
+        "P036"
+      ],
+      "school_level": "2nde",
+      "title": "Le scanner à bagages",
+      "contexte": "Un aéroport essaie un nouveau scanner, qui signale les bagages qui semblent contenir un objet interdit. Pendant cinq jours, le scanner a fonctionné chaque jour de 6 h 30 à 23 h 00 et a contrôlé 12 210 bagages, tous fouillés ensuite à la main :\n\n- 100 bagages contenaient un objet interdit, dont 11 n'ont pas été signalés ;\n- 870 bagages ont été signalés alors qu'ils ne contenaient aucun objet interdit.\n\nOn note M : « le bagage contient un objet interdit » et T : « le scanner signale le bagage ». Un bagage signalé à tort est un faux positif. Le scanner pèse 1 450 kg, et l'aéroport compte 14 agents de sûreté. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K014",
+          "statement": "Combien de bagages le scanner a-t-il signalés pendant ces cinq jours ?",
+          "type": "numerique",
+          "answer": {
+            "value": 959,
+            "accepted": [
+              "959 bagages"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Bagages avec un objet interdit et signalés : $100 - 11 = 89$.",
+            "Bagages signalés sans objet interdit : 870.",
+            "Total de la colonne « signalé » : $89 + 870 = 959$ bagages."
+          ],
+          "hint": "Les bagages signalés sont de deux sortes : avec ou sans objet interdit."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P036",
+          "statement": "Combien de bagages le scanner a-t-il contrôlés, en moyenne, par heure de fonctionnement ?",
+          "type": "numerique",
+          "answer": {
+            "value": 148,
+            "accepted": [
+              "148 bagages par heure",
+              "148 bagages/h",
+              "148 par heure",
+              "148 bagages",
+              "148 bagages par h",
+              "148 bagages/heure",
+              "148/h",
+              "148 par h",
+              "148 bagages à l'heure"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Chaque jour, de 6 h 30 à 23 h 00 : 16 h 30 min, soit $16 + \\dfrac{30}{60} = 16{,}5$ h.",
+            "En cinq jours : $5 × 16{,}5 = 82{,}5$ h.",
+            "Débit moyen : $12\\,210 ÷ 82{,}5 = 148$ bagages par heure."
+          ],
+          "hint": "Calcule d'abord la durée totale de fonctionnement, en heures."
+        },
+        {
+          "key": "q3",
+          "skill_id": "L043",
+          "statement": "Quelle a été la spécificité du scanner pendant ces cinq jours ? Donne-la en pourcentage, arrondie au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 92.8,
+            "unit": "%",
+            "tolerance": 0.05,
+            "accepted": [
+              "0,928",
+              "92,8 pour cent",
+              "P_M̄(T̄) = 0,928"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La spécificité est $P_{\\overline{M}}(\\overline{T})$, probabilité que le bagage ne soit pas signalé sachant qu'il ne contient aucun objet interdit : on se limite aux bagages sans objet interdit.",
+            "Bagages sans objet interdit : $12\\,210 - 100 = 12\\,110$ ; parmi eux, 870 ont été signalés, donc $12\\,110 - 870 = 11\\,240$ ne l'ont pas été.",
+            "$\\dfrac{11\\,240}{12\\,110} \\approx 0{,}92816$, soit **92,8 %** au dixième. Erreur à éviter : diviser par les 12 210 bagages, ce qui donne 92,1 % ou, par le complément, $1 - \\dfrac{870}{12\\,210} \\approx 92{,}9$ %."
+          ],
+          "hint": "La spécificité se mesure parmi les bagages qui ne contiennent aucun objet interdit."
+        },
+        {
+          "key": "q4",
+          "skill_id": "L043",
+          "statement": "Le constructeur propose un nouveau réglage, qui garde la même sensibilité. Sur ces cinq jours, combien de faux positifs ce réglage devrait-il faire au plus pour que plus de la moitié des bagages signalés contiennent vraiment un objet interdit ?",
+          "type": "numerique",
+          "answer": {
+            "value": 88,
+            "accepted": [
+              "88 faux positifs",
+              "88 bagages",
+              "88 au plus"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Même sensibilité : parmi les 100 bagages interdits, $100 - 11 = 89$ seraient encore signalés.",
+            "Si le réglage fait f faux positifs, $P_T(M)$, probabilité qu'un bagage signalé contienne vraiment un objet interdit, vaut $\\dfrac{89}{89 + f}$.",
+            "Elle dépasse $\\dfrac{1}{2}$ quand $89 > f$ : le réglage doit faire au plus **88** faux positifs. Avec les 870 faux positifs actuels, $P_T(M)$ ne vaut qu'environ 0,09, bien moins que la sensibilité 0,89 : ce sont les faux positifs qui comptent."
+          ],
+          "hint": "Écris la part des bagages vraiment interdits parmi les bagages signalés, en fonction du nombre de faux positifs."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "introduire la notion de probabilité conditionnelle, sous-jacente dans toute modélisation probabiliste, et mettre en évidence la problématique de l’inversion des conditionnements ;"
     },
     {
       "id": "SX-P001-01",
@@ -70270,6 +70727,1109 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+    },
+    {
+      "id": "SX-Q012-01",
+      "skill_id": "Q012",
+      "skill_ids": [
+        "Q012",
+        "F003",
+        "D006"
+      ],
+      "school_level": "2nde",
+      "title": "Les crêpes de la kermesse",
+      "contexte": "Pour la kermesse, Malo prépare de la pâte à crêpes. Sa recette, prévue pour 4 personnes, demande 250 g de farine, 0,5 L de lait et 4 œufs. Pour un autre nombre de personnes, il garde les mêmes proportions. On compte 60 g pour un œuf et 1 kg pour un litre de lait. Une crêpe se vend 1,50 €, et le club dispose de 3 poêles.\n\nMalo écrit ce programme, où n est le nombre de personnes ; la farine est comptée en grammes et le lait en litres :\n\n```python\nn = 10\nfarine = 250 * n / 4\nlait = 0.5 * n / 4\noeufs = n\nn = n + 9\nprint(lait)\n```\n\nCalculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "F003",
+          "statement": "Écris, en fonction de x, la masse totale de la pâte, farine, lait et œufs, en grammes, pour x personnes.",
+          "type": "texte",
+          "answer": {
+            "value": "247,5x",
+            "forme": "expression",
+            "variables": [
+              "x"
+            ],
+            "unit": "g",
+            "accepted": [
+              "247.5x",
+              "990x/4",
+              "247,5 × x",
+              "62,5x + 125x + 60x"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Pour 4 personnes : 250 g de farine, 0,5 L de lait, soit 500 g, et 4 œufs, soit $4 × 60 = 240$ g ; en tout $250 + 500 + 240 = 990$ g.",
+            "Pour une personne : $990 ÷ 4 = 247{,}5$ g ; pour x personnes, x fois plus.",
+            "La masse de la pâte est **247,5x** grammes."
+          ],
+          "hint": "Calcule d'abord la masse de la pâte pour 4 personnes, en grammes."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D006",
+          "statement": "Le lait coûte 1,08 € le litre. Combien coûte le lait de la pâte pour 36 personnes ?",
+          "type": "numerique",
+          "answer": {
+            "value": 4.86,
+            "unit": "€",
+            "accepted": [
+              "4,86 euros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Pour 4 personnes, 0,5 L de lait ; 36 personnes, c'est $36 ÷ 4 = 9$ fois plus : $9 × 0{,}5 = 4{,}5$ L.",
+            "Prix : $4{,}5 × 1{,}08 = 4{,}86$.",
+            "Le lait coûte **4,86 €**."
+          ],
+          "hint": "Combien de litres de lait faut-il pour 36 personnes ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "Q012",
+          "statement": "Malo ajoute à la fin du programme la ligne `print(farine)`. Qu'affiche cette ligne ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "625",
+              "misconception": "L'élève voit que 2 500 ÷ 4 tombe juste et croit que farine est un entier ; « / » donne toujours un flottant, écrit avec un point."
+            },
+            {
+              "key": "b",
+              "text": "1187.5",
+              "misconception": "L'élève croit que farine suit les changements de n et recalcule avec n = 19 ; or la ligne 2 a déjà été exécutée avec n = 10."
+            },
+            {
+              "key": "c",
+              "text": "625.0",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "62.5",
+              "misconception": "L'élève oublie la multiplication par n et ne garde que la farine pour une personne, 250 ÷ 4."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Ligne 1 : n vaut 10. Ligne 2 : farine vaut $250 × 10 ÷ 4$ ; « / » donne toujours un flottant : farine vaut 625.0.",
+            "Ligne 5 : n devient 19, mais farine ne change pas : la ligne 2 a rangé la valeur 625.0, elle ne sera pas recalculée.",
+            "La ligne ajoutée affiche **625.0** : un flottant s'affiche avec un point, même quand il est entier."
+          ],
+          "hint": "Fais un tableau de suivi : une colonne par variable, une ligne par instruction."
+        },
+        {
+          "key": "q4",
+          "skill_id": "Q012",
+          "statement": "Malo ajoute à la fin du programme, après la ligne `n = n + 9`, une ligne qui range dans la variable masse la masse totale de la pâte calculée par le programme, en grammes. Quelle ligne doit-il écrire ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "`masse = farine + lait + oeufs`",
+              "misconception": "L'élève additionne des grammes, des litres et un nombre d'œufs : lait est en litres, et oeufs compte des œufs, pas des grammes."
+            },
+            {
+              "key": "b",
+              "text": "`masse = farine + 1000 * lait + 60 * oeufs`",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "`masse = farine + lait / 1000 + 60 * oeufs`",
+              "misconception": "L'élève convertit les litres dans le mauvais sens : 1 L de lait pèse 1 kg, soit 1 000 g ; il faut multiplier par 1 000."
+            },
+            {
+              "key": "d",
+              "text": "`masse = farine + 1000 * lait + 60 * n`",
+              "misconception": "L'élève croit que n vaut encore 10 ; à la fin, n vaut 19, alors que oeufs a gardé la valeur 10 rangée à la ligne 4."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "farine est déjà en grammes. lait est en litres : 1 L pèse 1 kg, soit 1 000 g, donc le lait pèse `1000 * lait` grammes. oeufs compte des œufs de 60 g : ils pèsent `60 * oeufs` grammes.",
+            "La ligne est placée après `n = n + 9` : n vaut alors 19, mais oeufs vaut toujours 10, la valeur rangée à la ligne 4. Il faut donc écrire oeufs, pas n.",
+            "La bonne ligne est la **b**, `masse = farine + 1000 * lait + 60 * oeufs` : elle donne la masse de la pâte pour les 10 personnes du programme."
+          ],
+          "hint": "Dans quelle unité chaque variable est-elle comptée ? Et que vaut n à la fin du programme ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Variables informatiques de type entier, booléen, flottant, chaine de caractères."
+    },
+    {
+      "id": "SX-Q013-01",
+      "skill_id": "Q013",
+      "skill_ids": [
+        "Q013",
+        "A027",
+        "L006"
+      ],
+      "school_level": "2nde",
+      "title": "La loterie du club de football",
+      "contexte": "Pour sa fête, le club de football vend 96 billets de loterie, numérotés de 1 à 96, à 2 € le billet. Le soir, on tire au hasard un numéro n parmi les 96, chacun ayant la même probabilité d'être tiré, et ce programme annonce le résultat :\n\n```python\nif n % 9 == 0:\n    print(\"gros lot\")\nelif n % 7 == 0 or n > 71:\n    print(\"petit lot\")\nelse:\n    print(\"perdu\")\n```\n\nRappel : `n % 9` est le reste de la division euclidienne de n par 9. Le gros lot est un ballon signé, les petits lots sont des écharpes, et 140 supporters assistent au tirage. Sans calculatrice.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "A027",
+          "statement": "Combien de numéros de 1 à 96 sont des multiples de 9 ou des multiples de 7 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 22,
+            "accepted": [
+              "22 numéros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Multiples de 9 de 1 à 96 : 9, 18, 27, …, 90, soit 10 numéros.",
+            "Multiples de 7 de 1 à 96 : 7, 14, …, 91, soit 13 numéros.",
+            "63 est à la fois un multiple de 9 et de 7 : il est compté deux fois. $10 + 13 - 1 = 22$ numéros."
+          ],
+          "hint": "Un numéro peut-il être à la fois un multiple de 9 et un multiple de 7 ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "L006",
+          "statement": "Quelle est la probabilité que le numéro tiré soit pair et que le programme affiche gros lot ? Donne-la sous forme de fraction.",
+          "type": "texte",
+          "answer": {
+            "value": "5/96",
+            "accepted": [
+              "5 / 96",
+              "10/192",
+              "15/288",
+              "20/384",
+              "P = 5/96"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le programme affiche gros lot quand `n % 9 == 0`, c'est-à-dire quand n est un multiple de 9.",
+            "Les multiples de 9 pairs de 1 à 96 sont les multiples de 18 : 18, 36, 54, 72 et 90, soit 5 numéros.",
+            "Les 96 numéros ont la même probabilité : la probabilité est $\\dfrac{5}{96}$. Erreur à éviter : oublier la condition « pair » et compter tous les multiples de 9."
+          ],
+          "hint": "Quels numéros font afficher gros lot ? Lesquels sont pairs ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "Q013",
+          "statement": "Pour combien de numéros de 1 à 96 le programme affiche-t-il petit lot ?",
+          "type": "numerique",
+          "answer": {
+            "value": 31,
+            "accepted": [
+              "31 numéros"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le `elif` n'est testé que si `n % 9 == 0` est faux : les multiples de 9 affichent gros lot, jamais petit lot.",
+            "Multiples de 7 qui ne sont pas des multiples de 9 : les 13 multiples de 7, sauf 63, soit 12 numéros.",
+            "Numéros plus grands que 71 qui ne sont ni des multiples de 9, ni des multiples de 7 : de 72 à 96, sauf 72, 81 et 90 (gros lot) et 77, 84 et 91 (déjà comptés), soit $25 - 6 = 19$ numéros.",
+            "En tout : $12 + 19 = 31$ numéros affichent petit lot."
+          ],
+          "hint": "Une seule branche s'exécute : un numéro qui affiche gros lot n'affiche rien d'autre."
+        },
+        {
+          "key": "q4",
+          "skill_id": "Q013",
+          "statement": "On échange les deux tests : le programme teste d'abord `n % 7 == 0 or n > 71` (il affiche alors petit lot), puis, dans un `elif`, `n % 9 == 0` (il affiche alors gros lot). Pour combien de numéros de 1 à 96 affiche-t-il gros lot ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6,
+            "accepted": [
+              "6 numéros"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le second test n'est fait que si le premier est faux : il faut que n ne soit pas un multiple de 7 et que n soit inférieur ou égal à 71.",
+            "Multiples de 9 de 1 à 96 : 9, 18, 27, 36, 45, 54, 63, 72, 81, 90.",
+            "63 est un multiple de 7, et 72, 81 et 90 sont plus grands que 71 : ils affichent petit lot. Restent 9, 18, 27, 36, 45 et 54 : **6** numéros affichent gros lot."
+          ],
+          "hint": "Pour un multiple de 9, demande-toi d'abord si le premier test est vrai."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Instruction conditionnelle."
+    },
+    {
+      "id": "SX-Q014-01",
+      "skill_id": "Q014",
+      "skill_ids": [
+        "Q014",
+        "F010",
+        "E036"
+      ],
+      "school_level": "2nde",
+      "title": "Le château de cartes",
+      "contexte": "Zoé construit des châteaux de cartes. Elle numérote les étages à partir du haut, comme les valeurs de k dans `range` : l'étage du haut porte le numéro 0. L'étage numéro k est fait de 2k + 2 cartes inclinées, appuyées deux à deux, et de k cartes posées à plat, sur lesquelles repose l'étage du dessus. Un château de n étages comprend les étages numéros 0 à n − 1.\n\nCe programme calcule le nombre de cartes d'un château :\n\n```python\nc = 0\nfor k in range(7):\n    i = 2 * k + 2\n    p = k\n    c = c + i + p\nprint(c)\n```\n\nUn jeu compte 52 cartes. Zoé met 4 minutes par étage, et son record est un château de 11 étages. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "F010",
+          "statement": "Écris, sous forme réduite et en fonction de n, le nombre total de cartes de l'étage numéro n et de l'étage numéro 2n, réunis.",
+          "type": "texte",
+          "answer": {
+            "value": "9n + 4",
+            "forme": "reduite",
+            "variables": [
+              "n"
+            ],
+            "accepted": [
+              "9n+4",
+              "4 + 9n"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'étage numéro n compte 2n + 2 cartes inclinées et n cartes à plat ; l'étage numéro 2n compte $2 × 2n + 2 = 4n + 2$ cartes inclinées et 2n cartes à plat.",
+            "En tout : $2n + 2 + n + 4n + 2 + 2n$.",
+            "On regroupe les termes en n et les nombres : $2n + n + 4n + 2n = 9n$ et $2 + 2 = 4$, soit **9n + 4** cartes."
+          ],
+          "hint": "Écris d'abord les cartes de chacun des deux étages, puis regroupe les termes en n."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E036",
+          "statement": "Quel pourcentage des cartes d'un château de 6 étages sont posées à plat ? Donne-le arrondi à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 26,
+            "unit": "%",
+            "tolerance": 0.5,
+            "accepted": [
+              "26 pour cent",
+              "0,26"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les étages vont du numéro 0 au numéro 5. Cartes à plat : $0 + 1 + 2 + 3 + 4 + 5 = 15$.",
+            "Cartes inclinées : $2 + 4 + 6 + 8 + 10 + 12 = 42$ ; en tout, $15 + 42 = 57$ cartes.",
+            "$15 ÷ 57 \\approx 0{,}263$, soit environ **26 %**."
+          ],
+          "hint": "Compte séparément les cartes à plat et toutes les cartes du château."
+        },
+        {
+          "key": "q3",
+          "skill_id": "Q014",
+          "statement": "Zoé remplace 7 par 21 dans `range(7)`. Combien de cartes compte l'étage traité au dernier tour de la boucle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 62,
+            "accepted": [
+              "62 cartes"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "`range(21)` donne à k les valeurs 0, 1, …, 20 : 21 tours, et le dernier se fait avec k = 20, pas 21.",
+            "Au dernier tour, i vaut $2 × 20 + 2 = 42$ et p vaut 20.",
+            "L'étage traité au dernier tour compte $42 + 20 =$ **62** cartes."
+          ],
+          "hint": "Avec `range(21)`, quelle est la dernière valeur de k ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "Q014",
+          "statement": "Zoé a deux jeux, soit 104 cartes. Elle modifie le programme. Qu'affiche-t-il ?\n\n```python\nc = 0\nn = 0\nfor k in range(12):\n    i = 2 * k + 2\n    p = k\n    c = c + i + p\n    if c <= 104:\n        n = n + 1\nprint(n)\n```",
+          "type": "numerique",
+          "answer": {
+            "value": 8,
+            "accepted": [
+              "n = 8"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "À chaque tour, c augmente du nombre de cartes de l'étage k : après le tour k, c est le nombre de cartes d'un château de k + 1 étages.",
+            "c vaut successivement 2, 7, 15, 26, 40, 57, 77, 100, puis 126, 155, 187, 222.",
+            "n n'augmente que lorsque c est inférieur ou égal à 104 : pour k de 0 à 7, soit 8 tours. Le programme affiche **8** : avec deux jeux, Zoé peut construire un château de 8 étages au plus."
+          ],
+          "hint": "Écris la valeur de c après chaque tour, puis compte les tours où le test est vrai."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Boucle bornée (for), boucle non bornée (while)."
+    },
+    {
+      "id": "SX-Q015-01",
+      "skill_id": "Q015",
+      "skill_ids": [
+        "Q015",
+        "F024",
+        "E016"
+      ],
+      "school_level": "2nde",
+      "title": "La trottinette en libre-service",
+      "contexte": "Une trottinette électrique en libre-service coûte 1 € au déblocage, puis 0,23 € par minute de trajet. L'application de location compte les prix en centimes. Le prix d'un trajet est calculé au retour de la trottinette, selon le nombre de minutes entières de trajet. Lina loue souvent une trottinette et veut savoir combien de temps elle peut rouler.\n\nCe programme doit afficher la plus longue durée t, en minutes entières, que l'on peut payer avec un budget de 14,80 € :\n\n```python\nbudget = 1480\nprix = 100\nt = 0\nwhile ...:\n    prix = prix + 23\n    t = t + 1\nprint(t)\n```\n\nUne trottinette roule à 25 km/h au plus, et la ville en compte 640. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "F024",
+          "statement": "Un trajet a coûté 10,43 €. Combien de minutes a-t-il duré ?",
+          "type": "numerique",
+          "answer": {
+            "value": 41,
+            "unit": "min",
+            "accepted": [
+              "41 minutes",
+              "t = 41"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Pour un trajet de t minutes, le prix est $1 + 0{,}23t$ euros : on résout $1 + 0{,}23t = 10{,}43$.",
+            "$0{,}23t = 10{,}43 - 1 = 9{,}43$, donc $t = 9{,}43 ÷ 0{,}23 = 41$.",
+            "Le trajet a duré **41 minutes**."
+          ],
+          "hint": "Écris le prix d'un trajet de t minutes, puis l'équation."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E016",
+          "statement": "La ville augmente de 20 % le prix par minute ; le prix du déblocage ne change pas. Combien coûtera alors un trajet de 30 minutes ?",
+          "type": "numerique",
+          "answer": {
+            "value": 9.28,
+            "unit": "€",
+            "accepted": [
+              "9,28 euros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Augmenter de 20 %, c'est multiplier par 1,2 : la minute coûtera $0{,}23 × 1{,}2 = 0{,}276$ €.",
+            "Trajet de 30 minutes : $1 + 30 × 0{,}276 = 1 + 8{,}28 = 9{,}28$.",
+            "Il coûtera **9,28 €**."
+          ],
+          "hint": "La hausse ne porte que sur le prix par minute."
+        },
+        {
+          "key": "q3",
+          "skill_id": "Q015",
+          "statement": "Que faut-il écrire à la place de « ... » ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "`prix <= budget`",
+              "misconception": "L'élève teste le prix actuel au lieu du prix après une minute de plus : la boucle fait un tour de trop et affiche 61, une durée qui coûte 15,03 €."
+            },
+            {
+              "key": "b",
+              "text": "`prix + 23 < budget`",
+              "misconception": "L'élève oublie le cas d'égalité : quand prix vaut 1 457, 1 480 < 1 480 est faux et la boucle affiche 59, alors que 60 minutes coûtent exactement 14,80 €."
+            },
+            {
+              "key": "c",
+              "text": "`prix + 23 >= budget`",
+              "misconception": "L'élève lit while comme « répéter jusqu'à » : la condition est fausse dès le départ, la boucle ne fait aucun tour et affiche 0."
+            },
+            {
+              "key": "d",
+              "text": "`prix + 23 <= budget`",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 3,
+          "solution_steps": [
+            "On peut faire une minute de plus tant que le prix suivant, `prix + 23`, reste inférieur ou égal au budget : la condition est `prix + 23 <= budget`.",
+            "Avec cette condition, la boucle tourne pour t = 0, 1, …, 59 ; à la sortie, t vaut 60 et prix vaut $100 + 23 × 60 = 1\\,480$ : 60 minutes coûtent exactement 14,80 €.",
+            "`prix <= budget` ferait un tour de trop (61) ; `prix + 23 < budget` oublierait le cas d'égalité (59)."
+          ],
+          "hint": "Le budget peut-il être dépensé exactement ? Teste la condition quand prix vaut 1 457."
+        },
+        {
+          "key": "q4",
+          "skill_id": "Q015",
+          "statement": "Lina veut savoir après combien de minutes un trajet coûte exactement un prix donné, en centimes. Elle écrit ce programme, où « ... » est un nombre entier :\n\n```python\nprix = 100\nt = 0\nwhile prix != ...:\n    prix = prix + 23\n    t = t + 1\nprint(t)\n```\n\nAvec lequel de ces nombres à la place de « ... » la boucle s'arrête-t-elle ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "1650",
+              "misconception": "L'élève croit que la boucle s'arrête au premier prix qui dépasse 1 650 ; or `!=` teste seulement l'égalité, et prix passe de 1 641 à 1 664 sans valoir 1 650."
+            },
+            {
+              "key": "b",
+              "text": "1564",
+              "misconception": "L'élève cherche un multiple de 23 (23 × 68 = 1 564) et oublie les 100 centimes du déblocage : prix vaut 100 + 23t, qui ne vaut jamais 1 564."
+            },
+            {
+              "key": "c",
+              "text": "1664",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Aucun : une boucle `while prix != ...` ne s'arrête jamais.",
+              "misconception": "L'élève croit que la condition `!=` reste toujours vraie ; elle devient fausse dès que prix prend exactement la valeur testée."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 4,
+          "solution_steps": [
+            "La boucle s'arrête dès que la condition `prix != ...` est fausse, c'est-à-dire quand prix vaut exactement le nombre testé. Après t tours, prix vaut $100 + 23t$.",
+            "Il faut donc que le nombre moins 100 soit un multiple de 23. 1 650 : $1\\,550 = 23 × 67 + 9$, reste 9 ; 1 564 : $1\\,464 = 23 × 63 + 15$, reste 15 ; 1 664 : $1\\,564 = 23 × 68$, reste 0.",
+            "Avec **1664**, prix vaut 1 664 après 68 tours : la boucle s'arrête et le programme affiche 68. Avec 1 650 ou 1 564, prix saute la valeur et la boucle ne s'arrête jamais."
+          ],
+          "hint": "Que vaut prix après t tours ? Pour quel nombre peut-il tomber pile ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Boucle bornée (for), boucle non bornée (while)."
+    },
+    {
+      "id": "SX-Q016-01",
+      "skill_id": "Q016",
+      "skill_ids": [
+        "Q016",
+        "P024",
+        "J037"
+      ],
+      "school_level": "2nde",
+      "title": "L'enclos des poules",
+      "contexte": "Lina a 26 m de grillage pour construire un enclos rectangulaire pour ses poules, contre le mur du jardin : le côté le long du mur n'a pas besoin de grillage. Elle note x la longueur, en mètres, de chacun des deux côtés perpendiculaires au mur ; le côté parallèle au mur mesure alors 26 − 2x mètres, avec x entre 0 et 13. Le jardin mesure 30 m sur 18 m, et Lina a 7 poules.\n\nElle commence une fonction Python qui doit renvoyer l'aire de l'enclos, en m² :\n\n```python\ndef aire(x):\n    ...\n```\n\nCalculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P024",
+          "statement": "Quelle est l'aire de l'enclos, en m², si Lina choisit x = 4,4 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 75.68,
+            "unit": "m²",
+            "accepted": [
+              "75,68 m2"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Côté parallèle au mur : $26 - 2 × 4{,}4 = 26 - 8{,}8 = 17{,}2$ m.",
+            "Aire du rectangle : $4{,}4 × 17{,}2 = 75{,}68$.",
+            "L'aire de l'enclos est **75,68 m²**."
+          ],
+          "hint": "Calcule d'abord la longueur du côté parallèle au mur."
+        },
+        {
+          "key": "q2",
+          "skill_id": "J037",
+          "statement": "Pour quelles valeurs entières de x l'aire de l'enclos vaut-elle 72 m² ? Donne-les séparées par un point-virgule.",
+          "type": "texte",
+          "answer": {
+            "value": "4 ; 9",
+            "forme": "solutions",
+            "accepted": [
+              "x = 4 ; x = 9"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'aire vaut $x × (26 - 2x)$. On essaie les valeurs entières de x à partir de 1.",
+            "x = 4 : $4 × 18 = 72$. L'aire s'écrit aussi $2x × (13 - x)$ : x et $13 - x$ donnent la même aire, donc x = 9 aussi : $9 × 8 = 72$.",
+            "Avant 4 l'aire est plus petite que 72, de 5 à 8 elle est plus grande ($5 × 16 = 80$, $6 × 14 = 84$, puis les mêmes valeurs en sens inverse) : l'aire vaut 72 m² pour **x = 4 et x = 9** seulement."
+          ],
+          "hint": "Écris l'aire pour x = 1, 2, 3… et regarde quand elle vaut 72."
+        },
+        {
+          "key": "q3",
+          "skill_id": "Q016",
+          "statement": "Que faut-il écrire à la place de « ... » pour que la fonction renvoie l'aire de l'enclos ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "`return x * 26 - 2 * x`",
+              "misconception": "L'élève oublie les parenthèses : Python calcule $26x - 2x$, et non x fois le côté parallèle au mur."
+            },
+            {
+              "key": "b",
+              "text": "`return x * (26 - 2 * x)`",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "`print(x * (26 - 2 * x))`",
+              "misconception": "L'élève confond print et return : la fonction afficherait l'aire sans la renvoyer."
+            },
+            {
+              "key": "d",
+              "text": "`return x * (26 - x)`",
+              "misconception": "L'élève ne retire du grillage qu'un seul côté perpendiculaire au mur ; il y en a deux."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "L'enclos est un rectangle de côtés x et 26 − 2x : son aire est le produit $x × (26 - 2x)$.",
+            "Les parenthèses font la soustraction avant la multiplication, et la fonction doit **renvoyer** l'aire : `return x * (26 - 2 * x)`.",
+            "Contrôle : pour x = 4,4, la fonction renvoie $4{,}4 × 17{,}2 = 75{,}68$."
+          ],
+          "hint": "Quelle opération Python fait la multiplication avant la soustraction ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "Q016",
+          "statement": "On admet que la fonction aire est bien complétée. Lina la compare à un enclos carré :\n\n```python\ndef choix(x, c):\n    if aire(x) > c * c:\n        return \"mur\"\n    return \"carré\"\n```\n\nPour combien d'entiers x de 1 à 12 l'appel `choix(x, 6.7)` renvoie-t-il mur ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8,
+            "accepted": [
+              "8 entiers"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "L'appel `choix(x, 6.7)` donne à c la valeur 6,7 : il compare aire(x) à $6{,}7 × 6{,}7 = 44{,}89$.",
+            "aire(x) vaut $x(26 - 2x)$ : 24 pour x = 1 et x = 12, 44 pour x = 2 et x = 11, moins que 44,89 ; pour x de 3 à 10, l'aire vaut au moins $3 × 20 = 60$.",
+            "aire(x) > 44,89 pour x de 3 à 10 : l'appel renvoie mur pour **8** entiers ; pour 1, 2, 11 et 12, le premier `return` n'est pas exécuté et la fonction renvoie carré."
+          ],
+          "hint": "Que vaut c * c pour cet appel ? Compare-le à l'aire pour chaque x, sans oublier x = 2."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Fonctions à un ou plusieurs arguments."
+    },
+    {
+      "id": "SX-Q017-01",
+      "skill_id": "Q017",
+      "skill_ids": [
+        "Q017",
+        "F013",
+        "P031"
+      ],
+      "school_level": "2nde",
+      "title": "La boîte en carton",
+      "contexte": "Dans une plaque de carton de 36 cm sur 26 cm, on découpe un carré de côté x cm à chaque coin, puis on relève les bords pour obtenir une boîte sans couvercle, de hauteur x cm, avec x entre 0 et 13. On note V(x) le volume de la boîte, en cm³ ; la fonction V est croissante, puis décroissante, sur [0 ; 13]. Le fabricant cherche la découpe qui donne la boîte la plus grande. La plaque coûte 0,85 € et pèse 160 g.\n\nCe programme utilise la fonction V :\n\n```python\ndef V(x):\n    return x*(36-2*x)*(26-2*x)\n\nm = 0\nfor x in range(1, 13):\n    if V(x) > m:\n        m = V(x)\nprint(m)\n```\n\nCalculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "F013",
+          "statement": "Écris, en fonction de x, l'aire du fond de la boîte, en cm², sous forme développée et réduite.",
+          "type": "texte",
+          "answer": {
+            "value": "4x^2 - 124x + 936",
+            "forme": "developpee",
+            "variables": [
+              "x"
+            ],
+            "accepted": [
+              "936 - 124x + 4x^2",
+              "4x² − 124x + 936"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On découpe x cm à chacun des deux bouts de chaque côté : le fond mesure 36 − 2x cm sur 26 − 2x cm, et son aire vaut $(36 - 2x)(26 - 2x)$.",
+            "Double distributivité : $(36 - 2x)(26 - 2x) = 36 × 26 - 36 × 2x - 2x × 26 + 2x × 2x$.",
+            "$= 936 - 72x - 52x + 4x^2$.",
+            "On réduit : **$4x^2 - 124x + 936$**."
+          ],
+          "hint": "De combien chaque côté du carton raccourcit-il quand on découpe ses deux coins ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "P031",
+          "statement": "On découpe des carrés de 2 cm de côté. Quelle est la contenance de la boîte, en litres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1.408,
+            "unit": "L",
+            "accepted": [
+              "1,408 litre",
+              "1,408 litres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Pour x = 2 : le fond mesure $36 - 4 = 32$ cm sur $26 - 4 = 22$ cm, et la hauteur 2 cm.",
+            "Volume : $32 × 22 × 2 = 1\\,408$ cm³.",
+            "1 L = 1 dm³ = 1 000 cm³ : la boîte contient **1,408 L**."
+          ],
+          "hint": "Calcule le volume en cm³, puis convertis : combien de cm³ dans un litre ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "Q017",
+          "statement": "Qu'affiche ce programme ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2080,
+            "accepted": [
+              "m = 2080",
+              "2 080"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le programme calcule V(1), V(2), …, V(12) et garde dans m la plus grande valeur rencontrée : c'est un balayage de pas 1.",
+            "V(3) = $3 × 30 × 20 = 1\\,800$ ; V(4) = $4 × 28 × 18 = 2\\,016$ ; V(5) = $5 × 26 × 16 = 2\\,080$ ; V(6) = $6 × 24 × 14 = 2\\,016$. Avant 5, V augmente ; après, elle diminue.",
+            "m vaut à la fin V(5) : le programme affiche **2080**. Erreur à éviter : répondre 5, l'abscisse où la plus grande valeur est atteinte."
+          ],
+          "hint": "m contient-il une valeur de x ou une valeur de V ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "Q017",
+          "statement": "Ce programme encadre par dichotomie le nombre où V atteint son maximum :\n\n```python\na = 0\nb = 13\nfor k in range(3):\n    m = (a + b) / 2\n    if V(m) < V(m + 0.01):\n        a = m\n    else:\n        b = m\n```\n\nQue valent a et b après les trois tours ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "a = 3.25 et b = 6.5",
+              "misconception": "L'élève ne fait que deux tours : après le deuxième tour, a vaut 3.25 et b vaut 6.5."
+            },
+            {
+              "key": "b",
+              "text": "a = 3.25 et b = 4.875",
+              "misconception": "L'élève garde la mauvaise moitié au troisième tour : V croît encore en 4,875, le maximum est à droite."
+            },
+            {
+              "key": "c",
+              "text": "a = 4.875 et b = 6.5",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "a = 11.375 et b = 13",
+              "misconception": "L'élève garde à chaque tour la moitié où V diminue, celle qui ne contient pas le maximum."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Tour 1 : m = 6,5 ; V(6,5) = 1 943,5 et V(6,51) ≈ 1 941,8 : V décroît, le maximum est à gauche, b devient 6,5.",
+            "Tour 2 : m = 3,25 ; V(3,25) ≈ 1 869,6 et V(3,26) ≈ 1 872,1 : V croît encore, a devient 3,25.",
+            "Tour 3 : m = 4,875 ; V(4,875) ≈ 2 079,49 et V(4,885) ≈ 2 079,61 : V croît, a devient 4,875.",
+            "Après trois tours, **a = 4.875 et b = 6.5** : le maximum est atteint entre 4,875 et 6,5."
+          ],
+          "hint": "À chaque tour, compare V(m) et V(m + 0,01) pour savoir de quel côté de m V augmente."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Déterminer par balayage un encadrement de √2 d’amplitude inférieure ou égale à 10 – n."
+    },
+    {
+      "id": "SX-Q018-01",
+      "skill_id": "Q018",
+      "skill_ids": [
+        "Q018",
+        "H006",
+        "P036"
+      ],
+      "school_level": "2nde",
+      "title": "La course d'orientation",
+      "contexte": "La carte d'une course d'orientation est munie d'un repère orthonormé dont l'unité vaut 100 m. Le départ est en S(−2 ; 1), et quatre balises sont en A(4 ; 3), B(−6 ; −3), C(1 ; 7) et D(10 ; 5). Plus loin, entre les abscisses 0 et 4, le parcours longe une colline, le long de la courbe de la fonction f définie par f(x) = 9 − 0,75x². Ce programme approche la longueur de ce morceau du parcours ; `sqrt(a)` y renvoie la racine carrée du nombre positif a :\n\n```python\nfrom math import sqrt\ndef f(x):\n    return 9 - 0.75 * x * x\n\nL = 0\nfor k in range(4):\n    d = f(k + 1) - f(k)\n    L = L + sqrt(1 + d * d)\n```\n\nLa course compte 48 coureurs, et l'inscription coûte 6 €. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "H006",
+          "statement": "Quelle balise est la plus proche du départ S ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "La balise A",
+              "misconception": "L'élève ne compare que les écarts d'ordonnées (2 pour A) ; mais $SA^2 = 40$ dépasse $SB^2 = 32$."
+            },
+            {
+              "key": "b",
+              "text": "La balise B",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "La balise C",
+              "misconception": "L'élève ne compare que les écarts d'abscisses (3 pour C) ; mais $SC^2 = 45$."
+            },
+            {
+              "key": "d",
+              "text": "A et B, à égalité",
+              "misconception": "L'élève ajoute les écarts sans les élever au carré : $6 + 2 = 4 + 4 = 8$ ; or $SA^2 = 40$ et $SB^2 = 32$."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 2,
+          "solution_steps": [
+            "$SA^2 = (4 + 2)^2 + (3 - 1)^2 = 36 + 4 = 40$.",
+            "$SB^2 = (-6 + 2)^2 + (-3 - 1)^2 = 16 + 16 = 32$ ; $SC^2 = (1 + 2)^2 + (7 - 1)^2 = 9 + 36 = 45$.",
+            "Des distances positives sont rangées comme leurs carrés : SB est la plus petite. La balise **B** est la plus proche du départ."
+          ],
+          "hint": "Compare les carrés des distances, calculés avec les coordonnées."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P036",
+          "statement": "Lina court en ligne droite de S à A en 4 minutes. Quelle est sa vitesse moyenne en km/h, arrondie au dixième ?",
+          "type": "numerique",
+          "answer": {
+            "value": 9.5,
+            "unit": "km/h",
+            "tolerance": 0.05,
+            "accepted": [
+              "9,5 km par heure"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "$SA = \\sqrt{(4 + 2)^2 + (3 - 1)^2} = \\sqrt{40}$ unités, soit environ $6{,}3246 × 100 = 632{,}46$ m, c'est-à-dire 0,63246 km.",
+            "4 minutes, c'est $\\dfrac{4}{60} = \\dfrac{1}{15}$ h.",
+            "Vitesse : $0{,}63246 ÷ \\dfrac{1}{15} = 0{,}63246 × 15 \\approx 9{,}49$, soit **9,5 km/h** au dixième."
+          ],
+          "hint": "Calcule d'abord la distance SA en kilomètres, puis la durée en heures."
+        },
+        {
+          "key": "q3",
+          "skill_id": "Q018",
+          "statement": "La fonction `al(x1, y1, x2, y2, x3, y3)` teste si les points (x1 ; y1), (x2 ; y2) et (x3 ; y3) sont alignés : elle renvoie `(x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1) == 0`. Quel appel teste si le départ S et les balises A et D sont alignés, et que renvoie-t-il ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "`al(-2, 1, 4, 3, 10, 5)`, qui renvoie False",
+              "misconception": "Le bon appel, mais l'élève se trompe dans le calcul, souvent sur le signe de 4 − (−2) ou de 10 − (−2) : (4 + 2) × (5 − 1) − (3 − 1) × (10 + 2) = 24 − 24 = 0."
+            },
+            {
+              "key": "b",
+              "text": "`al(-2, 4, 1, 3, 10, 5)`, qui renvoie False",
+              "misconception": "L'élève écrit d'abord les abscisses de S et de A, puis leurs ordonnées : la fonction reçoit les points (−2 ; 4) et (1 ; 3), qui ne sont ni S ni A."
+            },
+            {
+              "key": "c",
+              "text": "`al(-2, 1, 4, 3, 5, 10)`, qui renvoie False",
+              "misconception": "L'élève échange les deux coordonnées de D : la fonction teste le point (5 ; 10), qui n'est pas la balise D."
+            },
+            {
+              "key": "d",
+              "text": "`al(-2, 1, 4, 3, 10, 5)`, qui renvoie True",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Les paramètres vont par couples, dans l'ordre : abscisse puis ordonnée du premier point, puis du deuxième, puis du troisième. Pour S(−2 ; 1), A(4 ; 3) et D(10 ; 5), l'appel est `al(-2, 1, 4, 3, 10, 5)`.",
+            "Il calcule $(4 - (-2)) × (5 - 1) - (3 - 1) × (10 - (-2)) = 6 × 4 - 2 × 12 = 24 - 24 = 0$ : le test `== 0` est vrai.",
+            "L'appel renvoie True : la réponse est **d**, le départ et les deux balises sont alignés. Les appels b et c reçoivent d'autres points."
+          ],
+          "hint": "Écris d'abord les coordonnées de S, de A et de D dans l'ordre des paramètres, puis calcule ce que renvoie la fonction."
+        },
+        {
+          "key": "q4",
+          "skill_id": "Q018",
+          "statement": "Que vaut L à la fin du programme, arrondie au dixième ?",
+          "type": "numerique",
+          "answer": {
+            "value": 12.9,
+            "tolerance": 0.05,
+            "accepted": [
+              "L = 12,9"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le programme relie les points de la courbe d'abscisses 0, 1, 2, 3 et 4 : (0 ; 9), (1 ; 8,25), (2 ; 6), (3 ; 2,25) et (4 ; −3).",
+            "Chaque segment a un écart d'abscisses de 1 et un écart d'ordonnées d : d vaut −0,75 ; −2,25 ; −3,75 ; −5,25, et sa longueur est $\\sqrt{1 + d^2}$.",
+            "$L = \\sqrt{1{,}5625} + \\sqrt{6{,}0625} + \\sqrt{15{,}0625} + \\sqrt{28{,}5625} \\approx 1{,}25 + 2{,}462 + 3{,}881 + 5{,}344 \\approx 12{,}94$, soit **12,9** au dixième.",
+            "Erreur à éviter : additionner seulement les écarts d'ordonnées (12) en oubliant l'écart d'abscisses."
+          ],
+          "hint": "Quels points de la courbe le programme relie-t-il ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Étudier l’alignement de trois points dans le plan."
+    },
+    {
+      "id": "SX-Q019-01",
+      "skill_id": "Q019",
+      "skill_ids": [
+        "Q019",
+        "K044",
+        "L040"
+      ],
+      "school_level": "2nde",
+      "title": "La pêche aux canards",
+      "contexte": "Au stand de pêche aux canards de la fête du village, 50 canards flottent dans le bassin ; 11 d'entre eux portent une étoile. Une partie coûte 2 € : le joueur pêche un canard au hasard, puis le remet à l'eau. S'il pêche un canard à étoile, il gagne un lot de 6 €, et son gain est de $6 - 2 = 4$ € ; sinon, il perd ses 2 €. À la fête du printemps, 59 des 250 parties ont été gagnées ; à la fête d'été, plus longue, 140 des 700 parties. Le stand ouvre de 14 h à 18 h 30.\n\nCes fonctions simulent des parties :\n\n```python\nfrom random import randint\n\ndef partie():\n    if randint(1, 50) <= 11:\n        return 4\n    return -2\n\ndef gain_moyen(n):\n    s = 0\n    for k in range(n):\n        s = s + partie()\n    return s / n\n```\n\nCalculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K044",
+          "statement": "Quel a été, à la fête du printemps, le gain moyen d'un joueur par partie ? Donne-le en euros, avec son signe.",
+          "type": "numerique",
+          "answer": {
+            "value": -0.584,
+            "unit": "€",
+            "accepted": [
+              "−0,584 €",
+              "-0,584 euro",
+              "−0,584"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "À la fête du printemps : 59 parties gagnées, avec un gain de 4 €, et $250 - 59 = 191$ parties perdues, avec un gain de −2 €.",
+            "Somme des gains : $59 × 4 + 191 × (-2) = 236 - 382 = -146$ €.",
+            "Gain moyen : $-146 ÷ 250 = -0{,}584$, soit **−0,584 €** par partie."
+          ],
+          "hint": "Chaque gain compte autant de fois que son effectif."
+        },
+        {
+          "key": "q2",
+          "skill_id": "L040",
+          "statement": "Quelle est la fréquence des parties gagnées sur les deux fêtes réunies ? Donne-la en écriture décimale, arrondie au centième.",
+          "type": "numerique",
+          "answer": {
+            "value": 0.21,
+            "tolerance": 0.005,
+            "accepted": [
+              "21 %",
+              "199/950"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Sur les deux fêtes : $59 + 140 = 199$ parties gagnées, sur $250 + 700 = 950$ parties.",
+            "Fréquence : $199 ÷ 950 \\approx 0{,}2095$, soit **0,21** au centième.",
+            "Ce n'est pas la moyenne des fréquences des deux fêtes, 0,236 et 0,2, qui donnerait 0,218 : les deux fêtes n'ont pas le même nombre de parties."
+          ],
+          "hint": "Réunis les deux séries avant de diviser."
+        },
+        {
+          "key": "q3",
+          "skill_id": "Q019",
+          "statement": "De quel nombre la valeur renvoyée par `gain_moyen(100000)` est-elle très probablement proche ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "0,22",
+              "misconception": "L'élève donne la probabilité de gagner une partie, pas la moyenne des gains renvoyés."
+            },
+            {
+              "key": "b",
+              "text": "1",
+              "misconception": "L'élève fait la moyenne des deux gains possibles, 4 et −2, comme s'ils avaient la même probabilité."
+            },
+            {
+              "key": "c",
+              "text": "−0,68",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "−1,56",
+              "misconception": "L'élève ne compte que les parties perdues, $0{,}78 × (-2)$, et oublie les 4 € gagnés dans les autres parties."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 3,
+          "solution_steps": [
+            "`randint(1, 50) <= 11` est vrai avec la probabilité $\\dfrac{11}{50} = 0{,}22$ : partie() renvoie 4 avec cette probabilité, et −2 sinon.",
+            "gain_moyen(n) additionne n résultats de partie() puis divise par n : c'est la moyenne des gains. Pour n grand, sauf exception, la fréquence des 4 est proche de 0,22.",
+            "La moyenne est alors proche de $0{,}22 × 4 + 0{,}78 × (-2) = 0{,}88 - 1{,}56 = -0{,}68$ : la réponse est **−0,68**, sans que la fonction renvoie forcément ce nombre exact."
+          ],
+          "hint": "Que vaut s à la fin, si g parties ont été gagnées ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "Q019",
+          "statement": "Laquelle de ces valeurs l'appel `gain_moyen(20)` peut-il renvoyer ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "−1,4",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "−0,85",
+              "misconception": "L'élève croit qu'une moyenne sur 20 parties avance de 0,05 en 0,05, comme une fréquence sur 20 ; ici, chaque partie gagnée de plus l'augmente de 0,3."
+            },
+            {
+              "key": "c",
+              "text": "−0,9",
+              "misconception": "L'élève croit que toute valeur entre −2 et 4 peut sortir ; −0,9 demanderait un nombre de parties gagnées qui n'est pas entier."
+            },
+            {
+              "key": "d",
+              "text": "4,3",
+              "misconception": "L'élève ajoute les gains sans voir qu'une moyenne ne dépasse jamais le plus grand gain, 4 €."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Si g des 20 parties simulées sont gagnées, $s = 4g - 2(20 - g) = 6g - 40$, et la fonction renvoie $\\dfrac{6g - 40}{20} = 0{,}3g - 2$, avec g entier de 0 à 20.",
+            "−1,4 s'obtient pour g = 2 : $2 × 4 - 18 × 2 = -28$, et $-28 ÷ 20 = -1{,}4$.",
+            "−0,85 demanderait $g = \\dfrac{23}{6}$, et −0,9 demanderait $g = \\dfrac{11}{3}$ : impossible. 4,3 dépasse 4, le plus grand gain. La réponse est **−1,4**."
+          ],
+          "hint": "Écris s en fonction du nombre g de parties gagnées parmi les 20."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Fonction renvoyant un nombre aléatoire. Série statistique obtenue par la répétition de l’appel d’une telle fonction."
+    },
+    {
+      "id": "SX-Q020-01",
+      "skill_id": "Q020",
+      "skill_ids": [
+        "Q020",
+        "K052",
+        "E042"
+      ],
+      "school_level": "2nde",
+      "title": "Le CDI du lycée",
+      "contexte": "Le lycée Jean-Moulin compte 1 550 élèves. Selon une enquête, 40 % des élèves viennent en bus ; 30 % des élèves qui viennent en bus empruntent au moins un livre par mois au CDI, contre 90 % des autres élèves. Le CDI est ouvert 42 heures par semaine.\n\nDans une classe de seconde, on a relevé les réponses de 10 élèves (1 : oui ; 0 : non) :\n\n```python\nbus   = [1,0,1,1,0,1,0,1,0,0]\nlivre = [0,0,0,1,1,0,0,0,0,0]\n```\n\nL'élève de position i a pour réponses `bus[i]` et `livre[i]`, la première position étant 0 ; `for i in range(len(bus)):` donne à i toutes les positions. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E042",
+          "statement": "Combien d'élèves du lycée ne viennent pas en bus et n'empruntent pas de livre au CDI ?",
+          "type": "numerique",
+          "answer": {
+            "value": 93,
+            "accepted": [
+              "93 élèves"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Élèves qui ne viennent pas en bus : $100 - 40 = 60$ %, soit $0{,}6 × 1\\,550 = 930$ élèves.",
+            "Les 90 % se rapportent à ces élèves : $100 - 90 = 10$ % d'entre eux n'empruntent pas de livre.",
+            "$0{,}1 × 930 = 93$ : **93 élèves** ne viennent pas en bus et n'empruntent pas de livre."
+          ],
+          "hint": "Les 90 % se rapportent à quels élèves ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "K052",
+          "statement": "Combien d'élèves du lycée empruntent au moins un livre par mois au CDI ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1023,
+            "accepted": [
+              "1023 élèves",
+              "1 023"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Élèves qui viennent en bus : $0{,}4 × 1\\,550 = 620$ ; les 30 % se rapportent à eux : $0{,}3 × 620 = 186$ emprunteurs.",
+            "Autres élèves : $1\\,550 - 620 = 930$ ; les 90 % se rapportent à eux : $0{,}9 × 930 = 837$ emprunteurs.",
+            "Les emprunteurs sont la somme des deux cases : $186 + 837 = 1\\,023$ élèves. Erreur à éviter : prendre 30 % ou 90 % de tous les élèves, ou la moyenne des deux taux."
+          ],
+          "hint": "Les 30 % et les 90 % ne se rapportent pas aux mêmes élèves : compte les emprunteurs de chaque groupe."
+        },
+        {
+          "key": "q3",
+          "skill_id": "Q020",
+          "statement": "Ce programme affiche 4. Quelle condition a été écrite à la place de « ... » ?\n\n```python\nc = 0\nfor i in range(len(bus)):\n    if ...:\n        c = c + 1\nprint(c)\n```",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "`bus[i] == 1 and livre[i] == 0`",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "`bus[i] == 1 or livre[i] == 0`",
+              "misconception": "L'élève confond and et or : cette condition compte 9 élèves, tous ceux qui viennent en bus et ceux qui n'empruntent pas."
+            },
+            {
+              "key": "c",
+              "text": "`bus[i] == 0 and livre[i] == 1`",
+              "misconception": "L'élève échange les deux caractères : cette condition compte le seul élève qui ne vient pas en bus et emprunte."
+            },
+            {
+              "key": "d",
+              "text": "`not (bus[i] == 1 and livre[i] == 1)`",
+              "misconception": "L'élève nie toute la phrase : cette condition garde tous les élèves sauf celui qui vient en bus et emprunte, soit 9."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Positions des élèves en bus : 0, 2, 3, 5, 7 ; positions des emprunteurs : 3 et 4.",
+            "`bus[i] == 1 and livre[i] == 0` est vraie aux positions 0, 2, 5 et 7 : c vaut 4.",
+            "Les autres conditions donnent 9 (or), 1 (élève qui ne vient pas en bus et emprunte) et 9 (not) : la condition est **`bus[i] == 1 and livre[i] == 0`**."
+          ],
+          "hint": "Pour chaque condition, compte les positions où elle est vraie."
+        },
+        {
+          "key": "q4",
+          "skill_id": "Q020",
+          "statement": "Qu'affiche ce programme ?\n\n```python\na = 0\nb = 0\nfor i in range(len(bus)):\n    if not bus[i] == 1:\n        a = a + 1\n        if livre[i] == 1:\n            b = b + 1\nprint(b / a)\n```",
+          "type": "numerique",
+          "answer": {
+            "value": 0.2,
+            "accepted": [
+              "1/5",
+              "b / a = 0,2"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "a augmente pour chaque élève qui ne vient pas en bus : positions 1, 4, 6, 8 et 9, donc a vaut 5.",
+            "b n'augmente que pour ceux d'entre eux qui empruntent : la position 4 seulement, donc b vaut 1.",
+            "Le programme affiche $1 ÷ 5$, soit **0.2** : la fréquence des emprunteurs parmi les élèves de la classe qui ne viennent pas en bus."
+          ],
+          "hint": "Que compte a ? Que compte b ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "À partir de deux listes représentant deux caractères d'individus, déterminer un sous-ensemble d'individus répondant à un critère (filtre, utilisation de ET, OU, NON)."
     }
   ]
 }

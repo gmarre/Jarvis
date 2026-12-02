@@ -1,0 +1,136 @@
+{
+  "id": "SX-Q018-01",
+  "skill_id": "Q018",
+  "skill_ids": [
+    "Q018",
+    "H006",
+    "P036"
+  ],
+  "school_level": "2nde",
+  "title": "La course d'orientation",
+  "contexte": "La carte d'une course d'orientation est munie d'un repère orthonormé dont l'unité vaut 100 m. Le départ est en S(−2 ; 1), et quatre balises sont en A(4 ; 3), B(−6 ; −3), C(1 ; 7) et D(10 ; 5). Plus loin, entre les abscisses 0 et 4, le parcours longe une colline, le long de la courbe de la fonction f définie par f(x) = 9 − 0,75x². Ce programme approche la longueur de ce morceau du parcours ; `sqrt(a)` y renvoie la racine carrée du nombre positif a :\n\n```python\nfrom math import sqrt\ndef f(x):\n    return 9 - 0.75 * x * x\n\nL = 0\nfor k in range(4):\n    d = f(k + 1) - f(k)\n    L = L + sqrt(1 + d * d)\n```\n\nLa course compte 48 coureurs, et l'inscription coûte 6 €. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "H006",
+      "statement": "Quelle balise est la plus proche du départ S ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La balise A",
+          "misconception": "L'élève ne compare que les écarts d'ordonnées (2 pour A) ; mais $SA^2 = 40$ dépasse $SB^2 = 32$."
+        },
+        {
+          "key": "b",
+          "text": "La balise B",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "La balise C",
+          "misconception": "L'élève ne compare que les écarts d'abscisses (3 pour C) ; mais $SC^2 = 45$."
+        },
+        {
+          "key": "d",
+          "text": "A et B, à égalité",
+          "misconception": "L'élève ajoute les écarts sans les élever au carré : $6 + 2 = 4 + 4 = 8$ ; or $SA^2 = 40$ et $SB^2 = 32$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "$SA^2 = (4 + 2)^2 + (3 - 1)^2 = 36 + 4 = 40$.",
+        "$SB^2 = (-6 + 2)^2 + (-3 - 1)^2 = 16 + 16 = 32$ ; $SC^2 = (1 + 2)^2 + (7 - 1)^2 = 9 + 36 = 45$.",
+        "Des distances positives sont rangées comme leurs carrés : SB est la plus petite. La balise **B** est la plus proche du départ."
+      ],
+      "hint": "Compare les carrés des distances, calculés avec les coordonnées."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P036",
+      "statement": "Lina court en ligne droite de S à A en 4 minutes. Quelle est sa vitesse moyenne en km/h, arrondie au dixième ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9.5,
+        "unit": "km/h",
+        "tolerance": 0.05,
+        "accepted": [
+          "9,5 km par heure"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "$SA = \\sqrt{(4 + 2)^2 + (3 - 1)^2} = \\sqrt{40}$ unités, soit environ $6{,}3246 × 100 = 632{,}46$ m, c'est-à-dire 0,63246 km.",
+        "4 minutes, c'est $\\dfrac{4}{60} = \\dfrac{1}{15}$ h.",
+        "Vitesse : $0{,}63246 ÷ \\dfrac{1}{15} = 0{,}63246 × 15 \\approx 9{,}49$, soit **9,5 km/h** au dixième."
+      ],
+      "hint": "Calcule d'abord la distance SA en kilomètres, puis la durée en heures."
+    },
+    {
+      "key": "q3",
+      "skill_id": "Q018",
+      "statement": "La fonction `al(x1, y1, x2, y2, x3, y3)` teste si les points (x1 ; y1), (x2 ; y2) et (x3 ; y3) sont alignés : elle renvoie `(x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1) == 0`. Quel appel teste si le départ S et les balises A et D sont alignés, et que renvoie-t-il ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "`al(-2, 1, 4, 3, 10, 5)`, qui renvoie False",
+          "misconception": "Le bon appel, mais l'élève se trompe dans le calcul, souvent sur le signe de 4 − (−2) ou de 10 − (−2) : (4 + 2) × (5 − 1) − (3 − 1) × (10 + 2) = 24 − 24 = 0."
+        },
+        {
+          "key": "b",
+          "text": "`al(-2, 4, 1, 3, 10, 5)`, qui renvoie False",
+          "misconception": "L'élève écrit d'abord les abscisses de S et de A, puis leurs ordonnées : la fonction reçoit les points (−2 ; 4) et (1 ; 3), qui ne sont ni S ni A."
+        },
+        {
+          "key": "c",
+          "text": "`al(-2, 1, 4, 3, 5, 10)`, qui renvoie False",
+          "misconception": "L'élève échange les deux coordonnées de D : la fonction teste le point (5 ; 10), qui n'est pas la balise D."
+        },
+        {
+          "key": "d",
+          "text": "`al(-2, 1, 4, 3, 10, 5)`, qui renvoie True",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les paramètres vont par couples, dans l'ordre : abscisse puis ordonnée du premier point, puis du deuxième, puis du troisième. Pour S(−2 ; 1), A(4 ; 3) et D(10 ; 5), l'appel est `al(-2, 1, 4, 3, 10, 5)`.",
+        "Il calcule $(4 - (-2)) × (5 - 1) - (3 - 1) × (10 - (-2)) = 6 × 4 - 2 × 12 = 24 - 24 = 0$ : le test `== 0` est vrai.",
+        "L'appel renvoie True : la réponse est **d**, le départ et les deux balises sont alignés. Les appels b et c reçoivent d'autres points."
+      ],
+      "hint": "Écris d'abord les coordonnées de S, de A et de D dans l'ordre des paramètres, puis calcule ce que renvoie la fonction."
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q018",
+      "statement": "Que vaut L à la fin du programme, arrondie au dixième ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12.9,
+        "tolerance": 0.05,
+        "accepted": [
+          "L = 12,9"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le programme relie les points de la courbe d'abscisses 0, 1, 2, 3 et 4 : (0 ; 9), (1 ; 8,25), (2 ; 6), (3 ; 2,25) et (4 ; −3).",
+        "Chaque segment a un écart d'abscisses de 1 et un écart d'ordonnées d : d vaut −0,75 ; −2,25 ; −3,75 ; −5,25, et sa longueur est $\\sqrt{1 + d^2}$.",
+        "$L = \\sqrt{1{,}5625} + \\sqrt{6{,}0625} + \\sqrt{15{,}0625} + \\sqrt{28{,}5625} \\approx 1{,}25 + 2{,}462 + 3{,}881 + 5{,}344 \\approx 12{,}94$, soit **12,9** au dixième.",
+        "Erreur à éviter : additionner seulement les écarts d'ordonnées (12) en oubliant l'écart d'abscisses."
+      ],
+      "hint": "Quels points de la courbe le programme relie-t-il ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Étudier l’alignement de trois points dans le plan."
+}

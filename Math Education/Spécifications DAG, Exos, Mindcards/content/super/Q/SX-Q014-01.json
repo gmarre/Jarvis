@@ -1,0 +1,102 @@
+{
+  "id": "SX-Q014-01",
+  "skill_id": "Q014",
+  "skill_ids": [
+    "Q014",
+    "F010",
+    "E036"
+  ],
+  "school_level": "2nde",
+  "title": "Le château de cartes",
+  "contexte": "Zoé construit des châteaux de cartes. Elle numérote les étages à partir du haut, comme les valeurs de k dans `range` : l'étage du haut porte le numéro 0. L'étage numéro k est fait de 2k + 2 cartes inclinées, appuyées deux à deux, et de k cartes posées à plat, sur lesquelles repose l'étage du dessus. Un château de n étages comprend les étages numéros 0 à n − 1.\n\nCe programme calcule le nombre de cartes d'un château :\n\n```python\nc = 0\nfor k in range(7):\n    i = 2 * k + 2\n    p = k\n    c = c + i + p\nprint(c)\n```\n\nUn jeu compte 52 cartes. Zoé met 4 minutes par étage, et son record est un château de 11 étages. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "F010",
+      "statement": "Écris, sous forme réduite et en fonction de n, le nombre total de cartes de l'étage numéro n et de l'étage numéro 2n, réunis.",
+      "type": "texte",
+      "answer": {
+        "value": "9n + 4",
+        "forme": "reduite",
+        "variables": [
+          "n"
+        ],
+        "accepted": [
+          "9n+4",
+          "4 + 9n"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'étage numéro n compte 2n + 2 cartes inclinées et n cartes à plat ; l'étage numéro 2n compte $2 × 2n + 2 = 4n + 2$ cartes inclinées et 2n cartes à plat.",
+        "En tout : $2n + 2 + n + 4n + 2 + 2n$.",
+        "On regroupe les termes en n et les nombres : $2n + n + 4n + 2n = 9n$ et $2 + 2 = 4$, soit **9n + 4** cartes."
+      ],
+      "hint": "Écris d'abord les cartes de chacun des deux étages, puis regroupe les termes en n."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E036",
+      "statement": "Quel pourcentage des cartes d'un château de 6 étages sont posées à plat ? Donne-le arrondi à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 26,
+        "unit": "%",
+        "tolerance": 0.5,
+        "accepted": [
+          "26 pour cent",
+          "0,26"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les étages vont du numéro 0 au numéro 5. Cartes à plat : $0 + 1 + 2 + 3 + 4 + 5 = 15$.",
+        "Cartes inclinées : $2 + 4 + 6 + 8 + 10 + 12 = 42$ ; en tout, $15 + 42 = 57$ cartes.",
+        "$15 ÷ 57 \\approx 0{,}263$, soit environ **26 %**."
+      ],
+      "hint": "Compte séparément les cartes à plat et toutes les cartes du château."
+    },
+    {
+      "key": "q3",
+      "skill_id": "Q014",
+      "statement": "Zoé remplace 7 par 21 dans `range(7)`. Combien de cartes compte l'étage traité au dernier tour de la boucle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 62,
+        "accepted": [
+          "62 cartes"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "`range(21)` donne à k les valeurs 0, 1, …, 20 : 21 tours, et le dernier se fait avec k = 20, pas 21.",
+        "Au dernier tour, i vaut $2 × 20 + 2 = 42$ et p vaut 20.",
+        "L'étage traité au dernier tour compte $42 + 20 =$ **62** cartes."
+      ],
+      "hint": "Avec `range(21)`, quelle est la dernière valeur de k ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q014",
+      "statement": "Zoé a deux jeux, soit 104 cartes. Elle modifie le programme. Qu'affiche-t-il ?\n\n```python\nc = 0\nn = 0\nfor k in range(12):\n    i = 2 * k + 2\n    p = k\n    c = c + i + p\n    if c <= 104:\n        n = n + 1\nprint(n)\n```",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "accepted": [
+          "n = 8"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "À chaque tour, c augmente du nombre de cartes de l'étage k : après le tour k, c est le nombre de cartes d'un château de k + 1 étages.",
+        "c vaut successivement 2, 7, 15, 26, 40, 57, 77, 100, puis 126, 155, 187, 222.",
+        "n n'augmente que lorsque c est inférieur ou égal à 104 : pour k de 0 à 7, soit 8 tours. Le programme affiche **8** : avec deux jeux, Zoé peut construire un château de 8 étages au plus."
+      ],
+      "hint": "Écris la valeur de c après chaque tour, puis compte les tours où le test est vrai."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Boucle bornée (for), boucle non bornée (while)."
+}

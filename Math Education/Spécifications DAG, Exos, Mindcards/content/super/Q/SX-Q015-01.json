@@ -1,0 +1,135 @@
+{
+  "id": "SX-Q015-01",
+  "skill_id": "Q015",
+  "skill_ids": [
+    "Q015",
+    "F024",
+    "E016"
+  ],
+  "school_level": "2nde",
+  "title": "La trottinette en libre-service",
+  "contexte": "Une trottinette électrique en libre-service coûte 1 € au déblocage, puis 0,23 € par minute de trajet. L'application de location compte les prix en centimes. Le prix d'un trajet est calculé au retour de la trottinette, selon le nombre de minutes entières de trajet. Lina loue souvent une trottinette et veut savoir combien de temps elle peut rouler.\n\nCe programme doit afficher la plus longue durée t, en minutes entières, que l'on peut payer avec un budget de 14,80 € :\n\n```python\nbudget = 1480\nprix = 100\nt = 0\nwhile ...:\n    prix = prix + 23\n    t = t + 1\nprint(t)\n```\n\nUne trottinette roule à 25 km/h au plus, et la ville en compte 640. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "F024",
+      "statement": "Un trajet a coûté 10,43 €. Combien de minutes a-t-il duré ?",
+      "type": "numerique",
+      "answer": {
+        "value": 41,
+        "unit": "min",
+        "accepted": [
+          "41 minutes",
+          "t = 41"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Pour un trajet de t minutes, le prix est $1 + 0{,}23t$ euros : on résout $1 + 0{,}23t = 10{,}43$.",
+        "$0{,}23t = 10{,}43 - 1 = 9{,}43$, donc $t = 9{,}43 ÷ 0{,}23 = 41$.",
+        "Le trajet a duré **41 minutes**."
+      ],
+      "hint": "Écris le prix d'un trajet de t minutes, puis l'équation."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E016",
+      "statement": "La ville augmente de 20 % le prix par minute ; le prix du déblocage ne change pas. Combien coûtera alors un trajet de 30 minutes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9.28,
+        "unit": "€",
+        "accepted": [
+          "9,28 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Augmenter de 20 %, c'est multiplier par 1,2 : la minute coûtera $0{,}23 × 1{,}2 = 0{,}276$ €.",
+        "Trajet de 30 minutes : $1 + 30 × 0{,}276 = 1 + 8{,}28 = 9{,}28$.",
+        "Il coûtera **9,28 €**."
+      ],
+      "hint": "La hausse ne porte que sur le prix par minute."
+    },
+    {
+      "key": "q3",
+      "skill_id": "Q015",
+      "statement": "Que faut-il écrire à la place de « ... » ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "`prix <= budget`",
+          "misconception": "L'élève teste le prix actuel au lieu du prix après une minute de plus : la boucle fait un tour de trop et affiche 61, une durée qui coûte 15,03 €."
+        },
+        {
+          "key": "b",
+          "text": "`prix + 23 < budget`",
+          "misconception": "L'élève oublie le cas d'égalité : quand prix vaut 1 457, 1 480 < 1 480 est faux et la boucle affiche 59, alors que 60 minutes coûtent exactement 14,80 €."
+        },
+        {
+          "key": "c",
+          "text": "`prix + 23 >= budget`",
+          "misconception": "L'élève lit while comme « répéter jusqu'à » : la condition est fausse dès le départ, la boucle ne fait aucun tour et affiche 0."
+        },
+        {
+          "key": "d",
+          "text": "`prix + 23 <= budget`",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 3,
+      "solution_steps": [
+        "On peut faire une minute de plus tant que le prix suivant, `prix + 23`, reste inférieur ou égal au budget : la condition est `prix + 23 <= budget`.",
+        "Avec cette condition, la boucle tourne pour t = 0, 1, …, 59 ; à la sortie, t vaut 60 et prix vaut $100 + 23 × 60 = 1\\,480$ : 60 minutes coûtent exactement 14,80 €.",
+        "`prix <= budget` ferait un tour de trop (61) ; `prix + 23 < budget` oublierait le cas d'égalité (59)."
+      ],
+      "hint": "Le budget peut-il être dépensé exactement ? Teste la condition quand prix vaut 1 457."
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q015",
+      "statement": "Lina veut savoir après combien de minutes un trajet coûte exactement un prix donné, en centimes. Elle écrit ce programme, où « ... » est un nombre entier :\n\n```python\nprix = 100\nt = 0\nwhile prix != ...:\n    prix = prix + 23\n    t = t + 1\nprint(t)\n```\n\nAvec lequel de ces nombres à la place de « ... » la boucle s'arrête-t-elle ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "1650",
+          "misconception": "L'élève croit que la boucle s'arrête au premier prix qui dépasse 1 650 ; or `!=` teste seulement l'égalité, et prix passe de 1 641 à 1 664 sans valoir 1 650."
+        },
+        {
+          "key": "b",
+          "text": "1564",
+          "misconception": "L'élève cherche un multiple de 23 (23 × 68 = 1 564) et oublie les 100 centimes du déblocage : prix vaut 100 + 23t, qui ne vaut jamais 1 564."
+        },
+        {
+          "key": "c",
+          "text": "1664",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Aucun : une boucle `while prix != ...` ne s'arrête jamais.",
+          "misconception": "L'élève croit que la condition `!=` reste toujours vraie ; elle devient fausse dès que prix prend exactement la valeur testée."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "La boucle s'arrête dès que la condition `prix != ...` est fausse, c'est-à-dire quand prix vaut exactement le nombre testé. Après t tours, prix vaut $100 + 23t$.",
+        "Il faut donc que le nombre moins 100 soit un multiple de 23. 1 650 : $1\\,550 = 23 × 67 + 9$, reste 9 ; 1 564 : $1\\,464 = 23 × 63 + 15$, reste 15 ; 1 664 : $1\\,564 = 23 × 68$, reste 0.",
+        "Avec **1664**, prix vaut 1 664 après 68 tours : la boucle s'arrête et le programme affiche 68. Avec 1 650 ou 1 564, prix saute la valeur et la boucle ne s'arrête jamais."
+      ],
+      "hint": "Que vaut prix après t tours ? Pour quel nombre peut-il tomber pile ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Boucle bornée (for), boucle non bornée (while)."
+}

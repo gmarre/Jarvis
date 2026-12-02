@@ -1,0 +1,137 @@
+{
+  "id": "SX-Q019-01",
+  "skill_id": "Q019",
+  "skill_ids": [
+    "Q019",
+    "K044",
+    "L040"
+  ],
+  "school_level": "2nde",
+  "title": "La pêche aux canards",
+  "contexte": "Au stand de pêche aux canards de la fête du village, 50 canards flottent dans le bassin ; 11 d'entre eux portent une étoile. Une partie coûte 2 € : le joueur pêche un canard au hasard, puis le remet à l'eau. S'il pêche un canard à étoile, il gagne un lot de 6 €, et son gain est de $6 - 2 = 4$ € ; sinon, il perd ses 2 €. À la fête du printemps, 59 des 250 parties ont été gagnées ; à la fête d'été, plus longue, 140 des 700 parties. Le stand ouvre de 14 h à 18 h 30.\n\nCes fonctions simulent des parties :\n\n```python\nfrom random import randint\n\ndef partie():\n    if randint(1, 50) <= 11:\n        return 4\n    return -2\n\ndef gain_moyen(n):\n    s = 0\n    for k in range(n):\n        s = s + partie()\n    return s / n\n```\n\nCalculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K044",
+      "statement": "Quel a été, à la fête du printemps, le gain moyen d'un joueur par partie ? Donne-le en euros, avec son signe.",
+      "type": "numerique",
+      "answer": {
+        "value": -0.584,
+        "unit": "€",
+        "accepted": [
+          "−0,584 €",
+          "-0,584 euro",
+          "−0,584"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "À la fête du printemps : 59 parties gagnées, avec un gain de 4 €, et $250 - 59 = 191$ parties perdues, avec un gain de −2 €.",
+        "Somme des gains : $59 × 4 + 191 × (-2) = 236 - 382 = -146$ €.",
+        "Gain moyen : $-146 ÷ 250 = -0{,}584$, soit **−0,584 €** par partie."
+      ],
+      "hint": "Chaque gain compte autant de fois que son effectif."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L040",
+      "statement": "Quelle est la fréquence des parties gagnées sur les deux fêtes réunies ? Donne-la en écriture décimale, arrondie au centième.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.21,
+        "tolerance": 0.005,
+        "accepted": [
+          "21 %",
+          "199/950"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Sur les deux fêtes : $59 + 140 = 199$ parties gagnées, sur $250 + 700 = 950$ parties.",
+        "Fréquence : $199 ÷ 950 \\approx 0{,}2095$, soit **0,21** au centième.",
+        "Ce n'est pas la moyenne des fréquences des deux fêtes, 0,236 et 0,2, qui donnerait 0,218 : les deux fêtes n'ont pas le même nombre de parties."
+      ],
+      "hint": "Réunis les deux séries avant de diviser."
+    },
+    {
+      "key": "q3",
+      "skill_id": "Q019",
+      "statement": "De quel nombre la valeur renvoyée par `gain_moyen(100000)` est-elle très probablement proche ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "0,22",
+          "misconception": "L'élève donne la probabilité de gagner une partie, pas la moyenne des gains renvoyés."
+        },
+        {
+          "key": "b",
+          "text": "1",
+          "misconception": "L'élève fait la moyenne des deux gains possibles, 4 et −2, comme s'ils avaient la même probabilité."
+        },
+        {
+          "key": "c",
+          "text": "−0,68",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "−1,56",
+          "misconception": "L'élève ne compte que les parties perdues, $0{,}78 × (-2)$, et oublie les 4 € gagnés dans les autres parties."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "`randint(1, 50) <= 11` est vrai avec la probabilité $\\dfrac{11}{50} = 0{,}22$ : partie() renvoie 4 avec cette probabilité, et −2 sinon.",
+        "gain_moyen(n) additionne n résultats de partie() puis divise par n : c'est la moyenne des gains. Pour n grand, sauf exception, la fréquence des 4 est proche de 0,22.",
+        "La moyenne est alors proche de $0{,}22 × 4 + 0{,}78 × (-2) = 0{,}88 - 1{,}56 = -0{,}68$ : la réponse est **−0,68**, sans que la fonction renvoie forcément ce nombre exact."
+      ],
+      "hint": "Que vaut s à la fin, si g parties ont été gagnées ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q019",
+      "statement": "Laquelle de ces valeurs l'appel `gain_moyen(20)` peut-il renvoyer ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "−1,4",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "−0,85",
+          "misconception": "L'élève croit qu'une moyenne sur 20 parties avance de 0,05 en 0,05, comme une fréquence sur 20 ; ici, chaque partie gagnée de plus l'augmente de 0,3."
+        },
+        {
+          "key": "c",
+          "text": "−0,9",
+          "misconception": "L'élève croit que toute valeur entre −2 et 4 peut sortir ; −0,9 demanderait un nombre de parties gagnées qui n'est pas entier."
+        },
+        {
+          "key": "d",
+          "text": "4,3",
+          "misconception": "L'élève ajoute les gains sans voir qu'une moyenne ne dépasse jamais le plus grand gain, 4 €."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Si g des 20 parties simulées sont gagnées, $s = 4g - 2(20 - g) = 6g - 40$, et la fonction renvoie $\\dfrac{6g - 40}{20} = 0{,}3g - 2$, avec g entier de 0 à 20.",
+        "−1,4 s'obtient pour g = 2 : $2 × 4 - 18 × 2 = -28$, et $-28 ÷ 20 = -1{,}4$.",
+        "−0,85 demanderait $g = \\dfrac{23}{6}$, et −0,9 demanderait $g = \\dfrac{11}{3}$ : impossible. 4,3 dépasse 4, le plus grand gain. La réponse est **−1,4**."
+      ],
+      "hint": "Écris s en fonction du nombre g de parties gagnées parmi les 20."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Fonction renvoyant un nombre aléatoire. Série statistique obtenue par la répétition de l’appel d’une telle fonction."
+}

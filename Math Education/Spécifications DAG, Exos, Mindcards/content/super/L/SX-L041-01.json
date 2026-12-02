@@ -1,0 +1,123 @@
+{
+  "id": "SX-L041-01",
+  "skill_id": "L041",
+  "skill_ids": [
+    "L041",
+    "K052",
+    "E042"
+  ],
+  "school_level": "2nde",
+  "title": "La pépinière",
+  "contexte": "Une pépinière a semé 3 750 graines de tomates : 1 500 graines achetées chez le fournisseur Arnaud, les autres chez le fournisseur Bellet. Quelques semaines plus tard, chaque graine a donné un plant vendable, un plant trop faible pour être vendu, ou n'a pas germé.\n\n- 8 % des graines d'Arnaud n'ont pas germé, et 1 194 graines d'Arnaud ont donné un plant vendable ;\n- parmi les graines de Bellet, 6 % ont donné un plant trop faible, et 1 638 ont donné un plant vendable.\n\nOn tire au hasard une des 3 750 graines, chacune ayant la même probabilité d'être tirée. On note A : « la graine vient d'Arnaud », V : « elle a donné un plant vendable », F : « elle a donné un plant trop faible » et N : « elle n'a pas germé ». L'arbre pondéré part de la racine vers A et $\\overline{A}$, puis de chacun de ces deux nœuds vers V, F et N.\n\nUn sachet de 25 graines coûte 3,90 €, et la serre mesure 240 m². Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K052",
+      "statement": "Combien de graines de Bellet ont donné un plant trop faible pour être vendu ?",
+      "type": "numerique",
+      "answer": {
+        "value": 135,
+        "accepted": [
+          "135 graines"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Graines de Bellet : $3\\,750 - 1\\,500 = 2\\,250$.",
+        "Les 6 % se rapportent aux graines de Bellet : $0{,}06 × 2\\,250 = 135$.",
+        "**135 graines** de Bellet ont donné un plant trop faible."
+      ],
+      "hint": "Les 6 % sont pris parmi quelles graines ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E042",
+      "statement": "Quel pourcentage de l'ensemble des graines semées sont des graines d'Arnaud qui ont germé ?",
+      "type": "numerique",
+      "answer": {
+        "value": 36.8,
+        "unit": "%",
+        "accepted": [
+          "0,368",
+          "368/1000",
+          "36,8 pour cent",
+          "46/125",
+          "552/1500",
+          "1380/3750"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Part des graines d'Arnaud dans l'ensemble : $1\\,500 ÷ 3\\,750 = 0{,}4$.",
+        "Parmi les graines d'Arnaud, $100 - 8 = 92$ % ont germé.",
+        "Proportion d'une proportion : $0{,}4 × 0{,}92 = 0{,}368$, soit **36,8 %** de l'ensemble des graines."
+      ],
+      "hint": "Une graine qui a germé a donné un plant, vendable ou trop faible."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L041",
+      "statement": "Les quatre phrases suivantes sont justes. Laquelle donne la probabilité que porte la branche qui va de $\\overline{A}$ à V ?",
+      "type": "qcm",
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "La branche qui va de $\\overline{A}$ à V part du nœud $\\overline{A}$ : elle porte $P_{\\overline{A}}(V)$, la probabilité de V sachant $\\overline{A}$. On ne garde que les graines de Bellet.",
+        "Graines de Bellet : $3\\,750 - 1\\,500 = 2\\,250$, dont 1 638 ont donné un plant vendable : $\\dfrac{1\\,638}{2\\,250} = 0{,}728$, soit 72,8 % : phrase **b**.",
+        "Les autres phrases sont justes, mais parlent d'autres probabilités : $P(\\overline{A} \\cap V) = \\dfrac{1\\,638}{3\\,750} = 0{,}4368$ (le chemin), $P_V(\\overline{A}) = \\dfrac{1\\,638}{1\\,194 + 1\\,638} \\approx 0{,}578$ et $P(V) = \\dfrac{2\\,832}{3\\,750} = 0{,}7552$."
+      ],
+      "hint": "De quel nœud part cette branche ? Quelles graines faut-il alors garder ?",
+      "choices": [
+        {
+          "key": "a",
+          "text": "43,68 % des graines semées viennent de Bellet et ont donné un plant vendable.",
+          "misconception": "L'élève porte sur la branche la probabilité du chemin, $P(\\overline{A} \\cap V) = \\dfrac{1\\,638}{3\\,750}$ ; la branche du second niveau porte une probabilité sachant $\\overline{A}$."
+        },
+        {
+          "key": "b",
+          "text": "72,8 % des graines de Bellet ont donné un plant vendable.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Environ 57,8 % des graines qui ont donné un plant vendable viennent de Bellet.",
+          "misconception": "L'élève échange les deux évènements : $\\dfrac{1\\,638}{2\\,832}$ est la probabilité de $\\overline{A}$ sachant V, qu'aucune branche de cet arbre ne porte."
+        },
+        {
+          "key": "d",
+          "text": "75,52 % des graines semées ont donné un plant vendable.",
+          "misconception": "L'élève porte sur la branche la probabilité de V parmi toutes les graines ; la branche part du nœud des graines de Bellet."
+        }
+      ]
+    },
+    {
+      "key": "q4",
+      "skill_id": "L041",
+      "statement": "On tire une graine d'Arnaud. Quelle est la probabilité qu'elle ait donné un plant trop faible ? Donne-la en écriture décimale.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.124,
+        "accepted": [
+          "12,4 %",
+          "31/250",
+          "186/1500",
+          "P_A(F) = 12,4 %"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On cherche $P_A(F)$, la probabilité de F sachant A : sur l'arbre, c'est la branche qui va de A à F. Les trois branches issues du nœud A portent $P_A(V)$, $P_A(F)$ et $P_A(N)$ ; elles ont pour somme 1.",
+        "$P_A(N) = 0{,}08$ ; $P_A(V) = \\dfrac{1\\,194}{1\\,500} = 0{,}796$.",
+        "$P_A(F) = 1 - 0{,}08 - 0{,}796 = 0{,}124$.",
+        "Erreur à éviter : compléter avec les branches issues de $\\overline{A}$, ou diviser par 3 750 graines."
+      ],
+      "hint": "On se limite aux graines d'Arnaud : elles ont donné un plant vendable, un plant trop faible, ou n'ont pas germé."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Arbres de probabilité, application au calcul de probabilités."
+}

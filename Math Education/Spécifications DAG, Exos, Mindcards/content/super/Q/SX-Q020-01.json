@@ -1,0 +1,115 @@
+{
+  "id": "SX-Q020-01",
+  "skill_id": "Q020",
+  "skill_ids": [
+    "Q020",
+    "K052",
+    "E042"
+  ],
+  "school_level": "2nde",
+  "title": "Le CDI du lycée",
+  "contexte": "Le lycée Jean-Moulin compte 1 550 élèves. Selon une enquête, 40 % des élèves viennent en bus ; 30 % des élèves qui viennent en bus empruntent au moins un livre par mois au CDI, contre 90 % des autres élèves. Le CDI est ouvert 42 heures par semaine.\n\nDans une classe de seconde, on a relevé les réponses de 10 élèves (1 : oui ; 0 : non) :\n\n```python\nbus   = [1,0,1,1,0,1,0,1,0,0]\nlivre = [0,0,0,1,1,0,0,0,0,0]\n```\n\nL'élève de position i a pour réponses `bus[i]` et `livre[i]`, la première position étant 0 ; `for i in range(len(bus)):` donne à i toutes les positions. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E042",
+      "statement": "Combien d'élèves du lycée ne viennent pas en bus et n'empruntent pas de livre au CDI ?",
+      "type": "numerique",
+      "answer": {
+        "value": 93,
+        "accepted": [
+          "93 élèves"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Élèves qui ne viennent pas en bus : $100 - 40 = 60$ %, soit $0{,}6 × 1\\,550 = 930$ élèves.",
+        "Les 90 % se rapportent à ces élèves : $100 - 90 = 10$ % d'entre eux n'empruntent pas de livre.",
+        "$0{,}1 × 930 = 93$ : **93 élèves** ne viennent pas en bus et n'empruntent pas de livre."
+      ],
+      "hint": "Les 90 % se rapportent à quels élèves ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "K052",
+      "statement": "Combien d'élèves du lycée empruntent au moins un livre par mois au CDI ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1023,
+        "accepted": [
+          "1023 élèves",
+          "1 023"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Élèves qui viennent en bus : $0{,}4 × 1\\,550 = 620$ ; les 30 % se rapportent à eux : $0{,}3 × 620 = 186$ emprunteurs.",
+        "Autres élèves : $1\\,550 - 620 = 930$ ; les 90 % se rapportent à eux : $0{,}9 × 930 = 837$ emprunteurs.",
+        "Les emprunteurs sont la somme des deux cases : $186 + 837 = 1\\,023$ élèves. Erreur à éviter : prendre 30 % ou 90 % de tous les élèves, ou la moyenne des deux taux."
+      ],
+      "hint": "Les 30 % et les 90 % ne se rapportent pas aux mêmes élèves : compte les emprunteurs de chaque groupe."
+    },
+    {
+      "key": "q3",
+      "skill_id": "Q020",
+      "statement": "Ce programme affiche 4. Quelle condition a été écrite à la place de « ... » ?\n\n```python\nc = 0\nfor i in range(len(bus)):\n    if ...:\n        c = c + 1\nprint(c)\n```",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "`bus[i] == 1 and livre[i] == 0`",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "`bus[i] == 1 or livre[i] == 0`",
+          "misconception": "L'élève confond and et or : cette condition compte 9 élèves, tous ceux qui viennent en bus et ceux qui n'empruntent pas."
+        },
+        {
+          "key": "c",
+          "text": "`bus[i] == 0 and livre[i] == 1`",
+          "misconception": "L'élève échange les deux caractères : cette condition compte le seul élève qui ne vient pas en bus et emprunte."
+        },
+        {
+          "key": "d",
+          "text": "`not (bus[i] == 1 and livre[i] == 1)`",
+          "misconception": "L'élève nie toute la phrase : cette condition garde tous les élèves sauf celui qui vient en bus et emprunte, soit 9."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Positions des élèves en bus : 0, 2, 3, 5, 7 ; positions des emprunteurs : 3 et 4.",
+        "`bus[i] == 1 and livre[i] == 0` est vraie aux positions 0, 2, 5 et 7 : c vaut 4.",
+        "Les autres conditions donnent 9 (or), 1 (élève qui ne vient pas en bus et emprunte) et 9 (not) : la condition est **`bus[i] == 1 and livre[i] == 0`**."
+      ],
+      "hint": "Pour chaque condition, compte les positions où elle est vraie."
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q020",
+      "statement": "Qu'affiche ce programme ?\n\n```python\na = 0\nb = 0\nfor i in range(len(bus)):\n    if not bus[i] == 1:\n        a = a + 1\n        if livre[i] == 1:\n            b = b + 1\nprint(b / a)\n```",
+      "type": "numerique",
+      "answer": {
+        "value": 0.2,
+        "accepted": [
+          "1/5",
+          "b / a = 0,2"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "a augmente pour chaque élève qui ne vient pas en bus : positions 1, 4, 6, 8 et 9, donc a vaut 5.",
+        "b n'augmente que pour ceux d'entre eux qui empruntent : la position 4 seulement, donc b vaut 1.",
+        "Le programme affiche $1 ÷ 5$, soit **0.2** : la fréquence des emprunteurs parmi les élèves de la classe qui ne viennent pas en bus."
+      ],
+      "hint": "Que compte a ? Que compte b ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "À partir de deux listes représentant deux caractères d'individus, déterminer un sous-ensemble d'individus répondant à un critère (filtre, utilisation de ET, OU, NON)."
+}

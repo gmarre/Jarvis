@@ -1,0 +1,141 @@
+{
+  "id": "SX-Q012-01",
+  "skill_id": "Q012",
+  "skill_ids": [
+    "Q012",
+    "F003",
+    "D006"
+  ],
+  "school_level": "2nde",
+  "title": "Les crêpes de la kermesse",
+  "contexte": "Pour la kermesse, Malo prépare de la pâte à crêpes. Sa recette, prévue pour 4 personnes, demande 250 g de farine, 0,5 L de lait et 4 œufs. Pour un autre nombre de personnes, il garde les mêmes proportions. On compte 60 g pour un œuf et 1 kg pour un litre de lait. Une crêpe se vend 1,50 €, et le club dispose de 3 poêles.\n\nMalo écrit ce programme, où n est le nombre de personnes ; la farine est comptée en grammes et le lait en litres :\n\n```python\nn = 10\nfarine = 250 * n / 4\nlait = 0.5 * n / 4\noeufs = n\nn = n + 9\nprint(lait)\n```\n\nCalculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "F003",
+      "statement": "Écris, en fonction de x, la masse totale de la pâte, farine, lait et œufs, en grammes, pour x personnes.",
+      "type": "texte",
+      "answer": {
+        "value": "247,5x",
+        "forme": "expression",
+        "variables": [
+          "x"
+        ],
+        "unit": "g",
+        "accepted": [
+          "247.5x",
+          "990x/4",
+          "247,5 × x",
+          "62,5x + 125x + 60x"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Pour 4 personnes : 250 g de farine, 0,5 L de lait, soit 500 g, et 4 œufs, soit $4 × 60 = 240$ g ; en tout $250 + 500 + 240 = 990$ g.",
+        "Pour une personne : $990 ÷ 4 = 247{,}5$ g ; pour x personnes, x fois plus.",
+        "La masse de la pâte est **247,5x** grammes."
+      ],
+      "hint": "Calcule d'abord la masse de la pâte pour 4 personnes, en grammes."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D006",
+      "statement": "Le lait coûte 1,08 € le litre. Combien coûte le lait de la pâte pour 36 personnes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4.86,
+        "unit": "€",
+        "accepted": [
+          "4,86 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Pour 4 personnes, 0,5 L de lait ; 36 personnes, c'est $36 ÷ 4 = 9$ fois plus : $9 × 0{,}5 = 4{,}5$ L.",
+        "Prix : $4{,}5 × 1{,}08 = 4{,}86$.",
+        "Le lait coûte **4,86 €**."
+      ],
+      "hint": "Combien de litres de lait faut-il pour 36 personnes ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "Q012",
+      "statement": "Malo ajoute à la fin du programme la ligne `print(farine)`. Qu'affiche cette ligne ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "625",
+          "misconception": "L'élève voit que 2 500 ÷ 4 tombe juste et croit que farine est un entier ; « / » donne toujours un flottant, écrit avec un point."
+        },
+        {
+          "key": "b",
+          "text": "1187.5",
+          "misconception": "L'élève croit que farine suit les changements de n et recalcule avec n = 19 ; or la ligne 2 a déjà été exécutée avec n = 10."
+        },
+        {
+          "key": "c",
+          "text": "625.0",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "62.5",
+          "misconception": "L'élève oublie la multiplication par n et ne garde que la farine pour une personne, 250 ÷ 4."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Ligne 1 : n vaut 10. Ligne 2 : farine vaut $250 × 10 ÷ 4$ ; « / » donne toujours un flottant : farine vaut 625.0.",
+        "Ligne 5 : n devient 19, mais farine ne change pas : la ligne 2 a rangé la valeur 625.0, elle ne sera pas recalculée.",
+        "La ligne ajoutée affiche **625.0** : un flottant s'affiche avec un point, même quand il est entier."
+      ],
+      "hint": "Fais un tableau de suivi : une colonne par variable, une ligne par instruction."
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q012",
+      "statement": "Malo ajoute à la fin du programme, après la ligne `n = n + 9`, une ligne qui range dans la variable masse la masse totale de la pâte calculée par le programme, en grammes. Quelle ligne doit-il écrire ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "`masse = farine + lait + oeufs`",
+          "misconception": "L'élève additionne des grammes, des litres et un nombre d'œufs : lait est en litres, et oeufs compte des œufs, pas des grammes."
+        },
+        {
+          "key": "b",
+          "text": "`masse = farine + 1000 * lait + 60 * oeufs`",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "`masse = farine + lait / 1000 + 60 * oeufs`",
+          "misconception": "L'élève convertit les litres dans le mauvais sens : 1 L de lait pèse 1 kg, soit 1 000 g ; il faut multiplier par 1 000."
+        },
+        {
+          "key": "d",
+          "text": "`masse = farine + 1000 * lait + 60 * n`",
+          "misconception": "L'élève croit que n vaut encore 10 ; à la fin, n vaut 19, alors que oeufs a gardé la valeur 10 rangée à la ligne 4."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "farine est déjà en grammes. lait est en litres : 1 L pèse 1 kg, soit 1 000 g, donc le lait pèse `1000 * lait` grammes. oeufs compte des œufs de 60 g : ils pèsent `60 * oeufs` grammes.",
+        "La ligne est placée après `n = n + 9` : n vaut alors 19, mais oeufs vaut toujours 10, la valeur rangée à la ligne 4. Il faut donc écrire oeufs, pas n.",
+        "La bonne ligne est la **b**, `masse = farine + 1000 * lait + 60 * oeufs` : elle donne la masse de la pâte pour les 10 personnes du programme."
+      ],
+      "hint": "Dans quelle unité chaque variable est-elle comptée ? Et que vaut n à la fin du programme ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Variables informatiques de type entier, booléen, flottant, chaine de caractères."
+}

@@ -1,0 +1,108 @@
+{
+  "id": "SX-L042-01",
+  "skill_id": "L042",
+  "skill_ids": [
+    "L042",
+    "K044",
+    "E016"
+  ],
+  "school_level": "2nde",
+  "title": "Le permis de conduire",
+  "contexte": "En deux ans, une auto-école a présenté 2 000 candidats à l'examen du permis de conduire. Les trois cinquièmes d'entre eux ont pris leurs leçons sur une voiture à boîte manuelle (évènement M), les autres sur une voiture à boîte automatique.\n\n- 71 % des candidats en boîte manuelle ont réussi l'examen du premier coup (évènement R) ;\n- 15,8 % de l'ensemble des candidats ont pris la boîte automatique et n'ont pas réussi du premier coup.\n\nUn candidat en boîte manuelle prend en moyenne 32 heures de leçons, un candidat en boîte automatique 21 heures. L'heure de leçon en boîte manuelle coûte 52 €. L'auto-école emploie 9 moniteurs.\n\nOn tire au sort un des 2 000 candidats, chacun ayant la même probabilité d'être tiré. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K044",
+      "statement": "Quelle est la durée moyenne des leçons d'un candidat, en heures, pour l'ensemble des candidats de l'auto-école ?",
+      "type": "numerique",
+      "answer": {
+        "value": 27.6,
+        "unit": "h",
+        "accepted": [
+          "27,6 heures",
+          "27,6 h",
+          "138/5",
+          "27 h 36 min"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Candidats en boîte manuelle : $\\dfrac{3}{5} × 2\\,000 = 1\\,200$ ; en boîte automatique : $2\\,000 - 1\\,200 = 800$.",
+        "Chaque durée moyenne compte autant de fois que son effectif : $1\\,200 × 32 + 800 × 21 = 38\\,400 + 16\\,800 = 55\\,200$ heures.",
+        "Durée moyenne : $55\\,200 ÷ 2\\,000 = 27{,}6$, soit **27,6 heures**. La moyenne de 32 et 21, 26,5, oublierait que les deux groupes n'ont pas le même effectif."
+      ],
+      "hint": "Les deux groupes n'ont pas le même nombre de candidats."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E016",
+      "statement": "L'heure de leçon en boîte automatique coûte 13 % de plus que l'heure en boîte manuelle. Combien coûtent en moyenne les leçons d'un candidat en boîte automatique ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1233.96,
+        "unit": "€",
+        "accepted": [
+          "1 233,96 €",
+          "1233,96 euros",
+          "1 233,96 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Augmenter de 13 %, c'est multiplier par $1 + 0{,}13 = 1{,}13$ : l'heure en boîte automatique coûte $52 × 1{,}13 = 58{,}76$ €.",
+        "Un candidat en boîte automatique prend en moyenne 21 heures : $21 × 58{,}76 = 1\\,233{,}96$.",
+        "Ses leçons coûtent en moyenne **1 233,96 €**."
+      ],
+      "hint": "Commence par le prix d'une heure en boîte automatique."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L042",
+      "statement": "Quelle est la probabilité que le candidat tiré ait pris la boîte manuelle et n'ait pas réussi du premier coup ? Donne-la en écriture décimale.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.174,
+        "accepted": [
+          "17,4 %",
+          "87/500",
+          "P(M ∩ R̄) = 0,174",
+          "P(M ∩ R̄) = 17,4 %"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "L'issue cherchée est $M \\cap \\overline{R}$ : chemin M puis $\\overline{R}$.",
+        "$P(M) = \\dfrac{3}{5} = 0{,}6$ ; $P_M(\\overline{R})$, probabilité de $\\overline{R}$ sachant M, vaut $1 - 0{,}71 = 0{,}29$.",
+        "On multiplie les probabilités des branches du chemin : $P(M \\cap \\overline{R}) = 0{,}6 × 0{,}29 = 0{,}174$."
+      ],
+      "hint": "Suis le chemin de la racine jusqu'à l'issue cherchée ; complète d'abord la branche qui manque."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L042",
+      "statement": "Quelle est la probabilité que le candidat tiré ait réussi l'examen du premier coup ? Donne-la en écriture décimale.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.668,
+        "accepted": [
+          "66,8 %",
+          "167/250",
+          "P(R) = 0,668",
+          "P(R) = 66,8 %"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "R est réalisé par deux chemins, M puis R et $\\overline{M}$ puis R, qui ne peuvent pas se produire ensemble : on ajoutera leurs probabilités.",
+        "$P(M \\cap R) = 0{,}6 × 0{,}71 = 0{,}426$.",
+        "$P(\\overline{M}) = 1 - 0{,}6 = 0{,}4$ et $P(\\overline{M} \\cap \\overline{R}) = 0{,}158$ ; comme $P(\\overline{M} \\cap \\overline{R}) = P(\\overline{M}) × P_{\\overline{M}}(\\overline{R})$, $P_{\\overline{M}}(\\overline{R}) = 0{,}158 ÷ 0{,}4 = 0{,}395$, donc $P_{\\overline{M}}(R) = 0{,}605$.",
+        "$P(\\overline{M} \\cap R) = 0{,}4 × 0{,}605 = 0{,}242$, et $P(R) = 0{,}426 + 0{,}242 = 0{,}668$."
+      ],
+      "hint": "Deux chemins mènent à R ; pour le second, retrouve d'abord la probabilité de sa dernière branche."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Faire le lien entre la définition des probabilités conditionnelles et la multiplication des probabilités des branches du chemin correspondant."
+}
