@@ -1,0 +1,110 @@
+{
+  "id": "MM-Q-04",
+  "title": "Python : variables, conditions, boucles, fonctions (2nde)",
+  "domain": "Q",
+  "skill_ids": [
+    "Q012",
+    "Q013",
+    "Q014",
+    "Q015",
+    "Q016"
+  ],
+  "school_levels": [
+    "2nde"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Variables et instructions élémentaires, Contenus : « Variables informatiques de type entier, booléen, flottant, chaine de caractères. » ; « Affectation (notée ← en langage naturel). » ; « Séquence d’instructions. » ; « Instruction conditionnelle. » ; « Boucle bornée (for), boucle non bornée (while). ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Variables et instructions élémentaires, Capacités attendues : « Choisir ou déterminer le type d’une variable (entier, flottant ou chaine de caractères). » ; « Dans des cas plus complexes : lire, comprendre, modifier ou compléter un algorithme ou un programme. » ; « Programmer, dans des cas simples, une boucle bornée, une boucle non bornée. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, présentation : « Les élèves sont entrainés à passer du langage naturel à Python et inversement. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Exemples d'algorithme : « Déterminer si un entier naturel a est multiple d’un entier naturel b. » ; « Pour des entiers a et b donnés, déterminer le plus grand multiple de a inférieur ou égal à b. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « lire et écrire des propositions contenant les connecteurs « et », « ou » ; ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de fonction, Contenus : « Fonctions à un ou plusieurs arguments. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de fonction, Capacités attendues : « Écrire des fonctions simples ; lire, comprendre, modifier, compléter des fonctions plus complexes. Appeler une fonction. ».",
+  "markdown": "# Python : variables, conditions, boucles, fonctions\n## Variables, types et affectation (2nde)\n### Définition : une **variable** a un nom et une valeur ; l'**affectation** `r = 8`, notée r ← 8 en langage naturel, range dans la variable écrite à gauche de « = » la valeur calculée à droite\n### Définition : le **type** d'une valeur dit ce qu'elle est : entier (int), comme `-3` ; flottant (float), écrit avec un point, comme `0.5` ; chaîne de caractères (str), entre guillemets, comme `\"oui\"` ; booléen (bool), `True` ou `False`\n### Propriété : une affectation calcule d'abord la partie droite avec les valeurs **actuelles** des variables, puis remplace l'ancienne valeur de la variable de gauche : `n = n + 4` augmente n de 4\n### Propriété : `*` est la multiplication et `/` le quotient, qui est **toujours un flottant**, même quand la division tombe juste : `21 / 7` vaut `3.0` ; comme en calcul, `*` et `/` passent avant `+` et `-`\n### Propriété : la **puissance** s'écrit avec deux étoiles : `b ** 2` est le carré de b ; elle passe avant `*` et `/`, donc `a * b ** 2` vaut $a \\times b^2$, et non $(a \\times b)^2$\n### Propriété : les instructions d'une **séquence** s'exécutent une à une, de haut en bas ; une variable garde sa valeur tant qu'aucune affectation ne la change\n### Méthode : suivre un programme avec un tableau de suivi\n#### 1. Fais une colonne par variable et une ligne par instruction\n#### 2. Calcule la partie droite de « = » avec les valeurs de la ligne d'avant\n#### 3. Écris le résultat dans la colonne de la variable de gauche ; les autres colonnes ne changent pas\n#### 4. Pour `print`, écris ce qui s'affiche, avec les valeurs du moment\n### Exemple résolu : ce programme échange-t-il les valeurs de a et de b ?\n#### `a = 17`\n#### `b = 10`\n#### `a = b`\n#### `b = a`\n#### `print(a, b)`\n#### $\\begin{array}{|c|c|c|} \\hline \\text{instruction} & a & b \\\\ \\hline \\texttt{a = 17} & 17 & \\\\ \\hline \\texttt{b = 10} & 17 & 10 \\\\ \\hline \\texttt{a = b} & 10 & 10 \\\\ \\hline \\texttt{b = a} & 10 & 10 \\\\ \\hline \\end{array}$\n#### le programme affiche 10 et 10 : les valeurs ne sont pas échangées, car `a = b` a remplacé 17 par 10 avant que `b = a` ne lise a ; l'ancienne valeur de a est perdue\n### Erreur à éviter : traduire « ajouter 4 à x, puis multiplier le résultat par 2 » par `x = x + 4 * 2` ; c'est **faux**, Python fait la multiplication avant l'addition et cette ligne ajoute 8 à x : il faut `x = (x + 4) * 2`\n## Instruction conditionnelle if, elif, else (2nde)\n### Définition : une **condition** vaut `True` ou `False` ; elle s'écrit avec `==` (égal), `!=` (différent), `<`, `<=` (inférieur ou égal), `>`, `>=`, et se combine avec `and`, `or`, `not`\n### Définition : `a % b` est le **reste** de la division euclidienne de a par b : si a vaut 74, `a % 7` vaut 4, car 74 = 7 × 10 + 4 ; ainsi `a % b == 0` est vrai quand a est un multiple de b (a et b entiers, b plus grand que 0)\n### Propriété : `c1 and c2` est vraie quand c1 et c2 sont vraies toutes les deux ; `c1 or c2` est vraie quand l'une au moins est vraie, les deux à la fois comprises ; `not c1` est vraie quand c1 est fausse\n### Propriété : dans `if … elif … else`, les conditions sont testées de haut en bas et **une seule** branche s'exécute : la première dont la condition est vraie, ou celle de `else` si aucune ne l'est ; le bloc d'une branche se repère à son **indentation**, le décalage vers la droite\n### Méthode : lire une instruction conditionnelle\n#### 1. Remplace les variables de la première condition par leurs valeurs, et dis si elle est vraie ou fausse\n#### 2. Vraie : exécute son bloc indenté, puis saute toutes les autres branches\n#### 3. Fausse : passe à la condition du `elif` suivant, et ainsi de suite ; si aucune n'est vraie, exécute le bloc de `else`\n#### 4. Reprends à la première ligne non indentée qui suit\n### Exemple résolu : pour quels âges a, entiers de 10 à 20, ce programme affiche-t-il jeune ?\n#### `if a < 12 or a > 70:`\n#### `print(\"réduit\")` (si cette condition est vraie)\n#### `elif a < 18:`\n#### `print(\"jeune\")` (sinon, si cette condition est vraie)\n#### le mot jeune ne s'affiche que si la première condition est fausse et que `a < 18` est vraie\n#### pour 10 et 11, `a < 12` est vraie, donc la première condition aussi : réduit s'affiche et le `elif` n'est pas testé, même si a est plus petit que 18\n#### de 12 à 17, la première condition est fausse et `a < 18` est vraie : jeune s'affiche ; pour 18, 19 et 20, rien ne s'affiche\n#### réponse : jeune s'affiche pour les âges de 12 à 17\n### Erreur à éviter : croire qu'après une branche exécutée, le programme exécute aussi le bloc de `else` ; c'est **faux**, une seule branche s'exécute : dès qu'une condition est vraie, les branches suivantes sont sautées\n### Erreur à éviter : écrire `if n = 5:` pour tester si n vaut 5 ; c'est **faux**, `=` range une valeur et Python refuse la ligne : le test d'égalité s'écrit `n == 5`\n## Boucle bornée for … in range (2nde)\n### Définition : une **boucle bornée** `for k in range(n):` répète n fois son bloc indenté ; à chaque tour, la variable k prend la valeur suivante : 0, 1, …, n − 1\n### Définition : `range(a, b)` donne les entiers de a jusqu'à b − 1, b n'étant jamais atteint : `range(3, 8)` donne 3, 4, 5, 6 et 7\n### Définition : un **compteur** est une variable mise à 0 avant la boucle et augmentée de 1 à chaque tour où une condition est vraie ; un **accumulateur** reçoit à chaque tour `s = s + …` pour une somme, en partant de 0, ou `p = p * …` pour un produit, en partant de 1\n### Propriété : `range(n)` fait **n tours**, de 0 à n − 1, et `range(a, b)` en fait b − a, pour des entiers a et b avec a plus petit que b\n### Propriété : une ligne **indentée** sous `for` est dans la boucle et s'exécute à chaque tour ; une ligne revenue à gauche est **après** la boucle et s'exécute une seule fois\n### Méthode : dérouler une boucle for avec un tableau de suivi\n#### 1. Écris les valeurs que range donne à k\n#### 2. Fais une ligne par tour : la valeur de k, puis celles des variables après le bloc indenté\n#### 3. Après le dernier tour, exécute une fois les lignes placées après la boucle\n### Exemple résolu : qu'affiche ce programme ?\n#### `x = 89`\n#### `for k in range(3, 6):`\n#### `x = x - k` (dans la boucle)\n#### `print(x)` (dans la boucle)\n#### `print(\"ok\")` (après la boucle)\n#### la variable k prend les valeurs 3, 4 et 5 : la boucle fait trois tours\n#### la variable x vaut $89 - 3 = 86$, puis $86 - 4 = 82$, puis $82 - 5 = 77$, et chaque tour l'affiche\n#### le programme affiche 86, 82, 77, puis ok une seule fois\n### Erreur à éviter : pour calculer un produit avec `p = p * k` dans la boucle, écrire `p = 0` avant la boucle ; c'est **faux**, p resterait égal à 0 à chaque tour : un produit part de 1, `p = 1`\n## Boucle non bornée while (2nde)\n### Définition : une **boucle non bornée** `while condition:` répète son bloc indenté **tant que** la condition est vraie ; on ne connaît pas d'avance le nombre de tours\n### Propriété : la condition est testée **avant chaque tour** ; dès qu'elle est fausse, la boucle s'arrête et le programme passe à la ligne qui suit la boucle ; fausse dès le départ, elle ne fait aucun tour\n### Propriété : si le bloc d'une boucle while ne peut jamais rendre sa condition fausse, la boucle **ne s'arrête jamais** : le bloc doit modifier une variable de la condition\n### Propriété : dans un algorithme de **seuil**, une boucle while tourne tant qu'une quantité ne dépasse pas une valeur ; quand elle s'arrête, la quantité a la **première** de ses valeurs successives qui dépasse cette valeur\n### Propriété : pour des entiers a et b plus grands que 0, le **plus grand multiple** de a inférieur ou égal à b est le dernier des multiples 0, a, 2a, 3a, … qui ne dépasse pas b : le multiple qui le suit dépasse b ; une boucle while qui ajoute a à m, en partant de `m = 0`, peut le trouver\n### Méthode : dérouler une boucle while\n#### 1. Teste la condition avec les valeurs actuelles des variables\n#### 2. Vraie : exécute tout le bloc indenté, puis reviens au test\n#### 3. Fausse : sors de la boucle ; les variables gardent leurs valeurs\n#### 4. Compte les tours au fur et à mesure : chaque passage dans le bloc en est un, le dernier test, faux, n'en est pas un\n### Exemple résolu : un club compte 145 membres et en gagne 71 chaque année ; ce programme doit afficher le premier nombre de membres qui dépasse 410 ; quelle condition écrire à la place de « ... » ?\n#### `m = 145`\n#### `while ...:`\n#### `m = m + 71` (dans la boucle)\n#### `print(m)` (après la boucle)\n#### « dépasser 410 », c'est être plus grand que 410 ; la boucle doit continuer tant que m ne dépasse pas 410 : la condition est `m <= 410`\n#### avec `m <= 410`, la boucle tourne encore quand m vaut 358 et s'arrête quand m vaut 429, premier nombre plus grand que 410\n### Erreur à éviter : croire qu'une boucle while s'arrête au milieu de son bloc dès que la condition devient fausse ; c'est **faux**, la condition n'est testée qu'avant chaque tour : un tour commencé va jusqu'au bout du bloc\n## Fonctions : def, paramètres, return (2nde)\n### Définition : une **fonction** Python se définit par `def nom(paramètres):` suivi d'un bloc indenté ; `return` suivi d'une expression renvoie la valeur de cette expression\n### Propriété : la définition ne s'exécute pas seule : le bloc ne s'exécute qu'à l'**appel** `nom(…)`, qui donne aux paramètres les valeurs écrites entre parenthèses, **dans l'ordre**, et vaut la valeur renvoyée\n### Propriété : `return` **met fin** à la fonction : dès qu'un `return` est exécuté, les lignes suivantes du bloc ne le sont pas, même dans une boucle\n### Propriété : `return` renvoie une valeur sans l'afficher, que l'on peut ranger dans une variable ou réutiliser ; `print` affiche une valeur sans la renvoyer\n### Propriété : une fonction Python peut traduire une fonction mathématique : la fonction $x \\mapsto 2x^2 + 1$ s'écrit `def f(x):` suivi de `return 2 * x * x + 1`\n### Méthode : calculer la valeur renvoyée par un appel\n#### 1. Donne à chaque paramètre sa valeur, dans l'ordre de l'appel\n#### 2. Exécute le bloc avec ces valeurs, tests et boucles compris\n#### 3. Au premier `return` exécuté, la fonction s'arrête : l'appel vaut la valeur renvoyée\n### Exemple résolu : que renvoie la fonction d pour un entier n plus grand que 1 ?\n#### `def d(n):`\n#### `for k in range(2, n):` (dans la fonction)\n#### `if n % k == 0:` (dans la boucle)\n#### `return k` (si cette condition est vraie)\n#### `return n` (après la boucle, toujours dans la fonction)\n#### pour n = 115 : 115 n'est divisible ni par 2, ni par 3, ni par 4 ; pour k = 5, `n % k == 0` est vrai : `return k` renvoie 5 et arrête la fonction, la boucle ne va pas plus loin\n#### pour n = 71 : aucun k de 2 à 70 ne divise 71, la boucle finit sans `return` ; la fonction renvoie 71\n#### l'appel d(n) renvoie donc le plus petit diviseur de n plus grand que 1\n### Erreur à éviter : pour `def h(a, b):` suivi de `return 10 * a + b`, calculer l'appel `h(6, 8)` comme $10 \\times 8 + 6 = 86$ ; c'est **faux**, a reçoit 6 et b reçoit 8, dans l'ordre : l'appel renvoie $10 \\times 6 + 8 = 68$",
+  "autrement": [
+    {
+      "id": "MM-Q-04-A01",
+      "idee": "Exemple résolu : ce programme échange-t-il",
+      "methode": "concret",
+      "titre": "Deux verres pleins",
+      "texte": "Le verre A contient du jus, le verre B de l'eau. Vide A et remplis-le avec l'eau de B : le jus est **perdu**. Verser ensuite A dans B ne rend pas le jus : les deux verres contiennent de l'eau. Le programme fait pareil : après `a = b`, l'ancienne valeur de a n'existe plus, et `b = a` recopie seulement la nouvelle.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-04-A02",
+      "idee": "Erreur à éviter : traduire « ajouter 4 à x",
+      "methode": "autocontrole",
+      "titre": "Essaie avec x = 1",
+      "texte": "Teste ta ligne avec un nombre simple, par exemple x = 1. La phrase donne $(1 + 4) \\times 2 = 10$. La ligne `x = x + 4 * 2` donne $1 + 8 = 9$ : les deux ne collent pas, la ligne est **fausse**. Avec `x = (x + 4) * 2`, on retrouve 10.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-04-A03",
+      "idee": "Définition : `a % b` est le **reste**",
+      "methode": "variation",
+      "titre": "Le reste fait le tour",
+      "texte": "Garde le diviseur 8 et change seulement n. Pour n = 8, `n % 8` vaut 0 ; pour 9, il vaut 1 ; pour 10, il vaut 2 ; et ainsi de suite jusqu'à 15, où il vaut 7. Pour 16, il revient à 0 : le reste repart de 0 à chaque **multiple** de 8, et il reste toujours plus petit que 8.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-04-A04",
+      "idee": "Propriété : `c1 and c2` est vraie quand",
+      "methode": "mots",
+      "titre": "Et, ou, non",
+      "texte": "Lis chaque condition à voix haute. `p > 0 and p < 10` : « p est plus grand que 0 **et** plus petit que 10 », il faut les deux. `p < 0 or p > 10` : « p est plus petit que 0 **ou** plus grand que 10 », une seule suffit. `not p > 0` : « p n'est pas plus grand que 0 ». Le or de Python reste vrai quand les deux conditions sont vraies.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-04-A05",
+      "idee": "Propriété : `range(n)` fait **n tours**",
+      "methode": "autocontrole",
+      "titre": "Le plus petit cas",
+      "texte": "Vérifie la règle sur des cas très courts. `range(4)` donne 0, 1, 2 et 3 : quatre tours, en commençant à 0. `range(6, 7)` donne seulement 6 : un tour, et $7 - 6 = 1$. Sur ces cas qu'on compte sur les doigts, `range(a, b)` fait bien **b − a** tours.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-04-A06",
+      "idee": "Erreur à éviter : pour calculer un produit",
+      "methode": "exemple_resolu",
+      "titre": "Le produit de Léa",
+      "texte": "Léa veut $9 \\times 10 \\times 11$ : elle écrit `p = 0`, puis `for k in range(9, 12):` et, dans la boucle, `p = p * k`. Tour par tour, $0 \\times 9 = 0$, $0 \\times 10 = 0$, $0 \\times 11 = 0$ : p reste 0. Avec `p = 1`, on trouve 9, puis 90, puis 990. Multiplier par 1 ne change rien : un produit **part de 1**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-04-A07",
+      "idee": "Propriété : la condition est testée **avant chaque tour**",
+      "methode": "concret",
+      "titre": "Tant qu'il reste de la pâte",
+      "texte": "Tant qu'il reste de la pâte, tu fais une crêpe. Tu regardes le saladier **avant** chaque crêpe : s'il est vide, tu t'arrêtes. Une crêpe commencée est finie, même si elle vide le saladier. Et si le saladier est vide dès le départ, tu ne fais aucune crêpe : une boucle while fait de même.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-04-A08",
+      "idee": "Erreur à éviter : croire qu'une boucle while s'arrête",
+      "methode": "exemple_resolu",
+      "titre": "Le 32 de Tom",
+      "texte": "Tom lit `x = 2`, puis `while x < 10:` avec, dans la boucle, `x = x * 4` puis `print(x)`. Il dit : « x vaut 32, plus que 10, donc 32 ne s'affiche pas. » C'est **faux** : au second tour, x passe de 8 à 32, puis `print(x)` affiche 32. La boucle ne s'arrête qu'au test suivant : le programme affiche 8 et 32.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-04-A09",
+      "idee": "Propriété : la définition ne s'exécute pas seule",
+      "methode": "concret",
+      "titre": "Une recette dans un livre",
+      "texte": "Une recette écrite dans un livre ne fait aucun gâteau : il faut la suivre, avec les ingrédients du jour. `def` écrit la recette ; l'**appel** la suit, avec les valeurs données aux paramètres. Deux appels, deux gâteaux : chaque appel repart de la recette avec ses propres valeurs.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-04-A10",
+      "idee": "Propriété : `return` **met fin** à la fonction",
+      "methode": "mots",
+      "titre": "Rends et sors",
+      "texte": "Lis `return` à voix haute : « rends cette valeur, et **sors** de la fonction ». Une fonction dont la boucle `for k in range(5):` contient `return k` renvoie donc 0 dès le premier tour : les quatre autres tours n'ont jamais lieu. Après un `return` exécuté, plus rien ne s'exécute dans la fonction.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
+}

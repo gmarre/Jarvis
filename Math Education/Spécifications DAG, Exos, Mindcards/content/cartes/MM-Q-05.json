@@ -1,0 +1,91 @@
+{
+  "id": "MM-Q-05",
+  "title": "Python : algorithmes du programme de seconde (2nde)",
+  "domain": "Q",
+  "skill_ids": [
+    "Q017",
+    "Q018",
+    "Q019",
+    "Q020"
+  ],
+  "school_levels": [
+    "2nde"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Exemple d'algorithme : « Déterminer par balayage un encadrement de √2 d’amplitude inférieure ou égale à 10 – n. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Variations et extrémums d'une fonction, Exemples d'algorithme : « Pour une fonction dont le tableau de variations est donné, algorithmes d’approximation numérique d’un extrémum (balayage, dichotomie). » ; « Algorithme de calcul approché de longueur d’une portion de courbe représentative de fonction. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Exemple d'algorithme : « Déterminer la première puissance d’un nombre positif donné supérieure ou inférieure à une valeur donnée. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Droites du plan, Exemples d'algorithme : « Étudier l’alignement de trois points dans le plan. » ; « Déterminer une équation de droite passant par deux points donnés. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de fonction, Contenus : « Fonction renvoyant un nombre aléatoire. Série statistique obtenue par la répétition de l’appel d’une telle fonction. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de fonction, Capacités attendues : « Lire et comprendre une fonction renvoyant une moyenne, un écart type. Aucune connaissance sur les listes n’est exigée. » ; « Écrire des fonctions renvoyant le résultat numérique d’une expérience aléatoire, d’une répétition d’expériences aléatoires indépendantes. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, Contenus : « Version vulgarisée de la loi des grands nombres : « Lorsque n est grand, sauf exception, la fréquence observée est proche de la probabilité. » ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, Capacités attendues : « Observer la loi des grands nombres à l’aide d’une simulation sur Python ou tableur. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Objectifs : « d’introduire la fluctuation d’échantillonnage, en liaison avec la partie « Algorithmique et programmation ». ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Croisement de deux variables qualitatives, Exemples d'algorithme : « À partir de deux listes représentant deux caractères d'individus, déterminer un sous-ensemble d'individus répondant à un critère (filtre, utilisation de ET, OU, NON). » ; « Dresser le tableau croisé de deux variables qualitatives à partir du fichier des individus et calculer des fréquences conditionnelles ou marginales. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « lire et écrire des propositions contenant les connecteurs « et », « ou » ; ».",
+  "markdown": "# Python : algorithmes du programme de seconde\n## Balayage, dichotomie, seuil d'une puissance (2nde)\n### Définition : un **balayage** de pas h calcule des valeurs en des points espacés de h ; pour encadrer $\\sqrt{a}$, avec a strictement positif, on part d'un nombre positif dont le carré est inférieur à a, et on avance de h tant que le carré reste inférieur à a\n### Définition : une **dichotomie** coupe l'intervalle [a ; b] en son milieu $m = \\frac{a + b}{2}$ et garde la moitié qui contient ce que l'on cherche ; l'amplitude b − a est divisée par 2 à chaque tour\n### Propriété : si un balayage de pas h part d'un nombre positif dont le carré est inférieur à a et s'arrête au premier x tel que $x^2 \\geqslant a$, alors $x - h < \\sqrt{a} \\leqslant x$ : un encadrement de $\\sqrt{a}$ d'amplitude h\n### Propriété : en partant de `p = 1`, une boucle de seuil `while p <= s:` qui multiplie p à chaque tour par un même nombre plus grand que 1 s'arrête sur la **première** puissance de ce nombre qui dépasse s\n### Méthode : approcher par dichotomie le nombre où f, décroissante puis croissante sur [a ; b], atteint son minimum\n#### 1. Calcule le milieu m de [a ; b]\n#### 2. Compare f(m) à f(m + d), pour un très petit nombre d positif : si f(m) > f(m + d), f décroît encore en m, le minimum est à droite de m\n#### 3. Minimum à droite : remplace a par m ; sinon, remplace b par m\n#### 4. Recommence jusqu'à l'amplitude voulue : le minimum est atteint entre a et b, à d près\n### Exemple résolu : f, définie par $f(x) = x^2 - 6x + 10$, est décroissante puis croissante sur [0 ; 5] ; la fonction Python f la calcule ; a et b valent 0 et 5 au départ ; quel intervalle [a ; b] ce programme obtient-il ?\n#### `for k in range(2):`\n#### `m = (a + b) / 2` (dans la boucle)\n#### `if f(m) > f(m + 0.001):` (dans la boucle)\n#### `a = m` (si cette condition est vraie)\n#### `b = m` (sinon)\n#### tour 1 : m = 2,5 ; f(2,5) est plus grand que f(2,501) : f décroît encore, a devient 2,5\n#### tour 2 : m = 3,75 ; f(3,75) est plus petit que f(3,751) : f croît déjà, b devient 3,75\n#### le programme obtient [2,5 ; 3,75] : f atteint son minimum entre 2,5 et 3,75 (en fait en 3)\n### Erreur à éviter : dans un balayage qui garde la plus grande valeur dans m, avec `if f(x) > m:` puis, dans ce test, `m = f(x)`, croire que m contient le nombre x où le maximum est atteint ; c'est **faux**, m reçoit f(x) : c'est la valeur du maximum, pas l'abscisse\n## Géométrie repérée : alignement, droite, longueur de courbe (2nde)\n### Définition : dans un repère, trois points A, B et C sont **alignés** si et seulement si $\\det(\\overrightarrow{AB}, \\overrightarrow{AC}) = 0$, c'est-à-dire si $(x_B - x_A)(y_C - y_A) - (y_B - y_A)(x_C - x_A) = 0$\n### Propriété : la droite qui passe par A et B, avec $x_A \\neq x_B$, a pour équation réduite y = mx + p, avec $m = \\frac{y_B - y_A}{x_B - x_A}$, et p s'obtient en écrivant que A est sur la droite : $y_A = m x_A + p$ ; si $x_A = x_B$, avec A et B distincts, le calcul de m diviserait par 0 : la droite (AB) a pour équation $x = x_A$\n### Propriété : pour approcher la longueur de la courbe de f entre deux abscisses, on la remplace par une ligne brisée : on place des points de la courbe d'abscisses régulièrement espacées, et on additionne les longueurs des segments qui les joignent\n### Propriété : dans un repère orthonormé, la longueur du segment [MN] est $\\sqrt{(x_N - x_M)^2 + (y_N - y_M)^2}$ ; en Python, la racine carrée s'écrit `sqrt`, après `from math import sqrt`\n### Méthode : lire une fonction de géométrie repérée\n#### 1. Écris la valeur de chaque paramètre, dans l'ordre de l'appel\n#### 2. Calcule chaque différence de coordonnées, puis les produits, quotients ou racines de la ligne suivante\n#### 3. Pour un test, dis si l'égalité est vraie : la fonction renvoie True ou False ; sinon, écris la valeur renvoyée\n### Exemple résolu : f est définie par $f(x) = 2x^2 + 3x$ ; que vaut L à la fin de ce programme, qui approche la longueur de la courbe de f entre 0 et 4 par deux segments, avec `from math import sqrt` ?\n#### `L = 0`\n#### `for k in range(2):`\n#### `d = f(2 * k + 2) - f(2 * k)` (dans la boucle)\n#### `L = L + sqrt(4 + d * d)` (dans la boucle)\n#### chaque tour ajoute à L la longueur du segment qui joint les points de la courbe d'abscisses 2k et 2k + 2 : 4 est le carré de l'écart des abscisses, 2, et d l'écart des ordonnées\n#### points de la courbe : (0 ; 0), (2 ; 14) et (4 ; 44), car f(2) = 14 et f(4) = 44\n#### segments : $\\sqrt{2^2 + 14^2} = \\sqrt{200}$ et $\\sqrt{2^2 + 30^2} = \\sqrt{904}$\n#### à la calculatrice, $L = \\sqrt{200} + \\sqrt{904} \\approx 44{,}21$ : la courbe mesure environ 44,21 unités, un peu plus en réalité, car la ligne brisée coupe au plus court\n### Erreur à éviter : calculer la pente de la droite (AB) par $\\frac{x_B - x_A}{y_B - y_A}$ ; c'est **faux**, la pente est la différence des ordonnées divisée par celle des abscisses : $m = \\frac{y_B - y_A}{x_B - x_A}$\n## Simuler une expérience aléatoire (2nde)\n### Définition : `random()` renvoie un nombre au hasard de 0 compris à 1 exclu, et `randint(a, b)` un entier au hasard de a à b, **a et b compris**, tous ces entiers ayant la même probabilité ; on les importe par `from random import random` et `from random import randint`\n### Définition : une fonction qui répète n fois une expérience, compte les succès dans r et renvoie `r / n` renvoie la **fréquence** des succès sur ces n répétitions\n### Propriété : pour un nombre p de 0 à 1, la condition `random() < p` est vraie avec la probabilité p\n### Propriété : deux appels d'une fonction de simulation donnent en général des fréquences différentes : c'est la **fluctuation d'échantillonnage** ; lorsque n est grand, sauf exception, la fréquence observée est proche de la probabilité\n### Propriété : une fonction qui part de `s = 0`, ajoute à s le résultat d'une expérience à chaque tour d'une boucle de n tours, puis renvoie `s / n`, renvoie la **moyenne** des n résultats\n### Méthode : lire une fonction de simulation\n#### 1. Repère l'expérience simulée et la condition de succès, puis sa probabilité\n#### 2. Repère ce que compte le compteur, ou ce qu'additionne la somme\n#### 3. Repère par quoi on divise à la fin : le nombre n de répétitions\n#### 4. Conclus : la valeur renvoyée change en général d'un appel à l'autre ; pour n grand, sauf exception, une fréquence est proche de la probabilité\n### Exemple résolu : un joueur réussit un panier avec la probabilité 0,57 ; que représente la valeur renvoyée par `tirs(1000)`, et de quel nombre est-elle en général proche ?\n#### `def tirs(n):`\n#### `r = 0` (dans la fonction)\n#### `for k in range(n):` (dans la fonction)\n#### `if random() < 0.57:` (dans la boucle)\n#### `r = r + 1` (si cette condition est vraie)\n#### `return r / n` (après la boucle)\n#### chaque tour simule un tir : `random() < 0.57` est vrai avec la probabilité 0,57, et r compte les paniers réussis\n#### la fonction divise r par n, le nombre de tirs : `tirs(1000)` renvoie la fréquence des paniers réussis sur 1 000 tirs, un nombre de 0 à 1\n#### 1 000 est grand : sauf exception, cette fréquence est proche de la probabilité, 0,57\n### Erreur à éviter : croire que `randint(1, 8)` ne renvoie que les entiers de 1 à 7, comme `range(1, 8)` ; c'est **faux**, `randint(a, b)` peut renvoyer a et b : `randint(1, 8)` simule un dé à huit faces\n### Erreur à éviter : croire que, pour n grand, une fonction de simulation renvoie exactement la probabilité ; c'est **faux**, sauf exception la fréquence observée en est proche, sans lui être forcément égale\n## Filtrer des données avec and, or, not (2nde)\n### Définition : une **liste** comme `L = [7, 2, 9]` range des valeurs dans l'ordre ; `L[i]` est l'élément de **position** i, la première position étant **0** : ici `L[0]` vaut 7 et `L[2]` vaut 9 ; `len(L)`, ici 3, est le nombre d'éléments\n### Définition : deux listes de même longueur A et B décrivent les mêmes individus : l'individu de position i a pour caractères `A[i]` et `B[i]` ; `for i in range(len(A)):` donne à i toutes les positions, de 0 à `len(A) - 1`\n### Définition : un **filtre** est une condition, écrite avec `and`, `or`, `not`, qui sélectionne une sous-population ; un compteur augmenté de 1 quand elle est vraie donne l'effectif de cette sous-population\n### Propriété : pour deux listes A et B qui codent deux caractères par 1 pour oui et 0 pour non, le compteur de `A[i] == 1 and B[i] == 1` donne une case du **tableau croisé**, et celui de `A[i] == 1` seul le total d'une ligne ou d'une colonne\n### Propriété : la **fréquence conditionnelle** de B parmi les individus qui vérifient A est l'effectif de ceux qui vérifient A et B, divisé par l'effectif de la sous-population A, et non par l'effectif total\n### Méthode : relier un programme de comptage au tableau croisé\n#### 1. Pour chaque compteur, écris en mots la condition qui le fait augmenter\n#### 2. Une condition en and sur deux caractères désigne une case ; une condition sur un seul caractère, un total de ligne ou de colonne\n#### 3. Pour une fréquence parmi une sous-population, divise par le compteur de cette sous-population\n### Exemple résolu : la liste v dit si l'élève i vient à vélo, la liste c s'il mange à la cantine (1 : oui ; 0 : non) ; au moins un élève vient à vélo ; a et b valent 0 au départ ; que représente le nombre affiché ?\n#### `for i in range(len(v)):`\n#### `if v[i] == 1:` (dans la boucle)\n#### `a = a + 1` (si cette condition est vraie)\n#### `if v[i] == 1 and c[i] == 0:` (dans la boucle)\n#### `b = b + 1` (si cette condition est vraie)\n#### `print(b / a)` (après la boucle)\n#### le compteur a compte les élèves qui viennent à vélo : le total d'une ligne du tableau croisé\n#### le compteur b compte ceux qui viennent à vélo et ne mangent pas à la cantine : une case\n#### `b / a` est la fréquence des élèves qui ne mangent pas à la cantine parmi ceux qui viennent à vélo : une fréquence conditionnelle\n### Erreur à éviter : croire que `L[1]` est le premier élément de la liste L ; c'est **faux**, la première position est 0 : avec `L = [7, 2, 9]`, `L[1]` vaut 2, le deuxième élément, et `L[3]` n'existe pas",
+  "autrement": [
+    {
+      "id": "MM-Q-05-A01",
+      "idee": "Définition : une **dichotomie** coupe",
+      "methode": "variation",
+      "titre": "Moitié après moitié",
+      "texte": "Pars de [1 ; 5], d'amplitude 4, et change seulement le nombre de tours. Après un tour, il reste une moitié d'amplitude 2 ; après deux tours, 1 ; après trois tours, 0,5. Quelle que soit la moitié gardée, chaque tour **divise l'amplitude par 2**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-05-A02",
+      "idee": "Erreur à éviter : dans un balayage qui garde",
+      "methode": "autocontrole",
+      "titre": "Une valeur de f ?",
+      "texte": "Vérifie sur un petit tableau de valeurs. Si f vaut 4, 7, 8 et 5 en 0, 1, 2 et 3, le balayage garde dans m la plus grande valeur rencontrée : 8. Le maximum est atteint en 2, mais m vaut 8 : m est **une valeur de f**, jamais l'abscisse. Si ta réponse n'est pas une valeur prise par f, relis la ligne `m = f(x)`.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-05-A03",
+      "idee": "Définition : dans un repère, trois points A, B et C",
+      "methode": "plusieurs_methodes",
+      "titre": "Déterminant ou pentes",
+      "texte": "Deux chemins pour trouver y tel que A(−3 ; −5), B(2 ; 3) et C(12 ; y) soient alignés. Par le déterminant : $(2 + 3)(y + 5) - (3 + 5)(12 + 3) = 0$, soit $5(y + 5) = 120$, d'où y = 19. Par les pentes : (AB) a pour pente $\\frac{8}{5}$ ; (AC) doit avoir la même, $\\frac{y + 5}{15} = \\frac{8}{5}$, d'où y = 19. Même arrivée : pour y = 19, les points sont **alignés**, car (AB) et (AC) ont même pente et passent par A.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-05-A04",
+      "idee": "Propriété : pour approcher la longueur de la courbe",
+      "methode": "concret",
+      "titre": "Une règle sur la carte",
+      "texte": "Pour mesurer une route qui tourne sur une carte, on pose une règle par petits bouts droits, d'un point de la route au suivant, et on additionne. Des bouts plus courts suivent mieux les virages : la mesure se rapproche de la vraie longueur. La **ligne brisée** fait de même pour une courbe.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-05-A05",
+      "idee": "Propriété : pour un nombre p de 0 à 1",
+      "methode": "concret",
+      "titre": "Une roue de 0 à 1",
+      "texte": "Imagine une roue graduée de 0 à 1 que l'on fait tourner : `random()` est le nombre où elle s'arrête. La zone de 0 à 0,57 occupe 57 % du tour : la roue s'y arrête avec la probabilité 0,57. Ainsi `random() < 0.57` est vrai avec la probabilité **0,57**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-05-A06",
+      "idee": "Erreur à éviter : croire que, pour n grand",
+      "methode": "autocontrole",
+      "titre": "Deux tirs seulement",
+      "texte": "Teste l'idée sur un petit n. Avec deux tirs, la fréquence des paniers ne peut valoir que 0, 0,5 ou 1 : **jamais** 0,57. Avec plus de tirs, elle peut s'en approcher, mais une fréquence est un résultat observé, pas la probabilité elle-même.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-05-A07",
+      "idee": "Propriété : la **fréquence conditionnelle** de B",
+      "methode": "plusieurs_methodes",
+      "titre": "Le tableau ou le programme",
+      "texte": "Deux chemins vers la fréquence des élèves qui mangent à la cantine parmi les élèves à vélo. Dans le tableau croisé, on lit la case « vélo et cantine », puis le total de la ligne « vélo », et on divise. Dans le programme, un compteur en and donne la case, un compteur sur le vélo seul donne le total : même division, même fréquence, car **les compteurs remplissent le tableau**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-05-A08",
+      "idee": "Erreur à éviter : croire que `L[1]` est le premier",
+      "methode": "concret",
+      "titre": "Comme les étages",
+      "texte": "Dans un immeuble, le rez-de-chaussée est l'étage 0 : l'étage 1 est le deuxième niveau. Une liste Python compte ses positions de la même façon. Dans `L = [7, 2, 9]`, la position 0 est 7, la position 1 est 2 : `L[1]` est le **deuxième** élément.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
+}
