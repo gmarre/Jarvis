@@ -4,6 +4,18 @@
 
 > **Liste permanente du 25/11/26 : `RETOURS_25NOV.md`** (70 cases, retours de Gauthier sur toute l'application et le lycée). Elle reste la référence même quand d'autres « reste à faire » viendront : compter son avancement à chaque session.
 
+## 0. Dernière session (2 décembre 2026, fin de journée) : à lire d'abord
+
+**Design (U1 à U8, décision de Gauthier du 2/12 : « OK pour toutes les recommandations »)**
+- Fait et commité : socle (`9a1fae3` : échelle de texte, boutons 44, 48 et 56 px, cliquet `src/lib/finition.test.ts`, texte du téléphone plafonné à 120 %) ; échelle appliquée partout (`e92b1d2`, captures avant et après dans `Management de Projet/captures/echelle/`) ; **accueil A** (`af1a71b`) ; **Messages M2** (`5f20775`) et **espace Mentorat à trois onglets** (`2e17d95`) ; `notifier` v3 (`a467168`). Essais n° 83 à 85.
+- **Couleurs (U8)** : 8 palettes proposées (`_travail/design/U8_couleurs/`), page de choix publiée : https://claude.ai/artifact/PA8G7rjiQRMJuZkLFiFpfo . **Attendre le résumé de Gauthier**, puis coder les palettes gardées dans `themes.css` (une migration d'une ligne pour la contrainte de 0037, à coller par Gauthier) et le correctif du graphe (« en cours » en anneau, « à faire » en pointillé).
+- Reste du design : U7 (chaque écran repassé : exercice, Cartable, graphe, Profil…), avec le cliquet à abaisser écran par écran ; fil de messages M6 (en-tête, « Signaler » dans un menu, champ collé en bas), frise des 9 semaines M7, fiche en « tu » M8, « Arrêter » dans un menu M9.
+- À confirmer par Gauthier : onglet Mentorat caché au primaire (fait par défaut).
+
+**Étape 14 (fin de la seconde)** : 144 exercices et 5 cartes mentales relus et fusionnés (`8347b4b`, `073416b`, `58c8072`, `f24e4b1`), rien de publié. En cours : cartes défi D1 (`_travail/L3/brief_defis_etape14.md`), puis D2 (Python), puis super exercices (consigne à adapter de `consigne_super_etape13.md`), publication avec l'accord de Gauthier, bilan `qualite/14_*.md`.
+
+**Questions ouvertes à Gauthier** : couleurs ; Mentorat au primaire ; publication du lot des 34 défauts de leçons (`8117e65`) ; essais n° 80 à 85 (nouvel APK à installer, téléphone à brancher) ; réglage « Taille de police » de son téléphone.
+
 ## 1. Où on en est
 
 ### Contenu : tout est en ligne, du CP à la 3e
