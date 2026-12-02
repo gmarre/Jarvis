@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 4482,
+    "total_exercises": 4542,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -49097,6 +49097,358 @@
       "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
     },
     {
+      "id": "EX-E014-D-01",
+      "skill_id": "E014",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le prix d'un vélo augmente de 16 %, puis baisse de 16 %. Quel est le coefficient multiplicateur global de ces deux évolutions ?",
+      "image": null,
+      "answer": {
+        "value": 0.9744,
+        "accepted": [
+          "×0,9744",
+          "× 0,9744",
+          "x0,9744",
+          "x 0,9744"
+        ]
+      },
+      "solution_steps": [
+        "Hausse de 16 % : coefficient 1,16 ; baisse de 16 % : coefficient 0,84.",
+        "Coefficient global : 1,16 × 0,84 = 0,9744.",
+        "0,9744 < 1 : au total, le prix a baissé ; il n'est pas revenu à sa valeur de départ."
+      ],
+      "hint": "Écris le coefficient de chaque évolution, puis combine-les.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Calculer le taux d’évolution global à partir des taux d’évolution successifs. »"
+    },
+    {
+      "id": "EX-E014-D-02",
+      "skill_id": "E014",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Un salaire augmente de 2 %, puis de 7 %. Quel est le coefficient multiplicateur global ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "1,09",
+          "misconception": "L'élève additionne les taux : 2 % + 7 % = 9 %, d'où 1,09."
+        },
+        {
+          "key": "b",
+          "text": "1,14",
+          "misconception": "L'élève multiplie les pourcentages comme des entiers : 2 × 7 = 14, d'où 1,14."
+        },
+        {
+          "key": "c",
+          "text": "1,0014",
+          "misconception": "L'élève multiplie les taux au lieu des coefficients : 0,02 × 0,07 = 0,0014, d'où 1,0014."
+        },
+        {
+          "key": "d",
+          "text": "1,0914",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Coefficients des deux hausses : 1,02 et 1,07.",
+        "Coefficient global : 1,02 × 1,07 = 1,0914.",
+        "Soit une hausse globale de 9,14 %, un peu plus que 2 % + 7 % = 9 %."
+      ],
+      "hint": "Des évolutions successives se combinent par leurs coefficients.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Calculer le taux d’évolution global à partir des taux d’évolution successifs. »"
+    },
+    {
+      "id": "EX-E014-E-01",
+      "skill_id": "E014",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le nombre d'abonnés d'une chaîne passe de 2 500 à 4 100 en janvier, puis baisse de 44 % en février. Quel est le taux d'évolution global sur les deux mois, en pourcentage ?",
+      "image": null,
+      "answer": {
+        "value": -8.16,
+        "unit": "%",
+        "accepted": [
+          "-0,0816",
+          "−0,0816",
+          "-8,16 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "Coefficient de janvier : 4 100 ÷ 2 500 = 1,64 ; coefficient de février : 1 − 0,44 = 0,56.",
+        "Coefficient global : 1,64 × 0,56 = 0,9184 ; taux global : 0,9184 − 1 = −0,0816, soit −8,16 %.",
+        "Contrôle : fin février, 4 100 × 0,56 = 2 296 abonnés, et (2 296 − 2 500) ÷ 2 500 = −0,0816."
+      ],
+      "hint": "Écris le coefficient multiplicateur de chaque mois, puis combine-les.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Calculer le taux d’évolution global à partir des taux d’évolution successifs. »"
+    },
+    {
+      "id": "EX-E014-E-02",
+      "skill_id": "E014",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Calculatrice permise. Un capital de 2 000 € augmente de 3 % chaque année. Quelle est sa valeur au bout de 5 ans, arrondie au centime ?",
+      "image": null,
+      "answer": {
+        "value": 2318.55,
+        "tolerance": 0.0005,
+        "unit": "€",
+        "accepted": [
+          "2 318,55 €",
+          "2 318,55"
+        ]
+      },
+      "solution_steps": [
+        "Chaque année, le capital est multiplié par 1,03.",
+        "Au bout de 5 ans : 2 000 × $1{,}03^{5}$ ≈ 2 000 × 1,159274 ≈ 2 318,548.",
+        "Arrondi au centime : 2 318,55 €."
+      ],
+      "hint": "Par quel nombre le capital est-il multiplié en 5 ans ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Calculer le taux d’évolution global à partir des taux d’évolution successifs. »"
+    },
+    {
+      "id": "EX-E014-M-01",
+      "skill_id": "E014",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Calculatrice permise. Le prix d'un article baisse de 22,5 %, puis augmente. Au total, il a augmenté de 16,25 %. De quel pourcentage a-t-il augmenté la seconde fois ?",
+      "image": null,
+      "answer": {
+        "value": 50,
+        "unit": "%",
+        "accepted": [
+          "0,5",
+          "+0,5",
+          "50 pour cent",
+          "+50 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "Avec c le coefficient de la hausse : 0,775 × c = 1,1625.",
+        "c = 1,1625 ÷ 0,775 = 1,5.",
+        "Le prix a augmenté de 50 % la seconde fois, et non de 22,5 % + 16,25 % = 38,75 %."
+      ],
+      "hint": "Écris l'égalité entre le produit des deux coefficients et le coefficient global.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Calculer le taux d’évolution global à partir des taux d’évolution successifs. »"
+    },
+    {
+      "id": "EX-E014-M-02",
+      "skill_id": "E014",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Calculatrice permise. Un loyer augmente de 9 % par an pendant 3 ans. Vrai ou faux : sur les 3 ans, le loyer augmente de plus de 27 %.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Coefficient global : $1{,}09^{3}$ ≈ 1,2950.",
+        "Taux global : environ 29,5 %, plus que 27 %.",
+        "Chaque hausse se calcule sur un loyer déjà augmenté : le taux global dépasse 3 × 9 = 27 %. Vrai."
+      ],
+      "hint": "Calcule le coefficient global des trois hausses.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Calculer le taux d’évolution global à partir des taux d’évolution successifs. »"
+    },
+    {
+      "id": "EX-E015-D-01",
+      "skill_id": "E015",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "En cinq ans, le prix d'un vieux modèle de téléphone a été multiplié par 0,16. Par quel nombre faut-il multiplier le prix actuel pour retrouver le prix de départ ?",
+      "image": null,
+      "answer": {
+        "value": 6.25,
+        "accepted": [
+          "25/4",
+          "×6,25",
+          "× 6,25",
+          "x6,25",
+          "x 6,25"
+        ]
+      },
+      "solution_steps": [
+        "Prix actuel = 0,16 × prix de départ, donc prix de départ = prix actuel ÷ 0,16.",
+        "Diviser par 0,16, c'est multiplier par son inverse : 1 ÷ 0,16 = 100 ÷ 16 = 6,25.",
+        "Il faut multiplier le prix actuel par 6,25. Contrôle : 0,16 × 6,25 = 1."
+      ],
+      "hint": "Pour défaire une multiplication par 0,16, que faut-il faire ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Calculer un taux d’évolution réciproque. »"
+    },
+    {
+      "id": "EX-E015-D-02",
+      "skill_id": "E015",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Quel couple d'évolutions successives ramène un prix exactement à sa valeur de départ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "−90 % puis +90 %",
+          "misconception": "L'élève prend le taux opposé : 0,1 × 1,9 = 0,19, le prix ne fait que 19 % de sa valeur de départ."
+        },
+        {
+          "key": "b",
+          "text": "−90 % puis +190 %",
+          "misconception": "L'élève ajoute 1 au taux de la baisse : 1 + 0,9 = 1,9, lu comme 190 % ; or 0,1 × 2,9 = 0,29."
+        },
+        {
+          "key": "c",
+          "text": "−90 % puis +900 %",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "−90 % puis +1 000 %",
+          "misconception": "L'élève prend le coefficient réciproque, 10, pour le taux : 0,1 × 11 = 1,1, le prix dépasse sa valeur de départ."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Baisse de 90 % : coefficient 0,1. Pour revenir au départ, le produit des deux coefficients doit valoir 1.",
+        "Coefficient réciproque : 1 ÷ 0,1 = 10, soit une hausse de 10 − 1 = 9, c'est-à-dire 900 %.",
+        "Contrôle : 0,1 × 10 = 1. Réponse c."
+      ],
+      "hint": "Pour chaque couple, multiplie les deux coefficients.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Calculer un taux d’évolution réciproque. »"
+    },
+    {
+      "id": "EX-E015-E-01",
+      "skill_id": "E015",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Calculatrice permise. Le nombre de visiteurs d'un site internet augmente de 56,25 %. Quel pourcentage du nouveau nombre de visiteurs l'ancien nombre représente-t-il ? Donne la valeur exacte.",
+      "image": null,
+      "answer": {
+        "value": 64,
+        "unit": "%",
+        "accepted": [
+          "0,64",
+          "16/25",
+          "64 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "Coefficient de la hausse : 1 + 0,5625 = 1,5625 ; nouveau nombre = 1,5625 × ancien nombre.",
+        "Ancien nombre = nouveau nombre ÷ 1,5625 = 0,64 × nouveau nombre, car 1 ÷ 1,5625 = 0,64.",
+        "L'ancien nombre représente 64 % du nouveau : c'est une proportion. L'évolution qui ramènerait au départ est une baisse de 36 %, et non de 56,25 %."
+      ],
+      "hint": "Par quel nombre faut-il multiplier le nouveau nombre pour retrouver l'ancien ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Calculer un taux d’évolution réciproque. »"
+    },
+    {
+      "id": "EX-E015-E-02",
+      "skill_id": "E015",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Inès affirme : « Après une hausse de 8 %, une baisse de 7,5 % ramène un prix exactement à sa valeur de départ. » A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Coefficients : 1,08 et 0,925 ; 1,08 × 0,925 = 0,999, différent de 1.",
+        "Le prix n'est pas revenu à sa valeur de départ : il lui manque 0,1 %.",
+        "Le taux qui ramène au départ est 1 ÷ 1,08 − 1 ≈ −0,0741, soit environ −7,41 %. Faux."
+      ],
+      "hint": "Multiplie les deux coefficients et compare le résultat à 1.",
+      "estimated_duration_s": 55,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Calculer un taux d’évolution réciproque. »",
+      "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-E015-M-01",
+      "skill_id": "E015",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Calculatrice permise. Le prix d'une console augmente de 18 %, puis de 5 %. Quel taux d'évolution le ramènerait à son prix de départ ? Donne-le en pourcentage, arrondi à 0,01 %.",
+      "image": null,
+      "answer": {
+        "value": -19.29,
+        "tolerance": 0.0005,
+        "unit": "%",
+        "accepted": [
+          "-0,1929",
+          "−0,1929",
+          "-19,29 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "Coefficient global des deux hausses : 1,18 × 1,05 = 1,239.",
+        "Coefficient réciproque : 1 ÷ 1,239 ≈ 0,807103.",
+        "Taux réciproque : 0,807103 − 1 ≈ −0,192897, soit −19,29 % à 0,01 % près."
+      ],
+      "hint": "Calcule d'abord le coefficient global des deux hausses.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Calculer un taux d’évolution réciproque. »"
+    },
+    {
+      "id": "EX-E015-M-02",
+      "skill_id": "E015",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Calculatrice permise. Le cours d'une action baisse de 7 % deux années de suite, puis augmente de 5 % la troisième année. De quel pourcentage doit-il augmenter la quatrième année pour revenir exactement à sa valeur de départ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "9 %",
+          "misconception": "L'élève additionne les taux : 7 + 7 − 5 = 9, comme si des évolutions successives s'ajoutaient."
+        },
+        {
+          "key": "b",
+          "text": "environ 10,11 %",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "environ 9,19 %",
+          "misconception": "L'élève prend l'opposé du taux global : 0,93 × 0,93 × 1,05 ≈ 0,9081, soit −9,19 %, puis compense par +9,19 %."
+        },
+        {
+          "key": "d",
+          "text": "environ 15,62 %",
+          "misconception": "L'élève oublie la hausse de 5 % : 1 ÷ (0,93 × 0,93) ≈ 1,1562."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Coefficient des trois premières années : 0,93 × 0,93 × 1,05 = 0,908145.",
+        "Coefficient réciproque : 1 ÷ 0,908145 ≈ 1,1011, soit une hausse d'environ 10,11 %.",
+        "Contrôle : 0,908145 × 1,1011 ≈ 1 : le cours revient à sa valeur de départ. Réponse b."
+      ],
+      "hint": "Calcule d'abord le coefficient des trois premières années.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Calculer un taux d’évolution réciproque. »"
+    },
+    {
       "id": "EX-E016-D-01",
       "skill_id": "E016",
       "level": "decouverte",
@@ -55219,6 +55571,359 @@
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Résoudre des problèmes de partage proportionnel. »"
+    },
+    {
+      "id": "EX-E041-D-01",
+      "skill_id": "E041",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le nombre d'adhérents d'un club passe de 1 480 à 1 397. Quelle est la variation absolue du nombre d'adhérents ?",
+      "image": null,
+      "answer": {
+        "value": -83,
+        "accepted": [
+          "-83 adhérents",
+          "−83 adhérents"
+        ]
+      },
+      "solution_steps": [
+        "La variation absolue est la différence $V_2 - V_1$ entre la valeur d'arrivée et la valeur de départ.",
+        "1 397 − 1 480 = −83.",
+        "La variation absolue est −83 adhérents : le club a perdu 83 adhérents."
+      ],
+      "hint": "Calcule la valeur d'arrivée moins la valeur de départ, en gardant le signe.",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Exploiter la relation entre deux valeurs successives et leur taux d’évolution. »"
+    },
+    {
+      "id": "EX-E041-D-02",
+      "skill_id": "E041",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Laquelle de ces phrases exprime une évolution, et non une proportion ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "62 % des élèves du lycée sont demi-pensionnaires.",
+          "misconception": "L'élève croit qu'un grand pourcentage décrit un changement. Ici, 62 % est la part des demi-pensionnaires parmi les élèves : une proportion."
+        },
+        {
+          "key": "b",
+          "text": "Le nombre de demi-pensionnaires a baissé de 8 % en un an.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "8 % des élèves du lycée viennent chaque jour en car scolaire.",
+          "misconception": "L'élève se fie à « chaque jour », qui évoque le temps. Mais 8 % compare une partie des élèves à tous les élèves : une proportion."
+        },
+        {
+          "key": "d",
+          "text": "Les filles représentent 52 % des élèves inscrits au lycée.",
+          "misconception": "L'élève lit « représentent » comme une comparaison entre deux dates. C'est la part des filles parmi les élèves : une proportion."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Une proportion compare une partie à un tout ; une évolution compare deux valeurs successives d'une même grandeur.",
+        "Dans b, le nombre de demi-pensionnaires est comparé à sa valeur d'il y a un an : c'est une évolution, de taux −8 %.",
+        "Dans a, c et d, on compare une partie des élèves à l'ensemble des élèves : ce sont des proportions."
+      ],
+      "hint": "Pour chaque phrase, demande-toi si le pourcentage compare une partie à un tout, ou une valeur à une valeur plus ancienne.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, présentation : « Les élèves doivent distinguer si un pourcentage exprime une proportion ou une évolution. »"
+    },
+    {
+      "id": "EX-E041-E-01",
+      "skill_id": "E041",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Un abonnement mensuel coûte 66 €. Son prix évolue avec un taux de −30 %. Quelle est la variation absolue de ce prix, en euros ?",
+      "image": null,
+      "answer": {
+        "value": -19.8,
+        "unit": "€",
+        "accepted": [
+          "-19,80",
+          "−19,80",
+          "-19,80 €",
+          "−19,80 €",
+          "-19,8 euros"
+        ]
+      },
+      "solution_steps": [
+        "Le taux vaut $t = \\dfrac{V_2 - V_1}{V_1}$ : la variation absolue $V_2 - V_1$ est donc égale à t × $V_1$.",
+        "−0,3 × 66 = −19,8.",
+        "La variation absolue est −19,80 € : le prix baisse de 19,80 € et passe à 66 − 19,80 = 46,20 €."
+      ],
+      "hint": "Écris la variation absolue à l'aide du taux et de la valeur de départ.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Exploiter la relation entre deux valeurs successives et leur taux d’évolution. »"
+    },
+    {
+      "id": "EX-E041-E-02",
+      "skill_id": "E041",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Après une hausse de 4 %, un loyer vaut 728 €. Léa retrouve le loyer d'avant la hausse : 728 − 0,04 × 728 = 698,88 €. Léa a-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Une hausse de 4 % multiplie le loyer par 1,04 : loyer d'avant × 1,04 = 728.",
+        "Le loyer d'avant vaut 728 ÷ 1,04 = 700 €.",
+        "Léa calcule les 4 % sur le nouveau loyer, et non sur l'ancien : 698,88 × 1,04 ≈ 726,84, pas 728. Faux."
+      ],
+      "hint": "Sur quelle valeur les 4 % de la hausse ont-ils été calculés ?",
+      "estimated_duration_s": 55,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Exploiter la relation entre deux valeurs successives et leur taux d’évolution. »",
+      "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-E041-M-01",
+      "skill_id": "E041",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "La ville P compte 25 000 habitants et la ville R en compte 33 500. Quelle phrase est juste ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "R a 8 500 habitants de plus que P : la comparaison est multiplicative.",
+          "misconception": "L'élève calcule bien la différence 33 500 − 25 000 = 8 500, mais une différence est une comparaison additive."
+        },
+        {
+          "key": "b",
+          "text": "R a 34 % d'habitants de plus que P : la comparaison est additive.",
+          "misconception": "L'élève lit « de plus » comme une addition ; or 34 % vient du quotient 33 500 ÷ 25 000 = 1,34 : la comparaison est multiplicative."
+        },
+        {
+          "key": "c",
+          "text": "R a 1,34 fois les habitants de P : la comparaison est multiplicative.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "P a 34 % d'habitants de moins que R : la comparaison est additive.",
+          "misconception": "L'élève renverse le taux (25 000 ÷ 33 500 ≈ 0,746 : P en a environ 25,4 % de moins que R) et prend « de moins » pour une différence."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Une différence (33 500 − 25 000 = 8 500) est une comparaison additive ; un quotient (33 500 ÷ 25 000 = 1,34) est une comparaison multiplicative.",
+        "R a donc 1,34 fois les habitants de P, soit 34 % de plus : la comparaison est multiplicative, réponse c.",
+        "Attention au sens : 25 000 ÷ 33 500 ≈ 0,746, donc P a environ 25,4 % d'habitants de moins que R, et non 34 %."
+      ],
+      "hint": "Calcule la différence et le quotient des deux populations, puis classe chaque comparaison.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Capacités attendues : « Interpréter, selon le contexte, cette comparaison en termes de variation additive ou multiplicative. »"
+    },
+    {
+      "id": "EX-E041-M-02",
+      "skill_id": "E041",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Calculatrice permise. Entre 2024 et 2025, le nombre de visiteurs d'un musée a évolué avec un taux de −0,18 : le musée a perdu 1 314 visiteurs. Combien de visiteurs a-t-il reçus en 2025 ?",
+      "image": null,
+      "answer": {
+        "value": 5986,
+        "accepted": [
+          "5 986 visiteurs",
+          "5986 visiteurs"
+        ]
+      },
+      "solution_steps": [
+        "La variation absolue vaut t × $V_1$ : −1 314 = −0,18 × $V_1$, donc $V_1$ = 1 314 ÷ 0,18 = 7 300 visiteurs en 2024.",
+        "En 2025 : $V_2$ = 7 300 − 1 314 = 5 986 visiteurs.",
+        "Contrôle : $V_2 = (1 + t) \\times V_1$ = 0,82 × 7 300 = 5 986."
+      ],
+      "hint": "La perte de visiteurs est une part du nombre de visiteurs de 2024 : laquelle ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Exploiter la relation entre deux valeurs successives et leur taux d’évolution. »"
+    },
+    {
+      "id": "EX-E042-D-01",
+      "skill_id": "E042",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Un club compte 850 membres. 60 % d'entre eux sont des adultes, et 30 % des adultes sont arbitres. Combien d'adultes du club sont arbitres ?",
+      "image": null,
+      "answer": {
+        "value": 153,
+        "accepted": [
+          "153 arbitres",
+          "153 adultes"
+        ]
+      },
+      "solution_steps": [
+        "Nombre d'adultes : 0,6 × 850 = 510.",
+        "Arbitres parmi eux : 0,3 × 510 = 153.",
+        "Autre calcul : 0,6 × 0,3 = 0,18, donc 18 % des membres sont des adultes arbitres, et 0,18 × 850 = 153."
+      ],
+      "hint": "Calcule d'abord le nombre d'adultes.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Exploiter la relation entre effectifs, proportions et pourcentages. »"
+    },
+    {
+      "id": "EX-E042-D-02",
+      "skill_id": "E042",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "« 70 % des clients d'un magasin sont des femmes, et 40 % d'entre elles ont la carte de fidélité. » Les 40 % sont une proportion de quel ensemble ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "les clientes du magasin",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "les clients du magasin",
+          "misconception": "L'élève rapporte tous les pourcentages au même ensemble, les clients ; or « d'entre elles » désigne les femmes."
+        },
+        {
+          "key": "c",
+          "text": "les clients qui ont la carte",
+          "misconception": "L'élève inverse les rôles : 40 % est la part des titulaires de la carte parmi les femmes, pas une part calculée parmi les titulaires."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "« D'entre elles » renvoie aux femmes : 40 % est la part des titulaires de la carte parmi les clientes.",
+        "La bonne réponse est a. Ces clientes forment elles-mêmes 70 % des clients.",
+        "Les clientes qui ont la carte ne forment donc pas 40 % de tous les clients, mais moins."
+      ],
+      "hint": "Relis la phrase : de quel groupe prend-on 40 % ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Traiter des situations simples mettant en jeu des pourcentages de pourcentages. »"
+    },
+    {
+      "id": "EX-E042-E-01",
+      "skill_id": "E042",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Dans un lycée, 90 % des élèves font du sport, 70 % des sportifs un sport collectif, et 20 % de ceux-ci du handball. Quel pourcentage des élèves jouent au handball ?",
+      "image": null,
+      "answer": {
+        "value": 12.6,
+        "unit": "%",
+        "accepted": [
+          "0,126",
+          "12,6 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "0,9 × 0,7 = 0,63 : 63 % des élèves pratiquent un sport collectif.",
+        "0,63 × 0,2 = 0,126.",
+        "12,6 % des élèves du lycée jouent au handball."
+      ],
+      "hint": "Chaque pourcentage porte sur le groupe précédent : enchaîne les multiplications.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Traiter des situations simples mettant en jeu des pourcentages de pourcentages. »"
+    },
+    {
+      "id": "EX-E042-E-02",
+      "skill_id": "E042",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Dans un club, 60 % des abonnés sont des filles, et 10 % des filles font de la compétition. Sami en déduit : 54 % des abonnés sont des filles sans compétition. A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "90 % des filles ne font pas de compétition (100 % − 10 %).",
+        "Parmi tous les abonnés : 0,6 × 0,9 = 0,54, soit 54 %.",
+        "Sami a raison : Vrai."
+      ],
+      "hint": "Quelle part des filles ne fait pas de compétition ? De quel ensemble les filles sont-elles une part ?",
+      "estimated_duration_s": 55,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Traiter des situations simples mettant en jeu des pourcentages de pourcentages. »",
+      "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-E042-M-01",
+      "skill_id": "E042",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Dans une entreprise, 48 % des salariés sont techniciens, et 50 % des techniciens travaillent de nuit. 84 techniciens travaillent de nuit. Combien l'entreprise compte-t-elle de salariés ?",
+      "image": null,
+      "answer": {
+        "value": 350,
+        "accepted": [
+          "350 salariés"
+        ]
+      },
+      "solution_steps": [
+        "Les techniciens de nuit forment 0,48 × 0,5 = 0,24 des salariés, soit 24 %.",
+        "0,24 × N = 84, donc N = 84 ÷ 0,24 = 350.",
+        "Contrôle : 0,48 × 350 = 168 techniciens, dont la moitié, 84, travaillent de nuit."
+      ],
+      "hint": "Quelle part de tous les salariés les techniciens de nuit représentent-ils ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Exploiter la relation entre effectifs, proportions et pourcentages. »"
+    },
+    {
+      "id": "EX-E042-M-02",
+      "skill_id": "E042",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Dans une entreprise, 48 % des salariés sont des cadres qui parlent allemand, et 80 % des cadres parlent allemand. Quel pourcentage des salariés sont des cadres ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "38,4 %",
+          "misconception": "L'élève multiplie les deux pourcentages : 0,48 × 0,8 = 0,384. Or 48 % est déjà le résultat de ce produit."
+        },
+        {
+          "key": "b",
+          "text": "32 %",
+          "misconception": "L'élève soustrait : 80 − 48 = 32. Deux pourcentages d'ensembles différents ne se soustraient pas."
+        },
+        {
+          "key": "c",
+          "text": "60 %",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "128 %",
+          "misconception": "L'élève additionne : 48 + 80 = 128."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Part des cadres × 0,8 = 0,48 : c'est un pourcentage de pourcentage.",
+        "Part des cadres = 0,48 ÷ 0,8 = 0,6.",
+        "60 % des salariés sont des cadres. Contrôle : 0,6 × 0,8 = 0,48."
+      ],
+      "hint": "Écris la relation entre la part des cadres, 80 % et 48 %.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Traiter des situations simples mettant en jeu des pourcentages de pourcentages. »"
     },
     {
       "id": "EX-F002-D-01",
@@ -105620,6 +106325,170 @@
       "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
     },
     {
+      "id": "EX-K011-D-01",
+      "skill_id": "K011",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Pour la série 1 ; 8 ; 12 ; 15, Zoé a trouvé la moyenne 9 et les écarts à la moyenne −8 ; −1 ; 3 ; 6. Quelle est la moyenne des carrés de ces écarts ?",
+      "image": null,
+      "answer": {
+        "value": 27.5
+      },
+      "solution_steps": [
+        "Carrés des écarts : 64 ; 1 ; 9 ; 36.",
+        "Leur moyenne : (64 + 1 + 9 + 36) ÷ 4 = 110 ÷ 4 = 27,5.",
+        "L'écart type de la série est la racine carrée de ce nombre : $\\sqrt{27{,}5}$ ≈ 5,24."
+      ],
+      "hint": "Élève chaque écart au carré, puis fais la moyenne des résultats.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Indicateurs de dispersion : écart type. »",
+      "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-K011-D-02",
+      "skill_id": "K011",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "La série 6 ; 10 ; 14 ; 18 a pour moyenne 12. Quel est son écart type ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\sqrt{20}$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$\\sqrt{80}$",
+          "misconception": "L'élève additionne les carrés des écarts, 36 + 4 + 4 + 36 = 80, sans diviser par l'effectif."
+        },
+        {
+          "key": "c",
+          "text": "0",
+          "misconception": "L'élève fait la moyenne des écarts −6 ; −2 ; 2 ; 6, toujours nulle : il oublie de les élever au carré."
+        },
+        {
+          "key": "d",
+          "text": "4",
+          "misconception": "L'élève fait la moyenne des écarts sans leur signe : (6 + 2 + 2 + 6) ÷ 4 = 4."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Écarts à la moyenne : −6 ; −2 ; 2 ; 6 ; leurs carrés : 36 ; 4 ; 4 ; 36.",
+        "Moyenne des carrés : 80 ÷ 4 = 20.",
+        "Écart type : $\\sqrt{20}$, environ 4,47."
+      ],
+      "hint": "Écarts, carrés, moyenne, racine : dans cet ordre.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Indicateurs de dispersion : écart type. »"
+    },
+    {
+      "id": "EX-K011-E-01",
+      "skill_id": "K011",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le diagramme donne les notes obtenues par 12 élèves à un exercice. Calcule l'écart type de ces notes.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre d'élèves selon la note</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"234.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"26.6\" y1=\"200.7\" x2=\"346.0\" y2=\"200.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"200.7\" x2=\"26.6\" y2=\"200.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"204.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"26.6\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"167.3\" x2=\"26.6\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"26.6\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"134.0\" x2=\"26.6\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"26.6\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"100.7\" x2=\"26.6\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"26.6\" y1=\"67.3\" x2=\"346.0\" y2=\"67.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"67.3\" x2=\"26.6\" y2=\"67.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"71.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"26.6\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"34.0\" x2=\"26.6\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><text x=\"58.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"54.6\" y=\"200.7\" width=\"8.0\" height=\"33.3\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"122.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">7</text><rect x=\"118.5\" y=\"167.3\" width=\"8.0\" height=\"66.7\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"186.3\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">10</text><rect x=\"182.3\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"250.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">13</text><rect x=\"246.2\" y=\"167.3\" width=\"8.0\" height=\"66.7\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"314.1\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">16</text><rect x=\"310.1\" y=\"200.7\" width=\"8.0\" height=\"33.3\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"26.6\" y1=\"28.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"22.6\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">note</text></svg>",
+      "answer": {
+        "value": 3
+      },
+      "solution_steps": [
+        "Moyenne : (4 × 1 + 7 × 2 + 10 × 6 + 13 × 2 + 16 × 1) ÷ 12 = 120 ÷ 12 = 10.",
+        "Carrés des écarts : 36 ; 9 ; 0 ; 9 ; 36, pondérés par les effectifs : 36 × 1 + 9 × 2 + 0 × 6 + 9 × 2 + 36 × 1 = 108.",
+        "Moyenne des carrés : 108 ÷ 12 = 9 ; écart type : $\\sqrt{9}$ = 3."
+      ],
+      "hint": "Pondère chaque carré d'écart par l'effectif de la note.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Indicateurs de dispersion : écart type. »"
+    },
+    {
+      "id": "EX-K011-E-02",
+      "skill_id": "K011",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Ces trois séries ont toutes pour moyenne 10. Laquelle a le plus grand écart type ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "0 ; 10 ; 10 ; 10 ; 10 ; 20",
+          "misconception": "L'élève compare les étendues : 20 est la plus grande, mais quatre valeurs sur six sont égales à la moyenne (écart type environ 5,77)."
+        },
+        {
+          "key": "b",
+          "text": "5 ; 5 ; 5 ; 15 ; 15 ; 15",
+          "misconception": "L'élève additionne ou moyenne les écarts sans leur signe : 30 (ou 5), contre 20 et 28 (3,33 et 4,67). L'écart type vaut 5."
+        },
+        {
+          "key": "c",
+          "text": "1 ; 5 ; 10 ; 10 ; 15 ; 19",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "a : carrés des écarts 100 ; 0 ; 0 ; 0 ; 0 ; 100, moyenne 200 ÷ 6 ≈ 33,3, écart type environ 5,77.",
+        "b : tous les carrés valent 25, écart type 5. c : carrés 81 ; 25 ; 0 ; 0 ; 25 ; 81, moyenne 212 ÷ 6 ≈ 35,3, écart type environ 5,94.",
+        "La série c a le plus grand écart type, alors que son étendue, 18, est plus petite que celle de a."
+      ],
+      "hint": "Calcule la moyenne des carrés des écarts de chaque série.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Indicateurs de dispersion : écart type. »"
+    },
+    {
+      "id": "EX-K011-M-01",
+      "skill_id": "K011",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Calculatrice permise. Temps, en secondes, de 10 coureurs : 62 ; 67 ; 56 ; 70 ; 64 ; 59 ; 68 ; 63 ; 71 ; 60. Combien de ces temps s'écartent de la moyenne d'au plus un écart type ?",
+      "image": null,
+      "answer": {
+        "value": 6,
+        "accepted": [
+          "6 temps",
+          "6 coureurs"
+        ]
+      },
+      "solution_steps": [
+        "Moyenne : 640 ÷ 10 = 64 s.",
+        "Carrés des écarts : 4 ; 9 ; 64 ; 36 ; 0 ; 25 ; 16 ; 1 ; 49 ; 16, de somme 220 ; leur moyenne vaut 22.",
+        "Écart type : $\\sqrt{22}$ ≈ 4,69 s. Les temps entre 64 − 4,69 = 59,31 et 64 + 4,69 = 68,69 sont 60 ; 62 ; 63 ; 64 ; 67 ; 68 : il y en a 6 (59 est juste en dessous)."
+      ],
+      "hint": "Calcule la moyenne, puis la moyenne des carrés des écarts.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Indicateurs de dispersion : écart type. »"
+    },
+    {
+      "id": "EX-K011-M-02",
+      "skill_id": "K011",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Max ajoute 3 à chaque valeur de la série 6 ; 9 ; 15. Il affirme que la nouvelle série a le même écart type. A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Moyenne : 10, puis 13 : elle augmente aussi de 3.",
+        "Écarts à la moyenne : −4 ; −1 ; 5 dans les deux séries, donc mêmes carrés et même écart type, $\\sqrt{14}$.",
+        "Ajouter un même nombre décale les valeurs sans les écarter les unes des autres : Vrai."
+      ],
+      "hint": "Compare les écarts à la moyenne avant et après l'ajout.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Indicateurs de dispersion : écart type. »"
+    },
+    {
       "id": "EX-K012-D-01",
       "skill_id": "K012",
       "level": "decouverte",
@@ -106352,6 +107221,162 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre et interpréter des données statistiques. »",
       "methode": "image"
+    },
+    {
+      "id": "EX-K014-D-01",
+      "skill_id": "K014",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le tableau croisé répartit les élèves d'un collège. Quel nombre manque dans la case « ? » ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & \\text{Cantine} & \\text{Externe} & \\text{Total} \\\\ \\hline \\text{Filles} & 52 & 31 & 83 \\\\ \\hline \\text{Garçons} & 47 & \\text{?} & 89 \\\\ \\hline \\text{Total} & 99 & 73 & 172 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": 42
+      },
+      "solution_steps": [
+        "Sur la ligne des garçons : 47 + ? = 89.",
+        "? = 89 − 47 = 42.",
+        "Contrôle sur la colonne des externes : 31 + 42 = 73."
+      ],
+      "hint": "Utilise le total de la ligne ou celui de la colonne.",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Contenus : « Tableau croisé d’effectifs. »"
+    },
+    {
+      "id": "EX-K014-D-02",
+      "skill_id": "K014",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Le tableau croisé répartit des lycéens selon leur classe et leur licence sportive. Quelle est la fréquence marginale des licenciés ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & \\text{Seconde} & \\text{Première} & \\text{Total} \\\\ \\hline \\text{Licenciés} & 41 & 29 & 70 \\\\ \\hline \\text{Autres} & 59 & 51 & 110 \\\\ \\hline \\text{Total} & 100 & 80 & 180 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{41}{100}$",
+          "misconception": "L'élève divise l'effectif d'une case par le total de sa colonne."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{70}{180}$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{41}{180}$",
+          "misconception": "L'élève prend la seule case « licenciés de seconde » au lieu du total des licenciés."
+        },
+        {
+          "key": "d",
+          "text": "$\\frac{70}{110}$",
+          "misconception": "L'élève compare les licenciés aux autres lycéens au lieu de l'effectif total."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "La fréquence marginale des licenciés est le total des licenciés divisé par l'effectif total.",
+        "70 licenciés sur 180 lycéens : $\\frac{70}{180}$.",
+        "Soit environ 0,39."
+      ],
+      "hint": "Quel total faut-il prendre au numérateur, et quel total au dénominateur ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Contenus : « Fréquence conditionnelle, fréquence marginale. »"
+    },
+    {
+      "id": "EX-K014-E-01",
+      "skill_id": "K014",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le tableau croisé, incomplet, répartit les spectateurs d'un cinéma un samedi. Combien d'enfants sont venus le soir ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & \\text{Matin} & \\text{Soir} & \\text{Total} \\\\ \\hline \\text{Adultes} &  &  & 58 \\\\ \\hline \\text{Enfants} & 27 & \\text{?} &  \\\\ \\hline \\text{Total} & 64 &  & 105 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": 20,
+        "accepted": [
+          "20 enfants"
+        ]
+      },
+      "solution_steps": [
+        "Total des enfants : 105 − 58 = 47.",
+        "Enfants venus le soir : 47 − 27 = 20.",
+        "Contrôle : adultes du matin 64 − 27 = 37, adultes du soir 58 − 37 = 21, total du soir 21 + 20 = 41 = 105 − 64."
+      ],
+      "hint": "Commence par une ligne ou une colonne qui n'a plus qu'une case inconnue.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Contenus : « Tableau croisé d’effectifs. »"
+    },
+    {
+      "id": "EX-K014-E-02",
+      "skill_id": "K014",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le tableau croisé répartit 250 personnes selon leur âge, en années, et leur sortie préférée. Quelle est la fréquence de la case « cinéma, moins de 30 ans » par rapport à l'effectif total, en pourcentage ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & < 30 & \\text{30 et +} & \\text{Total} \\\\ \\hline \\text{Cinéma} & 58 & 79 & 137 \\\\ \\hline \\text{Théâtre} & 37 & 76 & 113 \\\\ \\hline \\text{Total} & 95 & 155 & 250 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": 23.2,
+        "unit": "%",
+        "accepted": [
+          "0,232",
+          "29/125",
+          "58/250",
+          "23,2 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "Case « cinéma, moins de 30 ans » : 58 personnes.",
+        "Fréquence par rapport à l'effectif total : 58 ÷ 250 = 0,232.",
+        "Soit 23,2 %."
+      ],
+      "hint": "Divise l'effectif de la case par l'effectif total.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Contenus : « Fréquence conditionnelle, fréquence marginale. »"
+    },
+    {
+      "id": "EX-K014-M-01",
+      "skill_id": "K014",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Le tableau croisé répartit des voyageurs selon leur moyen de transport et le motif du voyage. Sami calcule la fréquence marginale des voyages pour le travail : $\\frac{39}{52}$ = 0,75. A-t-il raison ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & \\text{Travail} & \\text{Loisirs} & \\text{Total} \\\\ \\hline \\text{Train} & 39 & 13 & 52 \\\\ \\hline \\text{Voiture} & 29 & 49 & 78 \\\\ \\hline \\text{Total} & 68 & 62 & 130 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "La fréquence marginale des voyages pour le travail rapporte le total de la colonne « Travail » à l'effectif total.",
+        "Elle vaut $\\frac{68}{130}$, environ 0,52.",
+        "Sami a divisé une seule case par le total de sa ligne : Faux."
+      ],
+      "hint": "Quels deux totaux une fréquence marginale compare-t-elle ?",
+      "estimated_duration_s": 55,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Contenus : « Fréquence conditionnelle, fréquence marginale. »",
+      "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-K014-M-02",
+      "skill_id": "K014",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Sur 145 lycéens interrogés, 84 ont un smartphone récent. 51 d'entre eux et 23 des autres lycéens utilisent une application de révision. Combien de lycéens n'ont pas de smartphone récent et n'utilisent pas l'application ?",
+      "image": null,
+      "answer": {
+        "value": 38,
+        "accepted": [
+          "38 lycéens"
+        ]
+      },
+      "solution_steps": [
+        "Lycéens sans smartphone récent : 145 − 84 = 61.",
+        "Parmi eux, 23 utilisent l'application.",
+        "61 − 23 = 38 lycéens n'ont pas de smartphone récent et n'utilisent pas l'application."
+      ],
+      "hint": "Construis le tableau croisé : smartphone récent ou non, application ou non.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Capacités attendues : « Compléter un tableau croisé par des raisonnements sur les effectifs ou en utilisant des fréquences conditionnelles. »"
     },
     {
       "id": "EX-K036-D-01",
@@ -110838,6 +111863,686 @@
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+    },
+    {
+      "id": "EX-K048-D-01",
+      "skill_id": "K048",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Un professeur ajoute 2 points à chaque note d'un contrôle. Avant cet ajout, la moyenne de la classe était 10,8. Quelle est la nouvelle moyenne ?",
+      "image": null,
+      "answer": {
+        "value": 12.8
+      },
+      "solution_steps": [
+        "Chaque note x devient x + 2.",
+        "La moyenne augmente aussi de 2 : 10,8 + 2 = 12,8.",
+        "Inutile de connaître les notes une à une."
+      ],
+      "hint": "Que devient la somme des notes quand chacune augmente de 2 ?",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Linéarité de la moyenne. »"
+    },
+    {
+      "id": "EX-K048-D-02",
+      "skill_id": "K048",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Des planches ont une longueur moyenne de 3,4 m. Quelle est leur longueur moyenne en centimètres ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "34 cm",
+          "misconception": "L'élève multiplie par 10 au lieu de 100 : 1 m = 100 cm."
+        },
+        {
+          "key": "b",
+          "text": "103,4 cm",
+          "misconception": "L'élève ajoute 100 au lieu de multiplier par 100."
+        },
+        {
+          "key": "c",
+          "text": "340 cm",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "3,4 cm",
+          "misconception": "L'élève croit que la moyenne ne change pas quand on change d'unité."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Chaque longueur en centimètres est 100 fois la longueur en mètres.",
+        "La moyenne est donc multipliée par 100 aussi : 3,4 × 100 = 340.",
+        "La longueur moyenne est 340 cm."
+      ],
+      "hint": "Chaque longueur est multipliée par le même nombre : qu'arrive-t-il à la moyenne ?",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Linéarité de la moyenne. »"
+    },
+    {
+      "id": "EX-K048-E-01",
+      "skill_id": "K048",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Un nageur a nagé en moyenne 1 450 m par séance sur 8 séances. Une séance notée 1 200 m mesurait en fait 2 000 m. Quelle est sa vraie moyenne par séance ?",
+      "image": null,
+      "answer": {
+        "value": 1550,
+        "unit": "m",
+        "accepted": [
+          "1 550 m",
+          "1 550"
+        ]
+      },
+      "solution_steps": [
+        "Total noté des 8 séances : 8 × 1 450 = 11 600 m.",
+        "Vrai total : 11 600 − 1 200 + 2 000 = 12 400 m, toujours pour 8 séances.",
+        "Vraie moyenne : 12 400 ÷ 8 = 1 550 m."
+      ],
+      "hint": "Corrige la distance totale, sans changer le nombre de séances.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Influence sur la moyenne, la médiane de l’ajout ou de la suppression d’une valeur dans la série. »"
+    },
+    {
+      "id": "EX-K048-E-02",
+      "skill_id": "K048",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "La série 4 ; 7 ; 9 ; 15 ; 38 a pour médiane 9. Vrai ou faux : si l'on retire la valeur 38, la médiane devient 8.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Il reste 4 ; 7 ; 9 ; 15 : quatre valeurs, déjà rangées.",
+        "La médiane est la moyenne des deux valeurs du milieu : (7 + 9) ÷ 2 = 8.",
+        "Vrai : retirer une valeur extrême peut changer la médiane, ici de 9 à 8."
+      ],
+      "hint": "Range les valeurs restantes et compte-les.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Influence sur la moyenne, la médiane de l’ajout ou de la suppression d’une valeur dans la série. »"
+    },
+    {
+      "id": "EX-K048-M-01",
+      "skill_id": "K048",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une série de 12 valeurs a pour moyenne 25. On retire une valeur : la moyenne des 11 valeurs restantes est 24. Quelle valeur a-t-on retirée ?",
+      "image": null,
+      "answer": {
+        "value": 36
+      },
+      "solution_steps": [
+        "Somme des 12 valeurs : 12 × 25 = 300.",
+        "Somme des 11 valeurs restantes : 11 × 24 = 264.",
+        "Valeur retirée : 300 − 264 = 36."
+      ],
+      "hint": "Calcule la somme des valeurs avant et après le retrait.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Influence sur la moyenne, la médiane de l’ajout ou de la suppression d’une valeur dans la série. »"
+    },
+    {
+      "id": "EX-K048-M-02",
+      "skill_id": "K048",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Pour un concours, chaque note n est transformée en 0,5 × n + 8. Après transformation, la moyenne des notes vaut 13. Quelle était la moyenne avant la transformation ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "5",
+          "misconception": "L'élève retire 8 mais oublie de diviser par 0,5 : 13 − 8 = 5."
+        },
+        {
+          "key": "b",
+          "text": "14,5",
+          "misconception": "L'élève applique la transformation à la nouvelle moyenne : 0,5 × 13 + 8 = 14,5."
+        },
+        {
+          "key": "c",
+          "text": "18",
+          "misconception": "L'élève divise avant de retirer 8 : 13 ÷ 0,5 − 8 = 26 − 8 = 18."
+        },
+        {
+          "key": "d",
+          "text": "10",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "La moyenne subit la même transformation que chaque note : 0,5 × m + 8 = 13, où m est l'ancienne moyenne.",
+        "0,5 × m = 13 − 8 = 5, donc m = 5 ÷ 0,5 = 10.",
+        "Contrôle : 0,5 × 10 + 8 = 13. La moyenne était 10."
+      ],
+      "hint": "Écris la transformation appliquée à l'ancienne moyenne, puis remonte les calculs.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Linéarité de la moyenne. »"
+    },
+    {
+      "id": "EX-K050-D-01",
+      "skill_id": "K050",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le tableau donne les temps d'attente, en minutes, de 44 clients à un guichet. Quel est l'effectif cumulé croissant de la classe [12 ; 18[ ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Temps (min)} & \\text{Effectif} \\\\ \\hline \\text{[0 ; 6[} & 9 \\\\ \\hline \\text{[6 ; 12[} & 13 \\\\ \\hline \\text{[12 ; 18[} & 17 \\\\ \\hline \\text{[18 ; 24[} & 5 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": 39
+      },
+      "solution_steps": [
+        "L'effectif cumulé croissant d'une classe ajoute son effectif à ceux des classes précédentes.",
+        "9 + 13 + 17 = 39.",
+        "39 clients ont attendu moins de 18 minutes."
+      ],
+      "hint": "Additionne les effectifs jusqu'à cette classe comprise.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Détermination de la classe médiane à partir des effectifs des classes ; estimation de la médiane dans le cas de répartition uniforme dans la classe médiane. »"
+    },
+    {
+      "id": "EX-K050-D-02",
+      "skill_id": "K050",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Le tableau donne le temps, en heures, passé devant un écran par 50 personnes un dimanche. Quelle est la classe médiane ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Temps (h)} & \\text{Effectif} \\\\ \\hline \\text{[0 ; 2[} & 21 \\\\ \\hline \\text{[2 ; 4[} & 6 \\\\ \\hline \\text{[4 ; 6[} & 6 \\\\ \\hline \\text{[6 ; 8[} & 17 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "[0 ; 2[",
+          "misconception": "L'élève prend la classe de plus grand effectif, 21."
+        },
+        {
+          "key": "b",
+          "text": "[2 ; 4[",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "[4 ; 6[",
+          "misconception": "L'élève prend la classe qui contient 4, le milieu de 0 et 8."
+        },
+        {
+          "key": "d",
+          "text": "[6 ; 8[",
+          "misconception": "L'élève cherche la classe où l'effectif cumulé atteint 50, l'effectif total, au lieu de sa moitié."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "La moitié de l'effectif total : 50 ÷ 2 = 25.",
+        "Effectifs cumulés croissants : 21 ; 27 ; 33 ; 50.",
+        "La première classe dont l'effectif cumulé atteint 25 est [2 ; 4[ : c'est la classe médiane, même si son effectif, 6, est petit."
+      ],
+      "hint": "Calcule les effectifs cumulés croissants et compare-les à la moitié de l'effectif total.",
+      "estimated_duration_s": 55,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Détermination de la classe médiane à partir des effectifs des classes ; estimation de la médiane dans le cas de répartition uniforme dans la classe médiane. »"
+    },
+    {
+      "id": "EX-K050-E-01",
+      "skill_id": "K050",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le tableau donne les masses, en kg, de 80 valises. En supposant la répartition uniforme dans la classe médiane, estime la médiane.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Masse (kg)} & \\text{Effectif} \\\\ \\hline \\text{[8 ; 14[} & 12 \\\\ \\hline \\text{[14 ; 20[} & 20 \\\\ \\hline \\text{[20 ; 26[} & 32 \\\\ \\hline \\text{[26 ; 32[} & 16 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": 21.5,
+        "unit": "kg"
+      },
+      "solution_steps": [
+        "La moitié de 80 est 40 ; effectifs cumulés : 12 ; 32 ; 64 ; 80. La classe médiane est [20 ; 26[.",
+        "Il manque 40 − 32 = 8 valeurs sur les 32 de la classe, soit $\\frac{8}{32} = \\frac{1}{4}$ de la classe.",
+        "Médiane estimée : 20 + $\\frac{1}{4}$ × 6 = 21,5 kg."
+      ],
+      "hint": "Trouve la classe médiane, puis la part de cette classe à parcourir pour atteindre la moitié de l'effectif.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Détermination de la classe médiane à partir des effectifs des classes ; estimation de la médiane dans le cas de répartition uniforme dans la classe médiane. »"
+    },
+    {
+      "id": "EX-K050-E-02",
+      "skill_id": "K050",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Le graphique est le polygone des fréquences cumulées croissantes des durées de trajet, en minutes, des élèves d'un lycée. Vrai ou faux : moins de la moitié des élèves ont un trajet de moins de 30 minutes.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 198 334\" width=\"198\" height=\"334\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Polygone des fréquences cumulées croissantes des durées de trajet</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"294.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"294.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"294.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"294.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"294.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"164.0\" y2=\"294.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"164.0\" y2=\"268.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"164.0\" y2=\"242.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"164.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"164.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"164.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"164.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"164.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"164.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"164.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"294.0\" x2=\"177.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M183.0,294.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"307.0\" x2=\"34.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"290.0\" x2=\"34.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"290.0\" x2=\"60.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"60.0\" y=\"313.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">10</text><line x1=\"86.0\" y1=\"290.0\" x2=\"86.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"313.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">20</text><line x1=\"112.0\" y1=\"290.0\" x2=\"112.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"112.0\" y=\"313.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">30</text><line x1=\"138.0\" y1=\"290.0\" x2=\"138.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"313.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">40</text><line x1=\"164.0\" y1=\"290.0\" x2=\"164.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"313.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">50</text><line x1=\"30.0\" y1=\"294.0\" x2=\"38.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"268.0\" x2=\"38.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"273.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,1</text><line x1=\"30.0\" y1=\"242.0\" x2=\"38.0\" y2=\"242.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"247.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,2</text><line x1=\"30.0\" y1=\"216.0\" x2=\"38.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"221.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,3</text><line x1=\"30.0\" y1=\"190.0\" x2=\"38.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"195.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,4</text><line x1=\"30.0\" y1=\"164.0\" x2=\"38.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,5</text><line x1=\"30.0\" y1=\"138.0\" x2=\"38.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"143.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,6</text><line x1=\"30.0\" y1=\"112.0\" x2=\"38.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,7</text><line x1=\"30.0\" y1=\"86.0\" x2=\"38.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,8</text><line x1=\"30.0\" y1=\"60.0\" x2=\"38.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,9</text><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"183.0\" y=\"330.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">durée (min)</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"19.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#334155\">fréquence cumulée</text><path d=\"M34.0,294.0 L60.0,268.0 L86.0,229.0 L112.0,190.0 L138.0,86.0 L164.0,34.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"290.0\" x2=\"38.0\" y2=\"298.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"298.0\" x2=\"38.0\" y2=\"290.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"264.0\" x2=\"64.0\" y2=\"272.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"272.0\" x2=\"64.0\" y2=\"264.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"225.0\" x2=\"90.0\" y2=\"233.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"233.0\" x2=\"90.0\" y2=\"225.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"108.0\" y1=\"186.0\" x2=\"116.0\" y2=\"194.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"108.0\" y1=\"194.0\" x2=\"116.0\" y2=\"186.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"82.0\" x2=\"142.0\" y2=\"90.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"90.0\" x2=\"142.0\" y2=\"82.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"30.0\" x2=\"168.0\" y2=\"38.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"38.0\" x2=\"168.0\" y2=\"30.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"288.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Au point d'abscisse 30, le polygone a pour ordonnée 0,4.",
+        "40 % des élèves ont un trajet de moins de 30 minutes, et 40 % est moins que la moitié.",
+        "Vrai : la médiane des durées dépasse donc 30 minutes."
+      ],
+      "hint": "Que représente l'ordonnée d'un point du polygone ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Représentation graphique : histogramme, polygone des fréquences cumulées. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-K050-M-01",
+      "skill_id": "K050",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Le graphique est le polygone des fréquences cumulées croissantes des temps de recharge, en minutes, de trottinettes. Estime la médiane de ces temps par le calcul.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 198 334\" width=\"198\" height=\"334\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Polygone des fréquences cumulées croissantes des temps de recharge</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"294.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"294.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"294.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"294.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"294.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"164.0\" y2=\"294.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"164.0\" y2=\"268.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"164.0\" y2=\"242.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"164.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"164.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"164.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"164.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"164.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"164.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"164.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"294.0\" x2=\"177.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M183.0,294.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"307.0\" x2=\"34.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"290.0\" x2=\"34.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"290.0\" x2=\"60.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"60.0\" y=\"313.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">20</text><line x1=\"86.0\" y1=\"290.0\" x2=\"86.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"313.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">40</text><line x1=\"112.0\" y1=\"290.0\" x2=\"112.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"112.0\" y=\"313.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">60</text><line x1=\"138.0\" y1=\"290.0\" x2=\"138.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"313.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">80</text><line x1=\"164.0\" y1=\"290.0\" x2=\"164.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"313.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">100</text><line x1=\"30.0\" y1=\"294.0\" x2=\"38.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"268.0\" x2=\"38.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"273.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,1</text><line x1=\"30.0\" y1=\"242.0\" x2=\"38.0\" y2=\"242.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"247.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,2</text><line x1=\"30.0\" y1=\"216.0\" x2=\"38.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"221.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,3</text><line x1=\"30.0\" y1=\"190.0\" x2=\"38.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"195.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,4</text><line x1=\"30.0\" y1=\"164.0\" x2=\"38.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,5</text><line x1=\"30.0\" y1=\"138.0\" x2=\"38.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"143.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,6</text><line x1=\"30.0\" y1=\"112.0\" x2=\"38.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,7</text><line x1=\"30.0\" y1=\"86.0\" x2=\"38.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,8</text><line x1=\"30.0\" y1=\"60.0\" x2=\"38.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">0,9</text><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"183.0\" y=\"330.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">temps (min)</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"19.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#334155\">fréquence cumulée</text><path d=\"M34.0,294.0 L60.0,268.0 L86.0,216.0 L112.0,86.0 L138.0,60.0 L164.0,34.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"290.0\" x2=\"38.0\" y2=\"298.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"298.0\" x2=\"38.0\" y2=\"290.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"264.0\" x2=\"64.0\" y2=\"272.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"272.0\" x2=\"64.0\" y2=\"264.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"212.0\" x2=\"90.0\" y2=\"220.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"220.0\" x2=\"90.0\" y2=\"212.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"108.0\" y1=\"82.0\" x2=\"116.0\" y2=\"90.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"108.0\" y1=\"90.0\" x2=\"116.0\" y2=\"82.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"56.0\" x2=\"142.0\" y2=\"64.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"64.0\" x2=\"142.0\" y2=\"56.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"30.0\" x2=\"168.0\" y2=\"38.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"38.0\" x2=\"168.0\" y2=\"30.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"288.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": 48,
+        "unit": "min",
+        "accepted": [
+          "48 minutes"
+        ]
+      },
+      "solution_steps": [
+        "La fréquence cumulée 0,5 est atteinte entre les sommets d'abscisses 40 et 60, d'ordonnées 0,3 et 0,8.",
+        "Sur ce segment, la fréquence augmente de 0,5 pour 20 minutes ; il faut 0,5 − 0,3 = 0,2 de plus, soit $\\frac{0{,}2}{0{,}5}$ × 20 = 8 minutes.",
+        "Médiane estimée : 40 + 8 = 48 minutes."
+      ],
+      "hint": "Repère entre quels sommets du polygone l'ordonnée 0,5 est atteinte.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Représentation graphique : histogramme, polygone des fréquences cumulées. »"
+    },
+    {
+      "id": "EX-K050-M-02",
+      "skill_id": "K050",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Le tableau donne les âges, en années, des 25 membres d'une chorale. Quelle justification est juste ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Âge (ans)} & \\text{Effectif} \\\\ \\hline \\text{[40 ; 50[} & 3 \\\\ \\hline \\text{[50 ; 60[} & 8 \\\\ \\hline \\text{[60 ; 70[} & 10 \\\\ \\hline \\text{[70 ; 80[} & 4 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "La classe médiane est [60 ; 70[ : premier effectif cumulé, 21, à atteindre 12,5.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "La classe médiane est [60 ; 70[ : c'est la classe de plus grand effectif, 10.",
+          "misconception": "Bonne classe, raison fausse : la classe médiane n'est pas toujours celle de plus grand effectif ; ici, les deux coïncident."
+        },
+        {
+          "key": "c",
+          "text": "La classe médiane est [50 ; 60[ : son effectif cumulé, 11, est le plus proche de 12,5.",
+          "misconception": "L'élève prend l'effectif cumulé le plus proche de la moitié ; il faut le premier qui l'atteint, et 11 < 12,5."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "La moitié de l'effectif total : 25 ÷ 2 = 12,5.",
+        "Effectifs cumulés croissants : 3 ; 11 ; 21 ; 25.",
+        "La première classe dont l'effectif cumulé atteint 12,5 est [60 ; 70[ : c'est la classe médiane, pour la raison donnée en a."
+      ],
+      "hint": "Une classe médiane se trouve par les effectifs cumulés croissants : calcule-les.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Détermination de la classe médiane à partir des effectifs des classes ; estimation de la médiane dans le cas de répartition uniforme dans la classe médiane. »"
+    },
+    {
+      "id": "EX-K051-D-01",
+      "skill_id": "K051",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Les boîtes à moustaches résument les temps de trajet, en minutes, de deux classes. Quel est l'écart interquartile des temps de la classe B ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 170\" width=\"360\" height=\"170\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Deux boîtes à moustaches, classe A et classe B, sur un axe gradué en minutes</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><text x=\"22.0\" y=\"20.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">Classe A</text><line x1=\"94.5\" y1=\"42.0\" x2=\"142.9\" y2=\"42.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"215.4\" y1=\"42.0\" x2=\"312.1\" y2=\"42.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"94.5\" y1=\"34.0\" x2=\"94.5\" y2=\"50.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"312.1\" y1=\"34.0\" x2=\"312.1\" y2=\"50.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"142.9\" y=\"28.0\" width=\"72.5\" height=\"28\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\"/><line x1=\"191.2\" y1=\"28.0\" x2=\"191.2\" y2=\"56.0\" stroke=\"#2563eb\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><text x=\"22.0\" y=\"84.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">Classe B</text><line x1=\"46.2\" y1=\"106.0\" x2=\"130.8\" y2=\"106.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"251.6\" y1=\"106.0\" x2=\"287.9\" y2=\"106.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"46.2\" y1=\"98.0\" x2=\"46.2\" y2=\"114.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"287.9\" y1=\"98.0\" x2=\"287.9\" y2=\"114.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"130.8\" y=\"92.0\" width=\"120.9\" height=\"28\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\"/><line x1=\"179.1\" y1=\"92.0\" x2=\"179.1\" y2=\"120.0\" stroke=\"#2563eb\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"142.0\" x2=\"316.1\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"138.0\" x2=\"22.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"22.0\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">0</text><line x1=\"46.2\" y1=\"138.0\" x2=\"46.2\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"46.2\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"70.3\" y1=\"138.0\" x2=\"70.3\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"70.3\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"94.5\" y1=\"138.0\" x2=\"94.5\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"94.5\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"118.7\" y1=\"138.0\" x2=\"118.7\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"118.7\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">8</text><line x1=\"142.9\" y1=\"138.0\" x2=\"142.9\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"142.9\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">10</text><line x1=\"167.0\" y1=\"138.0\" x2=\"167.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"167.0\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">12</text><line x1=\"191.2\" y1=\"138.0\" x2=\"191.2\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"191.2\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">14</text><line x1=\"215.4\" y1=\"138.0\" x2=\"215.4\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"215.4\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">16</text><line x1=\"239.5\" y1=\"138.0\" x2=\"239.5\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"239.5\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">18</text><line x1=\"263.7\" y1=\"138.0\" x2=\"263.7\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"263.7\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">20</text><line x1=\"287.9\" y1=\"138.0\" x2=\"287.9\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"287.9\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">22</text><line x1=\"312.1\" y1=\"138.0\" x2=\"312.1\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"312.1\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">24</text><text x=\"322.1\" y=\"146.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">min</text></svg>",
+      "answer": {
+        "value": 10,
+        "unit": "min"
+      },
+      "solution_steps": [
+        "Sur la boîte de la classe B, on lit Q1 = 9 et Q3 = 19.",
+        "Écart interquartile : Q3 − Q1 = 19 − 9 = 10 minutes.",
+        "La moitié centrale des temps de la classe B s'étale sur 10 minutes."
+      ],
+      "hint": "Les bords de la boîte sont les quartiles.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Automatismes, Statistiques : « Comparer des distributions à l’aide de boites à moustaches. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-K051-D-02",
+      "skill_id": "K051",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Loyers mensuels, en euros, des 5 appartements d'un immeuble : 610 ; 640 ; 670 ; 720 ; 2 950. Quel couple d'indicateurs décrit le mieux cette série ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "la moyenne et l'écart type des loyers",
+          "misconception": "L'élève ne voit pas que la valeur extrême 2 950 tire la moyenne vers le haut (1 118 €) et gonfle l'écart type."
+        },
+        {
+          "key": "b",
+          "text": "la moyenne et l'étendue des loyers",
+          "misconception": "L'élève choisit deux indicateurs que la valeur extrême déforme : l'étendue vaut 2 340 € à cause du seul loyer de 2 950 €."
+        },
+        {
+          "key": "c",
+          "text": "la moyenne et l'écart interquartile des loyers",
+          "misconception": "L'élève garde la moyenne, que la valeur extrême 2 950 tire vers le haut : 1 118 €, plus que quatre loyers sur cinq."
+        },
+        {
+          "key": "d",
+          "text": "la médiane et l'écart interquartile des loyers",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Le loyer de 2 950 € est très éloigné des autres : la moyenne, 1 118 €, dépasse quatre loyers sur cinq.",
+        "La médiane, 670 €, et l'écart interquartile, 720 − 640 = 80 €, ne dépendent pas de cette valeur extrême.",
+        "Le couple adapté est médiane et écart interquartile : réponse d."
+      ],
+      "hint": "Quels indicateurs changeraient beaucoup si l'on remplaçait 2 950 par 750 ?",
+      "estimated_duration_s": 55,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Décrire les différences entre deux séries statistiques, en s’appuyant sur des indicateurs ou couples d’indicateurs »"
+    },
+    {
+      "id": "EX-K051-E-01",
+      "skill_id": "K051",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Série : 2 ; 9 ; 13 ; 14 ; 40. Vrai ou faux : remplacer 40 par 20 laisse l'écart interquartile inchangé et fait baisser l'écart type.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Dans les deux séries, Q1 est la 2e valeur, 9, et Q3 la 4e, 14 : l'écart interquartile reste 5.",
+        "Écart type : environ 12,91 avant, environ 5,95 après.",
+        "Vrai : l'écart type dépend de toutes les valeurs, l'écart interquartile seulement de Q1 et Q3."
+      ],
+      "hint": "Quelles valeurs de la série servent à trouver Q1 et Q3 ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Décrire les différences entre deux séries statistiques, en s’appuyant sur des indicateurs ou couples d’indicateurs »"
+    },
+    {
+      "id": "EX-K051-E-02",
+      "skill_id": "K051",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Les boîtes à moustaches résument deux séries de même unité. Quelle phrase est juste ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 170\" width=\"360\" height=\"170\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Deux boîtes à moustaches sur un même axe gradué</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><text x=\"22.0\" y=\"20.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">Série 1</text><line x1=\"112.3\" y1=\"42.0\" x2=\"134.9\" y2=\"42.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"225.1\" y1=\"42.0\" x2=\"338.0\" y2=\"42.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"112.3\" y1=\"34.0\" x2=\"112.3\" y2=\"50.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"338.0\" y1=\"34.0\" x2=\"338.0\" y2=\"50.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"134.9\" y=\"28.0\" width=\"90.3\" height=\"28\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\"/><line x1=\"180.0\" y1=\"28.0\" x2=\"180.0\" y2=\"56.0\" stroke=\"#2563eb\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><text x=\"22.0\" y=\"84.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">Série 2</text><line x1=\"44.6\" y1=\"106.0\" x2=\"202.6\" y2=\"106.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"270.3\" y1=\"106.0\" x2=\"292.9\" y2=\"106.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"44.6\" y1=\"98.0\" x2=\"44.6\" y2=\"114.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"292.9\" y1=\"98.0\" x2=\"292.9\" y2=\"114.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"202.6\" y=\"92.0\" width=\"67.7\" height=\"28\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\"/><line x1=\"236.4\" y1=\"92.0\" x2=\"236.4\" y2=\"120.0\" stroke=\"#2563eb\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"142.0\" x2=\"342.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"138.0\" x2=\"22.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"22.0\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">0</text><line x1=\"44.6\" y1=\"138.0\" x2=\"44.6\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"44.6\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"67.1\" y1=\"138.0\" x2=\"67.1\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"67.1\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"89.7\" y1=\"138.0\" x2=\"89.7\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"89.7\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"112.3\" y1=\"138.0\" x2=\"112.3\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"112.3\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">8</text><line x1=\"134.9\" y1=\"138.0\" x2=\"134.9\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"134.9\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">10</text><line x1=\"157.4\" y1=\"138.0\" x2=\"157.4\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"157.4\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">12</text><line x1=\"180.0\" y1=\"138.0\" x2=\"180.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"180.0\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">14</text><line x1=\"202.6\" y1=\"138.0\" x2=\"202.6\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"202.6\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">16</text><line x1=\"225.1\" y1=\"138.0\" x2=\"225.1\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"225.1\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">18</text><line x1=\"247.7\" y1=\"138.0\" x2=\"247.7\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"247.7\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">20</text><line x1=\"270.3\" y1=\"138.0\" x2=\"270.3\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"270.3\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">22</text><line x1=\"292.9\" y1=\"138.0\" x2=\"292.9\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"292.9\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">24</text><line x1=\"315.4\" y1=\"138.0\" x2=\"315.4\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"315.4\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">26</text><line x1=\"338.0\" y1=\"138.0\" x2=\"338.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"338.0\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">28</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La série 2 a la plus grande médiane et le plus petit écart interquartile.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "La série 1 a la plus grande médiane et le plus grand écart interquartile.",
+          "misconception": "L'élève compare les maximums, 28 et 24, au lieu des médianes ; l'écart interquartile est bien plus grand pour la série 1."
+        },
+        {
+          "key": "c",
+          "text": "La série 2 a la plus grande médiane et le plus grand écart interquartile.",
+          "misconception": "L'élève prend l'étendue (22 contre 20) pour l'écart interquartile."
+        },
+        {
+          "key": "d",
+          "text": "La série 1 a la plus grande médiane et le plus petit écart interquartile.",
+          "misconception": "L'élève compare les maximums au lieu des médianes, et les étendues au lieu des écarts interquartiles."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Médianes : 14 pour la série 1, 19 pour la série 2 : la série 2 a la plus grande.",
+        "Écarts interquartiles : 18 − 10 = 8 et 22 − 16 = 6 : la série 2 a le plus petit.",
+        "Réponse a. Le maximum (28 et 24) n'est pas un indicateur de position centrale, et l'étendue (20 et 22) n'est pas l'écart interquartile."
+      ],
+      "hint": "Compare les traits du milieu des boîtes, puis les longueurs des boîtes.",
+      "estimated_duration_s": 55,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Automatismes, Statistiques : « Comparer des distributions à l’aide de boites à moustaches. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-K051-M-01",
+      "skill_id": "K051",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Âges, en années, des membres d'un club de randonnée : 10 ; 14 ; 15 ; 17 ; 18 ; 20 ; 23 ; 25 ; 26 ; 30 ; 31 ; 33. Calcule l'écart interquartile de ces âges.",
+      "image": null,
+      "answer": {
+        "value": 11,
+        "accepted": [
+          "11 ans"
+        ]
+      },
+      "solution_steps": [
+        "Les 12 âges sont rangés : le quart de 12 est 3, donc Q1 est la 3e valeur, 15.",
+        "Les trois quarts de 12 font 9 : Q3 est la 9e valeur, 26.",
+        "Écart interquartile : 26 − 15 = 11 ans."
+      ],
+      "hint": "Repère le rang de Q1 et celui de Q3 dans la série rangée.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Décrire les différences entre deux séries statistiques, en s’appuyant sur des indicateurs ou couples d’indicateurs »"
+    },
+    {
+      "id": "EX-K051-M-02",
+      "skill_id": "K051",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Dans un club, tailles : moyenne 170 cm, écart type 8 cm ; masses : moyenne 70 kg, écart type 9 kg. Nora : « Les masses sont plus dispersées, car 9 > 8. » Son raisonnement est-il juste ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Les deux écarts types ne sont pas dans la même unité : 8 cm et 9 kg ne se comparent pas.",
+        "Comparer deux écarts types n'a de sens que pour deux séries de même unité.",
+        "Le raisonnement de Nora est faux : Faux."
+      ],
+      "hint": "Dans quelle unité chaque écart type est-il exprimé ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Décrire les différences entre deux séries statistiques, en s’appuyant sur des indicateurs ou couples d’indicateurs »"
+    },
+    {
+      "id": "EX-K052-D-01",
+      "skill_id": "K052",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le tableau croisé répartit les spectateurs d'un match. Quelle est la fréquence des abonnés parmi les spectateurs de la tribune Nord, en écriture décimale ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & \\text{Nord} & \\text{Sud} & \\text{Total} \\\\ \\hline \\text{Abonnés} & 72 & 46 & 118 \\\\ \\hline \\text{Autres} & 18 & 64 & 82 \\\\ \\hline \\text{Total} & 90 & 110 & 200 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": 0.8,
+        "accepted": [
+          "80 %",
+          "80%",
+          "80 pour cent",
+          "4/5",
+          "72/90"
+        ]
+      },
+      "solution_steps": [
+        "Sous-population de référence : les 90 spectateurs de la tribune Nord.",
+        "Parmi eux, 72 sont abonnés : 72 ÷ 90 = 0,8.",
+        "On ne divise ni par 118, le total des abonnés, ni par 200, l'effectif total."
+      ],
+      "hint": "Repère d'abord la sous-population désignée par « parmi ».",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Capacités attendues : « Calculer des fréquences conditionnelles et des fréquences marginales. »"
+    },
+    {
+      "id": "EX-K052-D-02",
+      "skill_id": "K052",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Un journal écrit : « 40 % des cyclistes blessés ne portaient pas de casque. » Que représente ce pourcentage ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "la part des cyclistes sans casque parmi les cyclistes blessés",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "la part des cyclistes blessés parmi les cyclistes sans casque",
+          "misconception": "L'élève échange les deux sous-populations : la phrase compte les blessés, pas les cyclistes sans casque."
+        },
+        {
+          "key": "c",
+          "text": "la part des blessés sans casque parmi tous les cyclistes",
+          "misconception": "L'élève rapporte le pourcentage à tous les cyclistes, alors que la phrase ne parle que des blessés."
+        },
+        {
+          "key": "d",
+          "text": "la part des cyclistes sans casque parmi tous les cyclistes",
+          "misconception": "L'élève oublie la condition « blessés » : la phrase ne dit rien des cyclistes qui ne sont pas blessés."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "« des cyclistes blessés » désigne la sous-population de référence : on ne regarde que les blessés.",
+        "Parmi eux, 40 % ne portaient pas de casque : réponse a.",
+        "Ce n'est pas la part des blessés parmi les cyclistes sans casque : l'article ne la donne pas."
+      ],
+      "hint": "Quel groupe le journal a-t-il compté en entier pour calculer 40 % ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, présentation : « L’étude des fréquences conditionnelles permet un travail sur la langue française en considérant les formulations usuellement utilisées dans les médias. »"
+    },
+    {
+      "id": "EX-K052-E-01",
+      "skill_id": "K052",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Dans une salle de sport, 60 % des 135 femmes inscrites font du yoga, et 54 % des inscrits au yoga sont des femmes. Combien de personnes font du yoga ?",
+      "image": null,
+      "answer": {
+        "value": 150,
+        "accepted": [
+          "150 personnes"
+        ]
+      },
+      "solution_steps": [
+        "Femmes qui font du yoga : 0,6 × 135 = 81.",
+        "Elles forment 54 % des inscrits au yoga : 0,54 × N = 81.",
+        "N = 81 ÷ 0,54 = 150 personnes."
+      ],
+      "hint": "Calcule d'abord le nombre de femmes qui font du yoga.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Capacités attendues : « Calculer des fréquences conditionnelles et des fréquences marginales. »"
+    },
+    {
+      "id": "EX-K052-E-02",
+      "skill_id": "K052",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "24 des 40 joueurs de tennis d'un club font du padel ; le club a 60 joueurs de padel. Léa : « 60 % des joueurs de padel jouent au tennis. » A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Parmi les joueurs de tennis : 24 ÷ 40 = 0,6, donc 60 % font du padel.",
+        "Parmi les joueurs de padel : 24 ÷ 60 = 0,4, donc 40 % jouent au tennis.",
+        "Léa a échangé les deux sous-populations : Faux."
+      ],
+      "hint": "Par quel effectif faut-il diviser quand on parle des joueurs de padel ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, présentation : « L’étude des fréquences conditionnelles permet un travail sur la langue française en considérant les formulations usuellement utilisées dans les médias. »",
+      "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-K052-M-01",
+      "skill_id": "K052",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Un lycée a 220 élèves de première et 190 de terminale ; 65 % des premières et 30 % des terminales suivent la spécialité mathématiques. Parmi les élèves de cette spécialité, quelle est la fréquence des terminales, en écriture décimale ?",
+      "image": null,
+      "answer": {
+        "value": 0.285,
+        "accepted": [
+          "28,5 %",
+          "28,5%",
+          "28,5 pour cent",
+          "57/200"
+        ]
+      },
+      "solution_steps": [
+        "Premières qui suivent la spécialité : 0,65 × 220 = 143 ; terminales : 0,3 × 190 = 57.",
+        "Élèves qui suivent la spécialité : 143 + 57 = 200.",
+        "Fréquence des terminales parmi eux : 57 ÷ 200 = 0,285."
+      ],
+      "hint": "Construis le tableau croisé : classe d'un côté, spécialité suivie ou non de l'autre.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Capacités attendues : « Calculer des fréquences conditionnelles et des fréquences marginales. »"
+    },
+    {
+      "id": "EX-K052-M-02",
+      "skill_id": "K052",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Trains d'une gare selon le créneau et la ponctualité : parmi les trains de quel créneau la fréquence des retards est-elle la plus grande ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & \\text{Retard} & \\text{À l'heure} & \\text{Total} \\\\ \\hline \\text{Matin} & 14 & 126 & 140 \\\\ \\hline \\text{Midi} & 16 & 64 & 80 \\\\ \\hline \\text{Soir} & 27 & 153 & 180 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "le matin",
+          "misconception": "L'élève compare les fréquences des trains à l'heure : 126 ÷ 140 = 0,9 est la plus grande, mais c'est la ponctualité, pas le retard."
+        },
+        {
+          "key": "b",
+          "text": "le midi",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "le soir",
+          "misconception": "L'élève compare les nombres de retards, 27 étant le plus grand, ou les divise par le total des retards (27 ÷ 57), au lieu du nombre de trains du créneau (27 ÷ 180 = 0,15)."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Fréquence des retards parmi les trains de chaque créneau : matin 14 ÷ 140 = 0,1 ; midi 16 ÷ 80 = 0,2 ; soir 27 ÷ 180 = 0,15.",
+        "La plus grande est celle du midi, 0,2, alors que le soir compte le plus de retards.",
+        "Réponse b."
+      ],
+      "hint": "Rapporte le nombre de retards de chaque créneau au nombre de trains de ce créneau.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Capacités attendues : « Calculer des fréquences conditionnelles et des fréquences marginales. »"
     },
     {
       "id": "EX-L001-D-01",

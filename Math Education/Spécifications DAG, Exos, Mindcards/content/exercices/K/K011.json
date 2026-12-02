@@ -1,0 +1,166 @@
+[
+  {
+    "id": "EX-K011-D-01",
+    "skill_id": "K011",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Pour la série 1 ; 8 ; 12 ; 15, Zoé a trouvé la moyenne 9 et les écarts à la moyenne −8 ; −1 ; 3 ; 6. Quelle est la moyenne des carrés de ces écarts ?",
+    "image": null,
+    "answer": {
+      "value": 27.5
+    },
+    "solution_steps": [
+      "Carrés des écarts : 64 ; 1 ; 9 ; 36.",
+      "Leur moyenne : (64 + 1 + 9 + 36) ÷ 4 = 110 ÷ 4 = 27,5.",
+      "L'écart type de la série est la racine carrée de ce nombre : $\\sqrt{27{,}5}$ ≈ 5,24."
+    ],
+    "hint": "Élève chaque écart au carré, puis fais la moyenne des résultats.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Indicateurs de dispersion : écart type. »",
+    "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-K011-D-02",
+    "skill_id": "K011",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "La série 6 ; 10 ; 14 ; 18 a pour moyenne 12. Quel est son écart type ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\sqrt{20}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$\\sqrt{80}$",
+        "misconception": "L'élève additionne les carrés des écarts, 36 + 4 + 4 + 36 = 80, sans diviser par l'effectif."
+      },
+      {
+        "key": "c",
+        "text": "0",
+        "misconception": "L'élève fait la moyenne des écarts −6 ; −2 ; 2 ; 6, toujours nulle : il oublie de les élever au carré."
+      },
+      {
+        "key": "d",
+        "text": "4",
+        "misconception": "L'élève fait la moyenne des écarts sans leur signe : (6 + 2 + 2 + 6) ÷ 4 = 4."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Écarts à la moyenne : −6 ; −2 ; 2 ; 6 ; leurs carrés : 36 ; 4 ; 4 ; 36.",
+      "Moyenne des carrés : 80 ÷ 4 = 20.",
+      "Écart type : $\\sqrt{20}$, environ 4,47."
+    ],
+    "hint": "Écarts, carrés, moyenne, racine : dans cet ordre.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Indicateurs de dispersion : écart type. »"
+  },
+  {
+    "id": "EX-K011-E-01",
+    "skill_id": "K011",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le diagramme donne les notes obtenues par 12 élèves à un exercice. Calcule l'écart type de ces notes.",
+    "image": "figures/EX-K011-E-01",
+    "answer": {
+      "value": 3
+    },
+    "solution_steps": [
+      "Moyenne : (4 × 1 + 7 × 2 + 10 × 6 + 13 × 2 + 16 × 1) ÷ 12 = 120 ÷ 12 = 10.",
+      "Carrés des écarts : 36 ; 9 ; 0 ; 9 ; 36, pondérés par les effectifs : 36 × 1 + 9 × 2 + 0 × 6 + 9 × 2 + 36 × 1 = 108.",
+      "Moyenne des carrés : 108 ÷ 12 = 9 ; écart type : $\\sqrt{9}$ = 3."
+    ],
+    "hint": "Pondère chaque carré d'écart par l'effectif de la note.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Indicateurs de dispersion : écart type. »"
+  },
+  {
+    "id": "EX-K011-E-02",
+    "skill_id": "K011",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Ces trois séries ont toutes pour moyenne 10. Laquelle a le plus grand écart type ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "0 ; 10 ; 10 ; 10 ; 10 ; 20",
+        "misconception": "L'élève compare les étendues : 20 est la plus grande, mais quatre valeurs sur six sont égales à la moyenne (écart type environ 5,77)."
+      },
+      {
+        "key": "b",
+        "text": "5 ; 5 ; 5 ; 15 ; 15 ; 15",
+        "misconception": "L'élève additionne ou moyenne les écarts sans leur signe : 30 (ou 5), contre 20 et 28 (3,33 et 4,67). L'écart type vaut 5."
+      },
+      {
+        "key": "c",
+        "text": "1 ; 5 ; 10 ; 10 ; 15 ; 19",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "a : carrés des écarts 100 ; 0 ; 0 ; 0 ; 0 ; 100, moyenne 200 ÷ 6 ≈ 33,3, écart type environ 5,77.",
+      "b : tous les carrés valent 25, écart type 5. c : carrés 81 ; 25 ; 0 ; 0 ; 25 ; 81, moyenne 212 ÷ 6 ≈ 35,3, écart type environ 5,94.",
+      "La série c a le plus grand écart type, alors que son étendue, 18, est plus petite que celle de a."
+    ],
+    "hint": "Calcule la moyenne des carrés des écarts de chaque série.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Indicateurs de dispersion : écart type. »"
+  },
+  {
+    "id": "EX-K011-M-01",
+    "skill_id": "K011",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Temps, en secondes, de 10 coureurs : 62 ; 67 ; 56 ; 70 ; 64 ; 59 ; 68 ; 63 ; 71 ; 60. Combien de ces temps s'écartent de la moyenne d'au plus un écart type ?",
+    "image": null,
+    "answer": {
+      "value": 6,
+      "accepted": [
+        "6 temps",
+        "6 coureurs"
+      ]
+    },
+    "solution_steps": [
+      "Moyenne : 640 ÷ 10 = 64 s.",
+      "Carrés des écarts : 4 ; 9 ; 64 ; 36 ; 0 ; 25 ; 16 ; 1 ; 49 ; 16, de somme 220 ; leur moyenne vaut 22.",
+      "Écart type : $\\sqrt{22}$ ≈ 4,69 s. Les temps entre 64 − 4,69 = 59,31 et 64 + 4,69 = 68,69 sont 60 ; 62 ; 63 ; 64 ; 67 ; 68 : il y en a 6 (59 est juste en dessous)."
+    ],
+    "hint": "Calcule la moyenne, puis la moyenne des carrés des écarts.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Indicateurs de dispersion : écart type. »"
+  },
+  {
+    "id": "EX-K011-M-02",
+    "skill_id": "K011",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Max ajoute 3 à chaque valeur de la série 6 ; 9 ; 15. Il affirme que la nouvelle série a le même écart type. A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Moyenne : 10, puis 13 : elle augmente aussi de 3.",
+      "Écarts à la moyenne : −4 ; −1 ; 5 dans les deux séries, donc mêmes carrés et même écart type, $\\sqrt{14}$.",
+      "Ajouter un même nombre décale les valeurs sans les écarter les unes des autres : Vrai."
+    ],
+    "hint": "Compare les écarts à la moyenne avant et après l'ajout.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Indicateurs de dispersion : écart type. »"
+  }
+]

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "EX-K050-D-01",
+    "skill_id": "K050",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le tableau donne les temps d'attente, en minutes, de 44 clients à un guichet. Quel est l'effectif cumulé croissant de la classe [12 ; 18[ ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Temps (min)} & \\text{Effectif} \\\\ \\hline \\text{[0 ; 6[} & 9 \\\\ \\hline \\text{[6 ; 12[} & 13 \\\\ \\hline \\text{[12 ; 18[} & 17 \\\\ \\hline \\text{[18 ; 24[} & 5 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 39
+    },
+    "solution_steps": [
+      "L'effectif cumulé croissant d'une classe ajoute son effectif à ceux des classes précédentes.",
+      "9 + 13 + 17 = 39.",
+      "39 clients ont attendu moins de 18 minutes."
+    ],
+    "hint": "Additionne les effectifs jusqu'à cette classe comprise.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Détermination de la classe médiane à partir des effectifs des classes ; estimation de la médiane dans le cas de répartition uniforme dans la classe médiane. »"
+  },
+  {
+    "id": "EX-K050-D-02",
+    "skill_id": "K050",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le tableau donne le temps, en heures, passé devant un écran par 50 personnes un dimanche. Quelle est la classe médiane ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Temps (h)} & \\text{Effectif} \\\\ \\hline \\text{[0 ; 2[} & 21 \\\\ \\hline \\text{[2 ; 4[} & 6 \\\\ \\hline \\text{[4 ; 6[} & 6 \\\\ \\hline \\text{[6 ; 8[} & 17 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "[0 ; 2[",
+        "misconception": "L'élève prend la classe de plus grand effectif, 21."
+      },
+      {
+        "key": "b",
+        "text": "[2 ; 4[",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "[4 ; 6[",
+        "misconception": "L'élève prend la classe qui contient 4, le milieu de 0 et 8."
+      },
+      {
+        "key": "d",
+        "text": "[6 ; 8[",
+        "misconception": "L'élève cherche la classe où l'effectif cumulé atteint 50, l'effectif total, au lieu de sa moitié."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "La moitié de l'effectif total : 50 ÷ 2 = 25.",
+      "Effectifs cumulés croissants : 21 ; 27 ; 33 ; 50.",
+      "La première classe dont l'effectif cumulé atteint 25 est [2 ; 4[ : c'est la classe médiane, même si son effectif, 6, est petit."
+    ],
+    "hint": "Calcule les effectifs cumulés croissants et compare-les à la moitié de l'effectif total.",
+    "estimated_duration_s": 55,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Détermination de la classe médiane à partir des effectifs des classes ; estimation de la médiane dans le cas de répartition uniforme dans la classe médiane. »"
+  },
+  {
+    "id": "EX-K050-E-01",
+    "skill_id": "K050",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le tableau donne les masses, en kg, de 80 valises. En supposant la répartition uniforme dans la classe médiane, estime la médiane.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Masse (kg)} & \\text{Effectif} \\\\ \\hline \\text{[8 ; 14[} & 12 \\\\ \\hline \\text{[14 ; 20[} & 20 \\\\ \\hline \\text{[20 ; 26[} & 32 \\\\ \\hline \\text{[26 ; 32[} & 16 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 21.5,
+      "unit": "kg"
+    },
+    "solution_steps": [
+      "La moitié de 80 est 40 ; effectifs cumulés : 12 ; 32 ; 64 ; 80. La classe médiane est [20 ; 26[.",
+      "Il manque 40 − 32 = 8 valeurs sur les 32 de la classe, soit $\\frac{8}{32} = \\frac{1}{4}$ de la classe.",
+      "Médiane estimée : 20 + $\\frac{1}{4}$ × 6 = 21,5 kg."
+    ],
+    "hint": "Trouve la classe médiane, puis la part de cette classe à parcourir pour atteindre la moitié de l'effectif.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Détermination de la classe médiane à partir des effectifs des classes ; estimation de la médiane dans le cas de répartition uniforme dans la classe médiane. »"
+  },
+  {
+    "id": "EX-K050-E-02",
+    "skill_id": "K050",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Le graphique est le polygone des fréquences cumulées croissantes des durées de trajet, en minutes, des élèves d'un lycée. Vrai ou faux : moins de la moitié des élèves ont un trajet de moins de 30 minutes.",
+    "image": "figures/EX-K050-E-02",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Au point d'abscisse 30, le polygone a pour ordonnée 0,4.",
+      "40 % des élèves ont un trajet de moins de 30 minutes, et 40 % est moins que la moitié.",
+      "Vrai : la médiane des durées dépasse donc 30 minutes."
+    ],
+    "hint": "Que représente l'ordonnée d'un point du polygone ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Représentation graphique : histogramme, polygone des fréquences cumulées. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-K050-M-01",
+    "skill_id": "K050",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le graphique est le polygone des fréquences cumulées croissantes des temps de recharge, en minutes, de trottinettes. Estime la médiane de ces temps par le calcul.",
+    "image": "figures/EX-K050-M-01",
+    "answer": {
+      "value": 48,
+      "unit": "min",
+      "accepted": [
+        "48 minutes"
+      ]
+    },
+    "solution_steps": [
+      "La fréquence cumulée 0,5 est atteinte entre les sommets d'abscisses 40 et 60, d'ordonnées 0,3 et 0,8.",
+      "Sur ce segment, la fréquence augmente de 0,5 pour 20 minutes ; il faut 0,5 − 0,3 = 0,2 de plus, soit $\\frac{0{,}2}{0{,}5}$ × 20 = 8 minutes.",
+      "Médiane estimée : 40 + 8 = 48 minutes."
+    ],
+    "hint": "Repère entre quels sommets du polygone l'ordonnée 0,5 est atteinte.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Représentation graphique : histogramme, polygone des fréquences cumulées. »"
+  },
+  {
+    "id": "EX-K050-M-02",
+    "skill_id": "K050",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Le tableau donne les âges, en années, des 25 membres d'une chorale. Quelle justification est juste ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Âge (ans)} & \\text{Effectif} \\\\ \\hline \\text{[40 ; 50[} & 3 \\\\ \\hline \\text{[50 ; 60[} & 8 \\\\ \\hline \\text{[60 ; 70[} & 10 \\\\ \\hline \\text{[70 ; 80[} & 4 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "La classe médiane est [60 ; 70[ : premier effectif cumulé, 21, à atteindre 12,5.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "La classe médiane est [60 ; 70[ : c'est la classe de plus grand effectif, 10.",
+        "misconception": "Bonne classe, raison fausse : la classe médiane n'est pas toujours celle de plus grand effectif ; ici, les deux coïncident."
+      },
+      {
+        "key": "c",
+        "text": "La classe médiane est [50 ; 60[ : son effectif cumulé, 11, est le plus proche de 12,5.",
+        "misconception": "L'élève prend l'effectif cumulé le plus proche de la moitié ; il faut le premier qui l'atteint, et 11 < 12,5."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La moitié de l'effectif total : 25 ÷ 2 = 12,5.",
+      "Effectifs cumulés croissants : 3 ; 11 ; 21 ; 25.",
+      "La première classe dont l'effectif cumulé atteint 12,5 est [60 ; 70[ : c'est la classe médiane, pour la raison donnée en a."
+    ],
+    "hint": "Une classe médiane se trouve par les effectifs cumulés croissants : calcule-les.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Détermination de la classe médiane à partir des effectifs des classes ; estimation de la médiane dans le cas de répartition uniforme dans la classe médiane. »"
+  }
+]

@@ -1,0 +1,158 @@
+[
+  {
+    "id": "EX-K014-D-01",
+    "skill_id": "K014",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le tableau croisé répartit les élèves d'un collège. Quel nombre manque dans la case « ? » ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & \\text{Cantine} & \\text{Externe} & \\text{Total} \\\\ \\hline \\text{Filles} & 52 & 31 & 83 \\\\ \\hline \\text{Garçons} & 47 & \\text{?} & 89 \\\\ \\hline \\text{Total} & 99 & 73 & 172 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 42
+    },
+    "solution_steps": [
+      "Sur la ligne des garçons : 47 + ? = 89.",
+      "? = 89 − 47 = 42.",
+      "Contrôle sur la colonne des externes : 31 + 42 = 73."
+    ],
+    "hint": "Utilise le total de la ligne ou celui de la colonne.",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Contenus : « Tableau croisé d’effectifs. »"
+  },
+  {
+    "id": "EX-K014-D-02",
+    "skill_id": "K014",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le tableau croisé répartit des lycéens selon leur classe et leur licence sportive. Quelle est la fréquence marginale des licenciés ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & \\text{Seconde} & \\text{Première} & \\text{Total} \\\\ \\hline \\text{Licenciés} & 41 & 29 & 70 \\\\ \\hline \\text{Autres} & 59 & 51 & 110 \\\\ \\hline \\text{Total} & 100 & 80 & 180 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{41}{100}$",
+        "misconception": "L'élève divise l'effectif d'une case par le total de sa colonne."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{70}{180}$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{41}{180}$",
+        "misconception": "L'élève prend la seule case « licenciés de seconde » au lieu du total des licenciés."
+      },
+      {
+        "key": "d",
+        "text": "$\\frac{70}{110}$",
+        "misconception": "L'élève compare les licenciés aux autres lycéens au lieu de l'effectif total."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "La fréquence marginale des licenciés est le total des licenciés divisé par l'effectif total.",
+      "70 licenciés sur 180 lycéens : $\\frac{70}{180}$.",
+      "Soit environ 0,39."
+    ],
+    "hint": "Quel total faut-il prendre au numérateur, et quel total au dénominateur ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Contenus : « Fréquence conditionnelle, fréquence marginale. »"
+  },
+  {
+    "id": "EX-K014-E-01",
+    "skill_id": "K014",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le tableau croisé, incomplet, répartit les spectateurs d'un cinéma un samedi. Combien d'enfants sont venus le soir ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & \\text{Matin} & \\text{Soir} & \\text{Total} \\\\ \\hline \\text{Adultes} &  &  & 58 \\\\ \\hline \\text{Enfants} & 27 & \\text{?} &  \\\\ \\hline \\text{Total} & 64 &  & 105 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 20,
+      "accepted": [
+        "20 enfants"
+      ]
+    },
+    "solution_steps": [
+      "Total des enfants : 105 − 58 = 47.",
+      "Enfants venus le soir : 47 − 27 = 20.",
+      "Contrôle : adultes du matin 64 − 27 = 37, adultes du soir 58 − 37 = 21, total du soir 21 + 20 = 41 = 105 − 64."
+    ],
+    "hint": "Commence par une ligne ou une colonne qui n'a plus qu'une case inconnue.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Contenus : « Tableau croisé d’effectifs. »"
+  },
+  {
+    "id": "EX-K014-E-02",
+    "skill_id": "K014",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le tableau croisé répartit 250 personnes selon leur âge, en années, et leur sortie préférée. Quelle est la fréquence de la case « cinéma, moins de 30 ans » par rapport à l'effectif total, en pourcentage ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & < 30 & \\text{30 et +} & \\text{Total} \\\\ \\hline \\text{Cinéma} & 58 & 79 & 137 \\\\ \\hline \\text{Théâtre} & 37 & 76 & 113 \\\\ \\hline \\text{Total} & 95 & 155 & 250 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 23.2,
+      "unit": "%",
+      "accepted": [
+        "0,232",
+        "29/125",
+        "58/250",
+        "23,2 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Case « cinéma, moins de 30 ans » : 58 personnes.",
+      "Fréquence par rapport à l'effectif total : 58 ÷ 250 = 0,232.",
+      "Soit 23,2 %."
+    ],
+    "hint": "Divise l'effectif de la case par l'effectif total.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Contenus : « Fréquence conditionnelle, fréquence marginale. »"
+  },
+  {
+    "id": "EX-K014-M-01",
+    "skill_id": "K014",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Le tableau croisé répartit des voyageurs selon leur moyen de transport et le motif du voyage. Sami calcule la fréquence marginale des voyages pour le travail : $\\frac{39}{52}$ = 0,75. A-t-il raison ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & \\text{Travail} & \\text{Loisirs} & \\text{Total} \\\\ \\hline \\text{Train} & 39 & 13 & 52 \\\\ \\hline \\text{Voiture} & 29 & 49 & 78 \\\\ \\hline \\text{Total} & 68 & 62 & 130 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La fréquence marginale des voyages pour le travail rapporte le total de la colonne « Travail » à l'effectif total.",
+      "Elle vaut $\\frac{68}{130}$, environ 0,52.",
+      "Sami a divisé une seule case par le total de sa ligne : Faux."
+    ],
+    "hint": "Quels deux totaux une fréquence marginale compare-t-elle ?",
+    "estimated_duration_s": 55,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Contenus : « Fréquence conditionnelle, fréquence marginale. »",
+    "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-K014-M-02",
+    "skill_id": "K014",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Sur 145 lycéens interrogés, 84 ont un smartphone récent. 51 d'entre eux et 23 des autres lycéens utilisent une application de révision. Combien de lycéens n'ont pas de smartphone récent et n'utilisent pas l'application ?",
+    "image": null,
+    "answer": {
+      "value": 38,
+      "accepted": [
+        "38 lycéens"
+      ]
+    },
+    "solution_steps": [
+      "Lycéens sans smartphone récent : 145 − 84 = 61.",
+      "Parmi eux, 23 utilisent l'application.",
+      "61 − 23 = 38 lycéens n'ont pas de smartphone récent et n'utilisent pas l'application."
+    ],
+    "hint": "Construis le tableau croisé : smartphone récent ou non, application ou non.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Capacités attendues : « Compléter un tableau croisé par des raisonnements sur les effectifs ou en utilisant des fréquences conditionnelles. »"
+  }
+]

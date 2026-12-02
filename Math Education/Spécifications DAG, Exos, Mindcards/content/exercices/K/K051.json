@@ -1,0 +1,172 @@
+[
+  {
+    "id": "EX-K051-D-01",
+    "skill_id": "K051",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Les boîtes à moustaches résument les temps de trajet, en minutes, de deux classes. Quel est l'écart interquartile des temps de la classe B ?",
+    "image": "figures/EX-K051-D-01",
+    "answer": {
+      "value": 10,
+      "unit": "min"
+    },
+    "solution_steps": [
+      "Sur la boîte de la classe B, on lit Q1 = 9 et Q3 = 19.",
+      "Écart interquartile : Q3 − Q1 = 19 − 9 = 10 minutes.",
+      "La moitié centrale des temps de la classe B s'étale sur 10 minutes."
+    ],
+    "hint": "Les bords de la boîte sont les quartiles.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Automatismes, Statistiques : « Comparer des distributions à l’aide de boites à moustaches. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-K051-D-02",
+    "skill_id": "K051",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Loyers mensuels, en euros, des 5 appartements d'un immeuble : 610 ; 640 ; 670 ; 720 ; 2 950. Quel couple d'indicateurs décrit le mieux cette série ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "la moyenne et l'écart type des loyers",
+        "misconception": "L'élève ne voit pas que la valeur extrême 2 950 tire la moyenne vers le haut (1 118 €) et gonfle l'écart type."
+      },
+      {
+        "key": "b",
+        "text": "la moyenne et l'étendue des loyers",
+        "misconception": "L'élève choisit deux indicateurs que la valeur extrême déforme : l'étendue vaut 2 340 € à cause du seul loyer de 2 950 €."
+      },
+      {
+        "key": "c",
+        "text": "la moyenne et l'écart interquartile des loyers",
+        "misconception": "L'élève garde la moyenne, que la valeur extrême 2 950 tire vers le haut : 1 118 €, plus que quatre loyers sur cinq."
+      },
+      {
+        "key": "d",
+        "text": "la médiane et l'écart interquartile des loyers",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le loyer de 2 950 € est très éloigné des autres : la moyenne, 1 118 €, dépasse quatre loyers sur cinq.",
+      "La médiane, 670 €, et l'écart interquartile, 720 − 640 = 80 €, ne dépendent pas de cette valeur extrême.",
+      "Le couple adapté est médiane et écart interquartile : réponse d."
+    ],
+    "hint": "Quels indicateurs changeraient beaucoup si l'on remplaçait 2 950 par 750 ?",
+    "estimated_duration_s": 55,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Décrire les différences entre deux séries statistiques, en s’appuyant sur des indicateurs ou couples d’indicateurs »"
+  },
+  {
+    "id": "EX-K051-E-01",
+    "skill_id": "K051",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Série : 2 ; 9 ; 13 ; 14 ; 40. Vrai ou faux : remplacer 40 par 20 laisse l'écart interquartile inchangé et fait baisser l'écart type.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Dans les deux séries, Q1 est la 2e valeur, 9, et Q3 la 4e, 14 : l'écart interquartile reste 5.",
+      "Écart type : environ 12,91 avant, environ 5,95 après.",
+      "Vrai : l'écart type dépend de toutes les valeurs, l'écart interquartile seulement de Q1 et Q3."
+    ],
+    "hint": "Quelles valeurs de la série servent à trouver Q1 et Q3 ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Décrire les différences entre deux séries statistiques, en s’appuyant sur des indicateurs ou couples d’indicateurs »"
+  },
+  {
+    "id": "EX-K051-E-02",
+    "skill_id": "K051",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Les boîtes à moustaches résument deux séries de même unité. Quelle phrase est juste ?",
+    "image": "figures/EX-K051-E-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "La série 2 a la plus grande médiane et le plus petit écart interquartile.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "La série 1 a la plus grande médiane et le plus grand écart interquartile.",
+        "misconception": "L'élève compare les maximums, 28 et 24, au lieu des médianes ; l'écart interquartile est bien plus grand pour la série 1."
+      },
+      {
+        "key": "c",
+        "text": "La série 2 a la plus grande médiane et le plus grand écart interquartile.",
+        "misconception": "L'élève prend l'étendue (22 contre 20) pour l'écart interquartile."
+      },
+      {
+        "key": "d",
+        "text": "La série 1 a la plus grande médiane et le plus petit écart interquartile.",
+        "misconception": "L'élève compare les maximums au lieu des médianes, et les étendues au lieu des écarts interquartiles."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Médianes : 14 pour la série 1, 19 pour la série 2 : la série 2 a la plus grande.",
+      "Écarts interquartiles : 18 − 10 = 8 et 22 − 16 = 6 : la série 2 a le plus petit.",
+      "Réponse a. Le maximum (28 et 24) n'est pas un indicateur de position centrale, et l'étendue (20 et 22) n'est pas l'écart interquartile."
+    ],
+    "hint": "Compare les traits du milieu des boîtes, puis les longueurs des boîtes.",
+    "estimated_duration_s": 55,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Automatismes, Statistiques : « Comparer des distributions à l’aide de boites à moustaches. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-K051-M-01",
+    "skill_id": "K051",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Âges, en années, des membres d'un club de randonnée : 10 ; 14 ; 15 ; 17 ; 18 ; 20 ; 23 ; 25 ; 26 ; 30 ; 31 ; 33. Calcule l'écart interquartile de ces âges.",
+    "image": null,
+    "answer": {
+      "value": 11,
+      "accepted": [
+        "11 ans"
+      ]
+    },
+    "solution_steps": [
+      "Les 12 âges sont rangés : le quart de 12 est 3, donc Q1 est la 3e valeur, 15.",
+      "Les trois quarts de 12 font 9 : Q3 est la 9e valeur, 26.",
+      "Écart interquartile : 26 − 15 = 11 ans."
+    ],
+    "hint": "Repère le rang de Q1 et celui de Q3 dans la série rangée.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Décrire les différences entre deux séries statistiques, en s’appuyant sur des indicateurs ou couples d’indicateurs »"
+  },
+  {
+    "id": "EX-K051-M-02",
+    "skill_id": "K051",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Dans un club, tailles : moyenne 170 cm, écart type 8 cm ; masses : moyenne 70 kg, écart type 9 kg. Nora : « Les masses sont plus dispersées, car 9 > 8. » Son raisonnement est-il juste ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Les deux écarts types ne sont pas dans la même unité : 8 cm et 9 kg ne se comparent pas.",
+      "Comparer deux écarts types n'a de sens que pour deux séries de même unité.",
+      "Le raisonnement de Nora est faux : Faux."
+    ],
+    "hint": "Dans quelle unité chaque écart type est-il exprimé ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Capacités attendues : « Décrire les différences entre deux séries statistiques, en s’appuyant sur des indicateurs ou couples d’indicateurs »"
+  }
+]
