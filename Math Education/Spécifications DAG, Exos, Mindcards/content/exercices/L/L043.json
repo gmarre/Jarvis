@@ -1,0 +1,186 @@
+[
+  {
+    "id": "EX-L043-D-01",
+    "skill_id": "L043",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sensibilité d'un test : 0,88. M : malade, T : test positif, $P_X(Y)$ : probabilité de Y sachant X. Laquelle est la sensibilité ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$P_T(M)$",
+        "misconception": "L'élève inverse le conditionnement : $P_T(M)$ est la probabilité d'être malade sachant que le test est positif."
+      },
+      {
+        "key": "b",
+        "text": "$P_M(T)$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$P(M \\cap T)$",
+        "misconception": "L'élève prend la sensibilité pour la probabilité d'être à la fois malade et positif, calculée sur toute la population."
+      },
+      {
+        "key": "d",
+        "text": "$P_{\\overline{M}}(\\overline{T})$",
+        "misconception": "L'élève confond sensibilité et spécificité : $P_{\\overline{M}}(\\overline{T})$ est la spécificité, mesurée parmi les non-malades."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "La sensibilité d'un test est la probabilité que le test soit positif sachant que la personne est malade.",
+      "C'est $P_M(T)$, probabilité de T sachant M, la part des tests positifs parmi les malades.",
+      "$P_T(M)$, la part des malades parmi les positifs, est une autre probabilité : elle dépend aussi de la part des malades dans la population."
+    ],
+    "hint": "Écris la sensibilité en mots, « probabilité de … sachant … », puis repère la condition.",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, présentation : « Ce travail permet notamment de donner du sens au vocabulaire des tests diagnostiques : faux positifs, faux négatifs, spécificité et sensibilité d’un test. »"
+  },
+  {
+    "id": "EX-L043-D-02",
+    "skill_id": "L043",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le tableau décrit 3 000 personnes testées. Quelle est la spécificité du test, en écriture décimale ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & \\text{Positif} & \\text{Négatif} & \\text{Total} \\\\ \\hline \\text{Malade} & 138 & 12 & 150 \\\\ \\hline \\text{Non malade} & 171 & 2\\,679 & 2\\,850 \\\\ \\hline \\text{Total} & 309 & 2\\,691 & 3\\,000 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 0.94,
+      "accepted": [
+        "94 %",
+        "94%",
+        "94 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "La spécificité est la probabilité d'un test négatif sachant que la personne n'est pas malade : $P_{\\overline{M}}(\\overline{T})$, avec M : « malade » et T : « test positif ».",
+      "On se limite aux 2 850 personnes non malades ; 2 679 ont un test négatif.",
+      "$\\dfrac{2\\,679}{2\\,850} = 0{,}94$.",
+      "Erreur à éviter : $\\dfrac{2\\,679}{2\\,691}$, la part des non-malades parmi les tests négatifs."
+    ],
+    "hint": "La spécificité se mesure parmi les personnes non malades.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, présentation : « Ce travail permet notamment de donner du sens au vocabulaire des tests diagnostiques : faux positifs, faux négatifs, spécificité et sensibilité d’un test. »"
+  },
+  {
+    "id": "EX-L043-E-01",
+    "skill_id": "L043",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Maladie : 4 % des gens ; test : sensibilité 0,8, spécificité 0,9. Probabilité qu'une personne au test négatif ne soit pas malade, arrondie au millième ?",
+    "image": null,
+    "answer": {
+      "value": 0.991,
+      "tolerance": 5e-05,
+      "accepted": [
+        "99,1 %",
+        "99,1%",
+        "99,1 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Imaginons 3 000 personnes. Malades : 4 % de 3 000 = 120, dont 96 positifs et 24 négatifs (faux négatifs).",
+      "Non malades : 2 880, dont 10 %, soit 288, positifs (faux positifs) et 2 592 négatifs.",
+      "Tests négatifs : 24 + 2 592 = 2 616. Parmi eux, 2 592 ne sont pas malades : $\\dfrac{2\\,592}{2\\,616} \\approx 0{,}991$.",
+      "Erreur à éviter : répondre 0,9, la spécificité ; elle se mesure parmi les non-malades, pas parmi les tests négatifs."
+    ],
+    "hint": "Imagine une population de quelques milliers de personnes, dresse son tableau, puis garde la colonne des tests négatifs.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, présentation : « Ce travail permet notamment de donner du sens au vocabulaire des tests diagnostiques : faux positifs, faux négatifs, spécificité et sensibilité d’un test. »"
+  },
+  {
+    "id": "EX-L043-E-02",
+    "skill_id": "L043",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Maladie : 5 % des gens ; test : sensibilité 0,97, spécificité 0,9. Zoé : « Il y a plus de faux positifs que de malades. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Imaginons 4 000 personnes : 5 %, soit 200, sont malades ; 3 800 ne le sont pas.",
+      "Un faux positif est une personne non malade dont le test est positif. La spécificité 0,9 est la part des tests négatifs parmi les non-malades : 10 % d'entre eux, soit 380, ont un test positif.",
+      "380 faux positifs pour 200 malades : il y a bien plus de faux positifs que de malades. Vrai. La sensibilité 0,97 ne sert pas ici : elle ne concerne que les malades."
+    ],
+    "hint": "Imagine une population, puis compte les malades et les non-malades au test positif.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, présentation : « Ce travail permet notamment de donner du sens au vocabulaire des tests diagnostiques : faux positifs, faux négatifs, spécificité et sensibilité d’un test. »"
+  },
+  {
+    "id": "EX-L043-M-01",
+    "skill_id": "L043",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Calculatrice permise. Test : sensibilité 0,8, spécificité 0,98. Maladie : 20 % de la région 1, 1 % de la région 2. $P_T(M)$ : probabilité d'être malade sachant le test positif. Quelle affirmation est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Dans la région 2, moins de 30 % des positifs sont malades.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Dans les deux régions, $P_T(M)$ vaut 0,8.",
+        "misconception": "L'élève confond $P_T(M)$ avec la sensibilité $P_M(T)$ = 0,8, qui ne dépend pas de la population."
+      },
+      {
+        "key": "c",
+        "text": "$P_T(M)$ est plus grande dans la région 2, où la maladie est rare.",
+        "misconception": "L'élève croit qu'une maladie rare rend un test positif plus fiable ; c'est l'inverse : environ 0,29 dans la région 2 contre 0,91 dans la région 1."
+      },
+      {
+        "key": "d",
+        "text": "Dans la région 1, $P_T(M)$ vaut 0,16.",
+        "misconception": "L'élève calcule la probabilité du chemin M puis T : 0,2 × 0,8 = 0,16, qui est $P(M \\cap T)$, pas $P_T(M)$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Sur 20 000 personnes de la région 1 : 4 000 malades, dont 3 200 positifs ; 16 000 non malades, dont 2 %, soit 320, positifs. $P_T(M) = \\dfrac{3\\,200}{3\\,520} \\approx 0{,}91$.",
+      "Sur 20 000 personnes de la région 2 : 200 malades, dont 160 positifs ; 19 800 non malades, dont 396 positifs. $P_T(M) = \\dfrac{160}{556} \\approx 0{,}29$.",
+      "Dans la région 2, environ 29 % des positifs sont malades, moins de 30 % : a est juste. Quand la maladie est rare, les faux positifs l'emportent."
+    ],
+    "hint": "Imagine une même population fictive dans chaque région, et compte les positifs.",
+    "estimated_duration_s": 140,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Distinguer en situation PA(B) et PB(A), par exemple dans des situations de type « faux positifs. »"
+  },
+  {
+    "id": "EX-L043-M-02",
+    "skill_id": "L043",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Pour chaque ligne de bus : sa part de l'ensemble des trajets, et la part de ses trajets en retard. On tire au hasard un trajet en retard : probabilité qu'il soit sur la ligne 3, arrondie au centième ?\n\n$$\\begin{array}{|c|c|c|} \\hline \\text{Ligne} & \\text{Trajets} & \\text{Retard (sur la ligne)} \\\\ \\hline 1 & \\text{50 \\%} & \\text{4 \\%} \\\\ \\hline 2 & \\text{30 \\%} & \\text{6 \\%} \\\\ \\hline 3 & \\text{20 \\%} & \\text{13 \\%} \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 0.41,
+      "tolerance": 0.0005,
+      "accepted": [
+        "41 %",
+        "41%",
+        "41 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Imaginons 1 000 trajets : 500 sur la ligne 1, dont 4 %, soit 20, en retard ; 300 sur la ligne 2, dont 18 en retard ; 200 sur la ligne 3, dont 26 en retard.",
+      "Trajets en retard : 20 + 18 + 26 = 64, dont 26 sur la ligne 3.",
+      "La probabilité d'être sur la ligne 3 sachant que le trajet est en retard vaut $\\dfrac{26}{64} \\approx 0{,}41$.",
+      "Erreur à éviter : répondre 0,13, la probabilité d'être en retard sachant que le trajet est sur la ligne 3 ; le conditionnement est inversé."
+    ],
+    "hint": "Imagine des trajets fictifs, compte les retards de chaque ligne, puis garde les trajets en retard.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, présentation : « introduire la notion de probabilité conditionnelle, sous-jacente dans toute modélisation probabiliste, et mettre en évidence la problématique de l’inversion des conditionnements ; »"
+  }
+]

@@ -1,0 +1,184 @@
+[
+  {
+    "id": "EX-L014-D-01",
+    "skill_id": "L014",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On tire au hasard un prêt du tableau. Calcule la probabilité d'une BD sachant que l'emprunteur est un enfant, en écriture décimale.\n\n$$\\begin{array}{|c|c|c|} \\hline  & \\text{Roman} & \\text{BD} \\\\ \\hline \\text{Adulte} & 91 & 34 \\\\ \\hline \\text{Enfant} & 39 & 65 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 0.625,
+      "accepted": [
+        "62,5 %",
+        "62,5%",
+        "62,5 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Notons E : « l'emprunteur est un enfant » et B : « c'est une BD ». On cherche $P_E(B)$, probabilité de B sachant E.",
+      "Sachant E, on ne garde que les prêts des enfants : Card(E) = 39 + 65 = 104.",
+      "Parmi eux, 65 sont des BD : Card(E ∩ B) = 65.",
+      "$P_E(B) = \\dfrac{65}{104} = 0{,}625$.",
+      "Erreur à éviter : diviser par les 229 prêts du tableau ; on obtiendrait $P(E \\cap B)$, pas $P_E(B)$."
+    ],
+    "hint": "Garde seulement la ligne des enfants : c'est la population de référence.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Calculer des probabilités conditionnelles lorsque les évènements sont présentés sous forme de tableau croisé d’effectifs (tirage au sort avec équiprobabilité d’un individu dans une population) ou d’un arbre de probabilité. »"
+  },
+  {
+    "id": "EX-L014-D-02",
+    "skill_id": "L014",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Un élève est tiré au hasard ; S : il skie, N : il est en seconde. Quelle notation désigne la probabilité qu'il skie sachant qu'il est en seconde ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$P_S(N)$",
+        "misconception": "L'élève met en indice l'évènement cherché. $P_S(N)$ est la probabilité d'être en seconde sachant qu'on fait du ski."
+      },
+      {
+        "key": "b",
+        "text": "$P_N(S)$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$P(N \\cap S)$",
+        "misconception": "L'élève lit « sachant » comme « et ». $P(N \\cap S)$ compte, parmi tous les élèves, ceux de seconde qui font du ski."
+      },
+      {
+        "key": "d",
+        "text": "$P(S)$",
+        "misconception": "L'élève oublie la condition. $P(S)$ est la probabilité de faire du ski pour un élève pris dans tout le lycée."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Ce qui suit « sachant » est la condition : ici N, « il est en seconde ». Elle se place en indice.",
+      "On cherche la probabilité de S parmi les élèves de seconde : $P_N(S)$, probabilité de S sachant N.",
+      "$P(N \\cap S)$ serait la probabilité d'être en seconde et de faire du ski, parmi tous les élèves du lycée."
+    ],
+    "hint": "Repère la condition, celle qui suit le mot « sachant ».",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Contenus : « Probabilité conditionnelle d’un évènement B sachant un évènement A de probabilité non nulle. Notation PA(B). »"
+  },
+  {
+    "id": "EX-L014-E-01",
+    "skill_id": "L014",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Sur 170 bénévoles dont 115 femmes, on en tire un au hasard. Sachant que c'est une femme, la probabilité d'avoir plus de 60 ans est 0,8. Combien de femmes ont plus de 60 ans ?",
+    "image": null,
+    "answer": {
+      "value": 92,
+      "accepted": [
+        "92 femmes"
+      ]
+    },
+    "solution_steps": [
+      "Notons A : « c'est une femme » et R : « plus de 60 ans ». Par équiprobabilité, $P_A(R)$, probabilité de R sachant A, vaut $\\dfrac{\\text{Card}(A \\cap R)}{\\text{Card}(A)}$, avec Card(A) = 115.",
+      "Donc Card(A ∩ R) = 0,8 × 115 = 92.",
+      "Erreur à éviter : 0,8 × 170 = 136 ; ce serait prendre $P_A(R)$ pour la probabilité qu'un bénévole quelconque ait plus de 60 ans."
+    ],
+    "hint": "Sachant que c'est une femme : parmi combien de bénévoles se fait le tirage ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, présentation : « Une population statistique peut être étudiée d’un point de vue probabiliste en considérant l’expérience aléatoire de tirage au sort avec équiprobabilité dans la population. »"
+  },
+  {
+    "id": "EX-L014-E-02",
+    "skill_id": "L014",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "On tire au hasard un spectateur parmi 600, dont 210 abonnés (A) ; 63 abonnés sont venus en tram (T). Inès : $P_A(T) = \\dfrac{63}{600}$ (T sachant A). A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Sachant A, la population de référence est celle des 210 abonnés, pas celle des 600 spectateurs.",
+      "$P_A(T) = \\dfrac{63}{210} = 0{,}3$.",
+      "Inès a divisé par l'effectif total : $\\dfrac{63}{600}$ est $P(A \\cap T)$. Faux."
+    ],
+    "hint": "Sachant A : parmi combien de spectateurs le tirage se fait-il ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Calculer des probabilités conditionnelles lorsque les évènements sont présentés sous forme de tableau croisé d’effectifs (tirage au sort avec équiprobabilité d’un individu dans une population) ou d’un arbre de probabilité. »",
+    "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-L014-M-01",
+    "skill_id": "L014",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "On tire au hasard un pass du tableau incomplet. Probabilité que ce soit un pass 3 jours sachant que l'acheteur a moins de 20 ans, en écriture décimale ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & \\text{Moins de 20} & \\text{20 et plus} & \\text{Total} \\\\ \\hline \\text{1 jour} &  & 145 & 230 \\\\ \\hline \\text{3 jours} & 40 &  &  \\\\ \\hline \\text{Total} &  &  & 400 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 0.32,
+      "accepted": [
+        "32 %",
+        "32%",
+        "32 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Notons J : « l'acheteur a moins de 20 ans » et T : « pass 3 jours » ; on cherche $P_J(T)$, probabilité de T sachant J.",
+      "Ligne « 1 jour » : 230 − 145 = 85 pass achetés par des moins de 20 ans.",
+      "Colonne « Moins de 20 » : Card(J) = 85 + 40 = 125.",
+      "$P_J(T) = \\dfrac{40}{125} = 0{,}32$.",
+      "Erreur à éviter : $\\dfrac{40}{400}$ est $P(J \\cap T)$ ; $\\dfrac{40}{170}$, avec les 170 pass 3 jours, est $P_T(J)$."
+    ],
+    "hint": "Complète d'abord la colonne des moins de 20 ans.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Calculer des probabilités conditionnelles lorsque les évènements sont présentés sous forme de tableau croisé d’effectifs (tirage au sort avec équiprobabilité d’un individu dans une population) ou d’un arbre de probabilité. »"
+  },
+  {
+    "id": "EX-L014-M-02",
+    "skill_id": "L014",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "On tire au hasard un adhérent du tableau ; N : natation, D : débutant. $P_X(Y)$ est la probabilité de Y sachant X. Quelle probabilité est la plus grande ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & \\text{Débutant} & \\text{Confirmé} & \\text{Total} \\\\ \\hline \\text{Natation} & 33 & 72 & 105 \\\\ \\hline \\text{Aquagym} & 22 & 53 & 75 \\\\ \\hline \\text{Total} & 55 & 125 & 180 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$P_N(D)$",
+        "misconception": "L'élève lit $P_N(D)$ comme la part des nageurs parmi les débutants, 33 ÷ 55 = 0,6. Mais la condition N est en indice : c'est 33 ÷ 105, environ 0,314."
+      },
+      {
+        "key": "b",
+        "text": "$P(N \\cap D)$",
+        "misconception": "L'élève croit que $P(N \\cap D)$, qui demande à la fois N et D, est la plus grande. C'est l'inverse : les mêmes 33 adhérents sont rapportés aux 180 adhérents, 33 ÷ 180, environ 0,183, moins que $P_D(N)$ et $P_N(D)$."
+      },
+      {
+        "key": "c",
+        "text": "$P(D)$",
+        "misconception": "L'élève divise toutes les probabilités par l'effectif total : $P_N(D)$, $P(N \\cap D)$ et $P_D(N)$ valent alors 33 ÷ 180, environ 0,183, moins que $P(D)$ = 55 ÷ 180, environ 0,306."
+      },
+      {
+        "key": "d",
+        "text": "$P_D(N)$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "$P_N(D)$, probabilité de D sachant N : parmi les 105 nageurs, 33 débutants, $\\dfrac{33}{105} \\approx 0{,}314$.",
+      "$P(N \\cap D) = \\dfrac{33}{180} \\approx 0{,}183$ et $P(D) = \\dfrac{55}{180} \\approx 0{,}306$.",
+      "$P_D(N)$ : parmi les 55 débutants, 33 nageurs, $\\dfrac{33}{55} = 0{,}6$. C'est la plus grande."
+    ],
+    "hint": "Pour chaque probabilité, repère d'abord la population de référence, puis calcule.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Calculer des probabilités conditionnelles lorsque les évènements sont présentés sous forme de tableau croisé d’effectifs (tirage au sort avec équiprobabilité d’un individu dans une population) ou d’un arbre de probabilité. »"
+  }
+]

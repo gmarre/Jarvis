@@ -1,0 +1,184 @@
+[
+  {
+    "id": "EX-L041-D-01",
+    "skill_id": "L041",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "48 % des inscrits d'un club viennent le matin (M) ; 20 % d'entre eux sont abonnés à l'année (A). Dans l'arbre, que représente 0,2 ? ($P_X(Y)$ : probabilité de Y sachant X.)",
+    "image": "figures/EX-L041-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$P(M \\cap A)$",
+        "misconception": "L'élève croit qu'une branche du second niveau porte la probabilité du chemin. $P(M \\cap A)$ vaut 0,48 × 0,2 = 0,096."
+      },
+      {
+        "key": "b",
+        "text": "$P(M)$",
+        "misconception": "L'élève croit qu'une branche porte la probabilité du nœud d'où elle part ; $P(M) = 0{,}48$ est portée par la branche qui va de la racine à M."
+      },
+      {
+        "key": "c",
+        "text": "$P_M(A)$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$P_A(M)$",
+        "misconception": "L'élève échange la condition : $P_A(M)$ serait la part des inscrits du matin parmi les abonnés annuels."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "La branche qui va de M à A est au second niveau : elle part du nœud M.",
+      "Elle porte la probabilité de A parmi les inscrits du matin : $P_M(A)$, probabilité de A sachant M, soit 0,2.",
+      "La probabilité du chemin, $P(M \\cap A)$, ne s'écrit pas sur une branche : elle vaut 0,48 × 0,2 = 0,096."
+    ],
+    "hint": "Les 20 % sont pris parmi quels inscrits ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Interpréter les pondérations de chaque branche d’un arbre en termes de probabilités, et notamment de probabilités conditionnelles. »"
+  },
+  {
+    "id": "EX-L041-D-02",
+    "skill_id": "L041",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Sur 500 colis, 320 vont en point relais (R), dont 52 en retard (T). Probabilité portée par la branche de R à T de l'arbre, en écriture décimale ?",
+    "image": null,
+    "answer": {
+      "value": 0.1625,
+      "accepted": [
+        "16,25 %",
+        "16,25%",
+        "16,25 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "La branche qui va de R à T porte $P_R(T)$, probabilité de T sachant R.",
+      "Parmi les 320 colis livrés en point relais, 52 sont en retard : $P_R(T) = \\dfrac{52}{320} = 0{,}1625$.",
+      "Erreur à éviter : $\\dfrac{52}{500} = 0{,}104$ est $P(R \\cap T)$, la probabilité du chemin, pas celle de la branche."
+    ],
+    "hint": "Sur cette branche, la population de référence est celle des colis livrés en point relais.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Construire un arbre pondéré ou un tableau en lien avec une situation donnée. Passer du registre de la langue naturelle au registre symbolique et inversement. »"
+  },
+  {
+    "id": "EX-L041-E-01",
+    "skill_id": "L041",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un client mange sur place (S) ou non, puis prend une glace (G), un fruit (F) ou rien (N). Quelle probabilité remplace le « ? » de l'arbre ?",
+    "image": "figures/EX-L041-E-01",
+    "answer": {
+      "value": 0.37,
+      "accepted": [
+        "37 %",
+        "37%",
+        "37 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Le « ? » est sur une branche issue du nœud $\\overline{S}$ : c'est $P_{\\overline{S}}(G)$, probabilité de G sachant $\\overline{S}$.",
+      "Les trois branches issues d'un même nœud ont pour somme 1 : 1 − 0,13 − 0,5 = 0,37.",
+      "Erreur à éviter : compléter avec les branches issues de S, 1 − 0,29 − 0,11 = 0,6."
+    ],
+    "hint": "Regarde seulement les branches qui partent du même nœud que le « ? ».",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Contenus : « Arbres de probabilité, application au calcul de probabilités. »"
+  },
+  {
+    "id": "EX-L041-E-02",
+    "skill_id": "L041",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "« 30 % de ceux qui ont aimé le film (A) l'ont vu en version originale (V). » Tom écrit 0,3 sur la branche de V à A de l'arbre. A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "« 30 % des spectateurs qui ont aimé le film » : la population de référence est A. Le nombre 0,3 est $P_A(V)$, probabilité de V sachant A.",
+      "La branche qui va de V à A porte $P_V(A)$ : la part de ceux qui ont aimé le film parmi les spectateurs de la version originale.",
+      "Tom a échangé la condition et l'évènement. Faux."
+    ],
+    "hint": "Les 30 % sont pris parmi quels spectateurs ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Construire un arbre pondéré ou un tableau en lien avec une situation donnée. Passer du registre de la langue naturelle au registre symbolique et inversement. »",
+    "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-L041-M-01",
+    "skill_id": "L041",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Sur 480 spectateurs dont 180 enfants (E), 133 achètent du pop-corn (P), dont 64 enfants. Probabilité portée par la branche de $\\overline{E}$ à P de l'arbre, en écriture décimale ?",
+    "image": null,
+    "answer": {
+      "value": 0.23,
+      "accepted": [
+        "23 %",
+        "23%",
+        "23 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "La branche qui va de $\\overline{E}$ à P porte $P_{\\overline{E}}(P)$, probabilité de P sachant $\\overline{E}$ : on se limite aux adultes.",
+      "Adultes : 480 − 180 = 300 ; adultes qui ont acheté du pop-corn : 133 − 64 = 69.",
+      "$P_{\\overline{E}}(P) = \\dfrac{69}{300} = 0{,}23$.",
+      "Erreur à éviter : $\\dfrac{69}{480}$ est $P(\\overline{E} \\cap P)$, la probabilité du chemin."
+    ],
+    "hint": "Compte d'abord les adultes, puis les adultes qui ont acheté du pop-corn.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Construire un arbre pondéré ou un tableau en lien avec une situation donnée. Passer du registre de la langue naturelle au registre symbolique et inversement. »"
+  },
+  {
+    "id": "EX-L041-M-02",
+    "skill_id": "L041",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Un client a ou non la carte de fidélité (C), achète ou non en promotion (P). Quelle phrase traduit une branche de l'arbre ?",
+    "image": "figures/EX-L041-M-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "26 % des clients sans carte achètent en promotion.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "76 % des clients qui achètent en promotion ont la carte.",
+        "misconception": "L'élève lit 0,76 comme une part parmi les acheteurs en promotion. C'est $P(C)$, la part des clients qui ont la carte parmi tous les clients."
+      },
+      {
+        "key": "c",
+        "text": "10 % des clients ont la carte et n'achètent pas en promotion.",
+        "misconception": "L'élève prend la branche de C à $\\overline{P}$ pour un chemin : $P(C \\cap \\overline{P}) = 0{,}76 × 0{,}1 = 0{,}076$."
+      },
+      {
+        "key": "d",
+        "text": "90 % des clients achètent en promotion.",
+        "misconception": "L'élève oublie la condition : 0,9 est $P_C(P)$, probabilité de P sachant C, qui ne concerne que les clients qui ont la carte."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Les branches du premier niveau portent $P(C) = 0{,}76$ et $P(\\overline{C}) = 0{,}24$ : des parts de tous les clients.",
+      "Celles du second niveau portent des probabilités sachant le nœud dont elles partent : $P_{\\overline{C}}(P) = 0{,}26$, probabilité de P sachant $\\overline{C}$, est la part des acheteurs en promotion parmi les clients sans carte. La phrase a est juste.",
+      "b inverse la condition, c lit une branche comme un chemin ($P(C \\cap \\overline{P}) = 0{,}76 × 0{,}1 = 0{,}076$), d oublie la condition."
+    ],
+    "hint": "Une branche du second niveau parle seulement des clients du nœud dont elle part.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Interpréter les pondérations de chaque branche d’un arbre en termes de probabilités, et notamment de probabilités conditionnelles. »",
+    "methode": "image"
+  }
+]

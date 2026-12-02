@@ -1,0 +1,164 @@
+[
+  {
+    "id": "EX-K049-D-01",
+    "skill_id": "K049",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "L'histogramme donne les durées de trajet vers le lycée, en minutes, d'élèves interrogés. Combien de ces élèves mettent moins de 20 minutes ?",
+    "image": "figures/EX-K049-D-01",
+    "answer": {
+      "value": 43,
+      "accepted": [
+        "43 élèves"
+      ]
+    },
+    "solution_steps": [
+      "« Moins de 20 minutes » regroupe les classes [0 ; 10[ et [10 ; 20[.",
+      "On lit les hauteurs des rectangles : 19 élèves dans [0 ; 10[ et 24 élèves dans [10 ; 20[.",
+      "19 + 24 = 43 élèves."
+    ],
+    "hint": "Repère les classes dont toutes les valeurs sont inférieures à 20.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Représentation graphique : histogramme, polygone des fréquences cumulées. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-K049-D-02",
+    "skill_id": "K049",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Des durées de séances de sport, en minutes, sont groupées en classes ; on suppose la répartition uniforme dans chaque classe. Pour estimer la moyenne, quelle valeur prend-on pour la classe [30 ; 45[ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "30",
+        "misconception": "L'élève prend la borne inférieure de la classe. Avec une répartition uniforme, on prend le centre."
+      },
+      {
+        "key": "b",
+        "text": "22,5",
+        "misconception": "L'élève divise seulement la borne supérieure par 2 : 45 ÷ 2 = 22,5. Le centre est (30 + 45) ÷ 2."
+      },
+      {
+        "key": "c",
+        "text": "7,5",
+        "misconception": "L'élève calcule la moitié de l'amplitude, (45 − 30) ÷ 2 = 7,5, sans l'ajouter à la borne inférieure 30."
+      },
+      {
+        "key": "d",
+        "text": "37,5",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "La répartition est supposée uniforme dans la classe : on prend son centre.",
+      "Centre de [30 ; 45[ : (30 + 45) ÷ 2 = 75 ÷ 2 = 37,5.",
+      "On prend donc 37,5 min pour chaque séance de cette classe."
+    ],
+    "hint": "Cherche le nombre situé au milieu de la classe.",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Calcul de la moyenne à partir de la moyenne et des effectifs de chaque classe (moyenne pondérée) ; cas particulier où la répartition est uniforme dans chaque classe (donc égale au centre de la classe). »"
+  },
+  {
+    "id": "EX-K049-E-01",
+    "skill_id": "K049",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "L'histogramme donne le temps de jeu vidéo d'adolescents en une semaine, en heures. En prenant le centre de chaque classe, estime le temps de jeu moyen.",
+    "image": "figures/EX-K049-E-01",
+    "answer": {
+      "value": 9.3,
+      "unit": "h",
+      "accepted": [
+        "9,3 heures"
+      ]
+    },
+    "solution_steps": [
+      "Centres des classes : 2,5 ; 7,5 ; 12,5 ; 17,5. Effectif total : 4 + 11 + 7 + 3 = 25.",
+      "Somme des centres multipliés par les effectifs : 4 × 2,5 + 11 × 7,5 + 7 × 12,5 + 3 × 17,5 = 10 + 82,5 + 87,5 + 52,5 = 232,5.",
+      "Moyenne estimée : 232,5 ÷ 25 = 9,3 h.",
+      "Erreur à éviter : diviser par les 4 classes au lieu de l'effectif total 25."
+    ],
+    "hint": "Multiplie chaque centre par l'effectif de sa classe, puis divise par l'effectif total.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Calcul de la moyenne à partir de la moyenne et des effectifs de chaque classe (moyenne pondérée) ; cas particulier où la répartition est uniforme dans chaque classe (donc égale au centre de la classe). »"
+  },
+  {
+    "id": "EX-K049-E-02",
+    "skill_id": "K049",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Le tableau donne les masses de 40 colis, en kilogrammes. Sami estime leur masse moyenne : $(12 × 2 + 18 × 6 + 10 × 10) ÷ 3 \\approx 77{,}3$ kg. A-t-il raison ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Masse (kg)} & \\text{Colis} \\\\ \\hline \\text{[0 ; 4[} & 12 \\\\ \\hline \\text{[4 ; 8[} & 18 \\\\ \\hline \\text{[8 ; 12[} & 10 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Sami prend bien les centres 2, 6 et 10 et multiplie par les effectifs : 24 + 108 + 100 = 232.",
+      "Mais il divise par 3, le nombre de classes ; il faut diviser par l'effectif total, 40 colis.",
+      "Moyenne estimée : 232 ÷ 40 = 5,8 kg. Une moyenne de 77,3 kg dépasse d'ailleurs toutes les masses possibles. Faux."
+    ],
+    "hint": "Par quel nombre divise-t-on la somme pour obtenir une moyenne ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Calcul de la moyenne à partir de la moyenne et des effectifs de chaque classe (moyenne pondérée) ; cas particulier où la répartition est uniforme dans chaque classe (donc égale au centre de la classe). »",
+    "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-K049-M-01",
+    "skill_id": "K049",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "À un cross, 23 coureurs ont un temps moyen de 11 min, 17 autres de 14 min, et les 10 derniers un temps moyen inconnu. Le temps moyen des 50 coureurs est 12,8 min. Quel est ce temps inconnu ?",
+    "image": null,
+    "answer": {
+      "value": 14.9,
+      "unit": "min",
+      "accepted": [
+        "14,9 minutes"
+      ]
+    },
+    "solution_steps": [
+      "Somme des temps des 50 coureurs : 50 × 12,8 = 640 min.",
+      "Deux premiers groupes : 23 × 11 + 17 × 14 = 253 + 238 = 491 min.",
+      "Les 10 derniers : 640 − 491 = 149 min, soit 149 ÷ 10 = 14,9 min.",
+      "Erreur à éviter : raisonner sur la moyenne des trois moyennes, sans les effectifs ; on obtiendrait 13,4 min."
+    ],
+    "hint": "Calcule d'abord la somme des temps des 50 coureurs.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Calcul de la moyenne à partir de la moyenne et des effectifs de chaque classe (moyenne pondérée) ; cas particulier où la répartition est uniforme dans chaque classe (donc égale au centre de la classe). »"
+  },
+  {
+    "id": "EX-K049-M-02",
+    "skill_id": "K049",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "L'histogramme donne les distances parcourues en une journée par 40 cyclistes, en kilomètres ; la classe [16 ; 24[ n'a pas de rectangle. En prenant le centre de chaque classe, estime la distance moyenne.",
+    "image": "figures/EX-K049-M-02",
+    "answer": {
+      "value": 16.8,
+      "unit": "km",
+      "accepted": [
+        "16,8 kilomètres"
+      ]
+    },
+    "solution_steps": [
+      "Effectif de la classe [16 ; 24[ : 40 − 6 − 13 − 9 = 12 cyclistes.",
+      "Centres : 4 ; 12 ; 20 ; 28. Somme : 6 × 4 + 13 × 12 + 12 × 20 + 9 × 28 = 24 + 156 + 240 + 252 = 672.",
+      "Distance moyenne estimée : 672 ÷ 40 = 16,8 km.",
+      "Erreur à éviter : oublier la classe sans rectangle et diviser par 28."
+    ],
+    "hint": "Retrouve d'abord l'effectif de la classe qui manque.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Information chiffrée et statistique descriptive, Contenus : « Calcul de la moyenne à partir de la moyenne et des effectifs de chaque classe (moyenne pondérée) ; cas particulier où la répartition est uniforme dans chaque classe (donc égale au centre de la classe). »"
+  }
+]

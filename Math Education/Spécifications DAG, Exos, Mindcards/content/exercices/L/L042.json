@@ -1,0 +1,167 @@
+[
+  {
+    "id": "EX-L042-D-01",
+    "skill_id": "L042",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "L'arbre pondéré décrit les clients d'un camping. V : « venu en voiture » ; S : « a réservé sur internet ». Calcule $P(\\overline{V} \\cap S)$ en écriture décimale.",
+    "image": "figures/EX-L042-D-01",
+    "answer": {
+      "value": 0.208,
+      "accepted": [
+        "20,8 %",
+        "20,8%",
+        "20,8 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Les deux branches issues de la racine ont pour somme 1 : $P(\\overline{V}) = 1 − 0{,}74 = 0{,}26$.",
+      "Le chemin qui mène à $\\overline{V} \\cap S$ passe par $\\overline{V}$ puis S : $P(\\overline{V} \\cap S) = P(\\overline{V}) × P_{\\overline{V}}(S) = 0{,}26 × 0{,}8 = 0{,}208$, où $P_{\\overline{V}}(S)$ est la probabilité de S sachant $\\overline{V}$.",
+      "Erreur à éviter : additionner les branches du chemin ; le long d'un chemin, on multiplie."
+    ],
+    "hint": "Complète d'abord la branche de la racine qui n'a pas de nombre.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Faire le lien entre la définition des probabilités conditionnelles et la multiplication des probabilités des branches du chemin correspondant. »"
+  },
+  {
+    "id": "EX-L042-D-02",
+    "skill_id": "L042",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On tire un vol au hasard. A : « départ à l'heure » ; B : « bagages arrivés avec les passagers ». Que vaut $P(\\overline{A} \\cap \\overline{B})$ ?",
+    "image": "figures/EX-L042-D-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "0,38",
+        "misconception": "L'élève additionne les branches du chemin : 0,2 + 0,18 = 0,38. Le long d'un chemin, on multiplie."
+      },
+      {
+        "key": "b",
+        "text": "0,04",
+        "misconception": "L'élève suit le chemin A puis $\\overline{B}$ : 0,8 × 0,05 = 0,04, qui est $P(A \\cap \\overline{B})$."
+      },
+      {
+        "key": "c",
+        "text": "0,036",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "0,164",
+        "misconception": "L'élève prend la mauvaise branche au second niveau : 0,2 × 0,82 = 0,164, qui est $P(\\overline{A} \\cap B)$."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le chemin qui mène à $\\overline{A} \\cap \\overline{B}$ passe par $\\overline{A}$ (0,2) puis $\\overline{B}$ (0,18).",
+      "On multiplie les probabilités des branches du chemin : 0,2 × 0,18 = 0,036."
+    ],
+    "hint": "Suis le chemin de la racine jusqu'à l'issue cherchée.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Faire le lien entre la définition des probabilités conditionnelles et la multiplication des probabilités des branches du chemin correspondant. »"
+  },
+  {
+    "id": "EX-L042-E-01",
+    "skill_id": "L042",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Au musée, 11,8 % des visiteurs viennent en groupe et achètent le catalogue ; 20 % des visiteurs venus en groupe (E) l'achètent (C). Calcule P(E) en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.59,
+      "accepted": [
+        "59 %",
+        "59%",
+        "59 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "On connaît $P(E \\cap C) = 0{,}118$ et $P_E(C) = 0{,}2$, probabilité de C sachant E.",
+      "Le chemin E puis C donne $P(E \\cap C) = P(E) × P_E(C)$, soit P(E) × 0,2 = 0,118.",
+      "P(E) = 0,118 ÷ 0,2 = 0,59.",
+      "Erreur à éviter : multiplier 0,118 par 0,2 ; on cherche le facteur inconnu du produit, on divise."
+    ],
+    "hint": "Écris la probabilité du chemin E puis C comme un produit de deux branches.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Faire le lien entre la définition des probabilités conditionnelles et la multiplication des probabilités des branches du chemin correspondant. »"
+  },
+  {
+    "id": "EX-L042-E-02",
+    "skill_id": "L042",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Un joueur choisit le niveau facile (F) ou difficile, puis rate (R) ou réussit, selon l'arbre pondéré. Vrai ou faux : $P(F \\cap R) > P(\\overline{F} \\cap R)$.",
+    "image": "figures/EX-L042-E-02",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$P(F \\cap R) = 0{,}9 × 0{,}05 = 0{,}045$.",
+      "$P(\\overline{F} \\cap R) = 0{,}1 × 0{,}38 = 0{,}038$.",
+      "0,045 > 0,038 : vrai. Comparer seulement 0,05 et 0,38 ferait conclure à tort : chaque chemin commence par une branche du premier niveau."
+    ],
+    "hint": "Calcule la probabilité de chacun des deux chemins.",
+    "estimated_duration_s": 55,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Faire le lien entre la définition des probabilités conditionnelles et la multiplication des probabilités des branches du chemin correspondant. »"
+  },
+  {
+    "id": "EX-L042-M-01",
+    "skill_id": "L042",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "56 % des élèves déjeunent à la cantine (C) ; la moitié d'entre eux prend un dessert (D), contre 10 % des autres. Calcule P(D) en écriture décimale.",
+    "image": "figures/EX-L042-M-01",
+    "answer": {
+      "value": 0.324,
+      "accepted": [
+        "32,4 %",
+        "32,4%",
+        "32,4 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "L'évènement D est réalisé par deux chemins : C puis D, et $\\overline{C}$ puis D. Ces deux issues ne peuvent pas se produire ensemble : on ajoute leurs probabilités.",
+      "$P(C \\cap D) = 0{,}56 × 0{,}5 = 0{,}28$ ; $P(\\overline{C} \\cap D) = 0{,}44 × 0{,}1 = 0{,}044$.",
+      "P(D) = 0,28 + 0,044 = 0,324.",
+      "Erreur à éviter : ne garder que le chemin C puis D (0,28) ; les élèves qui ne mangent pas à la cantine prennent aussi des desserts."
+    ],
+    "hint": "Repère tous les chemins qui finissent par D.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Automatismes, Probabilités : « Calculer la probabilité d’un évènement comme somme des probabilités des issues qui le composent. »"
+  },
+  {
+    "id": "EX-L042-M-02",
+    "skill_id": "L042",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Escape game : 53 % des équipes jouent en semaine (S) ; 10 % des équipes de semaine et 38,2 % de toutes les équipes sortent en moins d'une heure (H). Équipe tirée au hasard : calcule $P_{\\overline{S}}(H)$ (H sachant $\\overline{S}$) en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.7,
+      "accepted": [
+        "70 %",
+        "70%",
+        "70 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "$P(S) = 0{,}53$, donc $P(\\overline{S}) = 0{,}47$ ; $P_S(H) = 0{,}1$, probabilité de H sachant S ; $P(H) = 0{,}382$.",
+      "Chemin S puis H : $P(S \\cap H) = 0{,}53 × 0{,}1 = 0{,}053$.",
+      "H est réalisé par deux chemins, S puis H et $\\overline{S}$ puis H, qui ne peuvent pas se produire ensemble : $P(\\overline{S} \\cap H) = 0{,}382 − 0{,}053 = 0{,}329$.",
+      "$P(\\overline{S} \\cap H) = P(\\overline{S}) × P_{\\overline{S}}(H)$, donc $P_{\\overline{S}}(H) = 0{,}329 ÷ 0{,}47 = 0{,}7$.",
+      "Erreur à éviter : répondre 0,329, la probabilité du chemin et non celle de la branche, ou diviser par 0,53 au lieu de 0,47."
+    ],
+    "hint": "Retrouve d'abord la probabilité du chemin $\\overline{S}$ puis H.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Automatismes, Probabilités : « Calculer la probabilité d’un évènement comme somme des probabilités des issues qui le composent. »"
+  }
+]
