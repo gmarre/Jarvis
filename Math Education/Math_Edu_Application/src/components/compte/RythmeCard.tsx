@@ -89,7 +89,7 @@ export function RythmeCard() {
     <Card>
       <CardTitle>Mon rythme</CardTitle>
 
-      <p className="mb-2 text-[14px] font-semibold text-ink-soft">Séances visées par semaine</p>
+      <p className="mb-2 text-petit font-semibold text-ink-soft">Séances visées par semaine</p>
       <div className="mb-4 flex gap-2" role="radiogroup" aria-label="Séances visées par semaine">
         {RYTHMES.map((n) => (
           <button
@@ -99,7 +99,7 @@ export function RythmeCard() {
             aria-checked={profile.rythme_jours === n}
             onClick={() => updateProfile({ rythme_jours: n })}
             className={cn(
-              'h-11 min-w-[44px] rounded-xl border px-3 text-[14px] font-semibold',
+              'h-11 min-w-[44px] rounded-xl border px-3 text-petit font-semibold',
               profile.rythme_jours === n ? 'border-accent bg-accent-50 text-accent-700' : 'border-line text-ink-soft',
             )}
           >
@@ -108,7 +108,7 @@ export function RythmeCard() {
         ))}
       </div>
 
-      <p className="mb-2 text-[14px] font-semibold text-ink-soft">Mes jours de travail</p>
+      <p className="mb-2 text-petit font-semibold text-ink-soft">Mes jours de travail</p>
       <div className="mb-1 flex flex-wrap gap-2">
         {JOURS.map((nom, i) => {
           const jour = i + 1
@@ -120,7 +120,7 @@ export function RythmeCard() {
               aria-pressed={choisi}
               onClick={() => basculerJour(jour)}
               className={cn(
-                'h-11 min-w-[44px] rounded-xl border px-2.5 text-[14px] font-semibold',
+                'h-11 min-w-[44px] rounded-xl border px-2.5 text-petit font-semibold',
                 choisi ? 'border-accent bg-accent-50 text-accent-700' : 'border-line text-ink-soft',
               )}
             >
@@ -129,13 +129,13 @@ export function RythmeCard() {
           )
         })}
       </div>
-      <p className="mb-5 text-[14px] leading-relaxed text-ink-faint">
+      <p className="mb-5 text-petit leading-relaxed text-ink-faint">
         Change-les quand tu veux : rien ne se perd si tu sautes un jour.
       </p>
 
       <div className="border-t border-divider pt-4">
-        <p className="mb-1 text-[14px] font-semibold text-ink-soft">Rappel par email</p>
-        <p className="mb-3 text-[14px] leading-relaxed text-ink-subtle">
+        <p className="mb-1 text-petit font-semibold text-ink-soft">Rappel par email</p>
+        <p className="mb-3 text-petit leading-relaxed text-ink-subtle">
           {pourParent
             ? 'Un petit email à ton parent, tes jours de travail, si tu n’as encore rien fait. Il partira seulement si ton parent l’accepte.'
             : 'Un petit email tes jours de travail, si tu n’as encore rien fait : au plus un par jour et trois par semaine.'}
@@ -148,18 +148,18 @@ export function RythmeCard() {
         )}
 
         {actif && (
-          <p className="mb-3 text-[14px] font-medium text-mastered-700">
+          <p className="mb-3 text-petit font-medium text-mastered-700">
             Activé, vers {rappel?.destinataire}, à {rappel?.heure}.
             {rappel?.pause_jusqu_au && ` En pause jusqu’au ${rappel.pause_jusqu_au.split('-').reverse().join('/')}.`}
           </p>
         )}
         {enAttente && (
-          <p className="mb-3 text-[14px] font-medium text-progress-700">
+          <p className="mb-3 text-petit font-medium text-progress-700">
             Demande envoyée à {rappel?.destinataire} : le rappel partira quand ton parent l’aura acceptée.
           </p>
         )}
         {rappel?.etat === 'arrete' && rappel.motif_arret === 'sans_effet' && (
-          <p className="mb-3 text-[14px] text-ink-subtle">
+          <p className="mb-3 text-petit text-ink-subtle">
             Les rappels se sont arrêtés d’eux-mêmes après deux rappels sans séance. Tu peux les relancer.
           </p>
         )}
@@ -225,7 +225,7 @@ export function RythmeCard() {
           )}
         </div>
         {profile.jours_travail.length === 0 && !actif && (
-          <p className="mt-2 text-[14px] text-ink-faint">Choisis d’abord tes jours de travail.</p>
+          <p className="mt-2 text-petit text-ink-faint">Choisis d’abord tes jours de travail.</p>
         )}
         {retour && (
           <Notice tone={retour.ton} className="mt-3">

@@ -214,7 +214,7 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
           tablette recevait la barre du bas du telephone, etiree. */}
       <header className="hidden border-b border-nav-line bg-nav md:block">
         <div className="mx-auto flex min-h-16 w-full max-w-[1360px] flex-wrap items-center justify-between gap-3 px-6">
-          <Wordmark surNav className="text-[22px]" />
+          <Wordmark surNav className="text-titre" />
           <div className="flex flex-wrap items-center gap-1">
           <nav aria-label="Navigation principale" className="flex flex-wrap gap-1">
             {nav.map((item) => (
@@ -224,7 +224,7 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
                 onClick={() => remonterSiActif(current?.to === item.to)}
                 className={({ isActive }) =>
                   cn(
-                    'flex min-h-11 items-center rounded-btn px-3 text-[14px] transition-colors lg:px-4',
+                    'flex min-h-11 items-center rounded-btn px-3 text-petit transition-colors lg:px-4',
                     isActive
                       ? 'bg-accent-50 font-semibold text-accent-700'
                       : 'font-medium text-nav-ink-soft hover:bg-nav-active/60 hover:text-nav-ink',
@@ -287,7 +287,7 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
                 {/* Le trait des maquettes C9 : a l'accent sur l'onglet courant. */}
                 <span aria-hidden className={cn('block h-1 w-[22px] rounded', isActive ? 'bg-accent' : 'bg-locked-200')} />
                 <item.icon size={21} strokeWidth={isActive ? 2 : 1.6} />
-                <span className={cn('text-[14px] leading-none', isActive ? 'font-bold' : 'font-semibold')}>
+                <span className={cn('text-petit leading-none', isActive ? 'font-bold' : 'font-semibold')}>
                   {item.shortLabel}
                 </span>
               </NavLink>
@@ -311,7 +311,7 @@ export function BoutonRetour({ secours, className }: { secours: string; classNam
       type="button"
       onClick={() => (avecHistorique() ? navigate(-1) : navigate(secours))}
       className={cn(
-        '-ml-2 mb-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] px-2 text-[14px] font-semibold text-ink-muted hover:bg-muted hover:text-ink',
+        '-ml-2 mb-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] px-2 text-petit font-semibold text-ink-muted hover:bg-muted hover:text-ink',
         className,
       )}
     >
@@ -336,11 +336,11 @@ export function PageHeader({
   return (
     <div className={cn('mb-6 flex flex-wrap items-start justify-between gap-4', className)}>
       <div>
-        <h1 className="font-display text-[26px] font-medium leading-tight tracking-[-0.015em] text-ink sm:text-[28px]">
+        <h1 className="font-display text-grand font-medium leading-tight tracking-[-0.015em] text-ink sm:text-grand">
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-ink-subtle">
+          <p className="mt-1.5 max-w-2xl text-petit leading-relaxed text-ink-subtle">
             {subtitle}
           </p>
         )}

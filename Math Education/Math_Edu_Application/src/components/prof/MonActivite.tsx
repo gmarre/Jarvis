@@ -44,13 +44,13 @@ export function MonActivite({ profId, creneaux }: { profId: string; creneaux: Av
 
   return (
     <section aria-label="Mon activité" className="mt-8">
-      <h2 className="mb-2.5 text-[16px] font-semibold text-ink">Mon activité</h2>
+      <h2 className="mb-2.5 text-corps font-semibold text-ink">Mon activité</h2>
       <Card>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Bloc titre="Ce mois-ci" a={mois} />
           <Bloc titre="Depuis le début" a={total} />
         </div>
-        <ul className="mt-4 flex flex-col gap-1 border-t border-divider pt-3 text-[14px] text-ink-soft">
+        <ul className="mt-4 flex flex-col gap-1 border-t border-divider pt-3 text-petit text-ink-soft">
           {suivis !== null && (
             <li>
               {suivis} élève{suivis > 1 ? 's' : ''} suivi{suivis > 1 ? 's' : ''}
@@ -63,7 +63,7 @@ export function MonActivite({ profId, creneaux }: { profId: string; creneaux: Av
             </li>
           )}
         </ul>
-        <p className="mt-3 text-[14px] text-ink-subtle">
+        <p className="mt-3 text-petit text-ink-subtle">
           Montants théoriques : {Math.round(PART_PROF_COURS * 100)} % du prix de chaque cours par élève inscrit,{' '}
           {euros(PART_MENTOR_MOIS)} par élève et par mois de mentorat. Rien n’est encaissé pendant la bêta.
         </p>
@@ -75,9 +75,9 @@ export function MonActivite({ profId, creneaux }: { profId: string; creneaux: Av
 function Bloc({ titre, a }: { titre: string; a: Activite }) {
   return (
     <div>
-      <p className="text-[14px] font-semibold text-ink-soft">{titre}</p>
-      <p className="mt-1 font-display text-[22px] leading-tight text-ink">{euros(a.montantCours)}</p>
-      <p className="text-[14px] text-ink-subtle">
+      <p className="text-petit font-semibold text-ink-soft">{titre}</p>
+      <p className="mt-1 font-display text-titre leading-tight text-ink">{euros(a.montantCours)}</p>
+      <p className="text-petit text-ink-subtle">
         {a.cours} cours donné{a.cours > 1 ? 's' : ''}
         {a.cours > 0 && (
           <>

@@ -85,7 +85,7 @@ export default function MentoratPage() {
         {mentorats && aMoi.length > 0 && (
           <div className="mb-6 flex flex-col gap-4">
             {prof && (
-              <p className="text-[14px] text-ink-muted">
+              <p className="text-petit text-ink-muted">
                 {aMoi.length} sur 2 places de mentor occupées.
                 {aMoi.some((m) => pointsSansReponse(m).length > 0) && ' Des points attendent ta réponse.'}
               </p>
@@ -106,21 +106,21 @@ export default function MentoratPage() {
 
         {mentorats && aMoi.length === 0 && (
           <section aria-label="Le mentorat Racine" className="flex flex-col gap-3 rounded-panel border border-line bg-surface px-4 py-4 sm:px-5">
-            <h2 className="font-display text-[20px] font-semibold text-ink">
+            <h2 className="font-display text-titre font-semibold text-ink">
               {prof ? 'Tu n’as pas encore d’élève en mentorat' : 'Tu n’as pas encore de mentor'}
             </h2>
-            <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[15px] text-ink">
+            <ul className="flex list-disc flex-col gap-1.5 pl-5 text-corps text-ink">
               <li>Neuf semaines, trois objectifs fixés au départ.</li>
               <li>Un point chaque semaine dans l’application, une réponse du mentor.</li>
               <li>Des bilans aux semaines 3, 6 et 9, lus par l’élève et son parent.</li>
               <li>Avant 15 ans, le parent accepte le mentorat ; il lit tout, du début à la fin.</li>
             </ul>
-            <p className="text-[14px] leading-relaxed text-ink-muted">
+            <p className="text-petit leading-relaxed text-ink-muted">
               {prof
                 ? 'Pendant la bêta, un mentor vérifié propose le mentorat à un élève qu’il suit déjà, depuis la fiche de l’élève (Mes élèves). Deux élèves au plus par mentor.'
                 : 'Pendant la bêta, le mentorat est gratuit et sur invitation : dix places, proposées par un professeur qui te suit déjà. Après la bêta, il fera partie d’un abonnement dédié.'}
             </p>
-            <Link to={prof ? '/prof/eleves' : '/abonnement'} className="self-start text-[14px] font-semibold text-accent-700 underline underline-offset-4">
+            <Link to={prof ? '/prof/eleves' : '/abonnement'} className="self-start text-petit font-semibold text-accent-700 underline underline-offset-4">
               {prof ? 'Voir mes élèves' : 'Voir les abonnements'}
             </Link>
           </section>

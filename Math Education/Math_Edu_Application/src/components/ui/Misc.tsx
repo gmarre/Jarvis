@@ -26,8 +26,8 @@ interface AvatarProps {
 }
 
 const AVATAR_SIZES = {
-  sm: 'h-9 w-9 text-[14px]',
-  md: 'h-10 w-10 text-[14px]',
+  sm: 'h-9 w-9 text-petit',
+  md: 'h-10 w-10 text-petit',
   lg: 'h-11 w-11 text-sm',
   xl: 'h-16 w-16 font-display text-xl',
 }
@@ -98,10 +98,10 @@ export function EmptyState({
           />
         )}
       </div>
-      <h2 className="max-w-[280px] font-display text-[22px] font-medium leading-snug text-ink">
+      <h2 className="max-w-[280px] font-display text-titre font-medium leading-snug text-ink">
         {title}
       </h2>
-      <p className="mt-2.5 max-w-[300px] text-[14px] leading-relaxed text-ink-subtle">
+      <p className="mt-2.5 max-w-[300px] text-petit leading-relaxed text-ink-subtle">
         {description}
       </p>
       {action && <div className="mt-6">{action}</div>}
@@ -118,7 +118,7 @@ export function LoadingScreen({ label = 'Chargement…' }: { label?: string }) {
         className="h-8 w-8 animate-spin rounded-full border-[3px] border-line border-t-accent"
         aria-hidden
       />
-      <p className="text-[14px] text-ink-subtle">{label}</p>
+      <p className="text-petit text-ink-subtle">{label}</p>
       <span className="sr-only" role="status">
         {label}
       </span>
@@ -153,7 +153,7 @@ export function Notice({
   return (
     <div
       className={cn(
-        'flex items-start gap-3 rounded-card border p-4 text-[14px] leading-relaxed',
+        'flex items-start gap-3 rounded-card border p-4 text-petit leading-relaxed',
         tones[tone],
         className,
       )}
@@ -161,7 +161,7 @@ export function Notice({
       <span
         aria-hidden
         className={cn(
-          'mt-px grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full text-[14px] font-bold text-on-accent',
+          'mt-px grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full text-petit font-bold text-on-accent',
           marks[tone],
         )}
       >

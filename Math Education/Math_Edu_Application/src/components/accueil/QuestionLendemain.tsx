@@ -51,7 +51,7 @@ export function QuestionLendemain({ controle, nom }: { controle: ControlePrevu; 
 
   return (
     <section aria-label="Mon contrôle d’hier" className="flex flex-col gap-2.5 rounded-panel border-2 border-accent bg-surface p-3.5">
-      <h2 className="text-[16px] font-semibold leading-[21px] text-ink">Comment s’est passé ton contrôle de {nom} ?</h2>
+      <h2 className="text-corps font-semibold leading-[21px] text-ink">Comment s’est passé ton contrôle de {nom} ?</h2>
       <div className="flex gap-2">
         {RESSENTIS.map((r) => (
           <button
@@ -61,7 +61,7 @@ export function QuestionLendemain({ controle, nom }: { controle: ControlePrevu; 
             disabled={envoi}
             onClick={() => void choisir(r.valeur)}
             className={cn(
-              'h-11 flex-1 rounded-btn text-[14px] font-semibold',
+              'h-11 flex-1 rounded-btn text-petit font-semibold',
               choisi === r.valeur ? 'border-2 border-accent bg-accent text-on-accent' : 'border border-locked-200 bg-surface text-ink',
             )}
           >
@@ -70,18 +70,18 @@ export function QuestionLendemain({ controle, nom }: { controle: ControlePrevu; 
         ))}
       </div>
       {erreur && (
-        <p role="alert" className="text-[14px] font-medium text-wrong">
+        <p role="alert" className="text-petit font-medium text-wrong">
           {erreur}
         </p>
       )}
       {choisi && !erreur && !avecNote && (
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[14px] text-ink-muted">{noteGardee ? 'Note gardée. Merci !' : 'Merci. Ton parent et ton prof le verront.'}</span>
+          <span className="text-petit text-ink-muted">{noteGardee ? 'Note gardée. Merci !' : 'Merci. Ton parent et ton prof le verront.'}</span>
           {!noteGardee && (
             <button
               type="button"
               onClick={() => setAvecNote(true)}
-              className="h-11 shrink-0 rounded-btn border border-accent-200 bg-surface px-3 text-[14px] font-semibold text-accent-700"
+              className="h-11 shrink-0 rounded-btn border border-accent-200 bg-surface px-3 text-petit font-semibold text-accent-700"
             >
               Ajouter ma note
             </button>
@@ -90,22 +90,22 @@ export function QuestionLendemain({ controle, nom }: { controle: ControlePrevu; 
       )}
       {choisi && avecNote && (
         <div className="flex flex-wrap items-end gap-2">
-          <label className="flex flex-col gap-1 text-[14px] text-ink-muted">
+          <label className="flex flex-col gap-1 text-petit text-ink-muted">
             Ma note
             <input
               inputMode="decimal"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="h-11 w-20 rounded-btn border border-line px-2 text-[16px] text-ink"
+              className="h-11 w-20 rounded-btn border border-line px-2 text-corps text-ink"
             />
           </label>
-          <label className="flex flex-col gap-1 text-[14px] text-ink-muted">
+          <label className="flex flex-col gap-1 text-petit text-ink-muted">
             sur
             <input
               inputMode="numeric"
               value={sur}
               onChange={(e) => setSur(e.target.value)}
-              className="h-11 w-16 rounded-btn border border-line px-2 text-[16px] text-ink"
+              className="h-11 w-16 rounded-btn border border-line px-2 text-corps text-ink"
             />
           </label>
           <button
@@ -117,7 +117,7 @@ export function QuestionLendemain({ controle, nom }: { controle: ControlePrevu; 
                 setNoteGardee(true)
               }
             }}
-            className="h-11 rounded-btn bg-accent px-4 text-[14px] font-bold text-on-accent disabled:opacity-50"
+            className="h-11 rounded-btn bg-accent px-4 text-petit font-bold text-on-accent disabled:opacity-50"
           >
             Garder ma note
           </button>

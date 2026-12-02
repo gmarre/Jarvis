@@ -92,7 +92,7 @@ export function GrapheEnBulles({
               setTout(false)
             }}
             className={cn(
-              'flex min-h-[44px] shrink-0 flex-col justify-center rounded-[10px] border px-3 py-1 text-left text-[14px]',
+              'flex min-h-[44px] shrink-0 flex-col justify-center rounded-[10px] border px-3 py-1 text-left text-petit',
               d.id === domaineId ? 'border-2 border-accent bg-accent-50 text-accent-700' : 'border-divider bg-surface text-ink hover:bg-muted',
             )}
           >
@@ -110,7 +110,7 @@ export function GrapheEnBulles({
           type="button"
           onClick={() => setTout((t) => !t)}
           aria-pressed={tout}
-          className="min-h-[44px] shrink-0 rounded-full border border-accent-200 bg-accent-50 px-3 text-[14px] font-semibold text-accent-700"
+          className="min-h-[44px] shrink-0 rounded-full border border-accent-200 bg-accent-50 px-3 text-petit font-semibold text-accent-700"
         >
           {tout ? `Jusqu’à la ${nomDeClasse(graphe.plafond)}` : `Jusqu’à sa classe (${nomDeClasse(rangClasse)})`}
         </button>
@@ -142,7 +142,7 @@ export function GrapheEnBulles({
               lectureSeule={{ onAllerA: allerA }}
             />
           ) : (
-            <p className="text-[14px] leading-5 text-ink-muted">
+            <p className="text-petit leading-5 text-ink-muted">
               Touchez un point du graphe de {prenom} : sa fiche dit son niveau, ce qui bloque et ce que ça ouvre.
             </p>
           )}

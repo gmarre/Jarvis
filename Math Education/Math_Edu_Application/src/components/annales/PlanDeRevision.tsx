@@ -23,7 +23,7 @@ function Etapes({ plan, progress }: { plan: PlanRevision; progress: ProgressMap 
       {plan.etapes.map((id, i) => {
         const fait = isCleared(progress, id)
         return (
-          <li key={id} className="flex items-baseline gap-2 text-[14px]">
+          <li key={id} className="flex items-baseline gap-2 text-petit">
             <span aria-hidden className={cn('font-bold', fait ? 'text-mastered-700' : 'text-ink-muted')}>
               {fait ? '✓' : `${i + 1}.`}
             </span>
@@ -46,14 +46,14 @@ export function MonPlanDeRevision({ className }: { className?: string }) {
   return (
     <Card className={className} aria-label="Mon plan de révision">
       <CardTitle>Mon plan de révision</CardTitle>
-      <p className="mb-3 text-[14px] text-ink-subtle">
+      <p className="mb-3 text-petit text-ink-subtle">
         Accepté le {formatDateLong(plan.accepte_le)} après un sujet ; {a.faites} sur {a.total} acquises
         {a.priorite ? `, semaine ${a.semaine}. Go le suit dans tes séances.` : '. Plan terminé, bravo.'}
       </p>
       <Etapes plan={plan} progress={session.progress} />
       <div className="mt-3 flex flex-wrap gap-2">
         {a.priorite && (
-          <Link to={`/exercice/${a.priorite}`} className="inline-flex min-h-[44px] items-center rounded-btn bg-accent px-4 text-[14px] font-bold text-on-accent">
+          <Link to={`/exercice/${a.priorite}`} className="inline-flex min-h-[44px] items-center rounded-btn bg-accent px-4 text-petit font-bold text-on-accent">
             Continuer
           </Link>
         )}
@@ -107,7 +107,7 @@ export function SujetsEtPlanDeLEleve({
           {complets.map((p) => {
             const ratees = p.bilan.filter((b) => b.justes < b.total)
             return (
-              <li key={p.id} className="flex flex-col text-[14px]">
+              <li key={p.id} className="flex flex-col text-petit">
                 <span className="text-ink">
                   <strong>
                     {p.points_corriges} / {p.total_corriges}
@@ -129,11 +129,11 @@ export function SujetsEtPlanDeLEleve({
       )}
       {plan ? (
         <>
-          <p className="mb-2 text-[14px] font-semibold text-ink">Plan de révision accepté le {formatDateLong(plan.accepte_le)}</p>
+          <p className="mb-2 text-petit font-semibold text-ink">Plan de révision accepté le {formatDateLong(plan.accepte_le)}</p>
           <Etapes plan={plan} progress={progress} />
         </>
       ) : (
-        <p className="text-[14px] text-ink-subtle">{prenom} n’a pas de plan de révision en cours.</p>
+        <p className="text-petit text-ink-subtle">{prenom} n’a pas de plan de révision en cours.</p>
       )}
     </Card>
   )

@@ -114,14 +114,14 @@ function ChoixDuDomaine() {
                 {/* Un nom de domaine sur deux lignes ne doit pas casser « à débloquer »
                     (retours du 9 novembre 2026) : c'est le nom qui passe a la ligne. */}
                 <span className="flex w-full items-center justify-between gap-2">
-                  <span className="min-w-0 text-[14px] font-semibold text-ink">{d.nom}</span>
+                  <span className="min-w-0 text-petit font-semibold text-ink">{d.nom}</span>
                   <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
                     {d.aDebloquer && (
-                      <span className="whitespace-nowrap rounded-full bg-racine-50 px-[7px] py-0.5 text-[14px] font-semibold text-ink ring-1 ring-racine">
+                      <span className="whitespace-nowrap rounded-full bg-racine-50 px-[7px] py-0.5 text-petit font-semibold text-ink ring-1 ring-racine">
                         {MOTS.aDebloquer.toLowerCase()}
                       </span>
                     )}
-                    <span className="text-[14px] text-ink-muted">
+                    <span className="text-petit text-ink-muted">
                       {d.acquises} sur {d.total}
                     </span>
                   </span>
@@ -184,7 +184,7 @@ function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
       type="button"
       onClick={() => setTout((t) => !t)}
       aria-pressed={tout}
-      className="min-h-[44px] shrink-0 rounded-full border border-accent-200 bg-accent-50 px-3 text-[14px] font-semibold text-accent-700 lg:px-3.5"
+      className="min-h-[44px] shrink-0 rounded-full border border-accent-200 bg-accent-50 px-3 text-petit font-semibold text-accent-700 lg:px-3.5"
     >
       {tout ? `Jusqu’à la ${nomDeClasse(graphe.plafond)}` : `Jusqu’à ma classe${large ? ` (${nomDeClasse(rangClasse)})` : ''}`}
     </button>
@@ -201,7 +201,7 @@ function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
               <IconChevronLeft size={22} strokeWidth={2} />
             </Link>
             {/* Sur deux lignes plutot que coupe : le filtre a 14 px (decision 22) laisse moins de place au nom. */}
-            <h1 className="min-w-0 flex-1 text-[16px] font-semibold leading-tight text-ink">{domaine.name}</h1>
+            <h1 className="min-w-0 flex-1 text-corps font-semibold leading-tight text-ink">{domaine.name}</h1>
             {filtre}
           </div>
           <LegendeDomaine className="px-4 pb-2" />
@@ -242,15 +242,15 @@ function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
               <FicheDuPoint fiche={fiche} progress={progress} rangClasse={rangClasse} onChoisir={choisir} onFermer={fermer} large />
             ) : (
               <div className="flex flex-col gap-2">
-                <h2 className="text-[16px] font-semibold text-ink">Choisis un point</h2>
-                <p className="text-[14px] leading-5 text-ink-muted">
+                <h2 className="text-corps font-semibold text-ink">Choisis un point</h2>
+                <p className="text-petit leading-5 text-ink-muted">
                   Sa fiche s’affiche ici : ce qu’il faut savoir avant, dans ce domaine et dans les autres, ce que ça ouvre, et de quoi travailler.
                 </p>
               </div>
             )}
           </section>
           <nav aria-label="Domaines" className="flex flex-col gap-1.5 rounded-card border border-line bg-surface px-4 py-3.5">
-            <h2 className="mb-1 text-[14px] font-bold text-ink-muted">Domaines jusqu’à la {nomDeClasse(rangClasse)}</h2>
+            <h2 className="mb-1 text-petit font-bold text-ink-muted">Domaines jusqu’à la {nomDeClasse(rangClasse)}</h2>
             {liste.map((d) => (
               <Link
                 key={d.id}
@@ -261,7 +261,7 @@ function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
                   d.id === domaineId ? 'border-2 border-accent bg-accent-50' : 'border border-divider bg-surface hover:bg-muted',
                 )}
               >
-                <span className="flex w-full justify-between gap-1.5 text-[14px]">
+                <span className="flex w-full justify-between gap-1.5 text-petit">
                   <span className="font-semibold text-ink">{d.nom}</span>
                   <span className="text-ink-muted">
                     {d.acquises}/{d.total}
@@ -275,7 +275,7 @@ function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
 
         <section aria-label="Graphe du domaine" className="flex min-w-0 flex-1 flex-col gap-2.5 rounded-card border border-line bg-surface px-[18px] py-4">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <h1 className="font-display text-[24px] font-semibold text-ink">{domaine.name}</h1>
+            <h1 className="font-display text-grand font-semibold text-ink">{domaine.name}</h1>
             {/* Plus de lien « Voir le dessin complet » (Gauthier, 23 novembre 2026) :
                 le graphe par domaine suffit ; /graphe/dessin reste dans le code, sans lien. */}
             <div className="flex flex-wrap items-center gap-2">{filtre}</div>

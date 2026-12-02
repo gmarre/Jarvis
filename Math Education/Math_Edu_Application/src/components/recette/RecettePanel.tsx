@@ -69,10 +69,10 @@ export function RecettePanel({
       className={cn('rounded-card border border-dashed border-line bg-canvas p-4', className)}
     >
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[14px] font-semibold uppercase tracking-wide text-ink-subtle">
+        <span className="text-petit font-semibold uppercase tracking-wide text-ink-subtle">
           Recette
         </span>
-        <span className="font-mono text-[14px] text-ink-faint">{itemId}</span>
+        <span className="font-mono text-petit text-ink-faint">{itemId}</span>
         {existant ? (
           <Badge tone={existant.verdict === 'accepte' ? 'mastered' : 'wrong'} className="ml-auto">
             {LIBELLES[existant.verdict]}
@@ -86,12 +86,12 @@ export function RecettePanel({
       </div>
 
       {existant?.commentaire && !ouvert && (
-        <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">{existant.commentaire}</p>
+        <p className="mt-2 text-petit leading-relaxed text-ink-muted">{existant.commentaire}</p>
       )}
 
       {ouvert && (
         <div className="mt-3">
-          <label htmlFor={`recette-${itemId}`} className="mb-1.5 block text-[14px] font-medium text-ink-muted">
+          <label htmlFor={`recette-${itemId}`} className="mb-1.5 block text-petit font-medium text-ink-muted">
             Commentaire (obligatoire pour invalider)
           </label>
           <textarea
@@ -101,13 +101,13 @@ export function RecettePanel({
             rows={3}
             onChange={(event) => setCommentaire(event.target.value)}
             placeholder="Ex. : la réponse attendue est fausse, l'énoncé est ambigu, trop difficile pour le CE1…"
-            className="w-full rounded-xl border border-line bg-surface p-3 text-[14px] text-ink focus:border-accent focus:shadow-focus focus:outline-none"
+            className="w-full rounded-xl border border-line bg-surface p-3 text-petit text-ink focus:border-accent focus:shadow-focus focus:outline-none"
           />
         </div>
       )}
 
       {erreur && (
-        <p role="alert" className="mt-2 text-[14px] font-medium text-wrong">
+        <p role="alert" className="mt-2 text-petit font-medium text-wrong">
           {erreur}
         </p>
       )}

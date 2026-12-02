@@ -42,7 +42,7 @@ export function CardTitle({ children, action, className, invert }: CardTitleProp
     <div className={cn('mb-4 flex items-baseline justify-between gap-3', className)}>
       <h2
         className={cn(
-          'font-display text-[17px] font-medium leading-tight',
+          'font-display text-corps font-medium leading-tight',
           invert ? 'text-on-hero' : 'text-ink',
         )}
       >
@@ -64,7 +64,7 @@ export function SectionLabel({
   return (
     <div
       className={cn(
-        'text-[14px] font-semibold uppercase leading-none tracking-[0.08em] text-ink-faint',
+        'text-petit font-semibold uppercase leading-none tracking-[0.08em] text-ink-faint',
         className,
       )}
     >

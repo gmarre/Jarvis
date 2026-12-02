@@ -28,13 +28,13 @@ export function BlocAutrement({ a, grand }: { a: Autrement; grand?: boolean }) {
           <PictoMethode methode={a.methode} size={grand ? 26 : 24} />
         </span>
         <span className="flex min-w-0 flex-col">
-          <span className="text-[14px] font-bold uppercase tracking-[0.04em] text-accent-700">
+          <span className="text-petit font-bold uppercase tracking-[0.04em] text-accent-700">
             {a.methode === 'probleme_ouvert' ? 'Avant la règle' : 'Voir autrement'}
           </span>
-          <span className="text-[16px] font-semibold text-ink">{LIBELLE_METHODE[a.methode]}</span>
+          <span className="text-corps font-semibold text-ink">{LIBELLE_METHODE[a.methode]}</span>
         </span>
       </div>
-      <p className={cn('font-semibold text-ink', grand ? 'text-[18px] leading-6' : 'text-[16px] leading-[22px]')}>
+      <p className={cn('font-semibold text-ink', grand ? 'text-titre leading-6' : 'text-corps leading-[22px]')}>
         <EnLigne texte={a.titre} />
       </p>
       {/* La figure avant le texte quand il y en a une : l'image porte l'explication. */}
@@ -43,10 +43,10 @@ export function BlocAutrement({ a, grand }: { a: Autrement; grand?: boolean }) {
           <ExerciseFigure image={a.image} />
         </div>
       )}
-      <RichText className={cn('text-ink', grand ? 'text-[17px] leading-[28px]' : 'text-[16px] leading-[26px]')}>{a.texte}</RichText>
+      <RichText className={cn('text-ink', grand ? 'text-corps leading-[28px]' : 'text-corps leading-[26px]')}>{a.texte}</RichText>
       {a.reponse &&
         (reponse ? (
-          <RichText className="rounded-[10px] bg-surface px-3 py-2 text-[16px] leading-[26px] text-ink">{a.reponse}</RichText>
+          <RichText className="rounded-[10px] bg-surface px-3 py-2 text-corps leading-[26px] text-ink">{a.reponse}</RichText>
         ) : (
           <Button variant="secondary" size="sm" className="self-start" onClick={() => setReponse(true)}>
             Voir la réponse

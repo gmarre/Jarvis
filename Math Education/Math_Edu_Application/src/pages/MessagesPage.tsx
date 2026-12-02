@@ -84,13 +84,13 @@ export default function MessagesPage() {
                       <IconMessage size={20} />
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="text-[15px] font-semibold text-ink">{f.avec}</span>
-                      <span className="text-[14px] text-ink-subtle">
+                      <span className="text-corps font-semibold text-ink">{f.avec}</span>
+                      <span className="text-petit text-ink-subtle">
                         {n > 0 ? `${n} message${n > 1 ? 's' : ''} non lu${n > 1 ? 's' : ''}` : f.etat === 'termine' ? 'Fil archivé' : 'À jour'}
                       </span>
                     </span>
                     {n > 0 && (
-                      <span className="grid h-7 min-w-7 place-items-center rounded-full bg-wrong px-2 text-[14px] font-bold text-on-accent">{n}</span>
+                      <span className="grid h-7 min-w-7 place-items-center rounded-full bg-wrong px-2 text-petit font-bold text-on-accent">{n}</span>
                     )}
                     <IconChevronRight size={18} className="shrink-0 text-ink-muted" />
                   </Link>

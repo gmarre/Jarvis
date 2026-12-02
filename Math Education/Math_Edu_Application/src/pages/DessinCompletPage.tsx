@@ -41,7 +41,7 @@ export default function DessinCompletPage() {
       <PageBody>
         <Link
           to={retour}
-          className="mb-2 inline-flex min-h-[44px] items-center gap-1 text-[14px] font-semibold text-accent-700 hover:text-accent"
+          className="mb-2 inline-flex min-h-[44px] items-center gap-1 text-petit font-semibold text-accent-700 hover:text-accent"
         >
           <IconChevronLeft size={18} strokeWidth={2} />
           {depuis ? 'Retour au domaine' : 'Retour aux domaines'}

@@ -49,7 +49,7 @@ export function JaiUnControle() {
   if (!session.profile.niveau_scolaire) {
     return (
       <Card tone="flat">
-        <p className="text-[14px] leading-relaxed text-ink-subtle">
+        <p className="text-petit leading-relaxed text-ink-subtle">
           Indique ta classe dans <Link to="/profil" className="font-semibold text-accent">ton profil</Link> pour
           voir les chapitres de ton année.
         </p>
@@ -68,12 +68,12 @@ export function JaiUnControle() {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-[14px] leading-relaxed text-ink-subtle">
+      <p className="text-petit leading-relaxed text-ink-subtle">
         Dis-nous sur quoi porte ton prochain contrôle et quand il a lieu : chaque jour jusque-là, ton travail
         commence par lui, cartes défi d'abord. Ton parent et ton professeur le voient aussi.
       </p>
       {erreur && (
-        <p role="alert" className="text-[14px] font-semibold text-wrong-600">
+        <p role="alert" className="text-petit font-semibold text-wrong-600">
           {erreur}
         </p>
       )}
@@ -88,7 +88,7 @@ export function JaiUnControle() {
             <CardTitle action={<Badge tone="accent">{echeance(plan.joursRestants)}</Badge>}>
               Contrôle du {dateDuControle(c.date_controle)}
             </CardTitle>
-            <p className="mb-3 text-[14px] font-semibold leading-snug text-ink">{titreDesChapitres(c.chapitres)}</p>
+            <p className="mb-3 text-petit font-semibold leading-snug text-ink">{titreDesChapitres(c.chapitres)}</p>
             <ul className="mb-4 flex flex-wrap gap-1.5">
               {plan.competences.map(({ skill, etat }) => (
                 <li key={skill.id}>
@@ -98,7 +98,7 @@ export function JaiUnControle() {
                 </li>
               ))}
             </ul>
-            <p className="mb-4 text-[14px] leading-relaxed text-ink-faint">
+            <p className="mb-4 text-petit leading-relaxed text-ink-faint">
               Vert : prête · bleu : acquise, à réviser · ambre : à travailler
             </p>
             <div className="flex flex-wrap gap-2.5">
@@ -185,13 +185,13 @@ function ControleForm({ avant, onFini }: { avant: ControlePrevu | null; onFini: 
         />
       </Field>
 
-      <p className="mb-3 text-[14px] font-semibold text-ink-soft">
+      <p className="mb-3 text-petit font-semibold text-ink-soft">
         Chapitres de <Level value={classe} /> au programme du contrôle
       </p>
       <div className="flex flex-col gap-5">
         {parDomaine.map(([domaine, liste]) => (
           <section key={domaine} aria-label={domaine}>
-            <h3 className="mb-2 text-[14px] font-semibold uppercase tracking-wide text-ink-faint">{domaine}</h3>
+            <h3 className="mb-2 text-petit font-semibold uppercase tracking-wide text-ink-faint">{domaine}</h3>
             <ul className="flex flex-col gap-2">
               {liste.map((c) => {
                 const coche = choisis.includes(c.mindmap.id)
@@ -203,10 +203,10 @@ function ControleForm({ avant, onFini }: { avant: ControlePrevu | null; onFini: 
                       onClick={() => basculerChapitre(c.mindmap.id)}
                       className="flex min-h-[48px] w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left"
                     >
-                      <span className="text-[14px] font-semibold leading-snug text-ink">{c.mindmap.title}</span>
+                      <span className="text-petit font-semibold leading-snug text-ink">{c.mindmap.title}</span>
                       <span
                         className={cn(
-                          'shrink-0 rounded-full px-2.5 py-1 text-[14px] font-semibold',
+                          'shrink-0 rounded-full px-2.5 py-1 text-petit font-semibold',
                           coche ? 'bg-accent text-on-accent' : 'bg-muted text-ink-muted',
                         )}
                       >
@@ -219,7 +219,7 @@ function ControleForm({ avant, onFini }: { avant: ControlePrevu | null; onFini: 
                           const gardee = competences.includes(s.id)
                           return (
                             <li key={s.id}>
-                              <label className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg px-2 text-[14px] leading-snug text-ink-muted hover:bg-surface">
+                              <label className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg px-2 text-petit leading-snug text-ink-muted hover:bg-surface">
                                 <input
                                   type="checkbox"
                                   checked={gardee}
@@ -242,7 +242,7 @@ function ControleForm({ avant, onFini }: { avant: ControlePrevu | null; onFini: 
       </div>
 
       {erreur && (
-        <p role="alert" className="mt-4 text-[14px] font-semibold text-wrong-600">
+        <p role="alert" className="mt-4 text-petit font-semibold text-wrong-600">
           {erreur}
         </p>
       )}
@@ -279,7 +279,7 @@ export function ControlesDeLEleve({ eleveId, prenom, className }: { eleveId: str
 
   if (erreur) {
     return (
-      <p role="alert" className={cn('text-[14px] text-wrong-600', className)}>
+      <p role="alert" className={cn('text-petit text-wrong-600', className)}>
         Contrôles prévus : {erreur}
       </p>
     )
@@ -291,9 +291,9 @@ export function ControlesDeLEleve({ eleveId, prenom, className }: { eleveId: str
       <ul className="flex flex-col gap-3">
         {controles.map((c) => (
           <li key={c.id} className="rounded-xl border border-divider px-3.5 py-3">
-            <p className="text-[14px] font-semibold leading-snug text-ink">{dateDuControle(c.date_controle)}</p>
-            <p className="text-[14px] leading-relaxed text-ink-subtle">{titreDesChapitres(c.chapitres)}</p>
-            <p className="text-[14px] leading-relaxed text-ink-faint">
+            <p className="text-petit font-semibold leading-snug text-ink">{dateDuControle(c.date_controle)}</p>
+            <p className="text-petit leading-relaxed text-ink-subtle">{titreDesChapitres(c.chapitres)}</p>
+            <p className="text-petit leading-relaxed text-ink-faint">
               {c.competences.map((id) => getSkill(id)?.label ?? id).join(' · ')}
             </p>
           </li>

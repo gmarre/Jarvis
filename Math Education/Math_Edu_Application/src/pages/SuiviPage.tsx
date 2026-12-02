@@ -138,7 +138,7 @@ export default function SuiviPage() {
             )}
             <Card>
               {messages.length === 0 ? (
-                <p className="text-[14px] text-ink-subtle">Aucun message pour l’instant.</p>
+                <p className="text-petit text-ink-subtle">Aucun message pour l’instant.</p>
               ) : (
                 <ul className="flex flex-col gap-3">
                   {messages.map((m) => (
@@ -149,18 +149,18 @@ export default function SuiviPage() {
                         m.auteur_id === moi.id ? 'ml-8 bg-accent-50' : 'mr-8 bg-canvas',
                       )}
                     >
-                      <p className="text-[14px] font-semibold text-ink-soft">
+                      <p className="text-petit font-semibold text-ink-soft">
                         {qui(m)} · {formatDateShort(m.cree_le)}
                       </p>
-                      <p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed text-ink">{m.texte}</p>
+                      <p className="mt-1 whitespace-pre-line text-petit leading-relaxed text-ink">{m.texte}</p>
                       {m.auteur_id !== moi.id &&
                         (m.signale_le ? (
-                          <p className="mt-1 text-[14px] text-ink-faint">Signalé à l’équipe.</p>
+                          <p className="mt-1 text-petit text-ink-faint">Signalé à l’équipe.</p>
                         ) : (
                           <button
                             type="button"
                             onClick={() => void signaler(m)}
-                            className="mt-1 text-[14px] font-semibold text-ink-faint underline"
+                            className="mt-1 text-petit font-semibold text-ink-faint underline"
                           >
                             Signaler ce message
                           </button>
@@ -172,7 +172,7 @@ export default function SuiviPage() {
 
               {peutEcrire && (
                 <form onSubmit={(e) => void envoyer(e)} className="mt-4 flex flex-col gap-2 border-t border-divider pt-4">
-                  <label htmlFor="message" className="text-[14px] font-semibold text-ink-soft">
+                  <label htmlFor="message" className="text-petit font-semibold text-ink-soft">
                     Ton message
                   </label>
                   {modeles.length > 0 && (
@@ -182,7 +182,7 @@ export default function SuiviPage() {
                           key={m.id}
                           type="button"
                           onClick={() => setTexte(m.texte)}
-                          className="min-h-[44px] rounded-xl border border-line bg-surface px-3 text-[14px] font-semibold text-ink-soft hover:border-accent hover:text-accent"
+                          className="min-h-[44px] rounded-xl border border-line bg-surface px-3 text-petit font-semibold text-ink-soft hover:border-accent hover:text-accent"
                         >
                           {m.titre}
                         </button>
@@ -195,10 +195,10 @@ export default function SuiviPage() {
                     maxLength={MAX}
                     value={texte}
                     onChange={(e) => setTexte(e.target.value)}
-                    className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[14px] text-ink"
+                    className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-petit text-ink"
                   />
                   {trous.length > 0 && (
-                    <p className="text-[14px] text-ink-subtle">
+                    <p className="text-petit text-ink-subtle">
                       Complète les passages entre crochets avant d’envoyer : {trous.join(', ')}.
                     </p>
                   )}

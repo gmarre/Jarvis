@@ -93,8 +93,8 @@ export default function ProfilePage() {
               <div className="flex items-center gap-3.5">
                 {avatar}
                 <div className="flex flex-col gap-0.5">
-                  <h1 className="font-display text-[26px] font-semibold text-ink">Mes progrès</h1>
-                  <span className="text-[14px] text-ink-subtle">
+                  <h1 className="font-display text-grand font-semibold text-ink">Mes progrès</h1>
+                  <span className="text-petit text-ink-subtle">
                     {prenom}
                     {profile.niveau_scolaire && (
                       <>
@@ -110,7 +110,7 @@ export default function ProfilePage() {
               <MesProgres ordinateur />
             </div>
             <aside aria-label="Mes réglages" className="flex min-w-0 max-w-[340px] flex-[1_1_280px] flex-col gap-3 rounded-panel border border-line bg-surface px-[18px] py-4">
-              <h2 className="text-[16px] font-bold text-ink">Mes réglages</h2>
+              <h2 className="text-corps font-bold text-ink">Mes réglages</h2>
               <MesReglages compact />
             </aside>
           </div>
@@ -125,8 +125,8 @@ export default function ProfilePage() {
         <div className="flex items-center gap-3">
           {avatar}
           <div className="flex min-w-0 flex-col gap-0.5">
-            <h1 className="truncate text-[18px] font-bold text-ink">{prenom}</h1>
-            <span className="text-[14px] text-ink-subtle">
+            <h1 className="truncate text-titre font-bold text-ink">{prenom}</h1>
+            <span className="text-petit text-ink-subtle">
               <LigneDeLEleve />
             </span>
           </div>
@@ -146,7 +146,7 @@ export default function ProfilePage() {
               aria-selected={onglet === id}
               onClick={() => choisir(id)}
               className={cn(
-                'min-h-[44px] rounded-[9px] text-[14px] font-semibold transition-colors',
+                'min-h-[44px] rounded-[9px] text-petit font-semibold transition-colors',
                 onglet === id ? 'bg-surface text-accent-700 shadow-card' : 'text-ink-subtle hover:text-ink',
               )}
             >
@@ -201,7 +201,7 @@ function Pastille({ ton, children }: { ton: Ton; children: ReactNode }) {
 function Groupe({ titre, compact, children }: { titre: string; compact: boolean; children: ReactNode }) {
   return (
     <div role="group" aria-label={titre} className="flex flex-col gap-1.5">
-      <span className="px-1 text-[14px] font-bold text-ink-subtle">{titre}</span>
+      <span className="px-1 text-petit font-bold text-ink-subtle">{titre}</span>
       <div
         className={cn(
           'flex flex-col divide-y divide-divider',
@@ -238,15 +238,15 @@ function Ligne({
   children?: ReactNode
 }) {
   const bouton =
-    'min-h-[44px] shrink-0 rounded-[10px] border border-accent-200 bg-surface px-3 text-[14px] font-semibold text-accent-700 hover:bg-accent-50'
+    'min-h-[44px] shrink-0 rounded-[10px] border border-accent-200 bg-surface px-3 text-petit font-semibold text-accent-700 hover:bg-accent-50'
   return (
     <section aria-label={titre} className={cn('flex flex-col gap-2.5', compact ? 'py-2.5' : 'px-3 py-3')}>
       <div className="flex items-center gap-3">
         <Pastille ton={ton}>{icone}</Pastille>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="text-[14px] font-semibold text-ink">{titre}</span>
+          <span className="text-petit font-semibold text-ink">{titre}</span>
           {/* Un email long passe a la ligne au lieu de depasser (R2). */}
-          {detail && <span className="text-[14px] leading-[18px] text-ink-subtle [overflow-wrap:anywhere]">{detail}</span>}
+          {detail && <span className="text-petit leading-[18px] text-ink-subtle [overflow-wrap:anywhere]">{detail}</span>}
         </div>
         {lien && action && (
           <Link to={lien} className={cn(bouton, 'inline-flex items-center')}>
@@ -469,7 +469,7 @@ function MesReglages({ compact = false }: { compact?: boolean }) {
           onBasculer={basculer('donnees')}
         >
           <div>
-            <p className="text-[14px] leading-relaxed text-ink-subtle">
+            <p className="text-petit leading-relaxed text-ink-subtle">
               Données hébergées dans l'Union européenne. Seules les informations nécessaires au suivi pédagogique
               sont conservées.
             </p>
@@ -478,7 +478,7 @@ function MesReglages({ compact = false }: { compact?: boolean }) {
         </Ligne>
       </Groupe>
 
-      <p className="mt-1 text-[14px] text-ink-subtle">Connecté en tant que {profile.email}.</p>
+      <p className="mt-1 text-petit text-ink-subtle">Connecté en tant que {profile.email}.</p>
       <Button
         variant="secondary"
         fullWidth
@@ -507,7 +507,7 @@ function Ambiances({ compact }: { compact: boolean }) {
         <Pastille ton="racine">
           <IconPalette />
         </Pastille>
-        <span className="text-[14px] font-semibold text-ink">Ambiance</span>
+        <span className="text-petit font-semibold text-ink">Ambiance</span>
       </div>
       <ul className="grid grid-cols-5 gap-1.5">
         {THEMES.map((t) => {
@@ -527,7 +527,7 @@ function Ambiances({ compact }: { compact: boolean }) {
                 )}
               >
                 <span data-theme={t.id} aria-hidden className="h-[22px] w-[22px] rounded-full bg-accent" />
-                <span className="flex items-center gap-0.5 text-[14px] text-ink-soft">
+                <span className="flex items-center gap-0.5 text-petit text-ink-soft">
                   {court}
                   {actif && <IconCheck size={10} className="text-accent" />}
                 </span>
@@ -648,7 +648,7 @@ function MonCompte({ onDemandeEnvoyee }: { onDemandeEnvoyee: () => void }) {
   return (
     <Card>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="min-w-0 text-[14px] leading-relaxed text-ink-subtle">
+        <p className="min-w-0 text-petit leading-relaxed text-ink-subtle">
           {isTeacher ? (
             <>Professeur · inscrit depuis {formatDateLong(profile.cree_le)}</>
           ) : isStudent && profile.niveau_scolaire ? (
@@ -804,7 +804,7 @@ function MonCompte({ onDemandeEnvoyee }: { onDemandeEnvoyee: () => void }) {
         <button
           type="button"
           onClick={() => updateProfile({ consentement_parental_at: new Date().toISOString() })}
-          className="mt-2 min-h-[44px] text-[14px] font-semibold text-ink-subtle underline underline-offset-2"
+          className="mt-2 min-h-[44px] text-petit font-semibold text-ink-subtle underline underline-offset-2"
         >
           Simuler la confirmation du parent (démo)
         </button>
@@ -824,9 +824,9 @@ function ReadOnlyField({
 }) {
   return (
     <div>
-      <dt className="mb-1.5 text-[14px] font-semibold text-ink-faint">{label}</dt>
+      <dt className="mb-1.5 text-petit font-semibold text-ink-faint">{label}</dt>
       <dd
-        className={`min-h-[46px] rounded-xl border border-divider bg-canvas px-3.5 py-3 text-[14px] ${
+        className={`min-h-[46px] rounded-xl border border-divider bg-canvas px-3.5 py-3 text-petit ${
           muted ? 'text-ink-faint' : 'text-ink'
         }`}
       >
@@ -855,24 +855,24 @@ function SubscriptionCard({
       {abonnement ? (
         <>
           <div className="mb-1.5 flex items-baseline gap-2">
-            <span className="font-display text-[30px] leading-none text-ink">
+            <span className="font-display text-grand leading-none text-ink">
               {formatEuros(abonnement.prix_mensuel)}
             </span>
-            <span className="text-[14px] text-ink-subtle">/ mois</span>
+            <span className="text-petit text-ink-subtle">/ mois</span>
           </div>
-          <p className="mb-4 text-[14px] leading-relaxed text-ink-subtle">
+          <p className="mb-4 text-petit leading-relaxed text-ink-subtle">
             Engagement {abonnement.engagement_mois} mois · renouvelé le{' '}
             {abonnement.jour_renouvellement} de chaque mois. Accès plateforme, hors cours
             particuliers.
           </p>
         </>
       ) : (
-        <p className="mb-4 text-[14px] leading-relaxed text-ink-subtle">
+        <p className="mb-4 text-petit leading-relaxed text-ink-subtle">
           Aucun abonnement actif. La plateforme est gratuite pendant la phase de test.
         </p>
       )}
 
-      <ul className="mb-5 flex flex-col gap-2.5 text-[14px] text-ink-muted">
+      <ul className="mb-5 flex flex-col gap-2.5 text-petit text-ink-muted">
         {features.map((feature) => (
           <li key={feature} className="flex items-center gap-2.5">
             <IconCheck size={15} className="shrink-0 text-mastered" />
@@ -976,14 +976,14 @@ function DataRights() {
         )}
       </div>
       {confirming && (
-        <p role="alert" className="mt-2.5 text-[14px] leading-relaxed text-wrong-600">
+        <p role="alert" className="mt-2.5 text-petit leading-relaxed text-wrong-600">
           Cette action efface définitivement ton compte, ta progression, tes tentatives et tes réservations.
           Elle est irréversible. Pense à exporter tes données avant. Tape SUPPRIMER pour confirmer.
           {isDemo && ' (Mode démonstration : la session locale est effacée.)'}
         </p>
       )}
       {erreur && (
-        <p role="alert" className="mt-2 text-[14px] text-wrong-600">
+        <p role="alert" className="mt-2 text-petit text-wrong-600">
           {erreur}
         </p>
       )}

@@ -243,7 +243,7 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
           <Badge tone="accent">{skill.domain_name}</Badge>
         </div>
 
-        <RichText className="mb-7 font-display text-[20px] font-medium leading-snug text-ink sm:text-[24px]">
+        <RichText className="mb-7 font-display text-titre font-medium leading-snug text-ink sm:text-grand">
           {exercise.statement}
         </RichText>
 
@@ -268,7 +268,7 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
                 {showHint ? (
                   <div className="flex items-start gap-3 rounded-card border border-progress-200 bg-progress-50 p-4">
                     <IconHint size={18} className="mt-px shrink-0 text-progress-700" />
-                    <RichText className="text-[14px] leading-relaxed text-progress-900">
+                    <RichText className="text-petit leading-relaxed text-progress-900">
                       {exercise.hint}
                     </RichText>
                   </div>
@@ -276,7 +276,7 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
                   <button
                     type="button"
                     onClick={() => setShowHint(true)}
-                    className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold text-ink-subtle underline underline-offset-4 hover:text-ink"
+                    className="inline-flex min-h-[44px] items-center gap-2 text-petit font-semibold text-ink-subtle underline underline-offset-4 hover:text-ink"
                   >
                     <IconHint size={16} />
                     Un coup de pouce
@@ -286,7 +286,7 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
             )}
 
             {correctionError && (
-              <p role="alert" className="mt-5 text-[14px] font-medium text-wrong">
+              <p role="alert" className="mt-5 text-petit font-medium text-wrong">
                 {correctionError}
               </p>
             )}
@@ -319,7 +319,7 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
       </Card>
 
       {/* Ecrit en clair, et pas seulement dans l'infobulle de la croix (audit UX). */}
-      <p className="mt-3 text-center text-[14px] text-ink-faint">
+      <p className="mt-3 text-center text-petit text-ink-faint">
         Tu peux quitter quand tu veux : tes réponses sont déjà enregistrées.
       </p>
 
@@ -386,36 +386,36 @@ function CorrectionPanel({
             )}
           </p>
           {result.misconception && (
-            <RichText className="mt-1.5 text-[14px] leading-relaxed text-progress-900/80">{result.misconception}</RichText>
+            <RichText className="mt-1.5 text-petit leading-relaxed text-progress-900/80">{result.misconception}</RichText>
           )}
           {result.justMastered && (
-            <p className="mt-1.5 text-[14px] font-medium leading-relaxed text-mastered-700">
+            <p className="mt-1.5 text-petit font-medium leading-relaxed text-mastered-700">
               Compétence acquise : niveau 4 sur 5. Un premier rappel dans 3 jours vérifiera
               qu'elle tient.
             </p>
           )}
           {result.isCorrect && result.attendEpreuve && (
-            <p className="mt-1.5 text-[14px] font-medium leading-relaxed text-mastered-700">
+            <p className="mt-1.5 text-petit font-medium leading-relaxed text-mastered-700">
               Exercices réussis. Dernière marche pour acquérir la compétence : son grand problème.
             </p>
           )}
           {result.controle === 'seconde_chance' && (
-            <p className="mt-1.5 text-[14px] font-medium leading-relaxed text-progress-700">
+            <p className="mt-1.5 text-petit font-medium leading-relaxed text-progress-700">
               Pas tout à fait. Un autre exercice pour vérifier : c’est lui qui compte.
             </p>
           )}
           {result.controle === 'verifiee' && (
-            <p className="mt-1.5 text-[14px] font-medium leading-relaxed text-mastered-700">
+            <p className="mt-1.5 text-petit font-medium leading-relaxed text-mastered-700">
               Vérifiée : ton test de départ avait raison. Un rappel dans 14 jours vérifiera qu’elle tient.
             </p>
           )}
           {result.rappelAvance && (
-            <p className="mt-1.5 text-[14px] font-medium leading-relaxed text-progress-700">
+            <p className="mt-1.5 text-petit font-medium leading-relaxed text-progress-700">
               Pas grave : la compétence reste acquise. On la revérifie dès demain.
             </p>
           )}
           {result.isCorrect && result.nonComptee && (
-            <p className="mt-1.5 text-[14px] font-medium leading-relaxed text-progress-700">
+            <p className="mt-1.5 text-petit font-medium leading-relaxed text-progress-700">
               Tu l’avais raté il y a peu. Pour que ça compte pour la compétence, réussis un autre
               exercice, ou refais celui-ci demain.
             </p>
@@ -424,7 +424,7 @@ function CorrectionPanel({
       </div>
 
       {exemple && (
-        <p className="mt-4 rounded-card bg-accent-50 p-4 text-[14px] leading-relaxed text-ink">
+        <p className="mt-4 rounded-card bg-accent-50 p-4 text-petit leading-relaxed text-ink">
           Deux erreurs de suite : ce n’est pas grave. Regarde le corrigé ci-dessous comme un exemple résolu, étape par
           étape, puis on réessaie sur un autre exercice.
         </p>
@@ -432,7 +432,7 @@ function CorrectionPanel({
       {redescente !== 'aucune' && autrement && (
         // R8 : apres deux erreurs de suite, l'autre explication vient d'elle-meme.
         <section aria-label="Et si tu le voyais autrement ?" className="mt-4 flex flex-col gap-2">
-          <p className="text-[16px] font-bold text-ink">Et si tu le voyais autrement ?</p>
+          <p className="text-corps font-bold text-ink">Et si tu le voyais autrement ?</p>
           <BlocAutrement a={autrement.autrement} />
           <ButtonLink variant="secondary" size="sm" className="self-start" to={`/cartes/${autrement.mindmapId}`}>
             Toute la leçon « {autrement.lecon} »
@@ -441,8 +441,8 @@ function CorrectionPanel({
       )}
       {redescente === 'marche' && marche && (
         <div className="mt-4 flex flex-col gap-2 rounded-card border border-progress-200 bg-surface p-4">
-          <p className="text-[14px] font-semibold text-ink">On consolide une marche avant</p>
-          <p className="text-[14px] leading-relaxed text-ink-muted">
+          <p className="text-petit font-semibold text-ink">On consolide une marche avant</p>
+          <p className="text-petit leading-relaxed text-ink-muted">
             Il manque sûrement une marche juste avant : « {marche.label} ». Pour « {skillLabel} », il faut d’abord
             celle-ci. On la prend, puis on revient ici.
           </p>
@@ -450,16 +450,16 @@ function CorrectionPanel({
       )}
 
       <details className="mt-4 rounded-card border border-divider bg-canvas p-4" open={!result.isCorrect}>
-        <summary className="cursor-pointer text-[14px] font-semibold text-ink marker:text-ink-faint">
+        <summary className="cursor-pointer text-petit font-semibold text-ink marker:text-ink-faint">
           {exemple ? 'Exemple résolu : regarde comment on fait' : 'Le corrigé, étape par étape'}
         </summary>
         <ol className="mt-3 flex flex-col gap-2.5">
           {solutionSteps.map((step, stepIndex) => (
             <li key={stepIndex} className="flex gap-3">
-              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-muted text-[14px] font-semibold text-ink-muted">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-muted text-petit font-semibold text-ink-muted">
                 {stepIndex + 1}
               </span>
-              <RichText className="text-[14px] leading-relaxed text-ink-muted">{step}</RichText>
+              <RichText className="text-petit leading-relaxed text-ink-muted">{step}</RichText>
             </li>
           ))}
         </ol>
@@ -540,13 +540,13 @@ function SessionSummary({
                   : 'Séance terminée'}
         </Badge>
 
-        <h1 className="font-display text-[24px] font-medium leading-snug text-ink sm:text-[28px]">
+        <h1 className="font-display text-grand font-medium leading-snug text-ink sm:text-grand">
           {skillLabel}
         </h1>
 
         {/* Ce qui compte d'abord : la competence, pas le score (etude
             engagement, sprint 2 point 8). */}
-        <div className="mx-auto mt-4 flex flex-wrap items-center justify-center gap-2.5 text-[14px] font-semibold text-ink">
+        <div className="mx-auto mt-4 flex flex-wrap items-center justify-center gap-2.5 text-petit font-semibold text-ink">
           <NiveauMaitrise niveau={niveauApres} />
           <span>
             {niveauApres === niveauAvant
@@ -555,12 +555,12 @@ function SessionSummary({
           </span>
         </div>
         {mastered && ouvertes.length > 0 && (
-          <p className="mt-1.5 text-[14px] font-medium text-mastered-700">
+          <p className="mt-1.5 text-petit font-medium text-mastered-700">
             Tu viens d’ouvrir : {ouvertes.map((s) => s.label).join(', ')}.
           </p>
         )}
 
-        <p className="mx-auto mt-3 max-w-[420px] text-[14px] leading-relaxed text-ink-subtle">
+        <p className="mx-auto mt-3 max-w-[420px] text-petit leading-relaxed text-ink-subtle">
           {/* L'effort d'abord, pas « 0 bonne réponse sur 6 » (audit UX, C12). */}
           {score.total === 1 ? '1 exercice fait.' : `${score.total} exercices faits.`}{' '}
           {dernier?.controle === 'reussi'
@@ -586,10 +586,10 @@ function SessionSummary({
 
         {prerequisite && (
           <div className="mt-6 rounded-card border border-accent-100 bg-accent-50 p-4 text-left">
-            <p className="text-[14px] font-semibold text-accent-700">
+            <p className="text-petit font-semibold text-accent-700">
               On remonte d'un cran plutôt que d'insister
             </p>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-accent-700/80">
+            <p className="mt-1.5 text-petit leading-relaxed text-accent-700/80">
               Les erreurs viennent probablement de « {prerequisite.label} ». C'est là qu'il faut
               travailler d'abord.
             </p>

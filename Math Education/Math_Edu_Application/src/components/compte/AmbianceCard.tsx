@@ -16,7 +16,7 @@ export function AmbianceCard() {
   return (
     <Card>
       <CardTitle>Ambiance</CardTitle>
-      <p className="-mt-2 mb-3 text-[14px] text-ink-subtle">La même sur ton téléphone et ton ordinateur.</p>
+      <p className="-mt-2 mb-3 text-petit text-ink-subtle">La même sur ton téléphone et ton ordinateur.</p>
       <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
         {THEMES.map((t) => {
           const actif = t.id === theme
@@ -44,7 +44,7 @@ export function AmbianceCard() {
                     <span className="h-3 w-3 rounded-full bg-flamme" />
                   </span>
                 </span>
-                <span className="mt-1.5 flex items-center gap-1 px-0.5 text-[14px] font-semibold text-ink">
+                <span className="mt-1.5 flex items-center gap-1 px-0.5 text-petit font-semibold text-ink">
                   {t.nom}
                   {actif && <IconCheck size={14} className="text-accent" />}
                 </span>

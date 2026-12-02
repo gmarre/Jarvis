@@ -103,17 +103,17 @@ export default function TrouverElevesPage() {
             {eleves.map((e) => (
               <li key={e.eleve_id}>
                 <Card className="h-full">
-                  <p className="text-[15px] font-semibold text-ink">
+                  <p className="text-corps font-semibold text-ink">
                     {e.prenom || 'Élève'}
                     {e.niveau_scolaire && <span className="font-medium text-ink-subtle"> · {e.niveau_scolaire}</span>}
                   </p>
                   {e.domaines.length > 0 ? (
                     <>
-                      <p className="mb-1.5 mt-2.5 text-[14px] font-semibold text-ink-subtle">À travailler</p>
+                      <p className="mb-1.5 mt-2.5 text-petit font-semibold text-ink-subtle">À travailler</p>
                       <PastillesDomaines ids={e.domaines} />
                     </>
                   ) : (
-                    <p className="mt-2.5 text-[14px] text-ink-subtle">Test d’entrée pas encore passé.</p>
+                    <p className="mt-2.5 text-petit text-ink-subtle">Test d’entrée pas encore passé.</p>
                   )}
                   <div className="mt-3.5">
                     <EtatOuAction eleve={e} occupe={enCours !== null} onProposer={() => void proposer(e.eleve_id)} />
@@ -129,10 +129,10 @@ export default function TrouverElevesPage() {
 }
 
 function EtatOuAction({ eleve, occupe, onProposer }: { eleve: EleveVisible; occupe: boolean; onProposer: () => void }) {
-  if (eleve.etat_suivi === 'actif') return <p className="text-[14px] font-semibold text-mastered-700">Tu le suis déjà</p>
+  if (eleve.etat_suivi === 'actif') return <p className="text-petit font-semibold text-mastered-700">Tu le suis déjà</p>
   if (eleve.etat_suivi === 'demande') {
     return eleve.demande_par === 'prof' ? (
-      <p className="text-[14px] font-semibold text-ink-muted">Proposition envoyée, en attente de sa réponse</p>
+      <p className="text-petit font-semibold text-ink-muted">Proposition envoyée, en attente de sa réponse</p>
     ) : (
       <ButtonLink to="/prof/eleves" size="sm">
         Il te demande un suivi : répondre

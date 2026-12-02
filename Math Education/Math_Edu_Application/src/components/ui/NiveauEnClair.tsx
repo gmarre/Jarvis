@@ -25,9 +25,9 @@ export function NiveauEnClair({
     <span className={cn('flex flex-col gap-0.5', className)} data-niveau={n.niveau}>
       <span className="flex flex-wrap items-center gap-1.5">
         <NiveauMaitrise niveau={n.niveau} />
-        <span className="text-[14px] font-semibold text-ink-soft">{court ? n.mot : ligneNiveau(n)}</span>
+        <span className="text-petit font-semibold text-ink-soft">{court ? n.mot : ligneNiveau(n)}</span>
       </span>
-      {phrase && <span className="text-[14px] leading-[18px] text-ink-muted">{n.phrase}</span>}
+      {phrase && <span className="text-petit leading-[18px] text-ink-muted">{n.phrase}</span>}
     </span>
   )
 }

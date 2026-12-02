@@ -99,7 +99,7 @@ export function SuiviEleveCard({ eleveId, prenom, niveau, actif, sansMentorat = 
     <Card className="mt-5">
       <CardTitle>Suivi de {prenom}</CardTitle>
       {!actif && (
-        <p className="mb-3 text-[14px] text-ink-subtle">
+        <p className="mb-3 text-petit text-ink-subtle">
           {sansMentorat
             ? `Devoirs, objectifs et note privée s’ouvrent avec un mentorat : propose-le à ${prenom} plus bas. Tu relis ce que tu avais donné.`
             : 'Le suivi est terminé : tu relis ce que tu avais donné, sans pouvoir le modifier.'}
@@ -107,19 +107,19 @@ export function SuiviEleveCard({ eleveId, prenom, niveau, actif, sansMentorat = 
       )}
 
       <section className="mb-5">
-        <p className="mb-2 text-[14px] font-semibold text-ink-soft">Devoirs</p>
+        <p className="mb-2 text-petit font-semibold text-ink-soft">Devoirs</p>
         {devoirs.length === 0 ? (
-          <p className="text-[14px] text-ink-subtle">Aucun devoir.</p>
+          <p className="text-petit text-ink-subtle">Aucun devoir.</p>
         ) : (
           <ul className="flex flex-col gap-1.5">
             {devoirs.map((d) => {
               const etat = etatDevoir(d, progress ? isCleared(progress, d.skill_id) : false, aujourdhui)
               return (
-                <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 text-[14px]">
+                <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 text-petit">
                   <span className="text-ink">
                     {getSkill(d.skill_id)?.label ?? d.skill_id} · pour le {dateDe(d.echeance)}
                     {progress && (
-                      <span className="ml-2 text-[14px] font-semibold text-ink-subtle">
+                      <span className="ml-2 text-petit font-semibold text-ink-subtle">
                         {etat === 'fait' ? 'fait' : etat === 'en_retard' ? 'en retard' : 'à faire'}
                       </span>
                     )}
@@ -182,13 +182,13 @@ export function SuiviEleveCard({ eleveId, prenom, niveau, actif, sansMentorat = 
       <DevoirsEntrainementProf eleveId={eleveId} prenom={prenom} niveau={niveau ?? null} actif={actif} />
 
       <section className="mb-5 border-t border-divider pt-4">
-        <p className="mb-2 text-[14px] font-semibold text-ink-soft">Objectif de la période</p>
+        <p className="mb-2 text-petit font-semibold text-ink-soft">Objectif de la période</p>
         {objectif ? (
-          <p className="mb-2 text-[14px] text-ink">
+          <p className="mb-2 text-petit text-ink">
             {objectif.texte} <span className="text-ink-subtle">· d’ici le {dateDe(objectif.echeance)}</span>
           </p>
         ) : (
-          <p className="mb-2 text-[14px] text-ink-subtle">Aucun objectif fixé.</p>
+          <p className="mb-2 text-petit text-ink-subtle">Aucun objectif fixé.</p>
         )}
         {actif && (
           <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_170px_auto] sm:items-end">
@@ -214,8 +214,8 @@ export function SuiviEleveCard({ eleveId, prenom, niveau, actif, sansMentorat = 
       </section>
 
       <section className="border-t border-divider pt-4">
-        <p className="mb-1 text-[14px] font-semibold text-ink-soft">Note privée</p>
-        <p className="mb-2 text-[14px] text-ink-faint">Toi seul la lis : ni {prenom}, ni son parent, ni un autre professeur.</p>
+        <p className="mb-1 text-petit font-semibold text-ink-soft">Note privée</p>
+        <p className="mb-2 text-petit text-ink-faint">Toi seul la lis : ni {prenom}, ni son parent, ni un autre professeur.</p>
         {actif ? (
           <>
             <textarea
@@ -224,10 +224,10 @@ export function SuiviEleveCard({ eleveId, prenom, niveau, actif, sansMentorat = 
               rows={4}
               value={texteNote}
               onChange={(e) => setTexteNote(e.target.value)}
-              className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[14px] text-ink"
+              className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-petit text-ink"
             />
             <div className="mt-2 flex items-center justify-between gap-2">
-              <span className="text-[14px] text-ink-faint">
+              <span className="text-petit text-ink-faint">
                 {note ? `Enregistrée le ${formatDateLong(note.modifie_le)}.` : 'Pas encore enregistrée.'}
               </span>
               <Button
@@ -240,7 +240,7 @@ export function SuiviEleveCard({ eleveId, prenom, niveau, actif, sansMentorat = 
             </div>
           </>
         ) : (
-          <p className="whitespace-pre-line text-[14px] text-ink">{note?.texte || 'Aucune note.'}</p>
+          <p className="whitespace-pre-line text-petit text-ink">{note?.texte || 'Aucune note.'}</p>
         )}
       </section>
 

@@ -30,7 +30,7 @@ export function DagPath({ path, progress, onStart }: DagPathProps) {
   const [toutVoir, setToutVoir] = useState(false)
   if (path.length === 0) {
     return (
-      <p className="rounded-panel border border-line bg-surface p-8 text-center text-[14px] text-ink-subtle">
+      <p className="rounded-panel border border-line bg-surface p-8 text-center text-petit text-ink-subtle">
         Aucun objectif défini pour le moment.
       </p>
     )
@@ -42,7 +42,7 @@ export function DagPath({ path, progress, onStart }: DagPathProps) {
   const ici = path.find((e) => e.isRootGap)?.skill.id
   const etape = (step: PathStep) => (
     <li key={step.skill.id} className="flex items-center gap-3 sm:gap-5">
-      <span className="hidden w-14 shrink-0 text-right text-[14px] font-semibold text-ink-faint sm:block">
+      <span className="hidden w-14 shrink-0 text-right text-petit font-semibold text-ink-faint sm:block">
         <Level value={step.skill.school_level} />
       </span>
       <StepDot step={step} />
@@ -62,11 +62,11 @@ export function DagPath({ path, progress, onStart }: DagPathProps) {
         {!toutVoir && fenetre.cachees.length > 0 && (
           <li className="flex items-center gap-3 sm:gap-5">
             <span className="hidden w-14 shrink-0 sm:block" />
-            <span aria-hidden className="h-7 w-7 shrink-0 text-center text-[18px] leading-7 text-ink-faint">⋮</span>
+            <span aria-hidden className="h-7 w-7 shrink-0 text-center text-titre leading-7 text-ink-faint">⋮</span>
             <button
               type="button"
               onClick={() => setToutVoir(true)}
-              className="min-h-[44px] rounded-xl border border-dashed border-line px-4 text-left text-[14px] font-semibold text-ink-muted hover:bg-muted"
+              className="min-h-[44px] rounded-xl border border-dashed border-line px-4 text-left text-petit font-semibold text-ink-muted hover:bg-muted"
             >
               {fenetre.cachees.length} autres étapes avant l'objectif · tout afficher
             </button>
@@ -123,11 +123,11 @@ function StepCard({
       <div className="flex min-w-0 flex-1 items-center justify-between gap-4 rounded-card bg-hero px-4 py-4">
         <div className="min-w-0">
           <p className="break-words text-sm font-semibold leading-snug text-on-hero">{skill.label}</p>
-          <p className="text-[14px] leading-relaxed text-ink-faint">
+          <p className="text-petit leading-relaxed text-ink-faint">
             Ton objectif · niveau <Level value={skill.school_level} />
           </p>
         </div>
-        <span className="shrink-0 text-[14px] font-semibold text-on-hero-soft">OBJECTIF</span>
+        <span className="shrink-0 text-petit font-semibold text-on-hero-soft">OBJECTIF</span>
       </div>
     )
   }
@@ -142,7 +142,7 @@ function StepCard({
             {skill.label}
           </p>
           {/* Supposé n'est pas acquis : le test n'a pas pose de question dessus. */}
-          <p className="text-[14px] leading-relaxed text-mastered-700">
+          <p className="text-petit leading-relaxed text-mastered-700">
             {suppose ? 'Supposé acquis · pas encore vérifié' : 'Acquis'}
           </p>
         </div>
@@ -155,7 +155,7 @@ function StepCard({
     return (
       <div className="min-w-0 flex-1 rounded-card border border-progress-200 bg-progress-50 px-4 py-3.5">
         <p className="text-sm font-semibold leading-snug text-progress-900">{skill.label}</p>
-        <p className="text-[14px] leading-relaxed text-progress-700">
+        <p className="text-petit leading-relaxed text-progress-700">
           Fragile · {skill.exercise_ids.length} exercices prévus
         </p>
       </div>
@@ -165,7 +165,7 @@ function StepCard({
   return (
     <div className="min-w-0 flex-1 rounded-card border border-dashed border-locked-200 bg-locked-50 px-4 py-3.5">
       <p className="text-sm font-semibold leading-snug text-ink-muted">{skill.label}</p>
-      <p className="text-[14px] leading-relaxed text-ink-faint">
+      <p className="text-petit leading-relaxed text-ink-faint">
         Verrouillé · dépend de ce qui précède
       </p>
     </div>
@@ -195,7 +195,7 @@ function RootGapCard({
           <Badge tone="accent" className="mb-2">
             {ici ? `${MOTS.aDebloquer} · tu es ici` : MOTS.aDebloquer}
           </Badge>
-          <h3 className="font-display text-[17px] font-medium leading-snug text-ink sm:text-lg">
+          <h3 className="font-display text-corps font-medium leading-snug text-ink sm:text-lg">
             {skill.label}
           </h3>
           {skill.description && (
@@ -204,7 +204,7 @@ function RootGapCard({
                 type="button"
                 aria-expanded={ouvert}
                 onClick={() => setOuvert((o) => !o)}
-                className="-ml-1 mt-1 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-1 text-[14px] font-semibold text-accent hover:text-accent-600"
+                className="-ml-1 mt-1 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-1 text-petit font-semibold text-accent hover:text-accent-600"
               >
                 <span aria-hidden className={cn('inline-block transition-transform', ouvert && 'rotate-90')}>
                   ›
@@ -212,7 +212,7 @@ function RootGapCard({
                 {ouvert ? 'Masquer l’explication' : 'Voir l’explication'}
               </button>
               {ouvert && (
-                <p className="mt-0.5 max-w-[380px] text-[14px] leading-relaxed text-ink-subtle">{skill.description}</p>
+                <p className="mt-0.5 max-w-[380px] text-petit leading-relaxed text-ink-subtle">{skill.description}</p>
               )}
             </>
           )}
@@ -232,7 +232,7 @@ function RootGapCard({
 /** Renvoi vers la vue graphe, affiche sous le chemin. */
 export function GraphHint({ onOpen }: { onOpen: () => void }) {
   return (
-    <p className="mt-4 rounded-card border border-line bg-surface px-4 py-3.5 text-[14px] leading-relaxed text-ink-subtle">
+    <p className="mt-4 rounded-card border border-line bg-surface px-4 py-3.5 text-petit leading-relaxed text-ink-subtle">
       Tout ton programme, et comment tes compétences se tiennent, est dans ton graphe,{' '}
       <button
         type="button"

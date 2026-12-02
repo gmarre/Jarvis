@@ -80,15 +80,15 @@ export function AujourdhuiProf({
 
   return (
     <section aria-label="Aujourd’hui" className="mb-6 flex flex-col gap-3 rounded-panel border-2 border-accent-200 bg-surface px-4 py-4 sm:px-5">
-      <h2 className="font-display text-[22px] font-semibold text-ink">Aujourd’hui</h2>
+      <h2 className="font-display text-titre font-semibold text-ink">Aujourd’hui</h2>
 
       {coursDuJour.length > 0 && (
         <ul aria-label="Mes cours du jour" className="flex flex-col gap-2">
           {coursDuJour.map((s) => (
             <li key={s.id} className="flex items-center gap-3 rounded-[12px] bg-accent-50 px-3 py-2">
-              <span className="flex-1 text-[15px] font-semibold text-ink">Cours à {formatHour(s.start_at)}</span>
+              <span className="flex-1 text-corps font-semibold text-ink">Cours à {formatHour(s.start_at)}</span>
               {seanceOuverte(s.start_at, s.duree_min) && (
-                <Link to={`/seance/${s.id}`} className="flex h-11 items-center rounded-btn bg-accent px-4 text-[14px] font-bold text-on-accent">
+                <Link to={`/seance/${s.id}`} className="flex h-11 items-center rounded-btn bg-accent px-4 text-petit font-bold text-on-accent">
                   Rejoindre
                 </Link>
               )}
@@ -98,12 +98,12 @@ export function AujourdhuiProf({
       )}
 
       {erreur && <Notice tone="progress">Impossible de lire tes élèves suivis pour l’instant. Réessaie dans un moment.</Notice>}
-      {!erreur && etat === null && <p className="text-[14px] text-ink-muted">Lecture de tes élèves…</p>}
+      {!erreur && etat === null && <p className="text-petit text-ink-muted">Lecture de tes élèves…</p>}
 
       {etat && etat.demandes.length > 0 && (
         <Link
           to="/prof/eleves"
-          className="flex min-h-[48px] items-center justify-between gap-2 rounded-[12px] border border-line px-3 text-[15px] font-semibold text-accent-700 hover:bg-muted"
+          className="flex min-h-[48px] items-center justify-between gap-2 rounded-[12px] border border-line px-3 text-corps font-semibold text-accent-700 hover:bg-muted"
         >
           {etat.demandes.length === 1
             ? `${etat.demandes[0].prenom} te demande un suivi`
@@ -114,24 +114,24 @@ export function AujourdhuiProf({
 
       {etat && etat.aRelancer.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h3 className="text-[15px] font-semibold text-ink">À relancer</h3>
+          <h3 className="text-corps font-semibold text-ink">À relancer</h3>
           <ul aria-label="Élèves à relancer" className="flex flex-col gap-2">
             {etat.aRelancer.map((r) => (
               <li key={r.suivi.suivi_id} className="flex flex-col gap-2 rounded-[12px] border border-line px-3 py-2.5 sm:flex-row sm:items-center">
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <span className="text-[15px] font-semibold text-ink">
+                  <span className="text-corps font-semibold text-ink">
                     {r.suivi.prenom}
                     {r.suivi.niveau_scolaire && <span className="font-normal text-ink-muted"> · {r.suivi.niveau_scolaire}</span>}
                   </span>
-                  <span className="text-[14px] leading-[19px] text-ink-muted">{r.raisons.map((x) => texteRaison(x, nomCompetence)).join(' · ')}</span>
+                  <span className="text-petit leading-[19px] text-ink-muted">{r.raisons.map((x) => texteRaison(x, nomCompetence)).join(' · ')}</span>
                 </div>
                 <div className="flex shrink-0 gap-2">
-                  <Link to={`/suivi/${r.suivi.suivi_id}`} className="flex h-11 items-center rounded-btn bg-accent px-3.5 text-[14px] font-bold text-on-accent">
+                  <Link to={`/suivi/${r.suivi.suivi_id}`} className="flex h-11 items-center rounded-btn bg-accent px-3.5 text-petit font-bold text-on-accent">
                     Écrire
                   </Link>
                   <Link
                     to={`/prof/eleves/${r.suivi.eleve_id}`}
-                    className="flex h-11 items-center rounded-btn border border-line px-3.5 text-[14px] font-semibold text-ink hover:bg-muted"
+                    className="flex h-11 items-center rounded-btn border border-line px-3.5 text-petit font-semibold text-ink hover:bg-muted"
                   >
                     Sa fiche
                   </Link>
@@ -145,7 +145,7 @@ export function AujourdhuiProf({
       {erreurComptes && <Notice tone="progress">Impossible de lire tes comptes rendus pour l’instant.</Notice>}
       {aEcrire.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h3 className="text-[15px] font-semibold text-ink">Comptes rendus à écrire</h3>
+          <h3 className="text-corps font-semibold text-ink">Comptes rendus à écrire</h3>
           <ul aria-label="Comptes rendus à écrire" className="flex flex-col gap-2">
             {aEcrire.map((s) => (
               <FormulaireCompteRendu key={s.id} slot={s} onEcrit={(cr) => setComptes((c) => [cr, ...(c ?? [])])} />
@@ -155,7 +155,7 @@ export function AujourdhuiProf({
       )}
 
       {etat && etat.demandes.length === 0 && etat.aRelancer.length === 0 && aEcrire.length === 0 && (
-        <p className="text-[14px] text-ink-muted">
+        <p className="text-petit text-ink-muted">
           {coursDuJour.length === 0 ? 'Aucun cours aujourd’hui, et rien ne presse : ' : 'Rien d’autre ne presse : '}
           tes élèves suivis avancent.
         </p>

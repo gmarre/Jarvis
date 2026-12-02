@@ -18,7 +18,7 @@ function quand(slot: Pick<AvailabilitySlot, 'start_at'>): string {
 }
 
 const CHAMP =
-  'min-h-[72px] w-full rounded-[12px] border border-line bg-surface px-3 py-2 text-[15px] text-ink focus:border-accent focus:shadow-focus focus:outline-none'
+  'min-h-[72px] w-full rounded-[12px] border border-line bg-surface px-3 py-2 text-corps text-ink focus:border-accent focus:shadow-focus focus:outline-none'
 
 /** Le formulaire du professeur, pour un cours commence sans compte rendu. */
 export function FormulaireCompteRendu({ slot, onEcrit }: { slot: AvailabilitySlot; onEcrit: (cr: CompteRendu) => void }) {
@@ -47,7 +47,7 @@ export function FormulaireCompteRendu({ slot, onEcrit }: { slot: AvailabilitySlo
   if (!ouvert) {
     return (
       <li className="flex items-center gap-3 rounded-[12px] border border-line px-3 py-2">
-        <span className="flex-1 text-[15px] text-ink">Cours du {quand(slot)}</span>
+        <span className="flex-1 text-corps text-ink">Cours du {quand(slot)}</span>
         <Button size="sm" onClick={() => setOuvert(true)}>
           Écrire
         </Button>
@@ -79,22 +79,22 @@ export function FormulaireCompteRendu({ slot, onEcrit }: { slot: AvailabilitySlo
 
   return (
     <li className="flex flex-col gap-2.5 rounded-[12px] border-2 border-accent-200 px-3 py-3">
-      <span className="text-[15px] font-semibold text-ink">Cours du {quand(slot)}</span>
-      <label className="flex flex-col gap-1 text-[14px] font-semibold text-ink-soft">
+      <span className="text-corps font-semibold text-ink">Cours du {quand(slot)}</span>
+      <label className="flex flex-col gap-1 text-petit font-semibold text-ink-soft">
         Ce que vous avez travaillé
         <textarea className={CHAMP} maxLength={LIMITE} value={travaille} onChange={(e) => setTravaille(e.target.value)} />
       </label>
-      <label className="flex flex-col gap-1 text-[14px] font-semibold text-ink-soft">
+      <label className="flex flex-col gap-1 text-petit font-semibold text-ink-soft">
         À revoir (facultatif)
         <textarea className={CHAMP} maxLength={LIMITE} value={aRevoir} onChange={(e) => setARevoir(e.target.value)} />
       </label>
-      <label className="flex flex-col gap-1 text-[14px] font-semibold text-ink-soft">
+      <label className="flex flex-col gap-1 text-petit font-semibold text-ink-soft">
         Le devoir (facultatif)
         <textarea className={CHAMP} maxLength={LIMITE} value={devoir} onChange={(e) => setDevoir(e.target.value)} />
       </label>
-      <p className="text-[14px] text-ink-muted">Les élèves inscrits et leurs parents le liront.</p>
+      <p className="text-petit text-ink-muted">Les élèves inscrits et leurs parents le liront.</p>
       {inscrits.map((i) => (
-        <label key={i.eleve_id} className="flex flex-col gap-1 text-[14px] font-semibold text-ink-soft">
+        <label key={i.eleve_id} className="flex flex-col gap-1 text-petit font-semibold text-ink-soft">
           Un mot pour {i.prenom || 'cet élève'} (facultatif : lui et son parent seuls le liront)
           <textarea
             className={CHAMP}
@@ -105,7 +105,7 @@ export function FormulaireCompteRendu({ slot, onEcrit }: { slot: AvailabilitySlo
         </label>
       ))}
       {erreur && (
-        <p role="alert" className="text-[14px] font-medium text-wrong">
+        <p role="alert" className="text-petit font-medium text-wrong">
           {erreur}
         </p>
       )}
@@ -144,25 +144,25 @@ export function ComptesRendusRecus({
   if (lignes.length === 0) return null
   return (
     <section aria-label="Comptes rendus de cours" className={className}>
-      <h2 className="mb-2.5 text-[16px] font-semibold text-ink">Comptes rendus de cours</h2>
+      <h2 className="mb-2.5 text-corps font-semibold text-ink">Comptes rendus de cours</h2>
       <ul className="flex flex-col gap-2.5">
         {lignes.map(({ c, slot }) => (
           <li key={c.slot_id} className="flex flex-col gap-1.5 rounded-panel border border-line bg-surface px-4 py-3">
-            <span className="text-[14px] font-semibold text-ink-muted">
+            <span className="text-petit font-semibold text-ink-muted">
               {quand(slot)} · {nomDuProf(c.prof_id)}
             </span>
-            <p className="text-[15px] text-ink">
+            <p className="text-corps text-ink">
               <span className="font-semibold">Travaillé : </span>
               {c.travaille}
             </p>
             {c.a_revoir && (
-              <p className="text-[15px] text-ink">
+              <p className="text-corps text-ink">
                 <span className="font-semibold">À revoir : </span>
                 {c.a_revoir}
               </p>
             )}
             {c.devoir && (
-              <p className="text-[15px] text-ink">
+              <p className="text-corps text-ink">
                 <span className="font-semibold">Devoir : </span>
                 {c.devoir}
               </p>
@@ -170,7 +170,7 @@ export function ComptesRendusRecus({
             {mots
               .filter((m) => m.slot_id === c.slot_id)
               .map((m) => (
-                <p key={m.eleve_id} className="rounded-[10px] bg-accent-50 px-3 py-2 text-[15px] text-ink">
+                <p key={m.eleve_id} className="rounded-[10px] bg-accent-50 px-3 py-2 text-corps text-ink">
                   <span className="font-semibold text-accent-700">Le mot du professeur : </span>
                   {m.mot}
                 </p>
@@ -202,7 +202,7 @@ export function ComptesRendusDeMesCours({ className }: { className?: string }) {
       annule = true
     }
   }, [])
-  if (erreur) return <p className={`text-[14px] text-progress-700 ${className ?? ''}`}>Les comptes rendus de cours n’ont pas pu être lus.</p>
+  if (erreur) return <p className={`text-petit text-progress-700 ${className ?? ''}`}>Les comptes rendus de cours n’ont pas pu être lus.</p>
   return (
     <ComptesRendusRecus
       className={className}

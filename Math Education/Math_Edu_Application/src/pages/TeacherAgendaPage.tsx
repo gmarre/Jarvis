@@ -100,7 +100,7 @@ export default function TeacherAgendaPage() {
           <div className="flex flex-col gap-6">
             {jours.map(({ jour, slots }) => (
               <section key={jour.toISOString()}>
-                <h2 className="mb-2.5 text-[14px] font-semibold text-ink">
+                <h2 className="mb-2.5 text-petit font-semibold text-ink">
                   {formatWeekday(jour.toISOString())} {formatDateShort(jour.toISOString())}
                 </h2>
                 <div className="flex flex-col gap-3">
@@ -172,11 +172,11 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
     <Card>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-[14px] font-semibold text-ink">
+          <p className="text-petit font-semibold text-ink">
             {formatMinutes(debut)} – {formatMinutes(debut + slot.duree_min)}
-            <span className="ml-2 text-[14px] font-normal text-ink-faint">{dureeLisible(slot.duree_min)}</span>
+            <span className="ml-2 text-petit font-normal text-ink-faint">{dureeLisible(slot.duree_min)}</span>
           </p>
-          <p className="text-[14px] text-ink-subtle">{offre?.titre ?? 'Cours libre'}</p>
+          <p className="text-petit text-ink-subtle">{offre?.titre ?? 'Cours libre'}</p>
         </div>
         <Badge tone={slot.places_prises > 0 ? 'mastered' : 'neutral'}>
           {slot.places_prises} / {slot.capacite} inscrit{slot.places_prises > 1 ? 's' : ''}
@@ -186,7 +186,7 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
       {inscrits && inscrits.length > 0 && (
         <ul className="mt-3 flex flex-col gap-1.5">
           {inscrits.map((i) => (
-            <li key={i.eleve_id} className="flex flex-wrap items-center gap-2 text-[14px] text-ink-soft">
+            <li key={i.eleve_id} className="flex flex-wrap items-center gap-2 text-petit text-ink-soft">
               <span className="font-semibold">{i.prenom || 'Élève'}</span>
               {i.skill_id && <span className="text-ink-faint">· {getSkill(i.skill_id)?.label ?? i.skill_id}</span>}
               {i.partage ? (
@@ -194,7 +194,7 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
                   Voir son graphe
                 </Link>
               ) : (
-                <span className="text-[14px] text-ink-faint">progression non partagée</span>
+                <span className="text-petit text-ink-faint">progression non partagée</span>
               )}
             </li>
           ))}
@@ -212,7 +212,7 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
             href={lien}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex min-h-[44px] items-center rounded-xl bg-accent px-4 text-[14px] font-semibold text-on-accent hover:bg-accent-600"
+            className="inline-flex min-h-[44px] items-center rounded-xl bg-accent px-4 text-petit font-semibold text-on-accent hover:bg-accent-600"
           >
             Ouvrir la visio
           </a>
@@ -227,9 +227,9 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
       {suggestions && (
         <div className="mt-3 rounded-xl border border-divider bg-canvas p-3">
           {suggestions.length === 0 ? (
-            <p className="text-[14px] text-ink-subtle">Aucune lacune commune : les élèves sont prêts pour ces compétences.</p>
+            <p className="text-petit text-ink-subtle">Aucune lacune commune : les élèves sont prêts pour ces compétences.</p>
           ) : (
-            <ul className="flex flex-col gap-1.5 text-[14px] text-ink-soft">
+            <ul className="flex flex-col gap-1.5 text-petit text-ink-soft">
               {suggestions.map((s) => (
                 <li key={s.skillId} className="flex flex-wrap items-center justify-between gap-2">
                   <span>
@@ -272,19 +272,19 @@ function PlanPrepare({ skillId }: { skillId: string }) {
   const NIVEAU = { decouverte: 'Découverte', entrainement: 'Entraînement', maitrise: 'Maîtrise' } as const
   return (
     <div className="mt-3 rounded-xl border border-accent bg-accent-50 p-3" role="region" aria-label="Cours préparé">
-      <p className="text-[14px] font-semibold text-ink">
+      <p className="text-petit font-semibold text-ink">
         Cours préparé : {getSkill(skillId)?.label ?? skillId}
       </p>
-      <p className="text-[14px] text-ink-subtle">
+      <p className="text-petit text-ink-subtle">
         La séance en direct s’ouvre sur cette compétence, ces {plan.length} exercices en tête, à envoyer un par un.
       </p>
       <ol className="mt-2 flex flex-col gap-1.5">
         {plan.map((ex, i) => (
-          <li key={ex.id} className="text-[14px] text-ink-soft">
+          <li key={ex.id} className="text-petit text-ink-soft">
             <span className="font-semibold">
               {i + 1}. {NIVEAU[ex.level]}
             </span>
-            <RichText className="line-clamp-2 text-[14px] text-ink">{ex.statement}</RichText>
+            <RichText className="line-clamp-2 text-petit text-ink">{ex.statement}</RichText>
           </li>
         ))}
       </ol>

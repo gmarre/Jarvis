@@ -33,7 +33,7 @@ export function PastilleClasse({
   const enMots = premier === dernier ? classeEnClair(premier) : `${classeEnClair(premier)} à ${classeEnClair(dernier)}`
   return (
     <span
-      className={cn('inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[14px] font-semibold leading-[18px]', TON[place], className)}
+      className={cn('inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-petit font-semibold leading-[18px]', TON[place], className)}
       aria-label={`Niveau : ${enMots}`}
     >
       <Level value={premier} />

@@ -137,10 +137,10 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
       <div className="w-full max-w-[460px]">
         <Wordmark className="mb-6 text-base" />
 
-        <h1 className="font-display text-[26px] font-medium leading-tight tracking-[-0.015em] text-ink sm:text-[30px]">
+        <h1 className="font-display text-grand font-medium leading-tight tracking-[-0.015em] text-ink sm:text-grand">
           Dernière étape
         </h1>
-        <p className="mb-6 mt-2 text-[14px] leading-relaxed text-ink-subtle">
+        <p className="mb-6 mt-2 text-petit leading-relaxed text-ink-subtle">
           Connecté avec {profile.email}. Il nous manque de quoi construire ton parcours.
         </p>
 
@@ -154,7 +154,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
           <form onSubmit={handleSubmit} noValidate>
             {roleOuvert && (
               <>
-                <p className="mb-2.5 text-[14px] font-semibold uppercase leading-none tracking-[0.06em] text-ink-faint">
+                <p className="mb-2.5 text-petit font-semibold uppercase leading-none tracking-[0.06em] text-ink-faint">
                   Je suis
                 </p>
                 <Segmented<UserRole>
@@ -169,7 +169,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
                     ...(estInvitationParent() || role === 'parent' ? [{ value: 'parent' as const, label: 'Parent' }] : []),
                   ]}
                 />
-                <p className="mb-5 text-[14px] leading-relaxed text-ink-subtle">
+                <p className="mb-5 text-petit leading-relaxed text-ink-subtle">
                   Ce choix est définitif pour ce compte.
                 </p>
               </>
@@ -234,7 +234,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
 
             {needsConsent && (
               <div className="mt-4 rounded-card border border-accent-100 bg-accent-50 p-4">
-                <p className="mb-2.5 text-[14px] font-semibold leading-none text-accent-700">
+                <p className="mb-2.5 text-petit font-semibold leading-none text-accent-700">
                   {age === null
                     ? "Moins de 15 ans : accord d'un parent requis"
                     : `${age} ans : accord d'un parent requis`}
@@ -257,7 +257,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
                   scolaires. Il recevra un email de confirmation.
                 </Checkbox>
                 {errors.consentement && (
-                  <p role="alert" className="mt-2 text-[14px] font-medium text-wrong-600">
+                  <p role="alert" className="mt-2 text-petit font-medium text-wrong-600">
                     {errors.consentement}
                   </p>
                 )}
@@ -270,7 +270,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
           </form>
         </Card>
 
-        <p className="mt-6 text-center text-[14px] leading-relaxed text-ink-faint">
+        <p className="mt-6 text-center text-petit leading-relaxed text-ink-faint">
           Données hébergées dans l'Union européenne. Un parent peut retirer son accord et
           supprimer le compte à tout moment.
         </p>

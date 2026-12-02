@@ -115,7 +115,7 @@ export default function MindmapListPage() {
               value={texte}
               onChange={(event) => setTexte(event.target.value)}
               placeholder="Chercher une leçon ou une compétence"
-              className="min-h-[46px] w-full rounded-card border border-line bg-surface pl-10 pr-4 text-[14px] text-ink outline-none placeholder:text-ink-faint focus:border-accent focus:ring-2 focus:ring-accent-100"
+              className="min-h-[46px] w-full rounded-card border border-line bg-surface pl-10 pr-4 text-petit text-ink outline-none placeholder:text-ink-faint focus:border-accent focus:ring-2 focus:ring-accent-100"
             />
           </div>
           <ul className="flex flex-wrap gap-2" aria-label="Domaines">
@@ -125,7 +125,7 @@ export default function MindmapListPage() {
                 aria-pressed={domaine === null}
                 onClick={() => setDomaine(null)}
                 className={cn(
-                  'min-h-[40px] rounded-full border px-3.5 text-[14px] font-semibold transition',
+                  'min-h-[40px] rounded-full border px-3.5 text-petit font-semibold transition',
                   domaine === null ? 'border-ink bg-ink text-on-ink' : 'border-line bg-surface text-ink-muted hover:bg-muted',
                 )}
               >
@@ -139,7 +139,7 @@ export default function MindmapListPage() {
                   aria-pressed={domaine === d}
                   onClick={() => setDomaine(domaine === d ? null : d)}
                   className={cn(
-                    'inline-flex min-h-[40px] items-center gap-2 rounded-full border px-3.5 text-[14px] font-semibold transition',
+                    'inline-flex min-h-[40px] items-center gap-2 rounded-full border px-3.5 text-petit font-semibold transition',
                     domaine === d ? 'border-ink bg-ink text-on-ink' : 'border-line bg-surface text-ink-muted hover:bg-muted',
                   )}
                 >
@@ -153,7 +153,7 @@ export default function MindmapListPage() {
 
         {filtre && filtrees.length === 0 && (
           <Card tone="flat" className="mb-6">
-            <p className="text-[14px] leading-relaxed text-ink-subtle">
+            <p className="text-petit leading-relaxed text-ink-subtle">
               Aucune leçon ne correspond. Essaie un autre mot, ou{' '}
               <Link to={`/recherche?q=${encodeURIComponent(texte)}`} className="font-semibold text-accent">
                 cherche dans tout le cours
@@ -165,7 +165,7 @@ export default function MindmapListPage() {
 
         {dueCards.length > 0 && (
           <section className="mb-8">
-            <h2 className="mb-3 font-display text-[17px] font-medium text-ink">
+            <h2 className="mb-3 font-display text-corps font-medium text-ink">
               À revoir aujourd'hui
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -178,7 +178,7 @@ export default function MindmapListPage() {
 
         {otherCards.length > 0 && (
           <section>
-            <h2 className="mb-3 font-display text-[17px] font-medium text-ink">
+            <h2 className="mb-3 font-display text-corps font-medium text-ink">
               {filtre ? `${filtrees.length} leçon${filtrees.length > 1 ? 's' : ''}` : 'Toutes les leçons'}
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -238,10 +238,10 @@ function MindmapCard({
         )}
       </div>
 
-      <h3 className="font-display text-[16px] font-medium leading-snug text-ink">
+      <h3 className="font-display text-corps font-medium leading-snug text-ink">
         {mindmap.title}
       </h3>
-      <p className="mt-1 text-[14px] text-ink-faint">
+      <p className="mt-1 text-petit text-ink-faint">
         {levels.map((level, index) => (
           <span key={level}>
             {index > 0 && ' · '}
@@ -251,7 +251,7 @@ function MindmapCard({
       </p>
 
       <div className="mt-4">
-        <div className="mb-1.5 flex items-baseline justify-between text-[14px] text-ink-subtle">
+        <div className="mb-1.5 flex items-baseline justify-between text-petit text-ink-subtle">
           <span>Compétences acquises</span>
           <span className="font-semibold text-ink-faint">
             {mastered} / {skills.length}
@@ -265,7 +265,7 @@ function MindmapCard({
       </div>
 
       <div className="mt-4 flex items-center justify-between border-t border-divider pt-3.5">
-        <span className="text-[14px] text-ink-faint">
+        <span className="text-petit text-ink-faint">
           {due > 0
             ? 'Échéance atteinte'
             : nextReview

@@ -22,14 +22,14 @@ export function LienVisio({ slotId }: { slotId: string }) {
     }
   }, [slotId])
 
-  if (erreur) return <p className="text-center text-[14px] text-ink-faint">Le lien de la visio n'a pas pu être lu.</p>
+  if (erreur) return <p className="text-center text-petit text-ink-faint">Le lien de la visio n'a pas pu être lu.</p>
   if (!lien) return null
   return (
     <a
       href={lien}
       target="_blank"
       rel="noreferrer noopener"
-      className="mb-2 flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent text-[14px] font-semibold text-on-accent hover:bg-accent-600"
+      className="mb-2 flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent text-petit font-semibold text-on-accent hover:bg-accent-600"
     >
       <IconVideo size={16} />
       Rejoindre la visio

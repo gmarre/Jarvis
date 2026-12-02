@@ -61,8 +61,8 @@ export default function RappelPage() {
         <Wordmark className="mb-6 text-base" />
         {chargement.etat === 'erreur' ? (
           <Card>
-            <h1 className="mb-2 font-display text-[22px] font-medium leading-tight text-ink">Lien introuvable</h1>
-            <p className="text-[14px] leading-relaxed text-ink-subtle">{chargement.message}</p>
+            <h1 className="mb-2 font-display text-titre font-medium leading-tight text-ink">Lien introuvable</h1>
+            <p className="text-petit leading-relaxed text-ink-subtle">{chargement.message}</p>
           </Card>
         ) : (
           <Contenu rappel={chargement.rappel} pending={pending} erreur={erreur} onRepondre={repondre} />
@@ -89,12 +89,12 @@ function Contenu({
 
   return (
     <Card>
-      <h1 className="mb-3 font-display text-[24px] font-medium leading-tight tracking-[-0.015em] text-ink">
+      <h1 className="mb-3 font-display text-grand font-medium leading-tight tracking-[-0.015em] text-ink">
         {demande ? `${prenom} demande des rappels de travail` : 'Rappels de travail'}
       </h1>
 
       {demande && (
-        <div className="flex flex-col gap-3 text-[14px] leading-relaxed text-ink-soft">
+        <div className="flex flex-col gap-3 text-petit leading-relaxed text-ink-soft">
           <p>
             {prenom} a choisi ses jours de travail sur Racine et aimerait qu'un petit email vous soit envoyé
             ces jours-là, vers {h}, s'il n'a encore rien fait.
@@ -103,7 +103,7 @@ function Contenu({
         </div>
       )}
       {rappel.etat === 'actif' && (
-        <p className="text-[14px] leading-relaxed text-ink-soft">
+        <p className="text-petit leading-relaxed text-ink-soft">
           Les rappels pour {prenom} sont actifs, vers {h}, les jours de travail choisis. Vous pouvez les arrêter
           en un clic.
         </p>

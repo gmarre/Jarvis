@@ -33,7 +33,7 @@ export function MonParent({ onCorriger }: { onCorriger: () => void }) {
           <span className="block break-all font-semibold">{profile.email_parent}</span>
           Ton parent a confirmé : il suit ta progression dans son espace parent.
         </Notice>
-        <p className="text-[14px] leading-relaxed text-ink-subtle">
+        <p className="text-petit leading-relaxed text-ink-subtle">
           Cette adresse ne se change pas depuis ton compte : ton parent garde ainsi l’accès à ton travail.
         </p>
       </div>
@@ -73,7 +73,7 @@ export function MonParent({ onCorriger }: { onCorriger: () => void }) {
   if (profile.email_parent) {
     return (
       <div className="flex flex-col gap-2.5">
-        <p className="text-[14px] leading-relaxed text-ink-subtle">
+        <p className="text-petit leading-relaxed text-ink-subtle">
           Invitation en attente pour <strong className="break-all text-ink">{profile.email_parent}</strong>. Ton parent
           confirme par le lien reçu, puis crée son espace.
         </p>
@@ -99,7 +99,7 @@ export function MonParent({ onCorriger }: { onCorriger: () => void }) {
         if (valide) void inviter(adresse.trim())
       }}
     >
-      <p className="text-[14px] leading-relaxed text-ink-subtle">
+      <p className="text-petit leading-relaxed text-ink-subtle">
         Invite un parent : il reçoit un lien, crée son espace et suit ta progression (graphe, exercices, ce qu’il te
         reste à travailler).
       </p>

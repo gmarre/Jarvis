@@ -63,7 +63,7 @@ export default function AnnalesPage() {
         )}
         {examens.map((examen) => (
           <section key={examen} aria-label={EXAMENS[examen]} className="mb-8 flex flex-col gap-3">
-            <h2 className="font-display text-[20px] font-medium text-ink">{EXAMENS[examen]}</h2>
+            <h2 className="font-display text-titre font-medium text-ink">{EXAMENS[examen]}</h2>
             {modeles(cartes.filter((s) => s.examen === examen)).map((m) => (
               <CarteDuSujet key={m.base.id} sujet={m.base} versions={m.versions} passages={passages} />
             ))}
@@ -113,13 +113,13 @@ function ProblemesParTheme({ sujets }: { sujets: SujetResume[] }) {
 
   return (
     <section aria-label="Problèmes du brevet par thème" className="mb-8 flex flex-col gap-3">
-      <h2 className="font-display text-[20px] font-medium text-ink">Problèmes du brevet par thème</h2>
-      <p className="text-[14px] leading-relaxed text-ink-subtle">
+      <h2 className="font-display text-titre font-medium text-ink">Problèmes du brevet par thème</h2>
+      <p className="text-petit leading-relaxed text-ink-subtle">
         Un problème à la fois, corrigé tout de suite avec les étapes pour te guider. Il ne change pas tes niveaux.
       </p>
       {themes.map((t) => (
         <details key={t.domaine ?? 'autres'} className="group rounded-card border border-divider bg-surface">
-          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-[15px] font-semibold text-ink">
+          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-corps font-semibold text-ink">
             <span>
               {t.nom}{' '}
               <span className="font-normal text-ink-subtle">
@@ -138,8 +138,8 @@ function ProblemesParTheme({ sujets }: { sujets: SujetResume[] }) {
                   className="flex min-h-[44px] flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-btn border border-line px-3.5 py-2.5 text-ink hover:border-accent"
                 >
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-[15px] font-semibold">{p.titre}</span>
-                    <span className="text-[14px] text-ink-subtle">{p.origine}</span>
+                    <span className="text-corps font-semibold">{p.titre}</span>
+                    <span className="text-petit text-ink-subtle">{p.origine}</span>
                   </span>
                   <Badge>{p.points} points</Badge>
                 </Link>

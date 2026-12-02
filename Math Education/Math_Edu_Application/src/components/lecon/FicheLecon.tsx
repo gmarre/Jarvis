@@ -47,7 +47,7 @@ function BoutonAutrement({ a, ouvert, onClick }: { a: Autrement; ouvert: boolean
         type="button"
         aria-expanded
         onClick={onClick}
-        className="flex min-h-[48px] w-full items-center justify-center rounded-btn border-2 border-accent bg-surface px-4 text-[15px] font-bold text-accent-700"
+        className="flex min-h-[48px] w-full items-center justify-center rounded-btn border-2 border-accent bg-surface px-4 text-corps font-bold text-accent-700"
       >
         Masquer l’autre explication
       </button>
@@ -65,8 +65,8 @@ function BoutonAutrement({ a, ouvert, onClick }: { a: Autrement; ouvert: boolean
         <PictoMethode methode={a.methode} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-[16px] font-bold leading-5">Voir autrement</span>
-        <span className="text-[14px] font-medium leading-[18px] opacity-90">{LIBELLE_METHODE[a.methode]}</span>
+        <span className="text-corps font-bold leading-5">Voir autrement</span>
+        <span className="text-petit font-medium leading-[18px] opacity-90">{LIBELLE_METHODE[a.methode]}</span>
       </span>
       <IconChevronRight size={20} className="shrink-0 transition group-hover:translate-x-0.5" />
     </button>
@@ -79,25 +79,25 @@ function RectoIdee({ idee, grand, bouton }: { idee: Idee; grand?: boolean; bouto
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <div className="flex items-center justify-between gap-3">
-        <span className={cn('flex items-center gap-1.5 text-[14px] font-bold uppercase tracking-[0.04em]', s.texte)}>
+        <span className={cn('flex items-center gap-1.5 text-petit font-bold uppercase tracking-[0.04em]', s.texte)}>
           <span aria-hidden className={cn('h-2 w-2 rounded-full', s.point)} />
           {LIBELLE_TYPE[idee.type]}
         </span>
         {bouton}
       </div>
       {idee.titre && (
-        <h3 className={cn('font-semibold text-ink', grand ? 'text-[21px] leading-7' : 'text-[18px] leading-6')}>
+        <h3 className={cn('font-semibold text-ink', grand ? 'text-titre leading-7' : 'text-titre leading-6')}>
           <EnLigne texte={idee.titre} />
         </h3>
       )}
-      <p className={cn('text-ink', grand ? 'text-[19px] leading-[30px]' : 'text-[17px] leading-[27px]')}>
+      <p className={cn('text-ink', grand ? 'text-titre leading-[30px]' : 'text-corps leading-[27px]')}>
         <EnLigne texte={idee.texte} />
       </p>
       {idee.calculs.length > 0 && (
         <div className="mt-1 flex flex-col gap-1.5 rounded-[12px] bg-muted px-3.5 py-3">
-          <span className="text-[14px] font-bold text-ink-soft">Par exemple</span>
+          <span className="text-petit font-bold text-ink-soft">Par exemple</span>
           {idee.calculs.map((c, i) => (
-            <p key={i} className={cn('text-ink', grand ? 'text-[18px] leading-[30px]' : 'text-[16px] leading-[27px]')}>
+            <p key={i} className={cn('text-ink', grand ? 'text-titre leading-[30px]' : 'text-corps leading-[27px]')}>
               <EnLigne texte={c} />
             </p>
           ))}
@@ -154,12 +154,12 @@ function BandeauAutrement({ lecon, tout, onBasculer }: { lecon: LeconEnCartes; t
       className="flex flex-col gap-3 rounded-panel border-2 border-accent-200 bg-accent-50 px-4 py-3.5 sm:flex-row sm:items-center"
     >
       <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <span className="text-[16px] font-bold text-ink">
+        <span className="text-corps font-bold text-ink">
           {autres.length === 1 ? 'Une idée s’explique aussi autrement' : `${autres.length} idées s’expliquent aussi autrement`}
         </span>
         <ul className="flex flex-wrap gap-1.5">
           {methodes.map((m) => (
-            <li key={m} className="flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-[14px] font-semibold text-accent-700">
+            <li key={m} className="flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-petit font-semibold text-accent-700">
               <PictoMethode methode={m} size={18} />
               {LIBELLE_METHODE[m]}
             </li>
@@ -169,7 +169,7 @@ function BandeauAutrement({ lecon, tout, onBasculer }: { lecon: LeconEnCartes; t
       <button
         type="button"
         onClick={onBasculer}
-        className="flex min-h-[48px] shrink-0 items-center justify-center rounded-btn bg-accent px-4 text-[15px] font-bold text-on-accent"
+        className="flex min-h-[48px] shrink-0 items-center justify-center rounded-btn bg-accent px-4 text-corps font-bold text-on-accent"
       >
         {tout ? 'Revenir aux règles' : 'Tout voir autrement'}
       </button>
@@ -189,9 +189,9 @@ export function CartesDeLaLecon({ lecon, grand }: { lecon: LeconEnCartes; grand?
         <section key={k} aria-label={p.titre || `Partie ${k + 1}`} className="flex flex-col gap-3">
           {(p.titre || lecon.parties.length > 1) && (
             <h2 className="mt-3 flex flex-col gap-0.5">
-              <span className="text-[14px] font-bold uppercase tracking-[0.04em] text-ink-subtle">Partie {k + 1}</span>
+              <span className="text-petit font-bold uppercase tracking-[0.04em] text-ink-subtle">Partie {k + 1}</span>
               {p.titre && (
-                <span className={cn('font-display font-semibold text-ink', grand ? 'text-[24px] leading-8' : 'text-[20px] leading-[26px]')}>
+                <span className={cn('font-display font-semibold text-ink', grand ? 'text-grand leading-8' : 'text-titre leading-[26px]')}>
                   <EnLigne texte={p.titre} />
                 </span>
               )}
@@ -249,7 +249,7 @@ export function SommaireLecon({
                   return n
                 })
               }
-              className="flex min-h-[44px] items-center justify-between gap-2 text-left text-[14px] font-semibold text-ink"
+              className="flex min-h-[44px] items-center justify-between gap-2 text-left text-petit font-semibold text-ink"
             >
               <span>
                 {k + 1}. <EnLigne texte={p.titre || 'La leçon'} />
@@ -267,14 +267,14 @@ export function SommaireLecon({
                       onClick={() => aller(ancreIdee(i.id))}
                       aria-current={active === i.id ? 'location' : undefined}
                       className={cn(
-                        'flex min-h-[40px] w-full items-start gap-2.5 rounded-[10px] px-2 py-1.5 text-left text-[14px] leading-[19px] text-ink-muted hover:bg-muted',
+                        'flex min-h-[40px] w-full items-start gap-2.5 rounded-[10px] px-2 py-1.5 text-left text-petit leading-[19px] text-ink-muted hover:bg-muted',
                         active === i.id && 'bg-accent-50 font-semibold text-accent-700',
                       )}
                     >
                       <span aria-hidden className={cn('mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full', STYLE_TYPE[i.type].point)} />
                       <EnLigne texte={nomDansLeSommaire(i)} className="line-clamp-2 flex-1" />
                       {i.autrement && (
-                        <span className="mt-0.5 flex shrink-0 items-center gap-1 rounded-full bg-accent px-1.5 text-[14px] font-semibold text-on-accent">
+                        <span className="mt-0.5 flex shrink-0 items-center gap-1 rounded-full bg-accent px-1.5 text-petit font-semibold text-on-accent">
                           <PictoMethode methode={i.autrement.methode} size={14} />
                           autrement
                         </span>
@@ -291,7 +291,7 @@ export function SommaireLecon({
         <button
           type="button"
           onClick={() => aller(verifier)}
-          className="mt-1 flex min-h-[44px] items-center gap-2.5 rounded-[10px] px-2 text-left text-[14px] font-semibold text-accent-700 hover:bg-muted"
+          className="mt-1 flex min-h-[44px] items-center gap-2.5 rounded-[10px] px-2 text-left text-petit font-semibold text-accent-700 hover:bg-muted"
         >
           Je vérifie : les cartes défi
         </button>
@@ -316,14 +316,14 @@ export function JeVerifie({ cartes, grand }: { cartes: Flashcard[]; grand?: bool
         const vue = vues.has(c.id)
         return (
           <article key={c.id} className={cn('flex flex-col gap-3 rounded-panel border border-line bg-surface', grand ? 'px-6 py-5' : 'px-4 py-3.5')}>
-            <span className="text-[14px] font-bold uppercase tracking-[0.04em] text-accent-700">
+            <span className="text-petit font-bold uppercase tracking-[0.04em] text-accent-700">
               Question éclair {k + 1} sur {cartes.length}
             </span>
-            <RichText className={cn('font-medium text-ink', grand ? 'text-[19px] leading-[30px]' : 'text-[17px] leading-[27px]')}>{c.recto}</RichText>
+            <RichText className={cn('font-medium text-ink', grand ? 'text-titre leading-[30px]' : 'text-corps leading-[27px]')}>{c.recto}</RichText>
             {vue ? (
               <div className="rounded-[12px] bg-mastered-50 px-3.5 py-3">
-                <span className="text-[14px] font-bold text-mastered-700">La réponse</span>
-                <RichText className="text-[16px] leading-[26px] text-ink">{c.verso}</RichText>
+                <span className="text-petit font-bold text-mastered-700">La réponse</span>
+                <RichText className="text-corps leading-[26px] text-ink">{c.verso}</RichText>
               </div>
             ) : (
               <Button variant="secondary" onClick={() => setVues((v) => new Set(v).add(c.id))}>
@@ -348,7 +348,7 @@ export function CarteMentaleEnGrand({ markdown, titre, onFermer }: { markdown: s
   return (
     <div role="dialog" aria-modal="true" aria-label="Carte mentale" className="fixed inset-0 z-50 flex flex-col bg-canvas">
       <div className="flex items-center gap-2 border-b border-divider bg-surface px-4 py-2.5">
-        <span className="flex-1 text-[15px] font-semibold text-ink">Carte mentale</span>
+        <span className="flex-1 text-corps font-semibold text-ink">Carte mentale</span>
         <Button variant="secondary" size="sm" onClick={() => setToutDeplie((v) => !v)}>
           {toutDeplie ? 'Replier' : 'Tout déplier'}
         </Button>
@@ -364,7 +364,7 @@ export function CarteMentaleEnGrand({ markdown, titre, onFermer }: { markdown: s
       <div className="relative flex-1">
         <MindmapView markdown={markdown} title={titre} toutDeplie={toutDeplie} className="absolute inset-0 h-full w-full p-2" />
       </div>
-      <p className="py-2 text-center text-[14px] text-ink-faint">
+      <p className="py-2 text-center text-petit text-ink-faint">
         <span className="lg:hidden">Touche</span>
         <span className="hidden lg:inline">Clique</span> un rond pour déplier ou replier une branche.
       </p>

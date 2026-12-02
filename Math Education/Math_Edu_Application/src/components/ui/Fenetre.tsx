@@ -57,7 +57,7 @@ export function Fenetre({
         )}
       >
         <div className="flex items-center gap-2 border-b border-divider px-5 py-3">
-          <h2 className="min-w-0 flex-1 font-display text-[19px] font-medium text-ink">{titre}</h2>
+          <h2 className="min-w-0 flex-1 font-display text-titre font-medium text-ink">{titre}</h2>
           <button
             type="button"
             data-fermer

@@ -24,7 +24,7 @@ export function BoutonMessages({ surNav = true, className }: { surNav?: boolean;
       {total > 0 && (
         <span
           aria-hidden
-          className="absolute -right-1 -top-1 grid h-6 min-w-6 place-items-center rounded-full bg-wrong px-1 text-[14px] font-bold text-on-accent ring-2 ring-nav motion-safe:animate-pulse"
+          className="absolute -right-1 -top-1 grid h-6 min-w-6 place-items-center rounded-full bg-wrong px-1 text-petit font-bold text-on-accent ring-2 ring-nav motion-safe:animate-pulse"
         >
           {total > 9 ? '9+' : total}
         </span>

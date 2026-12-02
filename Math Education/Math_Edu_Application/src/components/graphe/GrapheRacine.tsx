@@ -300,10 +300,10 @@ export function GrapheRacine({ vue, filtre, progress, rangClasse, selectedId, on
           <IconPlus size={16} />
         </BoutonZoom>
         <BoutonZoom label="Tout voir" onClick={cadrer}>
-          <span className="px-1 text-[14px] font-semibold">Tout voir</span>
+          <span className="px-1 text-petit font-semibold">Tout voir</span>
         </BoutonZoom>
       </div>
-      <p className="pointer-events-none absolute bottom-2.5 left-3 rounded-lg bg-surface/85 px-2 py-1 text-[14px] text-ink-faint">
+      <p className="pointer-events-none absolute bottom-2.5 left-3 rounded-lg bg-surface/85 px-2 py-1 text-petit text-ink-faint">
         {/* Pas de doigts a la souris : le geste depend de l'ecran. */}
         <span className="lg:hidden">Glisse pour te déplacer · pince pour zoomer · touche une compétence</span>
         <span className="hidden lg:inline">Fais glisser pour te déplacer · molette pour zoomer · clique une compétence</span>
@@ -485,7 +485,7 @@ export function LegendeGraphe({ className }: { className?: string }) {
   ]
   return (
     <div className={cn('flex flex-col gap-3', className)}>
-      <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-ink-muted">
+      <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 text-petit text-ink-muted">
         {entrees.map(([dessin, texte]) => (
           <li key={texte} className="flex items-center gap-1.5">
             {dessin}
@@ -496,7 +496,7 @@ export function LegendeGraphe({ className }: { className?: string }) {
       <ul className="flex flex-wrap gap-1.5">
         {/* Seuls les domaines du contenu publie : pas de pastille pour un domaine du lycee encore vide. */}
         {Object.entries(NOM_COURT).filter(([domaine]) => domains.some((d) => d.id === domaine)).map(([domaine, nom]) => (
-          <li key={domaine} className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-[14px] font-semibold text-ink-muted">
+          <li key={domaine} className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-petit font-semibold text-ink-muted">
             <span className="h-2 w-2 rounded-full" style={{ background: couleurDe(domaine) }} aria-hidden />
             {nom}
           </li>

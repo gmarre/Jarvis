@@ -69,10 +69,10 @@ export default function AccordPage() {
 
         {chargement.etat === 'erreur' ? (
           <Card>
-            <h1 className="mb-2 font-display text-[22px] font-medium leading-tight text-ink">
+            <h1 className="mb-2 font-display text-titre font-medium leading-tight text-ink">
               Lien introuvable
             </h1>
-            <p className="text-[14px] leading-relaxed text-ink-subtle">
+            <p className="text-petit leading-relaxed text-ink-subtle">
               {chargement.message} Si votre enfant a renvoyé la demande, utilisez le lien du
               message le plus récent.
             </p>
@@ -113,12 +113,12 @@ function Demande({
 
   return (
     <Card>
-      <h1 className="mb-3 font-display text-[24px] font-medium leading-tight tracking-[-0.015em] text-ink">
+      <h1 className="mb-3 font-display text-grand font-medium leading-tight tracking-[-0.015em] text-ink">
         {titre}
       </h1>
 
       {invitation ? (
-        <div className="flex flex-col gap-3 text-[14px] leading-relaxed text-ink-soft">
+        <div className="flex flex-col gap-3 text-petit leading-relaxed text-ink-soft">
           <p>
             {prenom} s’entraîne en mathématiques sur Racine et vous invite à suivre sa progression. En
             confirmant, vous dites être son parent ; vous créerez ensuite votre espace avec l’adresse qui a reçu
@@ -127,7 +127,7 @@ function Demande({
           <p>Si vous ne connaissez pas cette demande, refusez-la : rien ne change pour {prenom}.</p>
         </div>
       ) : consentement ? (
-        <div className="flex flex-col gap-3 text-[14px] leading-relaxed text-ink-soft">
+        <div className="flex flex-col gap-3 text-petit leading-relaxed text-ink-soft">
           <p>
             {prenom} a créé un compte sur Racine, une application d'entraînement en
             mathématiques. Avant 15 ans, la loi demande l'accord d'un parent pour traiter les
@@ -140,7 +140,7 @@ function Demande({
           </p>
         </div>
       ) : (
-        <p className="text-[14px] leading-relaxed text-ink-soft">
+        <p className="text-petit leading-relaxed text-ink-soft">
           {accord.champ === 'email' ? (
             <>
               Nouvelle adresse email du compte : <strong>{accord.nouvelle_valeur}</strong>. Votre
@@ -204,8 +204,8 @@ function Demande({
           rattache par l'adresse qui a recu l'email (ParentPage). */}
       {accord.etat === 'confirme' && consentement && (
         <div className="mt-5 rounded-card border border-divider bg-canvas p-4">
-          <p className="text-[14px] font-semibold text-ink">Suivez les progrès de {prenom}</p>
-          <p className="mt-1 text-[14px] leading-relaxed text-ink-subtle">
+          <p className="text-petit font-semibold text-ink">Suivez les progrès de {prenom}</p>
+          <p className="mt-1 text-petit leading-relaxed text-ink-subtle">
             Créez votre espace parent avec l’adresse qui a reçu ce message : vous y verrez sa progression, ses
             exercices et leurs corrigés.
           </p>

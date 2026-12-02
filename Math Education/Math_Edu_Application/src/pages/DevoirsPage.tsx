@@ -56,7 +56,7 @@ export default function DevoirsPage() {
         )}
         {groupes.map((g) => (
           <section key={g.classe} aria-label={`Devoirs de ${g.classe}`} className="mb-8 flex flex-col gap-3">
-            <h2 className="font-display text-[20px] font-medium text-ink">
+            <h2 className="font-display text-titre font-medium text-ink">
               {g.classe === classe ? `Ta classe : ${g.classe}` : `Pour revoir : ${g.classe}`}
             </h2>
             {g.devoirs.map((s) => (

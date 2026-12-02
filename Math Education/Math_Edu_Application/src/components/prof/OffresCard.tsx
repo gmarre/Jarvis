@@ -102,7 +102,7 @@ export function OffresCard() {
       </CardTitle>
 
       {mesOffres.length === 0 && !edition && (
-        <p className="text-[14px] leading-relaxed text-ink-subtle">
+        <p className="text-petit leading-relaxed text-ink-subtle">
           Une offre décrit un type de cours : les compétences travaillées, la classe, la durée, le nombre
           d'élèves et le prix affiché. Tu ouvres ensuite des créneaux à partir d'elle.
         </p>
@@ -113,8 +113,8 @@ export function OffresCard() {
           <li key={offre.id} className="rounded-xl border border-divider px-3.5 py-3">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[14px] font-semibold text-ink">{offre.titre}</p>
-                <p className="text-[14px] text-ink-faint">
+                <p className="text-petit font-semibold text-ink">{offre.titre}</p>
+                <p className="text-petit text-ink-faint">
                   {offre.niveau} · {dureeLisible(offre.duree_min)} · {offre.places} élève{offre.places > 1 ? 's' : ''}{' '}
                   au plus · {offre.prix_eur} €
                 </p>
@@ -151,7 +151,7 @@ export function OffresCard() {
               rows={3}
               value={edition.offre.description}
               onChange={(e) => modifier({ description: e.target.value })}
-              className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[14px] text-ink"
+              className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-petit text-ink"
             />
           </Field>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -208,7 +208,7 @@ export function OffresCard() {
           </div>
 
           <div>
-            <p className="mb-2 text-[14px] font-semibold text-ink-soft">
+            <p className="mb-2 text-petit font-semibold text-ink-soft">
               Compétences travaillées ({edition.offre.skill_ids.length} / {MAX_COMPETENCES})
             </p>
             <div className="flex max-h-[220px] flex-col gap-2 overflow-y-auto pr-1">
@@ -233,7 +233,7 @@ export function OffresCard() {
             </Button>
           </div>
           {!competencesValides && (
-            <p className="text-[14px] text-ink-faint">Choisis au moins une compétence.</p>
+            <p className="text-petit text-ink-faint">Choisis au moins une compétence.</p>
           )}
         </div>
       )}

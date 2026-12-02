@@ -79,11 +79,11 @@ export function DevoirsEntrainementProf({ eleveId, prenom, niveau, actif }: { el
   if (!actif && devoirs.length === 0) return null
   return (
     <section aria-label="Entraînements donnés" className="mb-5 border-t border-divider pt-4">
-      <p className="mb-2 text-[14px] font-semibold text-ink-soft">Entraînements (devoir blanc, sujet de brevet)</p>
+      <p className="mb-2 text-petit font-semibold text-ink-soft">Entraînements (devoir blanc, sujet de brevet)</p>
       {devoirs.length > 0 && (
         <ul className="mb-2 flex flex-col gap-1.5">
           {devoirs.map((d) => (
-            <li key={d.id} className="text-[14px] text-ink">
+            <li key={d.id} className="text-petit text-ink">
               {titre(d.sujet_id)} · pour le {dateDe(d.echeance)}
               {d.echeance < aujourdhui && <span className="text-progress-700"> (échéance passée)</span>}
             </li>
@@ -110,7 +110,7 @@ export function DevoirsEntrainementProf({ eleveId, prenom, niveau, actif }: { el
           </Button>
         </div>
       )}
-      {retour && <p className={`mt-2 text-[14px] ${retour.ok ? 'text-mastered-700' : 'text-progress-700'}`}>{retour.texte}</p>}
+      {retour && <p className={`mt-2 text-petit ${retour.ok ? 'text-mastered-700' : 'text-progress-700'}`}>{retour.texte}</p>}
     </section>
   )
 }
@@ -143,14 +143,14 @@ export function DevoirsEntrainement({ eleveId, pour, className }: { eleveId: str
   if (devoirs.length === 0) return null
   return (
     <section aria-label="Entraînements à faire" className={`rounded-panel border border-line bg-surface px-4 py-3.5 ${className ?? ''}`}>
-      <h2 className="mb-2 text-[16px] font-semibold text-ink">Entraînements donnés par {pour === 'eleve' ? 'ton' : 'son'} professeur</h2>
+      <h2 className="mb-2 text-corps font-semibold text-ink">Entraînements donnés par {pour === 'eleve' ? 'ton' : 'son'} professeur</h2>
       <ul className="flex flex-col gap-2">
         {devoirs.map((d) => {
           const etat = pour === 'eleve' ? etatDevoirSujet(d, passages, aujourdhui) : d.echeance < aujourdhui ? 'en_retard' : 'a_faire'
           const titre = sujets.find((s) => s.id === d.sujet_id)?.titre ?? 'Sujet'
           return (
             <li key={d.id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="flex-1 text-[15px] text-ink">
+              <span className="flex-1 text-corps text-ink">
                 {titre}
                 <span className={etat === 'fait' ? 'text-mastered-700' : etat === 'en_retard' ? 'text-progress-700' : 'text-ink-muted'}>
                   {' '}
@@ -158,7 +158,7 @@ export function DevoirsEntrainement({ eleveId, pour, className }: { eleveId: str
                 </span>
               </span>
               {pour === 'eleve' && etat !== 'fait' && (
-                <Link to={`/sujet/${d.sujet_id}`} className="flex h-11 items-center rounded-btn bg-accent px-3.5 text-[14px] font-bold text-on-accent">
+                <Link to={`/sujet/${d.sujet_id}`} className="flex h-11 items-center rounded-btn bg-accent px-3.5 text-petit font-bold text-on-accent">
                   Ouvrir le sujet
                 </Link>
               )}

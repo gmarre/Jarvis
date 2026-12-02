@@ -12,13 +12,13 @@ export function BarreSeance({ ici }: { ici: string }) {
   return (
     <div className="sticky bottom-0 z-10 border-t border-line bg-surface px-4 py-3 sm:px-8">
       <div className="mx-auto flex max-w-[720px] items-center gap-3">
-        <span className="min-w-0 flex-1 truncate text-[14px] text-ink-muted">
+        <span className="min-w-0 flex-1 truncate text-petit text-ink-muted">
           {suite ? `À suivre : ${suite.etape.quoi}` : 'C’est la dernière étape de ta séance.'}
         </span>
         <Link
           to={suite ? suite.etape.adresse : '/travail'}
           replace
-          className="flex h-12 shrink-0 items-center rounded-btn bg-accent px-5 text-[15px] font-bold text-on-accent"
+          className="flex h-12 shrink-0 items-center rounded-btn bg-accent px-5 text-corps font-bold text-on-accent"
         >
           {suite ? `Continuer (${suite.rang} sur ${suite.total})` : 'Terminer'}
         </Link>

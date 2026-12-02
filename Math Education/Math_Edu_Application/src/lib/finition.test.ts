@@ -41,7 +41,7 @@ const horsUi = (chemin: string) => !chemin.startsWith('components/ui/')
  * `text-grand` ; boutons par `Button` et `ButtonLink`).
  */
 const PLAFONDS = {
-  tailleDeTexteEnDur: { motif: /text-\[/g, plafond: 1081 },
+  tailleDeTexteEnDur: { motif: /text-\[/g, plafond: 8 }, // 1 081 le 2/12 au matin ; restent les etiquettes de graphiques (tailleTexte.test.ts) et une taille relative
   hauteurEnDur: { motif: /(?<![\w-])h-\[/g, plafond: 43 },
   hauteurMinimaleEnDur: { motif: /min-h-\[/g, plafond: 124 },
   arrondiEnDur: { motif: /rounded-\[/g, plafond: 84 },

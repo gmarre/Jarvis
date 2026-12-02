@@ -33,11 +33,11 @@ export function BanniereMessage() {
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-on-accent/15">
           <IconMessage size={22} />
         </span>
-        <span className="min-w-0 flex-1 text-[15px] font-semibold">Nouveau message</span>
+        <span className="min-w-0 flex-1 text-corps font-semibold">Nouveau message</span>
         <Link
           to="/messages"
           onClick={() => setVisible(false)}
-          className="shrink-0 rounded-btn bg-on-accent px-3 py-2 text-[14px] font-bold text-accent-700"
+          className="shrink-0 rounded-btn bg-on-accent px-3 py-2 text-petit font-bold text-accent-700"
         >
           Lire
         </Link>

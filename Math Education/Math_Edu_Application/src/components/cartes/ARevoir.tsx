@@ -14,7 +14,7 @@ export function ARevoir({ rappels, className }: { rappels: ReviewItem[]; classNa
   if (rappels.length === 0) return null
   return (
     <Card className={className}>
-      <CardTitle action={<span className="text-[14px] font-semibold text-accent">{rappels.length} à faire</span>}>
+      <CardTitle action={<span className="text-petit font-semibold text-accent">{rappels.length} à faire</span>}>
         À revoir aujourd’hui
       </CardTitle>
       <ul className="flex flex-col gap-2">
@@ -26,8 +26,8 @@ export function ARevoir({ rappels, className }: { rappels: ReviewItem[]; classNa
             >
               <span aria-hidden className={cn('h-2 w-2 shrink-0 rounded-full', item.overdue ? 'bg-progress' : 'bg-mastered')} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[14px] font-semibold leading-snug text-ink">{item.skill.label}</span>
-                <span className="block text-[14px] leading-relaxed text-ink-faint">
+                <span className="block truncate text-petit font-semibold leading-snug text-ink">{item.skill.label}</span>
+                <span className="block text-petit leading-relaxed text-ink-faint">
                   {item.verification
                     ? 'Vérification : ton test de départ l’a supposée acquise, un exercice pour le confirmer'
                     : item.kind === 'controle'

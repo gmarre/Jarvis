@@ -30,7 +30,7 @@ export function SyntheseParentCard({
   const s = syntheseParent(progress, classe, new Date())
   if (!s || !classe) {
     return (
-      <p className={cn('text-[14px] text-ink-subtle', className)}>
+      <p className={cn('text-petit text-ink-subtle', className)}>
         La synthèse de {prenom} apparaîtra après son test de départ et ses premiers exercices.
       </p>
     )
@@ -40,10 +40,10 @@ export function SyntheseParentCard({
     <section aria-label={`Synthèse de ${prenom}`} className={cn('flex flex-col gap-3 rounded-card border border-line bg-canvas p-4', className)}>
       {s.examen && t && (
         <div className={cn('flex flex-col gap-1 rounded-[10px] border px-3 py-2.5', t.ton)}>
-          <span className="text-[15px] font-bold">
+          <span className="text-corps font-bold">
             {t.titre} pour {s.examen.nom}
           </span>
-          <span className="text-[14px] leading-relaxed">
+          <span className="text-petit leading-relaxed">
             {s.acquisesClasse} notion{s.acquisesClasse > 1 ? 's' : ''} de {classeEnClair(classe)} acquise
             {s.acquisesClasse > 1 ? 's' : ''} sur {s.totalClasse}, à {Math.round(s.examen.attendu * 100)} % de
             l’année
@@ -52,7 +52,7 @@ export function SyntheseParentCard({
         </div>
       )}
       {!s.examen && (
-        <p className="text-[14px] text-ink">
+        <p className="text-petit text-ink">
           <strong>
             {s.acquisesClasse} notion{s.acquisesClasse > 1 ? 's' : ''} de {classeEnClair(classe)} sur {s.totalClasse}
           </strong>{' '}
@@ -61,10 +61,10 @@ export function SyntheseParentCard({
       )}
       {s.priorites.length > 0 ? (
         <div className="flex flex-col gap-1.5">
-          <span className="text-[14px] font-bold text-racine">À reprendre en priorité</span>
+          <span className="text-petit font-bold text-racine">À reprendre en priorité</span>
           <ol className="flex flex-col gap-1">
             {s.priorites.map((p, i) => (
-              <li key={p.id} className="flex flex-wrap items-baseline justify-between gap-2 text-[14px]">
+              <li key={p.id} className="flex flex-wrap items-baseline justify-between gap-2 text-petit">
                 <span className="text-ink">
                   {i + 1}. {p.label} <span className="text-ink-muted">({classeEnClair(p.school_level)})</span>
                 </span>
@@ -74,14 +74,14 @@ export function SyntheseParentCard({
               </li>
             ))}
           </ol>
-          <span className="text-[14px] text-ink-subtle">
+          <span className="text-petit text-ink-subtle">
             Ce sont des notions des classes passées qui bloquent la suite : Racine les propose d’abord à {prenom}.
           </span>
         </div>
       ) : (
-        <p className="text-[14px] text-ink-subtle">Aucune notion des classes passées ne bloque {prenom} pour l’instant.</p>
+        <p className="text-petit text-ink-subtle">Aucune notion des classes passées ne bloque {prenom} pour l’instant.</p>
       )}
-      <p className="text-[14px] text-ink-faint">Estimation d’après le travail fait dans Racine, pas une note.</p>
+      <p className="text-petit text-ink-faint">Estimation d’après le travail fait dans Racine, pas une note.</p>
     </section>
   )
 }

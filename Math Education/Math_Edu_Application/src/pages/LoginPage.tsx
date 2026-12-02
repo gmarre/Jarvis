@@ -181,7 +181,7 @@ export default function LoginPage() {
           className="absolute inset-0 bg-gradient-to-b from-accent/90 via-accent/40 to-accent-700/95"
         />
         <Wordmark surFonce className="relative text-lg lg:text-xl" />
-        <p className="relative max-w-[360px] font-display text-[15px] font-medium leading-snug text-white lg:text-[19px] lg:leading-relaxed">
+        <p className="relative max-w-[360px] font-display text-corps font-medium leading-snug text-white lg:text-titre lg:leading-relaxed">
           {/* La promesse vraie (audit UX, Q14) : le test ne descend que deux
               classes sous celle de l'eleve. */}
           {MOTS.promesse}
@@ -191,10 +191,10 @@ export default function LoginPage() {
       <div className="flex flex-1 items-center justify-center px-5 py-10 sm:px-8">
         <div className="w-full max-w-[400px]">
 
-          <h1 className="font-display text-[26px] font-medium leading-tight tracking-[-0.015em] text-ink sm:text-[30px]">
+          <h1 className="font-display text-grand font-medium leading-tight tracking-[-0.015em] text-ink sm:text-grand">
             {mode === 'inscription' ? (espaceParent ? 'Créer mon espace parent' : 'Créer un compte') : 'Se connecter'}
           </h1>
-          <p className="mb-6 mt-2 text-[14px] leading-relaxed text-ink-subtle">
+          <p className="mb-6 mt-2 text-petit leading-relaxed text-ink-subtle">
             {mode === 'inscription' ? 'Déjà inscrit ? ' : 'Pas encore de compte ? '}
             <button
               type="button"
@@ -211,7 +211,7 @@ export default function LoginPage() {
           {/* Un compte cree avec Google n'a pas de mot de passe : il en pose un
               dans Profil, sur ordinateur (10 novembre 2026). */}
           {Capacitor.isNativePlatform() && mode !== 'inscription' && (
-            <p className="mt-3 text-center text-[14px] leading-relaxed text-ink-subtle">
+            <p className="mt-3 text-center text-petit leading-relaxed text-ink-subtle">
               Compte créé avec Google ? Sur ordinateur, dans Profil, crée d’abord un mot de passe.
             </p>
           )}
@@ -238,7 +238,7 @@ export default function LoginPage() {
 
               <div className="mb-5 flex items-center gap-3">
                 <span className="h-px flex-1 bg-line" />
-                <span className="text-[14px] text-ink-faint">ou par email</span>
+                <span className="text-petit text-ink-faint">ou par email</span>
                 <span className="h-px flex-1 bg-line" />
               </div>
             </>
@@ -282,13 +282,13 @@ export default function LoginPage() {
             {mode === 'inscription' && (
               <>
                 {espaceParent ? (
-                  <p className="mb-5 text-[14px] leading-relaxed text-ink-subtle">
+                  <p className="mb-5 text-petit leading-relaxed text-ink-subtle">
                     Utilisez l’adresse qui a reçu l’email de Racine : votre enfant y sera rattaché
                     automatiquement.
                   </p>
                 ) : (
                   <>
-                    <p className="mb-2.5 text-[14px] font-semibold uppercase leading-none tracking-[0.06em] text-ink-faint">
+                    <p className="mb-2.5 text-petit font-semibold uppercase leading-none tracking-[0.06em] text-ink-faint">
                       Je suis
                     </p>
                     <Segmented<UserRole>
@@ -369,7 +369,7 @@ export default function LoginPage() {
                 </div>
 
                 {form.role === 'eleve' && (
-                  <p className="mt-4 text-[14px] leading-relaxed text-ink-subtle">
+                  <p className="mt-4 text-petit leading-relaxed text-ink-subtle">
                     Tu indiqueras ensuite ton niveau et ta date de naissance. Avant 15 ans,
                     l'accord d'un parent sera demandé.
                   </p>
@@ -416,10 +416,10 @@ export default function LoginPage() {
               surtout elles ne doivent pas occuper la place de Google. */}
           {isDemo && (
             <div className="mt-6 rounded-card border border-dashed border-locked-200 p-4">
-              <p className="mb-3 text-[14px] font-semibold uppercase leading-none tracking-[0.06em] text-ink-faint">
+              <p className="mb-3 text-petit font-semibold uppercase leading-none tracking-[0.06em] text-ink-faint">
                 Mode démonstration
               </p>
-              <p className="mb-3 text-[14px] leading-relaxed text-ink-subtle">
+              <p className="mb-3 text-petit leading-relaxed text-ink-subtle">
                 Le backend n'est pas configuré. Ces comptes ouvrent des données factices.
               </p>
               <div className="flex flex-col gap-2">
@@ -454,7 +454,7 @@ export default function LoginPage() {
             </div>
           )}
 
-          <p className="mt-6 text-center text-[14px] leading-relaxed text-ink-faint">
+          <p className="mt-6 text-center text-petit leading-relaxed text-ink-faint">
             Données hébergées dans l'Union européenne. Un parent peut retirer son accord et
             supprimer le compte à tout moment.
           </p>

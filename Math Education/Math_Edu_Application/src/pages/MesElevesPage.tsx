@@ -77,7 +77,7 @@ export default function MesElevesPage() {
             <ul className="flex flex-col gap-3">
               {demandes.map((s) => (
                 <li key={s.suivi_id} className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[14px] text-ink">
+                  <span className="text-petit text-ink">
                     <span className="font-semibold">{s.prenom || 'Élève'}</span>
                     {s.niveau_scolaire ? ` · ${classeEnClair(s.niveau_scolaire)}` : ''}
                     <span className="text-ink-faint"> · le {formatDateShort(s.demande_le)}</span>
@@ -107,7 +107,7 @@ export default function MesElevesPage() {
             <ul className="flex flex-col gap-3">
               {propositions.map((s) => (
                 <li key={s.suivi_id} className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[14px] text-ink">
+                  <span className="text-petit text-ink">
                     <span className="font-semibold">{s.prenom || 'Élève'}</span>
                     {s.niveau_scolaire ? ` · ${classeEnClair(s.niveau_scolaire)}` : ''}
                     <span className="text-ink-faint"> · le {formatDateShort(s.demande_le)}, en attente de sa réponse</span>
@@ -138,7 +138,7 @@ export default function MesElevesPage() {
             {actifs.map((s) => (
               <Card key={s.suivi_id}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-[14px] font-semibold text-ink">
+                  <p className="text-petit font-semibold text-ink">
                     {s.prenom || 'Élève'}
                     {s.niveau_scolaire ? ` · ${classeEnClair(s.niveau_scolaire)}` : ''}
                   </p>
@@ -157,7 +157,7 @@ export default function MesElevesPage() {
                       Son graphe
                     </ButtonLink>
                   ) : (
-                    <span className="self-center text-[14px] text-ink-faint">progression non partagée</span>
+                    <span className="self-center text-petit text-ink-faint">progression non partagée</span>
                   )}
                   <Button size="sm" variant="ghost" disabled={enCours} onClick={() => void agir(() => repository.terminerSuivi(s.suivi_id))}>
                     Mettre fin au suivi
@@ -171,7 +171,7 @@ export default function MesElevesPage() {
         <MesAnciensEleves className="mt-5" />
 
         {anciens.length > 0 && (
-          <p className="mt-5 text-[14px] text-ink-faint">
+          <p className="mt-5 text-petit text-ink-faint">
             {anciens.length} suivi{anciens.length > 1 ? 's' : ''} terminé{anciens.length > 1 ? 's' : ''} : les fils restent
             lisibles depuis leurs liens.
           </p>

@@ -75,10 +75,10 @@ export default function SubscriptionPage() {
               <Badge tone="mastered" className="mb-2.5">
                 Gratuit pendant la phase de test
               </Badge>
-              <p className="font-display text-[19px] font-medium leading-snug text-ink">
+              <p className="font-display text-titre font-medium leading-snug text-ink">
                 Vous ne payez rien pour l’instant
               </p>
-              <p className="mt-1.5 max-w-[520px] text-[14px] leading-relaxed text-ink-muted">
+              <p className="mt-1.5 max-w-[520px] text-petit leading-relaxed text-ink-muted">
                 La plateforme est ouverte gratuitement le temps de la phase de test. Aucun moyen de
                 paiement ne vous est demandé, et rien ne sera prélevé sans que vous l’ayez
                 accepté explicitement.
@@ -98,14 +98,14 @@ export default function SubscriptionPage() {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             {FORMULES.map((f) => (
               <div key={f.nom} className="flex min-w-0 flex-col gap-1.5 rounded-xl border border-divider px-3.5 py-3">
-                <p className="text-[15px] font-semibold text-ink">{f.nom}</p>
-                <p className="font-display text-[20px] leading-tight text-ink">{f.prix}</p>
-                <p className="text-[14px] leading-relaxed text-ink-muted">{f.pour}</p>
+                <p className="text-corps font-semibold text-ink">{f.nom}</p>
+                <p className="font-display text-titre leading-tight text-ink">{f.prix}</p>
+                <p className="text-petit leading-relaxed text-ink-muted">{f.pour}</p>
                 {f.etat && <Badge tone="neutral" className="self-start">{f.etat}</Badge>}
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[14px] leading-relaxed text-ink-subtle">
+          <p className="mt-3 text-petit leading-relaxed text-ink-subtle">
             Prix prévus après la phase de test. Pendant la phase de test, tout est gratuit.
           </p>
         </Card>
@@ -115,12 +115,12 @@ export default function SubscriptionPage() {
             <CardTitle>Formule plateforme</CardTitle>
 
             <div className="mb-1.5 flex items-baseline gap-2">
-              <span className="font-display text-[34px] leading-none text-ink">
+              <span className="font-display text-enorme leading-none text-ink">
                 {formatEuros(abonnement?.prix_mensuel ?? PRIX_MENSUEL)}
               </span>
-              <span className="text-[14px] text-ink-subtle">/ mois</span>
+              <span className="text-petit text-ink-subtle">/ mois</span>
             </div>
-            <p className="mb-5 text-[14px] leading-relaxed text-ink-subtle">
+            <p className="mb-5 text-petit leading-relaxed text-ink-subtle">
               {abonnement
                 ? `Votre abonnement est actif. Engagement ${abonnement.engagement_mois} mois, renouvelé le ${abonnement.jour_renouvellement} de chaque mois.`
                 : 'Tarif prévu à la fin de la phase de test. Sans engagement, résiliable à tout moment.'}
@@ -129,7 +129,7 @@ export default function SubscriptionPage() {
             <SectionLabel className="mb-2.5">Inclus</SectionLabel>
             <ul className="flex flex-col gap-2.5">
               {INCLUS.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-[14px] text-ink-muted">
+                <li key={item} className="flex items-start gap-2.5 text-petit text-ink-muted">
                   <IconCheck size={15} className="mt-px shrink-0 text-mastered" />
                   {item}
                 </li>
@@ -140,8 +140,8 @@ export default function SubscriptionPage() {
             <ul className="flex flex-col gap-3">
               {NON_INCLUS.map((item) => (
                 <li key={item.titre} className="rounded-xl border border-divider px-3.5 py-3">
-                  <p className="text-[14px] font-semibold text-ink">{item.titre}</p>
-                  <p className="mt-1 text-[14px] leading-relaxed text-ink-subtle">
+                  <p className="text-petit font-semibold text-ink">{item.titre}</p>
+                  <p className="mt-1 text-petit leading-relaxed text-ink-subtle">
                     {item.detail}
                   </p>
                 </li>
@@ -171,11 +171,11 @@ export default function SubscriptionPage() {
 
             <Card tone="flat">
               <CardTitle>Une question sur le tarif</CardTitle>
-              <p className="text-[14px] leading-relaxed text-ink-subtle">
+              <p className="text-petit leading-relaxed text-ink-subtle">
                 Écrivez-nous, on répond. C’est aussi le bon moment pour nous dire si ce prix vous
                 parait juste.
               </p>
-              <p className="mt-3 text-[14px] font-medium text-ink">gauthier.marre40@gmail.com</p>
+              <p className="mt-3 text-petit font-medium text-ink">gauthier.marre40@gmail.com</p>
             </Card>
           </div>
         </div>
@@ -187,8 +187,8 @@ export default function SubscriptionPage() {
 function Etape({ titre, detail }: { titre: string; detail: string }) {
   return (
     <li className="py-3.5 first:pt-0 last:pb-0">
-      <p className="text-[14px] font-semibold leading-snug text-ink">{titre}</p>
-      <p className="mt-1 text-[14px] leading-relaxed text-ink-subtle">{detail}</p>
+      <p className="text-petit font-semibold leading-snug text-ink">{titre}</p>
+      <p className="mt-1 text-petit leading-relaxed text-ink-subtle">{detail}</p>
     </li>
   )
 }

@@ -39,8 +39,8 @@ export function SyntheseDuSujet({ passage }: { passage: SujetAttempt }) {
   return (
     <Card className="flex flex-col gap-4 p-6 sm:p-7" aria-label="Ta synthèse">
       <div className="flex flex-col gap-1">
-        <h2 className="font-display text-[22px] font-medium text-ink">Ta synthèse</h2>
-        <p className="text-[15px] text-ink-muted">
+        <h2 className="font-display text-titre font-medium text-ink">Ta synthèse</h2>
+        <p className="text-corps text-ink-muted">
           {s.reussies.length} notion{s.reussies.length > 1 ? 's' : ''} réussie{s.reussies.length > 1 ? 's' : ''},{' '}
           {s.ratees.length} à reprendre.
         </p>
@@ -48,27 +48,27 @@ export function SyntheseDuSujet({ passage }: { passage: SujetAttempt }) {
 
       {s.reussies.length > 0 && (
         <div className="flex flex-col gap-1.5">
-          <p className="text-[14px] font-bold text-mastered-700">Réussi</p>
-          <p className="text-[14px] leading-relaxed text-ink">{s.reussies.map((r) => r.label).join(' · ')}</p>
+          <p className="text-petit font-bold text-mastered-700">Réussi</p>
+          <p className="text-petit leading-relaxed text-ink">{s.reussies.map((r) => r.label).join(' · ')}</p>
         </div>
       )}
 
       {s.etapes.length > 0 ? (
         <>
           <div className="flex flex-col gap-2">
-            <p className="text-[15px] font-semibold text-ink">{phraseDuPlan(s.etapes)}</p>
+            <p className="text-corps font-semibold text-ink">{phraseDuPlan(s.etapes)}</p>
             <ol className="flex flex-col gap-2">
               {s.etapes.map((e, i) => (
                 <li key={e.skill.id} className="flex flex-col gap-0.5 rounded-[12px] border border-line px-3.5 py-2.5">
                   <span className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="text-[15px] font-semibold text-ink">
+                    <span className="text-corps font-semibold text-ink">
                       {i + 1}. {e.skill.label} <span className="font-normal text-ink-muted">({classeEnClair(e.skill.school_level)})</span>
                     </span>
-                    <Link to={`/exercice/${e.skill.id}`} className="text-[14px] font-semibold text-accent-700">
+                    <Link to={`/exercice/${e.skill.id}`} className="text-petit font-semibold text-accent-700">
                       S’entraîner
                     </Link>
                   </span>
-                  <span className="text-[14px] text-ink-subtle">
+                  <span className="text-petit text-ink-subtle">
                     {e.pourquoi === 'racine'
                       ? `Elle bloque : ${e.debloque.map((d) => d.label).join(', ')}.`
                       : 'Ratée dans ce sujet.'}
@@ -79,10 +79,10 @@ export function SyntheseDuSujet({ passage }: { passage: SujetAttempt }) {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <p className="text-[14px] font-bold text-ink-muted">Les prochaines semaines</p>
+            <p className="text-petit font-bold text-ink-muted">Les prochaines semaines</p>
             <ul className="flex flex-col gap-1">
               {s.semaines.map((sem, i) => (
-                <li key={i} className="text-[14px] text-ink">
+                <li key={i} className="text-petit text-ink">
                   <strong>Semaine {i + 1}</strong> : {sem.map((x) => x.label).join(', ')}
                 </li>
               ))}
@@ -93,19 +93,19 @@ export function SyntheseDuSujet({ passage }: { passage: SujetAttempt }) {
             <Notice tone="mastered">C’est dans ton planning : Go commence par {s.etapes[0].skill.label} dès ta prochaine séance.</Notice>
           ) : (
             <div className="flex flex-col gap-2 rounded-[12px] bg-accent-50 px-4 py-3">
-              <p className="text-[15px] font-semibold text-ink">Es-tu d’accord avec ce plan ?</p>
+              <p className="text-corps font-semibold text-ink">Es-tu d’accord avec ce plan ?</p>
               <Button disabled={etat === 'envoi'} onClick={() => void accepter()} className="self-start">
                 {etat === 'envoi' ? 'Un instant…' : 'D’accord, je le mets dans mon planning'}
               </Button>
               {session.planRevision && !dejaAccepte && (
-                <p className="text-[14px] text-ink-subtle">Il remplacera le plan que tu suis déjà.</p>
+                <p className="text-petit text-ink-subtle">Il remplacera le plan que tu suis déjà.</p>
               )}
-              {typeof etat === 'object' && <p className="text-[14px] font-semibold text-wrong-600">{etat.erreur}</p>}
+              {typeof etat === 'object' && <p className="text-petit font-semibold text-wrong-600">{etat.erreur}</p>}
             </div>
           )}
         </>
       ) : (
-        <p className="text-[15px] text-mastered-700">Rien à reprendre : tout est juste dans ce sujet.</p>
+        <p className="text-corps text-mastered-700">Rien à reprendre : tout est juste dans ce sujet.</p>
       )}
     </Card>
   )

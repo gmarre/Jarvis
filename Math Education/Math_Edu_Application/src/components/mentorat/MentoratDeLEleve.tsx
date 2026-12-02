@@ -47,7 +47,7 @@ export function MentoratDeLEnfant({ eleveId, prenom, className }: { eleveId: str
   const nomDuProf = catalog.teachers.find((t) => t.id === mentorat.prof_id)?.nom_court ?? 'son mentor'
   return (
     <div className={className}>
-      <p className="mb-2 text-[14px] font-semibold text-ink-soft">Le mentorat de {prenom}</p>
+      <p className="mb-2 text-petit font-semibold text-ink-soft">Le mentorat de {prenom}</p>
       {/* Le parent accepte avant 15 ans ; la base refuse s'il n'en a pas le droit et l'ecran le dit. */}
       <CarteMentorat m={mentorat} vue="parent" nom={nomDuProf} peutAccepter onChange={recharger} />
     </div>

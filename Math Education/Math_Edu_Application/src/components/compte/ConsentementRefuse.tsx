@@ -33,10 +33,10 @@ export function ConsentementRefuse() {
   return (
     <div className="flex min-h-full items-center justify-center bg-canvas px-4 py-10">
       <Card className="w-full max-w-[520px] p-7">
-        <h1 className="font-display text-[22px] font-medium leading-snug text-ink">
+        <h1 className="font-display text-titre font-medium leading-snug text-ink">
           Ton parent n'a pas donné son accord
         </h1>
-        <p className="mt-3 text-[14px] leading-relaxed text-ink-subtle">
+        <p className="mt-3 text-petit leading-relaxed text-ink-subtle">
           Avant 15 ans, l'accord d'un parent est obligatoire pour utiliser Racine. Tant qu'il ne l'a pas
           donné, ton travail ne peut pas être enregistré.
           {suppression && (
@@ -47,7 +47,7 @@ export function ConsentementRefuse() {
             </>
           )}
         </p>
-        <p className="mt-3 text-[14px] leading-relaxed text-ink-subtle">
+        <p className="mt-3 text-petit leading-relaxed text-ink-subtle">
           Parle-en avec ton parent : s'il change d'avis, renvoie-lui la demande, il pourra l'accepter
           depuis l'email.
         </p>

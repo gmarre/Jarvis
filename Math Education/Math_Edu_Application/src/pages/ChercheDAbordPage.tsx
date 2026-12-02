@@ -47,15 +47,15 @@ export default function ChercheDAbordPage() {
           >
             <IconChevronLeft size={20} />
           </button>
-          <p className="min-w-0 flex-1 truncate text-[15px] font-semibold text-ink">{carte.title}</p>
+          <p className="min-w-0 flex-1 truncate text-corps font-semibold text-ink">{carte.title}</p>
         </div>
       </header>
 
       <main className={cn('mx-auto flex w-full min-w-0 flex-1 flex-col gap-3 px-4 pb-10 pt-4', large ? 'max-w-[780px] px-8 pt-8' : 'max-w-[680px]')}>
-        <h1 className={cn('font-display font-semibold text-ink', large ? 'text-[36px] leading-[44px]' : 'text-[27px] leading-[33px]')}>
+        <h1 className={cn('font-display font-semibold text-ink', large ? 'text-enorme leading-[44px]' : 'text-grand leading-[33px]')}>
           Cherche d’abord
         </h1>
-        <p className="text-[16px] leading-6 text-ink-muted">
+        <p className="text-corps leading-6 text-ink-muted">
           {probleme.reponse
             ? 'Avant la leçon, essaie de trouver seul. Ce n’est pas noté : tu compares ensuite avec la réponse.'
             : 'Avant la leçon, essaie de trouver seul. Ce n’est pas noté.'}

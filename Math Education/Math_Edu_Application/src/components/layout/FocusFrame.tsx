@@ -25,10 +25,10 @@ export function FocusFrame({
     <div className="flex min-h-full flex-col bg-canvas">
       <header className="flex items-center gap-4 border-b border-divider bg-surface px-5 py-3.5 sm:px-8">
         <Wordmark className="hidden text-base sm:inline-flex" />
-        <span className="truncate text-[14px] font-semibold text-ink sm:hidden">{title}</span>
+        <span className="truncate text-petit font-semibold text-ink sm:hidden">{title}</span>
         {progress && <StepProgress current={progress.current} total={progress.total} />}
         {counter && (
-          <span className="shrink-0 text-[14px] font-semibold text-ink-subtle">{counter}</span>
+          <span className="shrink-0 text-petit font-semibold text-ink-subtle">{counter}</span>
         )}
         <button
           type="button"

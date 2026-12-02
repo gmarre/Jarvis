@@ -28,9 +28,9 @@ export function TravailDuMentorat({ m, vue }: { m: Mentorat; vue: 'eleve' | 'men
   if (devoirs === null) return null
   return (
     <div className="flex flex-col gap-1.5">
-      <h3 className="text-[15px] font-semibold text-ink">Le travail donné</h3>
+      <h3 className="text-corps font-semibold text-ink">Le travail donné</h3>
       {devoirs.length === 0 ? (
-        <p className="text-[14px] text-ink-subtle">
+        <p className="text-petit text-ink-subtle">
           {vue === 'mentor'
             ? 'Aucun devoir pour l’instant : donne-en depuis la fiche de l’élève.'
             : 'Aucun devoir pour l’instant.'}
@@ -38,7 +38,7 @@ export function TravailDuMentorat({ m, vue }: { m: Mentorat; vue: 'eleve' | 'men
       ) : (
         <ul className="flex flex-col gap-1.5">
           {devoirs.map((d) => (
-            <li key={d.id} className="flex flex-wrap items-baseline justify-between gap-2 text-[14px]">
+            <li key={d.id} className="flex flex-wrap items-baseline justify-between gap-2 text-petit">
               <span className="text-ink">{getSkill(d.skill_id)?.label ?? d.skill_id}</span>
               <span className="flex items-center gap-2 text-ink-subtle">
                 pour le {formatDateShort(`${d.echeance}T12:00:00`)}

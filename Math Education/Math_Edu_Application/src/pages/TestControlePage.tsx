@@ -136,7 +136,7 @@ export default function TestControlePage() {
           <Link to="/travail" aria-label="Quitter" className="-ml-2 flex h-11 w-11 items-center justify-center rounded-btn text-ink-muted hover:bg-muted">
             <IconClose size={20} />
           </Link>
-          <span className="flex-1 text-[15px] font-semibold text-ink">{haut}</span>
+          <span className="flex-1 text-corps font-semibold text-ink">{haut}</span>
         </div>
         {phase === 'question' && (
           <div className="mb-3 flex gap-0.5" aria-hidden>
@@ -151,10 +151,10 @@ export default function TestControlePage() {
 
         {phase === 'intro' && (
           <div className="flex flex-col gap-3">
-            <span className="self-start rounded-full bg-accent px-2.5 py-0.5 text-[14px] font-semibold text-on-accent">
+            <span className="self-start rounded-full bg-accent px-2.5 py-0.5 text-petit font-semibold text-on-accent">
               {nom}, {jourDuControle(controle.date_controle)}
             </span>
-            <h1 className="font-display text-[24px] font-semibold leading-[30px] text-ink">Avant de réviser, on fait le point sur ton contrôle</h1>
+            <h1 className="font-display text-grand font-semibold leading-[30px] text-ink">Avant de réviser, on fait le point sur ton contrôle</h1>
             <ul className="flex flex-col gap-2.5">
               {[
                 `${QUESTIONS_DU_TEST} questions sur les chapitres de ton contrôle.`,
@@ -163,13 +163,13 @@ export default function TestControlePage() {
                 'Rien n’est noté. « Je ne sais pas encore » est une vraie réponse : elle nous dit où commencer.',
                 'À la fin, ton plan de révision jusqu’à ton contrôle.',
               ].map((r) => (
-                <li key={r} className="flex gap-2.5 text-[15px] leading-[21px] text-ink">
+                <li key={r} className="flex gap-2.5 text-corps leading-[21px] text-ink">
                   <span className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-accent" />
                   {r}
                 </li>
               ))}
             </ul>
-            <button type="button" onClick={commencer} className="mt-3 h-[52px] rounded-btn bg-accent text-[17px] font-bold text-on-accent lg:max-w-[340px]">
+            <button type="button" onClick={commencer} className="mt-3 h-[52px] rounded-btn bg-accent text-corps font-bold text-on-accent lg:max-w-[340px]">
               Commencer, 15 min environ
             </button>
           </div>
@@ -188,12 +188,12 @@ export default function TestControlePage() {
         {phase === 'question' && !retour && question && exercice && (
           <div className="flex flex-col gap-3">
             <div className="rounded-panel border border-line bg-surface p-5">
-              <RichText className="mb-5 font-display text-[19px] font-medium leading-snug text-ink">{exercice.statement}</RichText>
+              <RichText className="mb-5 font-display text-titre font-medium leading-snug text-ink">{exercice.statement}</RichText>
               <ExerciseFigure image={exercice.image} className="mb-4" />
               <AnswerInput exercise={exercice} value={answer} onChange={setAnswer} onSubmit={valider} disabled={envoi} />
             </div>
             {erreur && (
-              <p role="alert" className="text-[14px] font-medium text-wrong">
+              <p role="alert" className="text-petit font-medium text-wrong">
                 {erreur}
               </p>
             )}
@@ -202,7 +202,7 @@ export default function TestControlePage() {
                 type="button"
                 onClick={valider}
                 disabled={answer === '' || envoi}
-                className="h-[52px] flex-1 rounded-btn bg-accent text-[17px] font-bold text-on-accent disabled:opacity-50"
+                className="h-[52px] flex-1 rounded-btn bg-accent text-corps font-bold text-on-accent disabled:opacity-50"
               >
                 {envoi ? 'Envoi…' : 'Valider'}
               </button>
@@ -210,7 +210,7 @@ export default function TestControlePage() {
                 type="button"
                 onClick={() => void envoyer('')}
                 disabled={envoi}
-                className="h-12 flex-1 rounded-btn border-2 border-locked-200 bg-surface text-[15px] font-semibold text-ink-soft"
+                className="h-12 flex-1 rounded-btn border-2 border-locked-200 bg-surface text-corps font-semibold text-ink-soft"
               >
                 Je ne sais pas encore
               </button>
@@ -220,9 +220,9 @@ export default function TestControlePage() {
 
         {phase === 'plan' && resultat && (
           <div className="flex flex-col gap-3">
-            <h1 className="font-display text-[24px] font-semibold leading-[30px] text-ink">Ton plan pour {jourDuControle(controle.date_controle)}</h1>
+            <h1 className="font-display text-grand font-semibold leading-[30px] text-ink">Ton plan pour {jourDuControle(controle.date_controle)}</h1>
             {erreur && (
-              <p role="alert" className="rounded-card bg-wrong-50 p-3 text-[14px] font-medium text-wrong">
+              <p role="alert" className="rounded-card bg-wrong-50 p-3 text-petit font-medium text-wrong">
                 {erreur}
               </p>
             )}
@@ -236,8 +236,8 @@ export default function TestControlePage() {
                     )}
                   />
                   <div className="flex flex-col">
-                    <span className="text-[14px] font-semibold text-ink">{titreSansClasse(getMindmap(c.chapitre)?.title ?? c.chapitre)}</span>
-                    <span className="text-[14px] leading-[18px] text-ink-muted">
+                    <span className="text-petit font-semibold text-ink">{titreSansClasse(getMindmap(c.chapitre)?.title ?? c.chapitre)}</span>
+                    <span className="text-petit leading-[18px] text-ink-muted">
                       {c.etat === 'pret'
                         ? 'Prêt.'
                         : c.etat === 'debloquer'
@@ -250,8 +250,8 @@ export default function TestControlePage() {
             </div>
             {resultat.racines[0] && (
               <div className="flex flex-col gap-0.5 rounded-[14px] bg-progress-50 px-3.5 py-2.5">
-                <span className="text-[14px] font-bold text-progress-900">On commence par</span>
-                <span className="text-[14px] leading-5 text-ink">
+                <span className="text-petit font-bold text-progress-900">On commence par</span>
+                <span className="text-petit leading-5 text-ink">
                   {getSkill(resultat.racines[0])?.label} : c’est ce qui manque pour la suite.
                 </span>
               </div>
@@ -259,7 +259,7 @@ export default function TestControlePage() {
             {seances.length > 0 && (
               <div className="flex flex-col gap-1.5">
                 {seances.map((s) => (
-                  <div key={s.cle} className="flex justify-between gap-2 rounded-[10px] border border-line bg-surface px-3 py-2 text-[14px]">
+                  <div key={s.cle} className="flex justify-between gap-2 rounded-[10px] border border-line bg-surface px-3 py-2 text-petit">
                     <span className="font-semibold text-ink">{s.detail.split(' : ')[0]}</span>
                     <span className="text-right text-ink-muted">{s.type === 'controle' ? 'Ton contrôle' : s.minutes ? `environ ${s.minutes} min` : 'ta séance'}</span>
                   </div>
@@ -267,10 +267,10 @@ export default function TestControlePage() {
               </div>
             )}
             <div className="mt-1 flex gap-2">
-              <Link to="/comprendre" className="flex h-[52px] flex-1 items-center justify-center rounded-btn bg-accent-50 text-[14px] font-semibold text-accent-700">
+              <Link to="/comprendre" className="flex h-[52px] flex-1 items-center justify-center rounded-btn bg-accent-50 text-petit font-semibold text-accent-700">
                 Comprendre ma révision
               </Link>
-              <Link to="/go" className="flex h-[52px] flex-1 items-center justify-center rounded-btn bg-accent text-[17px] font-bold text-on-accent">
+              <Link to="/go" className="flex h-[52px] flex-1 items-center justify-center rounded-btn bg-accent text-corps font-bold text-on-accent">
                 Go
               </Link>
             </div>

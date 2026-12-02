@@ -69,14 +69,14 @@ export function AnswerInput({
             >
               <span
                 className={cn(
-                  'grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[14px] font-semibold uppercase leading-none',
+                  'grid h-7 w-7 shrink-0 place-items-center rounded-full border text-petit font-semibold uppercase leading-none',
                   selected ? 'border-transparent bg-accent text-on-accent' : 'border-line text-ink-faint',
                   revealed && isExpected && 'border-transparent bg-mastered text-on-accent',
                 )}
               >
                 {choice.key}
               </span>
-              <RichText as="inline" className="text-[15px] font-medium text-ink">
+              <RichText as="inline" className="text-corps font-medium text-ink">
                 {choice.text}
               </RichText>
             </button>
@@ -118,7 +118,7 @@ export function AnswerInput({
               disabled={disabled}
               onClick={() => onChange(option.key)}
               className={cn(
-                'min-h-[68px] rounded-[14px] border text-[17px] font-semibold transition',
+                'min-h-[68px] rounded-[14px] border text-corps font-semibold transition',
                 choiceTone(selected, isExpected, revealed),
                 disabled && 'cursor-default',
               )}
@@ -156,7 +156,7 @@ export function AnswerInput({
             }
           }}
           className={cn(
-            'min-h-[64px] w-full rounded-[14px] border bg-surface px-5 font-mono text-[20px] text-ink transition placeholder:font-sans placeholder:text-[15px] placeholder:text-ink-faint focus:outline-none',
+            'min-h-[64px] w-full rounded-[14px] border bg-surface px-5 font-mono text-titre text-ink transition placeholder:font-sans placeholder:text-corps placeholder:text-ink-faint focus:outline-none',
             revealed
               ? feedback === 'correct'
                 ? 'border-mastered bg-mastered-50'
@@ -165,7 +165,7 @@ export function AnswerInput({
           )}
         />
         {exercise.answer_unit && (
-          <span className="shrink-0 text-[15px] font-medium text-ink-subtle">
+          <span className="shrink-0 text-corps font-medium text-ink-subtle">
             {exercise.answer_unit}
           </span>
         )}
@@ -192,7 +192,7 @@ export function AnswerInput({
                   champ.current?.setSelectionRange(curseur, curseur)
                 })
               }}
-              className="inline-flex h-11 min-w-[44px] items-center justify-center rounded-[10px] border border-line bg-surface px-3 font-mono text-[17px] text-ink transition hover:bg-muted"
+              className="inline-flex h-11 min-w-[44px] items-center justify-center rounded-[10px] border border-line bg-surface px-3 font-mono text-corps text-ink transition hover:bg-muted"
             >
               {t.libelle}
             </button>
@@ -200,9 +200,9 @@ export function AnswerInput({
         </div>
       )}
       {touches.length > 0 && apercuUtile(value) && (
-        <p className="mt-2.5 text-[14px] text-ink-muted" aria-live="polite">
+        <p className="mt-2.5 text-petit text-ink-muted" aria-live="polite">
           Tu as écrit :{' '}
-          <RichText as="inline" className="text-[17px] text-ink">
+          <RichText as="inline" className="text-corps text-ink">
             {'$' + versLatex(value) + '$'}
           </RichText>
         </p>
@@ -213,9 +213,9 @@ export function AnswerInput({
           disabled={disabled}
           onClick={() => onChange(basculerSigne(value))}
           aria-label="Ajouter ou retirer le signe moins"
-          className="mt-2.5 inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-line bg-surface px-4 text-[15px] font-semibold text-ink-muted transition hover:bg-muted"
+          className="mt-2.5 inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-line bg-surface px-4 text-corps font-semibold text-ink-muted transition hover:bg-muted"
         >
-          <span aria-hidden className="font-mono text-[18px]">±</span>
+          <span aria-hidden className="font-mono text-titre">±</span>
           Signe moins
         </button>
       )}
@@ -264,9 +264,9 @@ function EtapesDansLOrdre({
       <div>
         {/* « Ton ordre » et non « Ta démonstration » : le type sert aussi au CE1 et
             aux blocs Scratch, pas seulement aux preuves du lycée (texte honnête). */}
-        <p className="mb-2 text-[14px] font-semibold text-ink-muted">Ton ordre</p>
+        <p className="mb-2 text-petit font-semibold text-ink-muted">Ton ordre</p>
         {placees.length === 0 ? (
-          <p className="rounded-[14px] border border-dashed border-line p-4 text-[14px] text-ink-faint">
+          <p className="rounded-[14px] border border-dashed border-line p-4 text-petit text-ink-faint">
             Touche les étapes ci-dessous dans l’ordre.
           </p>
         ) : (
@@ -288,10 +288,10 @@ function EtapesDansLOrdre({
                       disabled && 'cursor-default',
                     )}
                   >
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-[14px] font-bold text-on-accent">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-petit font-bold text-on-accent">
                       {i + 1}
                     </span>
-                    <RichText as="inline" className="text-[15px] text-ink">
+                    <RichText as="inline" className="text-corps text-ink">
                       {texte(cle)}
                     </RichText>
                   </button>
@@ -303,7 +303,7 @@ function EtapesDansLOrdre({
       </div>
       {restantes.length > 0 && (
         <div>
-          <p className="mb-2 text-[14px] font-semibold text-ink-muted">Étapes à placer</p>
+          <p className="mb-2 text-petit font-semibold text-ink-muted">Étapes à placer</p>
           <ul aria-label="Étapes à placer" className="grid gap-2">
             {restantes.map((etape) => (
               <li key={etape.key}>
@@ -313,7 +313,7 @@ function EtapesDansLOrdre({
                   onClick={() => changer([...placees, etape.key])}
                   className="flex min-h-[56px] w-full items-center rounded-[14px] border border-line bg-surface p-3 text-left transition hover:bg-muted"
                 >
-                  <RichText as="inline" className="text-[15px] text-ink">
+                  <RichText as="inline" className="text-corps text-ink">
                     {etape.text}
                   </RichText>
                 </button>

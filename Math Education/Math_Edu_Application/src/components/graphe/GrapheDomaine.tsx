@@ -71,7 +71,7 @@ export function Rond({ etat, className }: { etat: EtatPoint; className?: string 
 export function LegendeDomaine({ className, longue = false }: { className?: string; longue?: boolean }) {
   const etats: EtatPoint[] = ['acquis', 'cours', 'debloquer', 'faire']
   return (
-    <div className={cn('flex flex-wrap gap-x-3 gap-y-1 text-[14px] text-ink-soft', className)}>
+    <div className={cn('flex flex-wrap gap-x-3 gap-y-1 text-petit text-ink-soft', className)}>
       {etats.map((e) => (
         <span key={e} className="inline-flex items-center gap-1">
           <Rond etat={e} className="h-2.5 w-2.5 border-2" />
@@ -121,7 +121,7 @@ export function DessinDomaine({ graphe, grille, taillePoint, choix, surbrillance
     <div className="relative mx-auto" style={{ width: graphe.largeur, height: graphe.hauteur + margeBas }}>
       {graphe.titres.map((t) => (
         <div key={t.rang} className="absolute inset-x-0 flex h-[26px] items-center gap-2" style={{ top: t.y }}>
-          <span className={cn('text-[14px] font-bold', t.saClasse ? 'text-accent' : 'text-ink-muted')}>{t.texte}</span>
+          <span className={cn('text-petit font-bold', t.saClasse ? 'text-accent' : 'text-ink-muted')}>{t.texte}</span>
           <span aria-hidden className="h-px flex-1 bg-line" />
         </div>
       ))}
@@ -185,7 +185,7 @@ export function DessinDomaine({ graphe, grille, taillePoint, choix, surbrillance
             >
               {/* Le niveau sur 5 (retours du 9 novembre 2026) ; un acquis sans niveau garde sa coche. */}
               {p.niveau > 0 ? (
-                <span className={cn('text-[14px] font-bold leading-none', CHIFFRE[p.etat])}>{p.niveau}</span>
+                <span className={cn('text-petit font-bold leading-none', CHIFFRE[p.etat])}>{p.niveau}</span>
               ) : (
                 p.etat === 'acquis' && <IconCheck size={15} strokeWidth={3} className="text-surface" />
               )}
@@ -275,10 +275,10 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
     <div className="flex flex-col gap-3">
       <div className="flex items-start gap-2">
         <div className="flex flex-1 flex-col gap-1">
-          <span className={cn('self-start rounded-full px-2 py-0.5 text-[14px] font-bold', PASTILLE[fiche.etat])}>
+          <span className={cn('self-start rounded-full px-2 py-0.5 text-petit font-bold', PASTILLE[fiche.etat])}>
             {LIBELLE_ETAT[fiche.etat]}
           </span>
-          <h2 className={cn('font-semibold text-ink', large ? 'font-display text-[20px] leading-[26px]' : 'text-[16px] leading-[21px]')}>
+          <h2 className={cn('font-semibold text-ink', large ? 'font-display text-titre leading-[26px]' : 'text-corps leading-[21px]')}>
             {skill.label}
           </h2>
         </div>
@@ -298,14 +298,14 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
 
       {racine && large && (
         <div className="flex flex-col gap-2 rounded-xl bg-racine-50 px-3 py-2.5">
-          <p className="text-[14px] leading-[18px] text-ink">
+          <p className="text-petit leading-[18px] text-ink">
             Pour l’atteindre, commence par <strong>{nomCourt(racine.label)}</strong>
             {racineAilleurs && ` (${nomCourtDomaine(racine.domain)})`} : c’est la racine qui bloque.
           </p>
           <button
             type="button"
             onClick={allerALaRacine}
-            className="min-h-[44px] rounded-[10px] bg-accent px-3 text-[14px] font-bold text-on-accent hover:bg-accent-600"
+            className="min-h-[44px] rounded-[10px] bg-accent px-3 text-petit font-bold text-on-accent hover:bg-accent-600"
           >
             {racineAilleurs ? `Aller en ${nomCourtDomaine(racine.domain)}` : 'Aller à la racine'}
           </button>
@@ -313,9 +313,9 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
       )}
 
       <div className="flex flex-col gap-1.5">
-        <span className="text-[14px] font-bold text-racine">Il faut d’abord{large ? ', dans ce domaine' : ''}</span>
+        <span className="text-petit font-bold text-racine">Il faut d’abord{large ? ', dans ce domaine' : ''}</span>
         {fiche.avant.length === 0 ? (
-          <span className="text-[14px] text-ink-muted">Rien : c’est un point de départ du domaine.</span>
+          <span className="text-petit text-ink-muted">Rien : c’est un point de départ du domaine.</span>
         ) : (
           <div className={cn('flex gap-1.5', large ? 'flex-col' : 'flex-wrap')}>
             {fiche.avant.map((p) => (
@@ -326,8 +326,8 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
                 className="flex min-h-[44px] items-center gap-2 rounded-[10px] border border-line bg-surface px-2.5 py-1.5 text-left hover:bg-muted"
               >
                 <Rond etat={p.etat} className="h-3 w-3" />
-                <span className="flex-1 text-[14px] text-ink">{nomCourt(p.skill.label)}</span>
-                <span className="text-[14px] text-ink-muted">{LIBELLE_ETAT[p.etat].toLowerCase()}</span>
+                <span className="flex-1 text-petit text-ink">{nomCourt(p.skill.label)}</span>
+                <span className="text-petit text-ink-muted">{LIBELLE_ETAT[p.etat].toLowerCase()}</span>
               </button>
             ))}
           </div>
@@ -336,16 +336,16 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
 
       {fiche.autres.length > 0 && (
         <div className="flex flex-col gap-1.5">
-          <span className="text-[14px] font-bold text-lien">
+          <span className="text-petit font-bold text-lien">
             Il faut aussi, dans d’autres domaines ({fiche.autres.filter((o) => o.etat === 'acquis').length} sur{' '}
             {fiche.autres.length} acquis)
           </span>
           {fiche.autres.map((o) => (
             <div key={o.skill.id} className="flex min-h-[48px] items-center gap-2 rounded-xl border border-lien/30 py-0.5 pl-2.5 pr-0.5">
               <Rond etat={o.etat} className="h-2.5 w-2.5" />
-              <span className="flex min-w-0 flex-1 flex-col text-[14px] leading-[18px]">
+              <span className="flex min-w-0 flex-1 flex-col text-petit leading-[18px]">
                 <span className="font-semibold text-ink">{nomCourt(o.skill.label)}</span>
-                <span className="text-[14px] text-ink-muted">
+                <span className="text-petit text-ink-muted">
                   {o.skill.domain_name} ({classeEnClair(o.skill.school_level)}), {LIBELLE_ETAT[o.etat].toLowerCase()}
                 </span>
               </span>
@@ -353,14 +353,14 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
                 <button
                   type="button"
                   onClick={() => allerA(o.skill.domain, o.skill.id)}
-                  className="flex h-11 shrink-0 items-center rounded-[10px] bg-lien-50 px-2.5 text-[14px] font-bold text-lien"
+                  className="flex h-11 shrink-0 items-center rounded-[10px] bg-lien-50 px-2.5 text-petit font-bold text-lien"
                 >
                   Voir en {nomCourtDomaine(o.skill.domain)}
                 </button>
               ) : (
                 <Link
                   to={`/graphe/${o.skill.domain}?point=${o.skill.id}`}
-                  className="flex h-11 shrink-0 items-center rounded-[10px] bg-lien-50 px-2.5 text-[14px] font-bold text-lien"
+                  className="flex h-11 shrink-0 items-center rounded-[10px] bg-lien-50 px-2.5 text-petit font-bold text-lien"
                 >
                   Voir en {nomCourtDomaine(o.skill.domain)}
                 </Link>
@@ -372,8 +372,8 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
 
       {(ouvre.length > 0 || derniereClasse) && (
         <div className="flex flex-col gap-1">
-          <span className="text-[14px] font-bold text-accent-700">Ça ouvre</span>
-          <span className="text-[14px] leading-[19px] text-ink">{ouvre.length > 0 ? ouvre.join(', ') : 'la suite au lycée.'}</span>
+          <span className="text-petit font-bold text-accent-700">Ça ouvre</span>
+          <span className="text-petit leading-[19px] text-ink">{ouvre.length > 0 ? ouvre.join(', ') : 'la suite au lycée.'}</span>
         </div>
       )}
 
@@ -381,7 +381,7 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
         <button
           type="button"
           onClick={allerALaRacine}
-          className="min-h-[48px] rounded-xl bg-accent px-3 text-[14px] font-bold text-on-accent hover:bg-accent-600"
+          className="min-h-[48px] rounded-xl bg-accent px-3 text-petit font-bold text-on-accent hover:bg-accent-600"
         >
           Commencer par : {nomCourt(racine.label)}
           {racineAilleurs && ` (${nomCourtDomaine(racine.domain)})`}
@@ -394,7 +394,7 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
             <Link
               key={a.libelle}
               to={a.adresse}
-              className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-accent-200 bg-surface text-[14px] font-semibold text-accent-700 hover:bg-accent-50"
+              className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-accent-200 bg-surface text-petit font-semibold text-accent-700 hover:bg-accent-50"
             >
               {a.libelle}
             </Link>
@@ -414,15 +414,15 @@ function NiveauDeMaitrise({ niveau, supposee }: { niveau: number; supposee: bool
   return (
     <div className="flex flex-col gap-1.5 rounded-xl border border-divider px-3 py-2.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[14px] font-bold text-ink-muted">Maîtrise</span>
-        <span className="text-[14px] font-semibold text-ink">Niveau {niveau} sur 5</span>
+        <span className="text-petit font-bold text-ink-muted">Maîtrise</span>
+        <span className="text-petit font-semibold text-ink">Niveau {niveau} sur 5</span>
       </div>
       <span aria-hidden className="flex gap-1">
         {[1, 2, 3, 4, 5].map((n) => (
           <span key={n} className={cn('h-1.5 flex-1 rounded', n <= niveau ? (niveau >= 4 ? 'bg-mastered' : 'bg-progress') : 'bg-divider')} />
         ))}
       </span>
-      <span className="text-[14px] leading-[19px] text-ink-muted">
+      <span className="text-petit leading-[19px] text-ink-muted">
         {supposee ? 'Supposée acquise par le test de départ : pas encore vérifiée par un exercice.' : SENS_DU_NIVEAU[niveau]}
       </span>
     </div>

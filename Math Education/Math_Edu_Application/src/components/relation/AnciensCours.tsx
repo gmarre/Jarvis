@@ -41,7 +41,7 @@ export function MesAnciensEleves({ className }: { className?: string }) {
   return (
     <Card className={className}>
       <CardTitle>Mes anciens élèves</CardTitle>
-      <p className="mb-3 text-[14px] text-ink-subtle">
+      <p className="mb-3 text-petit text-ink-subtle">
         Les élèves qui ont eu au moins un cours avec toi. Hors mentorat, ils ont ton compte rendu ; messages, devoirs et
         objectifs s’ouvrent avec un mentorat.
       </p>
@@ -49,13 +49,13 @@ export function MesAnciensEleves({ className }: { className?: string }) {
         {eleves.map((e) => (
           <li key={e.eleve_id} className="flex flex-col gap-2 rounded-xl border border-divider px-3.5 py-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[15px] font-semibold text-ink">
+              <span className="text-corps font-semibold text-ink">
                 {e.prenom || 'Élève'}
                 {e.niveau_scolaire ? ` · ${classeEnClair(e.niveau_scolaire)}` : ''}
               </span>
               {e.mentorat && <Badge tone={ETAT[e.mentorat].ton}>{ETAT[e.mentorat].texte}</Badge>}
             </div>
-            <span className="text-[14px] text-ink-subtle">
+            <span className="text-petit text-ink-subtle">
               {e.nb_cours} cours, le dernier le {formatDateLong(e.dernier_cours)}
             </span>
             {(e.mentorat === null || e.mentorat === 'refuse' || e.mentorat === 'termine') && (
@@ -75,7 +75,7 @@ export function MesAnciensProfs({ className }: { className?: string }) {
   return (
     <Card className={className}>
       <CardTitle>Mes anciens professeurs</CardTitle>
-      <p className="mb-3 text-[14px] text-ink-subtle">
+      <p className="mb-3 text-petit text-ink-subtle">
         Ceux avec qui tu as eu cours. Leur compte rendu est sur ton accueil ; les messages s’ouvrent avec un mentorat.
       </p>
       <ul className="flex flex-col gap-2.5">
@@ -86,8 +86,8 @@ export function MesAnciensProfs({ className }: { className?: string }) {
               className="flex min-h-[56px] flex-wrap items-center justify-between gap-2 rounded-xl border border-divider px-3.5 py-2.5 hover:border-accent"
             >
               <span className="flex flex-col">
-                <span className="text-[15px] font-semibold text-ink">{p.nom_court}</span>
-                <span className="text-[14px] text-ink-subtle">
+                <span className="text-corps font-semibold text-ink">{p.nom_court}</span>
+                <span className="text-petit text-ink-subtle">
                   {p.nb_cours} cours, le dernier le {formatDateLong(p.dernier_cours)}
                 </span>
               </span>

@@ -71,17 +71,17 @@ export function AccueilProf({ profId, prenom, creneaux }: { profId: string; pren
     <section aria-label="Bienvenue" className="mb-6 flex flex-col gap-4">
       <div className="flex flex-col gap-1">
         {/* Un paragraphe, pas un titre : « Mon agenda » reste le seul titre principal de l'ecran. */}
-        <p className="font-display text-[28px] font-semibold leading-tight text-ink">
+        <p className="font-display text-grand font-semibold leading-tight text-ink">
           {salut} {prenom} 👋
         </p>
-        <p className="text-[15px] text-ink-muted">Merci d’aider tes élèves à remonter à leurs racines. Voici où tu en es.</p>
+        <p className="text-corps text-ink-muted">Merci d’aider tes élèves à remonter à leurs racines. Voici où tu en es.</p>
       </div>
 
       <ul aria-label="Mes chiffres" className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {chiffres.map((c) => (
           <li key={c.libelle} className="flex flex-col gap-0.5 rounded-card border border-line bg-surface px-3.5 py-3">
-            <span className="font-display text-[24px] font-semibold text-accent-700">{c.valeur}</span>
-            <span className="text-[14px] leading-tight text-ink-subtle">{c.libelle}</span>
+            <span className="font-display text-grand font-semibold text-accent-700">{c.valeur}</span>
+            <span className="text-petit leading-tight text-ink-subtle">{c.libelle}</span>
           </li>
         ))}
       </ul>
@@ -100,8 +100,8 @@ export function AccueilProf({ profId, prenom, creneaux }: { profId: string; pren
               <a.icone size={20} />
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="text-[15px] font-semibold text-ink">{a.titre}</span>
-              <span className="text-[14px] text-ink-subtle">{a.detail}</span>
+              <span className="text-corps font-semibold text-ink">{a.titre}</span>
+              <span className="text-petit text-ink-subtle">{a.detail}</span>
             </span>
           </Link>
         ))}

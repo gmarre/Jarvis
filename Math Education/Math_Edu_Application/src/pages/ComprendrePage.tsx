@@ -95,7 +95,7 @@ function TravailDeLaMarche({ m, large }: { m: Marche; large: boolean }) {
   const actions = actionsDe(m)
   return (
     <>
-      <span className={cn('text-ink', large ? 'text-[14px] leading-[18px] text-ink-muted' : 'text-[14px] font-medium leading-[17px]')}>
+      <span className={cn('text-ink', large ? 'text-petit leading-[18px] text-ink-muted' : 'text-petit font-medium leading-[17px]')}>
         {resume
           ? `Ce que tu y feras : ${resume}.`
           : m.travail.ouverte
@@ -108,7 +108,7 @@ function TravailDeLaMarche({ m, large }: { m: Marche; large: boolean }) {
             <Link
               key={a.libelle}
               to={a.adresse}
-              className="flex min-h-[44px] flex-1 items-center justify-center rounded-[10px] bg-accent-50 text-[14px] font-semibold text-accent-700 hover:bg-accent-100"
+              className="flex min-h-[44px] flex-1 items-center justify-center rounded-[10px] bg-accent-50 text-petit font-semibold text-accent-700 hover:bg-accent-100"
             >
               {a.libelle}
             </Link>
@@ -123,17 +123,17 @@ function TravailDeLaMarche({ m, large }: { m: Marche; large: boolean }) {
 function AutreDomaine({ m, cible }: { m: Marche; cible: CibleRevision }) {
   if (m.skill.domain === cible.skill.domain) return null
   return (
-    <span className="rounded-full bg-lien-50 px-[7px] py-px text-[14px] font-bold text-lien">en {nomCourtDomaine(m.skill.domain)}</span>
+    <span className="rounded-full bg-lien-50 px-[7px] py-px text-petit font-bold text-lien">en {nomCourtDomaine(m.skill.domain)}</span>
   )
 }
 
 function PastilleMarche({ m, cible }: { m: Marche; cible: CibleRevision }) {
   if (m.estCible) {
     return (
-      <span className="rounded-full bg-accent px-[7px] py-px text-[14px] font-bold text-on-accent">{libelleCible(cible)}</span>
+      <span className="rounded-full bg-accent px-[7px] py-px text-petit font-bold text-on-accent">{libelleCible(cible)}</span>
     )
   }
-  return <span className={cn('rounded-full px-[7px] py-px text-[14px] font-bold', PASTILLE_MARCHE[m.etat])}>{LIBELLE_MARCHE[m.etat]}</span>
+  return <span className={cn('rounded-full px-[7px] py-px text-petit font-bold', PASTILLE_MARCHE[m.etat])}>{LIBELLE_MARCHE[m.etat]}</span>
 }
 
 const ETAT_NOTION: Record<EtatRevision, { texte: string; rond: string }> = {
@@ -204,18 +204,18 @@ export default function ComprendrePage() {
             <Link to="/travail" aria-label="Retour à l’accueil" className="flex h-11 w-11 items-center justify-center rounded-xl text-ink">
               <IconChevronLeft size={22} strokeWidth={2} />
             </Link>
-            <h1 className="min-w-0 flex-1 truncate text-[16px] font-semibold text-ink">Comprendre ma révision</h1>
+            <h1 className="min-w-0 flex-1 truncate text-corps font-semibold text-ink">Comprendre ma révision</h1>
             <button
               type="button"
               onClick={rejouerEtFermer}
-              className="min-h-[44px] rounded-full border border-line bg-surface px-3 text-[14px] font-semibold text-ink-soft"
+              className="min-h-[44px] rounded-full border border-line bg-surface px-3 text-petit font-semibold text-ink-soft"
             >
               Rejouer
             </button>
           </header>
 
           <main className="flex flex-1 flex-col gap-2.5 px-4 pb-[100px] pt-3">
-            <p className="text-[14px] leading-5 text-ink-soft">{introduction(cible, marches)}</p>
+            <p className="text-petit leading-5 text-ink-soft">{introduction(cible, marches)}</p>
             <ol className="flex flex-col">
               {deHautEnBas.map(({ m, i }) => {
                 const lit = i < allume
@@ -249,12 +249,12 @@ export default function ComprendrePage() {
                         className="flex min-h-[44px] flex-col gap-1 text-left"
                       >
                         <span className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[14px] font-semibold leading-[18px] text-ink">{m.skill.label}</span>
+                          <span className="text-petit font-semibold leading-[18px] text-ink">{m.skill.label}</span>
                           <PastilleMarche m={m} cible={cible} />
                           <AutreDomaine m={m} cible={cible} />
                           <NiveauMaitrise niveau={(session.progress[m.skill.id]?.niveau ?? 0) as Niveau} />
                         </span>
-                        <span className="text-[14px] leading-[17px] text-ink-muted">{m.pourquoi}</span>
+                        <span className="text-petit leading-[17px] text-ink-muted">{m.pourquoi}</span>
                       </button>
                       {estOuverte && <TravailDeLaMarche m={m} large={false} />}
                     </div>
@@ -265,7 +265,7 @@ export default function ComprendrePage() {
           </main>
 
           <div className="fixed inset-x-0 bottom-0 z-20 border-t border-divider bg-surface px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-2.5">
-            <ButtonLink to={go} size="lg" fullWidth className="text-[18px] font-bold">
+            <ButtonLink to={go} size="lg" fullWidth className="text-titre font-bold">
               Go
             </ButtonLink>
           </div>
@@ -280,11 +280,11 @@ export default function ComprendrePage() {
       <PageBody className="flex flex-col gap-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
-            <Link to="/travail" className="text-[14px] font-semibold text-accent-700 hover:text-accent">
+            <Link to="/travail" className="text-petit font-semibold text-accent-700 hover:text-accent">
               Retour à l’accueil
             </Link>
-            <h1 className="font-display text-[28px] font-semibold leading-[34px] text-ink">Comprendre ma révision</h1>
-            <p className="text-[15px] text-ink-muted">
+            <h1 className="font-display text-grand font-semibold leading-[34px] text-ink">Comprendre ma révision</h1>
+            <p className="text-corps text-ink-muted">
               {cible.nature === 'controle' && cible.controle
                 ? `Contrôle du ${jourDuControle(cible.controle.date_controle)}. De ta racine jusqu’à ce que demande ton contrôle.`
                 : introduction(cible, marches)}
@@ -293,7 +293,7 @@ export default function ComprendrePage() {
           <button
             type="button"
             onClick={rejouer}
-            className="min-h-[44px] rounded-full border border-line bg-surface px-4 text-[14px] font-semibold text-ink-soft hover:bg-muted"
+            className="min-h-[44px] rounded-full border border-line bg-surface px-4 text-petit font-semibold text-ink-soft hover:bg-muted"
           >
             Rejouer le chemin
           </button>
@@ -329,14 +329,14 @@ export default function ComprendrePage() {
                     m.estCible ? 'border-2 border-accent' : m.etat === 'racine' ? 'border-2 border-racine' : m.etat === 'cours' ? 'border-2 border-progress' : 'border border-line',
                   )}
                 >
-                  <span className="text-[14px] font-bold uppercase tracking-[0.04em] text-ink-muted">{titre}</span>
-                  <span className="text-[15px] font-semibold leading-5 text-ink">{m.skill.label}</span>
+                  <span className="text-petit font-bold uppercase tracking-[0.04em] text-ink-muted">{titre}</span>
+                  <span className="text-corps font-semibold leading-5 text-ink">{m.skill.label}</span>
                   <span className="flex flex-wrap gap-1.5">
                     <PastilleMarche m={m} cible={cible} />
                     <AutreDomaine m={m} cible={cible} />
                     <NiveauMaitrise niveau={(session.progress[m.skill.id]?.niveau ?? 0) as Niveau} />
                   </span>
-                  <span className="text-[14px] leading-[18px] text-ink-soft">
+                  <span className="text-petit leading-[18px] text-ink-soft">
                     <strong>Pourquoi :</strong> {m.pourquoi}
                   </span>
                   <span className="flex-1" />
@@ -350,15 +350,15 @@ export default function ComprendrePage() {
         <div className="flex flex-wrap gap-4">
           {controle && controle.competences.length > 0 && (
             <section aria-label="Ton contrôle, notion par notion" className="flex min-w-0 flex-[1_1_320px] flex-col gap-2.5 rounded-card border border-line bg-surface px-[18px] py-4">
-              <h2 className="text-[16px] font-semibold text-ink">Ton contrôle, notion par notion</h2>
+              <h2 className="text-corps font-semibold text-ink">Ton contrôle, notion par notion</h2>
               {controle.competences.map((c) => (
-                <div key={c.skill.id} className="flex items-center gap-2.5 text-[14px]">
+                <div key={c.skill.id} className="flex items-center gap-2.5 text-petit">
                   <span aria-hidden className={cn('h-3 w-3 shrink-0 rounded-full', ETAT_NOTION[c.etat].rond)} />
                   <span className="flex-1 text-ink">{nomCourt(c.skill.label)}</span>
-                  <span className="text-[14px] text-ink-muted">{ETAT_NOTION[c.etat].texte}</span>
+                  <span className="text-petit text-ink-muted">{ETAT_NOTION[c.etat].texte}</span>
                 </div>
               ))}
-              <p className="text-[14px] leading-[18px] text-ink-muted">
+              <p className="text-petit leading-[18px] text-ink-muted">
                 {controle.pretes} sur {controle.competences.length} prête{controle.pretes > 1 ? 's' : ''}.
               </p>
             </section>
@@ -366,9 +366,9 @@ export default function ComprendrePage() {
           <section aria-label="La suite" className="flex min-w-0 flex-[1_1_320px] flex-col gap-2.5 rounded-card border border-line bg-surface px-[18px] py-4">
             {controle && controle.aujourdhui.length > 0 && (
               <>
-                <h2 className="text-[16px] font-semibold text-ink">Aujourd’hui pour ton contrôle</h2>
+                <h2 className="text-corps font-semibold text-ink">Aujourd’hui pour ton contrôle</h2>
                 {controle.aujourdhui.map((e, k) => (
-                  <div key={k} className="rounded-[10px] bg-muted px-2.5 py-2 text-[14px] text-ink">
+                  <div key={k} className="rounded-[10px] bg-muted px-2.5 py-2 text-petit text-ink">
                     {libelleEtape(e)}
                   </div>
                 ))}
@@ -383,7 +383,7 @@ export default function ComprendrePage() {
               >
                 Voir dans le graphe
               </ButtonLink>
-              <ButtonLink to={go} size="lg" className="flex-[1_1_160px] text-[18px] font-bold">
+              <ButtonLink to={go} size="lg" className="flex-[1_1_160px] text-titre font-bold">
                 Go
               </ButtonLink>
             </div>

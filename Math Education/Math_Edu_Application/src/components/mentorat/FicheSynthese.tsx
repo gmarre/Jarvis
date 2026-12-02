@@ -29,11 +29,11 @@ export function FicheSynthese({ m, vue }: { m: Mentorat; vue: 'eleve' | 'mentor'
 
   return (
     <section aria-label="Le plan du mentorat" className="flex flex-col gap-3 rounded-[14px] bg-canvas px-3.5 py-3.5">
-      <p className="font-display text-[16px] font-semibold italic text-accent-700">
+      <p className="font-display text-corps font-semibold italic text-accent-700">
         « Ce n’est pas de la chance, c’est de l’organisation et du travail. »
       </p>
 
-      <ul className="flex flex-col gap-2 text-[14px] leading-relaxed text-ink">
+      <ul className="flex flex-col gap-2 text-petit leading-relaxed text-ink">
         <li>
           <strong>Premier contact :</strong>{' '}
           {propose
@@ -71,7 +71,7 @@ export function FicheSynthese({ m, vue }: { m: Mentorat; vue: 'eleve' | 'mentor'
           <li key={s.semaine} className="flex flex-col items-center gap-1">
             <span
               className={cn(
-                'grid h-8 w-8 place-items-center rounded-full border-2 text-[14px] font-bold',
+                'grid h-8 w-8 place-items-center rounded-full border-2 text-petit font-bold',
                 ROND[s.etat],
                 s.bilan && 'outline outline-2 outline-offset-2 outline-accent-200',
               )}
@@ -81,11 +81,11 @@ export function FicheSynthese({ m, vue }: { m: Mentorat; vue: 'eleve' | 'mentor'
             >
               {s.semaine}
             </span>
-            {s.bilan && <span className="text-[14px] font-semibold text-accent-700">bilan</span>}
+            {s.bilan && <span className="text-petit font-semibold text-accent-700">bilan</span>}
           </li>
         ))}
       </ol>
-      <p className="text-[14px] text-ink-subtle">
+      <p className="text-petit text-ink-subtle">
         Du {jourDe(plan[0].du)} au {jourDe(plan[8].au)}
         {propose ? ', si le mentorat est accepté aujourd’hui.' : '.'}
       </p>

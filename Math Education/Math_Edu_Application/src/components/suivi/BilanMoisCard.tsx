@@ -50,7 +50,7 @@ export function BilanMoisCard({ titre, tentatives, passagesSuper, progress, devo
               aria-checked={choix === c}
               onClick={() => setChoix(c)}
               className={cn(
-                'min-h-[44px] rounded-xl border px-3 text-[14px] font-semibold capitalize',
+                'min-h-[44px] rounded-xl border px-3 text-petit font-semibold capitalize',
                 choix === c ? 'border-accent bg-accent-50 text-accent-700' : 'border-line text-ink-soft',
               )}
             >
@@ -63,21 +63,21 @@ export function BilanMoisCard({ titre, tentatives, passagesSuper, progress, devo
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {chiffres.map(([valeur, libelle]) => (
           <div key={libelle} className="rounded-xl bg-canvas p-3">
-            <dt className="text-[14px] text-ink-subtle">{libelle}</dt>
-            <dd className="font-display text-[22px] font-medium text-ink">{valeur}</dd>
+            <dt className="text-petit text-ink-subtle">{libelle}</dt>
+            <dd className="font-display text-titre font-medium text-ink">{valeur}</dd>
           </div>
         ))}
       </dl>
 
-      <p className="mb-1 mt-4 text-[14px] font-semibold text-ink-soft">
+      <p className="mb-1 mt-4 text-petit font-semibold text-ink-soft">
         Travaillées ce mois-là et acquises aujourd’hui
       </p>
       {b.acquises.length === 0 ? (
-        <p className="text-[14px] text-ink-subtle">Aucune pour l’instant.</p>
+        <p className="text-petit text-ink-subtle">Aucune pour l’instant.</p>
       ) : (
         <ul className="flex flex-wrap gap-1.5">
           {b.acquises.map((id) => (
-            <li key={id} className="rounded-lg bg-mastered-50 px-2 py-1 text-[14px] text-mastered-700">
+            <li key={id} className="rounded-lg bg-mastered-50 px-2 py-1 text-petit text-mastered-700">
               {getSkill(id)?.label ?? id}
             </li>
           ))}

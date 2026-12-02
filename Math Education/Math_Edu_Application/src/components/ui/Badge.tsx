@@ -44,7 +44,7 @@ export function Badge({ tone = 'neutral', children, dot, className }: BadgeProps
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[14px] font-semibold leading-none',
+        'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-petit font-semibold leading-none',
         TONES[tone],
         className,
       )}
@@ -97,7 +97,7 @@ export function StatusLegend({ className }: { className?: string }) {
   return (
     <div className={cn('flex flex-wrap items-center gap-4', className)}>
       {items.map(([color, label]) => (
-        <div key={label} className="flex items-center gap-2 text-[14px] font-medium text-ink-muted">
+        <div key={label} className="flex items-center gap-2 text-petit font-medium text-ink-muted">
           <span className={cn('h-2.5 w-2.5 rounded-full', color)} aria-hidden />
           {label}
         </div>

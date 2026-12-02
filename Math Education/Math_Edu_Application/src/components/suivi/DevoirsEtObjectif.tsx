@@ -30,7 +30,7 @@ export function DevoirsEtObjectif({ devoirs, objectifs, estAcquise, pour, classN
       <CardTitle>{pour === 'eleve' ? 'De la part de ton professeur' : 'Donné par le professeur'}</CardTitle>
 
       {objectifs.map((o) => (
-        <p key={o.id} className="mb-3 text-[14px] leading-relaxed text-ink">
+        <p key={o.id} className="mb-3 text-petit leading-relaxed text-ink">
           <span className="font-semibold">Objectif d'ici le {dateDe(o.echeance)} :</span> {o.texte}
         </p>
       ))}
@@ -40,11 +40,11 @@ export function DevoirsEtObjectif({ devoirs, objectifs, estAcquise, pour, classN
           {devoirs.map((d) => {
             const etat = etatDevoir(d, estAcquise(d.skill_id), aujourdhui)
             return (
-              <li key={d.id} className="flex flex-wrap items-baseline justify-between gap-2 text-[14px]">
+              <li key={d.id} className="flex flex-wrap items-baseline justify-between gap-2 text-petit">
                 <span className="font-medium text-ink">{getSkill(d.skill_id)?.label ?? d.skill_id}</span>
                 <span
                   className={cn(
-                    'text-[14px] font-semibold',
+                    'text-petit font-semibold',
                     etat === 'fait' ? 'text-mastered-700' : etat === 'en_retard' ? 'text-progress-700' : 'text-ink-subtle',
                   )}
                 >
@@ -56,7 +56,7 @@ export function DevoirsEtObjectif({ devoirs, objectifs, estAcquise, pour, classN
         </ul>
       )}
       {pour === 'eleve' && devoirs.some((d) => !estAcquise(d.skill_id)) && (
-        <p className="mt-3 text-[14px] leading-relaxed text-ink-faint">
+        <p className="mt-3 text-petit leading-relaxed text-ink-faint">
           Ton travail du jour commence par ce devoir. Il est fait quand la compétence est acquise.
         </p>
       )}

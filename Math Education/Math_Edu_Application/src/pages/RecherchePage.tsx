@@ -47,20 +47,20 @@ export default function RecherchePage() {
             value={requete}
             onChange={(event) => chercher(event.target.value)}
             placeholder="Pythagore, fractions, 3/4…"
-            className="min-h-[52px] w-full rounded-card border border-line bg-surface pl-11 pr-4 text-[15px] text-ink outline-none transition placeholder:text-ink-faint focus:border-accent focus:ring-2 focus:ring-accent-100"
+            className="min-h-[52px] w-full rounded-card border border-line bg-surface pl-11 pr-4 text-corps text-ink outline-none transition placeholder:text-ink-faint focus:border-accent focus:ring-2 focus:ring-accent-100"
           />
         </div>
 
         {requete.trim().length < 2 ? (
           <div>
-            <p className="mb-3 text-[14px] text-ink-subtle">Par exemple :</p>
+            <p className="mb-3 text-petit text-ink-subtle">Par exemple :</p>
             <ul className="flex flex-wrap gap-2">
               {EXEMPLES.map((e) => (
                 <li key={e}>
                   <button
                     type="button"
                     onClick={() => chercher(e)}
-                    className="min-h-[44px] rounded-full border border-line bg-surface px-4 text-[14px] font-semibold text-ink-muted hover:bg-muted"
+                    className="min-h-[44px] rounded-full border border-line bg-surface px-4 text-petit font-semibold text-ink-muted hover:bg-muted"
                   >
                     {e}
                   </button>
@@ -70,7 +70,7 @@ export default function RecherchePage() {
           </div>
         ) : total === 0 ? (
           <Card tone="flat">
-            <p className="text-[14px] leading-relaxed text-ink-subtle">
+            <p className="text-petit leading-relaxed text-ink-subtle">
               Rien trouvé pour « {requete} ». Essaie un seul mot, ou le nom du chapitre.
             </p>
           </Card>
@@ -91,7 +91,7 @@ export default function RecherchePage() {
                       to={`/cartes/${objet.id}`}
                       className="flex min-h-[56px] items-center gap-3 rounded-xl border border-divider bg-surface px-4 py-3 transition hover:border-line hover:bg-canvas"
                     >
-                      <span className="min-w-0 flex-1 text-[14px] font-semibold leading-snug text-ink">{objet.title}</span>
+                      <span className="min-w-0 flex-1 text-petit font-semibold leading-snug text-ink">{objet.title}</span>
                       <IconChevronRight size={16} className="shrink-0 text-locked-200" />
                     </Link>
                   </li>
@@ -109,8 +109,8 @@ export default function RecherchePage() {
                         className="flex min-h-[56px] items-center gap-3 rounded-xl border border-divider bg-surface px-4 py-3 transition hover:border-line hover:bg-canvas"
                       >
                         <span className="min-w-0 flex-1">
-                          <RichText className="text-[14px] leading-snug text-ink">{objet.recto}</RichText>
-                          {skill && <span className="mt-1 block text-[14px] text-ink-faint">{skill.label}</span>}
+                          <RichText className="text-petit leading-snug text-ink">{objet.recto}</RichText>
+                          {skill && <span className="mt-1 block text-petit text-ink-faint">{skill.label}</span>}
                         </span>
                         <IconChevronRight size={16} className="shrink-0 text-locked-200" />
                       </Link>
@@ -129,8 +129,8 @@ export default function RecherchePage() {
 function Section({ titre, nombre, children }: { titre: string; nombre: number; children: React.ReactNode }) {
   return (
     <section aria-label={titre}>
-      <h2 className="mb-3 font-display text-[17px] font-medium text-ink">
-        {titre} <span className="text-[14px] font-normal text-ink-faint">({nombre})</span>
+      <h2 className="mb-3 font-display text-corps font-medium text-ink">
+        {titre} <span className="text-petit font-normal text-ink-faint">({nombre})</span>
       </h2>
       <ul className="flex flex-col gap-2.5">{children}</ul>
     </section>
@@ -144,15 +144,15 @@ function LigneCompetence({ skill }: { skill: Skill }) {
   const defis = getFlashcardsForSkill(skill.id).length
   const carte = getMindmap(skill.mindmap_id)
   const exercices = getExercisesForSkill(skill.id).length
-  const action = 'inline-flex min-h-[44px] items-center rounded-[10px] px-3.5 text-[14px] font-semibold transition'
+  const action = 'inline-flex min-h-[44px] items-center rounded-[10px] px-3.5 text-petit font-semibold transition'
 
   return (
     <li className="rounded-xl border border-divider bg-surface px-4 py-3.5">
       <div className="flex flex-wrap items-center gap-2">
-        <p className="min-w-0 flex-1 text-[14px] font-semibold leading-snug text-ink">{skill.label}</p>
+        <p className="min-w-0 flex-1 text-petit font-semibold leading-snug text-ink">{skill.label}</p>
         <StatusBadge status={statut} />
       </div>
-      <p className="mt-0.5 text-[14px] text-ink-faint">
+      <p className="mt-0.5 text-petit text-ink-faint">
         {skill.domain_name} · <Level value={skill.school_level} />
       </p>
       <div className="mt-2.5 flex flex-wrap gap-2">
@@ -172,7 +172,7 @@ function LigneCompetence({ skill }: { skill: Skill }) {
           </Link>
         )}
         {exercices > 0 && statut === 'locked' && (
-          <span className="inline-flex min-h-[44px] items-center text-[14px] text-ink-faint">Exercices après ses prérequis</span>
+          <span className="inline-flex min-h-[44px] items-center text-petit text-ink-faint">Exercices après ses prérequis</span>
         )}
       </div>
     </li>

@@ -83,7 +83,7 @@ export default function AnnuaireProfsPage() {
             </FiltreBouton>
           ))}
           {niveau && (
-            <label className="ml-auto flex min-h-[44px] items-center gap-2 text-[14px] font-medium text-ink-muted">
+            <label className="ml-auto flex min-h-[44px] items-center gap-2 text-petit font-medium text-ink-muted">
               <input
                 type="checkbox"
                 checked={toutesClasses}
@@ -125,17 +125,17 @@ export default function AnnuaireProfsPage() {
                       <div className="min-w-0 flex-1">
                         <Link
                           to={`/profs/${teacher.id}`}
-                          className="text-[15px] font-semibold text-ink hover:text-accent"
+                          className="text-corps font-semibold text-ink hover:text-accent"
                         >
                           {teacher.nom_court}
                         </Link>
-                        <p className="text-[14px] text-ink-subtle">
+                        <p className="text-petit text-ink-subtle">
                           {teacher.titre}
                           {teacher.niveaux.length > 0 && ` · ${teacher.niveaux.join(', ')}`}
                         </p>
                         <PastillesDomaines ids={teacher.domaines} forts={couverts} className="mt-2.5" />
                         {couverts.length > 0 && (
-                          <p className="mt-2 text-[14px] font-semibold text-accent-700">
+                          <p className="mt-2 text-petit font-semibold text-accent-700">
                             Couvre {couverts.length > 1 ? `${couverts.length} de tes domaines` : 'un de tes domaines'} à
                             travailler
                           </p>
@@ -143,13 +143,13 @@ export default function AnnuaireProfsPage() {
                       </div>
                       <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:flex-col">
                         {suivi?.etat === 'actif' ? (
-                          <p className="text-[14px] font-semibold text-mastered-700">Te suit déjà</p>
+                          <p className="text-petit font-semibold text-mastered-700">Te suit déjà</p>
                         ) : suivi?.demande_par === 'prof' ? (
                           <ButtonLink to="/mes-profs" size="sm">
                             Répondre à sa proposition
                           </ButtonLink>
                         ) : suivi ? (
-                          <p className="text-[14px] font-semibold text-ink-muted">Demande envoyée</p>
+                          <p className="text-petit font-semibold text-ink-muted">Demande envoyée</p>
                         ) : (
                           <Button size="sm" disabled={enCours !== null} onClick={() => void demander(teacher.id)}>
                             Demander un suivi
@@ -178,7 +178,7 @@ function FiltreBouton({ actif, onClick, children }: { actif: boolean; onClick: (
       aria-pressed={actif}
       onClick={onClick}
       className={cn(
-        'min-h-[44px] rounded-full border px-3.5 text-[14px] font-semibold transition-colors',
+        'min-h-[44px] rounded-full border px-3.5 text-petit font-semibold transition-colors',
         actif ? 'border-accent bg-accent text-on-accent' : 'border-line bg-surface text-ink-muted hover:bg-muted',
       )}
     >

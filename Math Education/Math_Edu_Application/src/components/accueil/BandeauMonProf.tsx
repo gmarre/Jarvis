@@ -61,8 +61,8 @@ export function BandeauMonProf() {
   if (lecture.etat === 'erreur') {
     return (
       <section aria-label="Mon prof" className={carte}>
-        <h2 className="text-[16px] font-semibold text-ink">Mon prof</h2>
-        <p className="text-[14px] text-ink-subtle">Ton suivi n’a pas pu être lu pour l’instant. Il reste dans « Mes professeurs ».</p>
+        <h2 className="text-corps font-semibold text-ink">Mon prof</h2>
+        <p className="text-petit text-ink-subtle">Ton suivi n’a pas pu être lu pour l’instant. Il reste dans « Mes professeurs ».</p>
       </section>
     )
   }
@@ -78,9 +78,9 @@ export function BandeauMonProf() {
       <section aria-label="Mon prof" className={carte}>
         <div className="flex items-center gap-3">
           <Avatar initials={initiales(nom)} photo={prof?.photo_url ?? undefined} />
-          <span className="min-w-0 flex-1 text-[14px] font-semibold text-ink">{nom} te propose de te suivre</span>
+          <span className="min-w-0 flex-1 text-petit font-semibold text-ink">{nom} te propose de te suivre</span>
         </div>
-        <Link to="/mes-profs" className="flex min-h-[44px] items-center justify-center rounded-btn bg-accent-50 text-[14px] font-semibold text-accent-700">
+        <Link to="/mes-profs" className="flex min-h-[44px] items-center justify-center rounded-btn bg-accent-50 text-petit font-semibold text-accent-700">
           Voir la proposition
         </Link>
       </section>
@@ -97,30 +97,30 @@ export function BandeauMonProf() {
       <div className="flex items-center gap-3">
         <Avatar initials={initiales(nom)} photo={prof?.photo_url ?? undefined} />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[15px] font-semibold text-ink">{nom}</span>
+          <span className="text-corps font-semibold text-ink">{nom}</span>
           {actif.accepte_le && (
-            <span className="text-[14px] text-ink-muted">Te suit depuis le {DATE.format(new Date(actif.accepte_le))}</span>
+            <span className="text-petit text-ink-muted">Te suit depuis le {DATE.format(new Date(actif.accepte_le))}</span>
           )}
         </span>
         <Link
           to={`/suivi/${actif.id}`}
-          className="flex h-11 shrink-0 items-center rounded-btn border border-accent-200 px-3.5 text-[14px] font-semibold text-accent-700 hover:bg-accent-50"
+          className="flex h-11 shrink-0 items-center rounded-btn border border-accent-200 px-3.5 text-petit font-semibold text-accent-700 hover:bg-accent-50"
         >
           Écrire
         </Link>
       </div>
       {objectif && (
-        <p className="rounded-xl bg-muted px-3 py-2 text-[14px] leading-[18px] text-ink">
+        <p className="rounded-xl bg-muted px-3 py-2 text-petit leading-[18px] text-ink">
           <strong>Objectif</strong> jusqu’au {DATE.format(new Date(`${objectif.echeance}T12:00:00`))} : {objectif.texte}
         </p>
       )}
       {dernier && (
         <Link
           to={`/suivi/${actif.id}`}
-          className={cn('flex min-h-[44px] items-center gap-2 border-t border-divider pt-2 text-[14px] text-ink hover:text-accent-700')}
+          className={cn('flex min-h-[44px] items-center gap-2 border-t border-divider pt-2 text-petit text-ink hover:text-accent-700')}
         >
           <span className="min-w-0 flex-1">
-            <span className="block text-[14px] text-ink-subtle">Dernier message, {JOUR.format(new Date(dernier.cree_le))}</span>
+            <span className="block text-petit text-ink-subtle">Dernier message, {JOUR.format(new Date(dernier.cree_le))}</span>
             <span className="block truncate">{dernier.texte}</span>
           </span>
           <IconChevronRight size={15} className="shrink-0 text-ink-muted" />

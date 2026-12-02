@@ -38,7 +38,7 @@ export function NoterMonCours({ className }: { className?: string }) {
   if (etat === 'merci') {
     return (
       <section aria-label="Merci pour ta note" className={cn('rounded-panel border border-mastered/40 bg-mastered-50 px-4 py-3', className)}>
-        <p className="text-[15px] font-semibold text-mastered-700">Merci ! Ta note aide les autres élèves à choisir.</p>
+        <p className="text-corps font-semibold text-mastered-700">Merci ! Ta note aide les autres élèves à choisir.</p>
       </section>
     )
   }
@@ -60,8 +60,8 @@ export function NoterMonCours({ className }: { className?: string }) {
   return (
     <section aria-label="Note ton cours" className={cn('flex flex-col gap-2.5 rounded-panel border-2 border-accent-200 bg-surface px-4 py-3.5', className)}>
       <div className="flex flex-col gap-0.5">
-        <h2 className="text-[16px] font-semibold text-ink">Comment s’est passé ton cours ?</h2>
-        <p className="text-[14px] text-ink-subtle">
+        <h2 className="text-corps font-semibold text-ink">Comment s’est passé ton cours ?</h2>
+        <p className="text-petit text-ink-subtle">
           Avec {premier.nom_court}, le {formatDateLong(premier.start_at)}.
         </p>
       </div>
@@ -75,7 +75,7 @@ export function NoterMonCours({ className }: { className?: string }) {
             aria-label={`${n} étoile${n > 1 ? 's' : ''}`}
             onClick={() => setNote(n)}
             className={cn(
-              'grid h-11 w-11 place-items-center rounded-xl text-[28px] leading-none transition',
+              'grid h-11 w-11 place-items-center rounded-xl text-grand leading-none transition',
               n <= note ? 'text-progress' : 'text-line hover:text-progress-200',
             )}
           >
@@ -85,14 +85,14 @@ export function NoterMonCours({ className }: { className?: string }) {
       </div>
       {note > 0 && (
         <>
-          <label className="flex flex-col gap-1 text-[14px] text-ink-soft">
+          <label className="flex flex-col gap-1 text-petit text-ink-soft">
             Un mot pour ton professeur (facultatif, lui seul le lit)
             <textarea
               rows={2}
               maxLength={500}
               value={commentaire}
               onChange={(e) => setCommentaire(e.target.value)}
-              className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-[14px] text-ink"
+              className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-petit text-ink"
             />
           </label>
           <Button size="sm" className="self-start" disabled={etat === 'envoi'} onClick={() => void envoyer()}>
@@ -100,7 +100,7 @@ export function NoterMonCours({ className }: { className?: string }) {
           </Button>
         </>
       )}
-      {typeof etat === 'object' && <p className="text-[14px] font-semibold text-wrong-600">{etat.erreur}</p>}
+      {typeof etat === 'object' && <p className="text-petit font-semibold text-wrong-600">{etat.erreur}</p>}
     </section>
   )
 }

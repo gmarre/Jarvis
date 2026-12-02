@@ -15,7 +15,7 @@ import type { Mentorat } from '@/types/domain'
 // s'en servir (la base refuserait les autres), et chaque echec est dit.
 
 const CHAMP =
-  'min-h-[72px] w-full rounded-[12px] border border-line bg-surface px-3 py-2 text-[15px] text-ink focus:border-accent focus:shadow-focus focus:outline-none'
+  'min-h-[72px] w-full rounded-[12px] border border-line bg-surface px-3 py-2 text-corps text-ink focus:border-accent focus:shadow-focus focus:outline-none'
 
 const dateDe = (iso: string) => formatDateLong(iso.length === 10 ? `${iso}T12:00:00` : iso)
 
@@ -40,7 +40,7 @@ function useAction(onFait: () => void) {
 
 function Erreur({ texte }: { texte: string | null }) {
   return texte ? (
-    <p role="alert" className="text-[14px] font-medium text-wrong">
+    <p role="alert" className="text-petit font-medium text-wrong">
       {texte}
     </p>
   ) : null
@@ -75,10 +75,10 @@ export function CarteMentorat({
   return (
     <article aria-label={`Mentorat avec ${nom}`} className="flex flex-col gap-4 rounded-panel border-2 border-accent-200 bg-surface px-4 py-4 sm:px-5">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-display text-[20px] font-semibold text-ink">
+        <h2 className="font-display text-titre font-semibold text-ink">
           {vue === 'mentor' ? `Mentorat de ${nom}` : vue === 'parent' ? `Le mentorat avec ${nom}` : `Ton mentorat avec ${nom}`}
         </h2>
-        <span className="rounded-full bg-accent-50 px-2.5 py-0.5 text-[14px] font-semibold text-accent-700">
+        <span className="rounded-full bg-accent-50 px-2.5 py-0.5 text-petit font-semibold text-accent-700">
           {m.etat === 'propose'
             ? 'Proposé'
             : m.etat === 'actif'
@@ -96,8 +96,8 @@ export function CarteMentorat({
       {m.etat === 'actif' && <TravailDuMentorat m={m} vue={vue} />}
 
       <div className="flex flex-col gap-1.5">
-        <h3 className="text-[15px] font-semibold text-ink">Les objectifs</h3>
-        <ol className="flex list-decimal flex-col gap-1 pl-5 text-[15px] text-ink">
+        <h3 className="text-corps font-semibold text-ink">Les objectifs</h3>
+        <ol className="flex list-decimal flex-col gap-1 pl-5 text-corps text-ink">
           {m.objectifs.map((o) => (
             <li key={o.rang}>{o.texte}</li>
           ))}
@@ -107,7 +107,7 @@ export function CarteMentorat({
       {m.etat === 'propose' &&
         (peutAccepter ? (
           <div className="flex flex-col gap-2">
-            <p className="text-[14px] text-ink-muted">
+            <p className="text-petit text-ink-muted">
               Neuf semaines à partir d’aujourd’hui si tu acceptes : un point chaque semaine, des bilans aux semaines 3, 6 et 9. Gratuit pendant la bêta.
             </p>
             <div className="flex flex-wrap gap-2">
@@ -120,14 +120,14 @@ export function CarteMentorat({
             </div>
           </div>
         ) : (
-          <p className="text-[14px] text-ink-muted">
+          <p className="text-petit text-ink-muted">
             {vue === 'mentor' ? 'En attente de la réponse de l’élève ou de son parent.' : 'Avant 15 ans, c’est ton parent qui accepte, depuis son espace.'}
           </p>
         ))}
 
       {m.etat === 'actif' && vue === 'eleve' && semaine && (
         <div className="flex flex-col gap-2">
-          <label htmlFor={`point-${m.id}`} className="text-[15px] font-semibold text-ink">
+          <label htmlFor={`point-${m.id}`} className="text-corps font-semibold text-ink">
             Mon point de la semaine {semaine}
           </label>
           <textarea
@@ -150,14 +150,14 @@ export function CarteMentorat({
 
       {m.semaines.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h3 className="text-[15px] font-semibold text-ink">Les semaines</h3>
+          <h3 className="text-corps font-semibold text-ink">Les semaines</h3>
           <ul className="flex flex-col gap-2">
             {[...m.semaines].reverse().map((s) => (
               <li key={s.semaine} className="flex flex-col gap-1 rounded-[12px] bg-muted px-3 py-2.5">
-                <span className="text-[14px] font-semibold text-ink-muted">Semaine {s.semaine}</span>
-                {s.point && <p className="text-[15px] text-ink">{s.point}</p>}
+                <span className="text-petit font-semibold text-ink-muted">Semaine {s.semaine}</span>
+                {s.point && <p className="text-corps text-ink">{s.point}</p>}
                 {s.reponse ? (
-                  <p className="text-[15px] text-ink">
+                  <p className="text-corps text-ink">
                     <span className="font-semibold">Réponse : </span>
                     {s.reponse}
                   </p>
@@ -196,20 +196,20 @@ export function CarteMentorat({
 
       {(m.bilans.length > 0 || attendu) && (
         <div className="flex flex-col gap-2">
-          <h3 className="text-[15px] font-semibold text-ink">Les bilans</h3>
+          <h3 className="text-corps font-semibold text-ink">Les bilans</h3>
           {[...m.bilans]
             .sort((a, b) => a.semaine - b.semaine)
             .map((b) => (
               <div key={b.semaine} className="rounded-[12px] border border-line px-3 py-2.5">
-                <span className="text-[14px] font-semibold text-ink-muted">
+                <span className="text-petit font-semibold text-ink-muted">
                   Bilan de la semaine {b.semaine} · {dateDe(b.ecrit_le)}
                 </span>
-                <p className="text-[15px] text-ink">{b.texte}</p>
+                <p className="text-corps text-ink">{b.texte}</p>
               </div>
             ))}
           {attendu && (
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={`bilan-${m.id}`} className="text-[14px] font-semibold text-ink">
+              <label htmlFor={`bilan-${m.id}`} className="text-petit font-semibold text-ink">
                 Le bilan de la semaine {attendu} est à écrire
               </label>
               <textarea id={`bilan-${m.id}`} className={CHAMP} maxLength={1500} value={bilan} onChange={(e) => setBilan(e.target.value)} />
@@ -273,16 +273,16 @@ export function ProposerMentorat({
   const remplis = objectifs.map((o) => o.trim()).filter(Boolean)
   return (
     <section aria-label="Proposer un mentorat" className="flex flex-col gap-2.5 rounded-panel border-2 border-accent-200 bg-surface px-4 py-4">
-      <h2 className="text-[16px] font-semibold text-ink">Proposer un mentorat à {prenom}</h2>
-      <p className="text-[14px] text-ink-muted">
+      <h2 className="text-corps font-semibold text-ink">Proposer un mentorat à {prenom}</h2>
+      <p className="text-petit text-ink-muted">
         Neuf semaines à partir de l’accord, un point par semaine, des bilans aux semaines 3, 6 et 9. Avant 15 ans, son parent accepte.
       </p>
       {objectifs.map((o, i) => (
-        <label key={i} className="flex flex-col gap-1 text-[14px] font-semibold text-ink-soft">
+        <label key={i} className="flex flex-col gap-1 text-petit font-semibold text-ink-soft">
           Objectif {i + 1}
           {i > 0 && ' (facultatif)'}
           <input
-            className="min-h-[44px] rounded-[12px] border border-line bg-surface px-3 text-[15px] text-ink focus:border-accent focus:outline-none"
+            className="min-h-[44px] rounded-[12px] border border-line bg-surface px-3 text-corps text-ink focus:border-accent focus:outline-none"
             maxLength={200}
             value={o}
             onChange={(e) => setObjectifs((l) => l.map((x, k) => (k === i ? e.target.value : x)))}

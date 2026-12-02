@@ -49,15 +49,15 @@ export default function RythmePage() {
       <div className="flex w-full max-w-[460px] flex-col gap-4">
         <div className="flex items-center justify-between">
           <Wordmark className="text-base" />
-          <span className="text-[14px] text-ink-muted">Étape {etape === 'combien' ? 1 : 2} sur 2</span>
+          <span className="text-petit text-ink-muted">Étape {etape === 'combien' ? 1 : 2} sur 2</span>
         </div>
 
         {etape === 'combien' ? (
           <>
-            <h1 className="font-display text-[24px] font-semibold leading-[30px] text-ink">
+            <h1 className="font-display text-grand font-semibold leading-[30px] text-ink">
               Combien de fois par semaine veux-tu travailler ?
             </h1>
-            <p className="text-[14px] leading-5 text-ink-muted">
+            <p className="text-petit leading-5 text-ink-muted">
               Une séance dure 15 à 25 minutes. Quand tu auras un contrôle, ces séances serviront à le préparer.
             </p>
             <div className="grid grid-cols-4 gap-2" role="radiogroup" aria-label="Séances par semaine">
@@ -73,24 +73,24 @@ export default function RythmePage() {
                     nb === n ? 'border-2 border-accent bg-accent text-on-accent' : 'border-line bg-surface text-ink',
                   )}
                 >
-                  <span className="text-[24px] font-bold">{n}</span>
-                  <span className="text-[14px] font-medium">{n === 3 ? 'conseillé' : 'fois'}</span>
+                  <span className="text-grand font-bold">{n}</span>
+                  <span className="text-petit font-medium">{n === 3 ? 'conseillé' : 'fois'}</span>
                 </button>
               ))}
             </div>
-            <p className="text-[14px] text-ink-muted">Tu pourras changer dans ton profil.</p>
+            <p className="text-petit text-ink-muted">Tu pourras changer dans ton profil.</p>
             <button
               type="button"
               onClick={() => setEtape('jours')}
-              className="mt-2 h-[52px] rounded-btn bg-accent text-[17px] font-bold text-on-accent"
+              className="mt-2 h-[52px] rounded-btn bg-accent text-corps font-bold text-on-accent"
             >
               Suivant
             </button>
           </>
         ) : (
           <>
-            <h1 className="font-display text-[24px] font-semibold leading-[30px] text-ink">Quels jours ?</h1>
-            <p className="text-[14px] leading-5 text-ink-muted">
+            <h1 className="font-display text-grand font-semibold leading-[30px] text-ink">Quels jours ?</h1>
+            <p className="text-petit leading-5 text-ink-muted">
               Choisis {nb} jours. Ces jours-là, on te rappelle ta séance.
             </p>
             <div className="grid grid-cols-7 gap-1.5">
@@ -105,7 +105,7 @@ export default function RythmePage() {
                     aria-label={NOMS[i]}
                     onClick={() => basculer(j)}
                     className={cn(
-                      'h-14 rounded-xl border text-[14px] font-bold',
+                      'h-14 rounded-xl border text-petit font-bold',
                       pris ? 'border-2 border-accent bg-accent text-on-accent' : 'border-line bg-surface text-ink',
                     )}
                   >
@@ -114,20 +114,20 @@ export default function RythmePage() {
                 )
               })}
             </div>
-            <span className={cn('text-[14px] font-semibold', juste ? 'text-mastered-700' : 'text-progress-700')}>
+            <span className={cn('text-petit font-semibold', juste ? 'text-mastered-700' : 'text-progress-700')}>
               {jours.length} jour{jours.length > 1 ? 's' : ''} choisi{jours.length > 1 ? 's' : ''} sur {nb}
             </span>
             {noms.length > 0 && (
               <div className="flex flex-col gap-1 rounded-panel border border-line bg-surface px-3.5 py-3">
-                <span className="text-[14px] font-semibold text-ink-muted">Ton planning</span>
-                <span className="text-[14px] leading-5 text-ink">Chaque {noms.join(', ')}.</span>
+                <span className="text-petit font-semibold text-ink-muted">Ton planning</span>
+                <span className="text-petit leading-5 text-ink">Chaque {noms.join(', ')}.</span>
               </div>
             )}
             <div className="mt-2 flex gap-2">
               <button
                 type="button"
                 onClick={() => setEtape('combien')}
-                className="h-[52px] flex-1 rounded-btn border border-line bg-surface text-[15px] font-semibold text-ink-soft"
+                className="h-[52px] flex-1 rounded-btn border border-line bg-surface text-corps font-semibold text-ink-soft"
               >
                 Retour
               </button>
@@ -135,7 +135,7 @@ export default function RythmePage() {
                 type="button"
                 onClick={enregistrer}
                 disabled={jours.length === 0}
-                className="h-[52px] flex-[2] rounded-btn bg-accent text-[17px] font-bold text-on-accent disabled:opacity-50"
+                className="h-[52px] flex-[2] rounded-btn bg-accent text-corps font-bold text-on-accent disabled:opacity-50"
               >
                 C’est noté
               </button>

@@ -71,7 +71,7 @@ export default function RecettePage() {
           <Synthese titre="Cartes mentales" compte={totalCartes} />
         </div>
 
-        <label className="mb-5 inline-flex cursor-pointer items-center gap-2 text-[14px] text-ink-muted">
+        <label className="mb-5 inline-flex cursor-pointer items-center gap-2 text-petit text-ink-muted">
           <input
             type="checkbox"
             checked={masquerJuges}
@@ -91,7 +91,7 @@ export default function RecettePage() {
 
           return (
             <section key={domain.id} className="mb-7">
-              <h2 className="mb-3 font-display text-[18px] font-medium text-ink">
+              <h2 className="mb-3 font-display text-titre font-medium text-ink">
                 {domain.id} · {domain.name}
               </h2>
               <Card padded={false} className="divide-y divide-divider">
@@ -101,10 +101,10 @@ export default function RecettePage() {
                     to={`/exercice/${skill.id}`}
                     className="flex items-center gap-3 px-4 py-3 transition hover:bg-muted"
                   >
-                    <span className="w-12 shrink-0 font-mono text-[14px] text-ink-faint">{skill.id}</span>
+                    <span className="w-12 shrink-0 font-mono text-petit text-ink-faint">{skill.id}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[14px] font-semibold text-ink">{skill.label}</span>
-                      <span className="block text-[14px] text-ink-faint">
+                      <span className="block truncate text-petit font-semibold text-ink">{skill.label}</span>
+                      <span className="block text-petit text-ink-faint">
                         <Level value={skill.school_level} />
                       </span>
                     </span>
@@ -118,7 +118,7 @@ export default function RecettePage() {
         })}
 
         <section className="mb-7">
-          <h2 className="mb-3 font-display text-[18px] font-medium text-ink">Cartes mentales</h2>
+          <h2 className="mb-3 font-display text-titre font-medium text-ink">Cartes mentales</h2>
           <Card padded={false} className="divide-y divide-divider">
             {mindmaps
               .filter((mindmap) => !masquerJuges || !verdictCarte(mindmap.id))
@@ -130,8 +130,8 @@ export default function RecettePage() {
                     to={`/cartes/${mindmap.id}`}
                     className="flex items-center gap-3 px-4 py-3 transition hover:bg-muted"
                   >
-                    <span className="w-16 shrink-0 font-mono text-[14px] text-ink-faint">{mindmap.id}</span>
-                    <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-ink">
+                    <span className="w-16 shrink-0 font-mono text-petit text-ink-faint">{mindmap.id}</span>
+                    <span className="min-w-0 flex-1 truncate text-petit font-semibold text-ink">
                       {mindmap.title}
                     </span>
                     {verdict ? (
@@ -157,10 +157,10 @@ function Synthese({ titre, compte }: { titre: string; compte: Compte }) {
   const pourcentage = compte.total === 0 ? 0 : Math.round((100 * juges) / compte.total)
   return (
     <Card>
-      <p className="text-[14px] font-semibold uppercase tracking-wide text-ink-subtle">{titre}</p>
-      <p className="mt-1 font-display text-[26px] font-medium text-ink">
+      <p className="text-petit font-semibold uppercase tracking-wide text-ink-subtle">{titre}</p>
+      <p className="mt-1 font-display text-grand font-medium text-ink">
         {juges} / {compte.total}
-        <span className="ml-2 text-[14px] text-ink-faint">jugés ({pourcentage} %)</span>
+        <span className="ml-2 text-petit text-ink-faint">jugés ({pourcentage} %)</span>
       </p>
       <div className="mt-2">
         <Compteurs compte={compte} />

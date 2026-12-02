@@ -104,7 +104,7 @@ export function RichText({ children, className, as = 'block' }: RichTextProps) {
           <pre
             key={m}
             aria-label={morceau.langue === 'python' ? 'Programme en Python' : 'Programme'}
-            className="max-w-full overflow-x-auto rounded-[10px] border border-line bg-muted px-4 py-3 font-mono text-[14px] leading-relaxed text-ink"
+            className="max-w-full overflow-x-auto rounded-[10px] border border-line bg-muted px-4 py-3 font-mono text-petit leading-relaxed text-ink"
           >
             <code>{morceau.code}</code>
           </pre>

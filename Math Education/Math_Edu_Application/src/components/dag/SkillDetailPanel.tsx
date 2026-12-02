@@ -69,12 +69,12 @@ export function SkillDetailPanel({
         <StatusBadge status={status} className="mb-3" />
       )}
 
-      <h2 className="font-display text-[19px] font-medium leading-snug text-ink">{skill.label}</h2>
+      <h2 className="font-display text-titre font-medium leading-snug text-ink">{skill.label}</h2>
       {/* Ni la classe ni « dont dépendent 254 compétences » chez l'eleve (audit
           UX) : le nom de ce qu'elle ouvre parle, le nombre ecrase. */}
-      <p className="mt-2 text-[14px] leading-relaxed text-ink-subtle">{skill.description}.</p>
+      <p className="mt-2 text-petit leading-relaxed text-ink-subtle">{skill.description}.</p>
       {ouvre.length > 0 && (
-        <p className="mb-5 mt-1.5 text-[14px] leading-relaxed text-ink-subtle">
+        <p className="mb-5 mt-1.5 text-petit leading-relaxed text-ink-subtle">
           {MOTS.tuEnAsBesoinPour} : {ouvre.map((s) => s.label).join(', ')}
           {dependants.length > ouvre.length && '…'}
         </p>
@@ -90,11 +90,11 @@ export function SkillDetailPanel({
               {entry?.niveau ?? 0} / 5, {libelleNiveau((entry?.niveau ?? 0) as Niveau).toLowerCase()}
               {/* D2 du 10 novembre 2026 : le sans-faute n'ouvre plus le 5, c'est une etoile. */}
               {epreuve.sansFaute && (
-                <span className="text-[14px] font-normal text-ink-faint" title="Grand problème réussi sans faute du premier coup">
+                <span className="text-petit font-normal text-ink-faint" title="Grand problème réussi sans faute du premier coup">
                   ★ sans-faute
                 </span>
               )}
-              {estSupposee(entry) && <span className="text-[14px] font-normal text-ink-faint">supposée au test de départ</span>}
+              {estSupposee(entry) && <span className="text-petit font-normal text-ink-faint">supposée au test de départ</span>}
             </span>
           }
           tone={status === 'mastered' ? 'text-mastered' : 'text-progress'}
@@ -123,7 +123,7 @@ export function SkillDetailPanel({
 
       {missingPrerequisites.length > 0 && (
         <div className="mb-4 rounded-card border border-divider bg-canvas p-3.5">
-          <p className="mb-2 text-[14px] font-semibold text-ink-muted">À travailler avant</p>
+          <p className="mb-2 text-petit font-semibold text-ink-muted">À travailler avant</p>
           <ul className="flex flex-col gap-1.5">
             {missingPrerequisites.map((id) => {
               const prerequisite = getSkill(id)
@@ -133,7 +133,7 @@ export function SkillDetailPanel({
                   <button
                     type="button"
                     onClick={() => onStart(id)}
-                    className="text-left text-[14px] font-medium text-accent hover:text-accent-600"
+                    className="text-left text-petit font-medium text-accent hover:text-accent-600"
                   >
                     {prerequisite.label}
                   </button>
@@ -175,7 +175,7 @@ export function SkillDetailPanel({
       )}
 
       {teacherName && (
-        <p className="mt-5 border-t border-divider pt-4 text-[14px] leading-relaxed text-ink-faint">
+        <p className="mt-5 border-t border-divider pt-4 text-petit leading-relaxed text-ink-faint">
           Vue professeur : {teacherName} voit ce même graphe avant votre prochain cours.{' '}
           <Link to="/cours" className="font-semibold text-accent">
             Calendrier
@@ -200,7 +200,7 @@ function DetailRow({
   return (
     <div
       className={cn(
-        'flex items-baseline justify-between gap-3 text-[14px] font-medium text-ink-muted',
+        'flex items-baseline justify-between gap-3 text-petit font-medium text-ink-muted',
         !last && 'border-b border-divider pb-2.5',
       )}
     >

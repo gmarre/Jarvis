@@ -87,10 +87,10 @@ export default function ParentRevisionPage() {
                 <Badge tone="neutral" className="mb-3">
                   {exerciseLevelLabel(ex.level)}
                 </Badge>
-                <RichText className="text-[15px] leading-snug text-ink">{ex.statement}</RichText>
+                <RichText className="text-corps leading-snug text-ink">{ex.statement}</RichText>
                 <ExerciseFigure image={ex.image} className="mt-3" />
                 {ex.choices && (
-                  <ul className="mt-3 flex flex-col gap-1 text-[14px] text-ink-muted">
+                  <ul className="mt-3 flex flex-col gap-1 text-petit text-ink-muted">
                     {ex.choices.map((ch) => (
                       <li key={ch.key}>
                         {ch.key}. <RichText as="inline">{ch.text}</RichText>
@@ -100,10 +100,10 @@ export default function ParentRevisionPage() {
                 )}
                 {c ? (
                   <details className="mt-3 rounded-xl border border-divider bg-canvas p-3">
-                    <summary className="cursor-pointer text-[14px] font-semibold text-ink">
+                    <summary className="cursor-pointer text-petit font-semibold text-ink">
                       Réponse : <RichText as="inline">{attendu ?? ''}</RichText>
                     </summary>
-                    <ol className="mt-2 flex list-decimal flex-col gap-1.5 pl-5 text-[14px] text-ink-muted">
+                    <ol className="mt-2 flex list-decimal flex-col gap-1.5 pl-5 text-petit text-ink-muted">
                       {c.solution_steps.map((step, i) => (
                         <li key={i}>
                           <RichText as="inline">{step}</RichText>
@@ -112,7 +112,7 @@ export default function ParentRevisionPage() {
                     </ol>
                   </details>
                 ) : (
-                  <p className="mt-3 text-[14px] text-ink-faint">Corrigé indisponible.</p>
+                  <p className="mt-3 text-petit text-ink-faint">Corrigé indisponible.</p>
                 )}
               </Card>
             )

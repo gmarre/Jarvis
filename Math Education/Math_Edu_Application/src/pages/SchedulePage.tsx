@@ -166,7 +166,7 @@ export default function SchedulePage() {
               >
                 <IconChevronLeft size={16} />
               </button>
-              <span className="border-x border-line px-4 text-[14px] font-semibold text-ink">
+              <span className="border-x border-line px-4 text-petit font-semibold text-ink">
                 {formatDateShort(weekStart.toISOString())} –{' '}
                 {formatDateShort(addDays(weekStart, DAYS_SHOWN - 1).toISOString())}
               </span>
@@ -260,7 +260,7 @@ export default function SchedulePage() {
                     >
                       <p
                         className={cn(
-                          'text-[14px] font-semibold capitalize',
+                          'text-petit font-semibold capitalize',
                           hasBooking ? 'text-accent-700' : 'text-ink',
                         )}
                       >
@@ -268,7 +268,7 @@ export default function SchedulePage() {
                       </p>
                       <p
                         className={cn(
-                          'text-[14px] leading-relaxed',
+                          'text-petit leading-relaxed',
                           hasBooking ? 'text-accent' : 'text-ink-faint',
                         )}
                       >
@@ -290,7 +290,7 @@ export default function SchedulePage() {
                 {hours.map((hour, rowIndex) => (
                   <div
                     key={`h-${hour}`}
-                    className="px-2 py-2.5 text-right text-[14px] font-medium text-ink-faint"
+                    className="px-2 py-2.5 text-right text-petit font-medium text-ink-faint"
                     style={{ gridColumn: 1, gridRow: rowIndex + 1 }}
                   >
                     {hour}h
@@ -361,7 +361,7 @@ export default function SchedulePage() {
                     >
                       <span
                         className={cn(
-                          'block text-[14px] capitalize',
+                          'block text-petit capitalize',
                           isSelected ? 'text-on-accent/80' : 'text-ink-faint',
                         )}
                       >
@@ -369,7 +369,7 @@ export default function SchedulePage() {
                       </span>
                       <span
                         className={cn(
-                          'block text-[15px] font-semibold',
+                          'block text-corps font-semibold',
                           isSelected ? 'text-on-accent' : 'text-ink',
                         )}
                       >
@@ -423,18 +423,18 @@ export default function SchedulePage() {
                       {/* Le profil public (sprint 3) : experience, methode, offres. */}
                       <Link
                         to={`/profs/${selected.teacher.id}`}
-                        className="block truncate text-[14px] font-semibold text-accent hover:text-accent-600"
+                        className="block truncate text-petit font-semibold text-accent hover:text-accent-600"
                       >
                         {selected.teacher.nom_court}
                       </Link>
-                      <p className="text-[14px] leading-[18px] text-ink-faint">
+                      <p className="text-petit leading-[18px] text-ink-faint">
                         {selected.teacher.titre} · {selected.teacher.note} ★ ·{' '}
                         {selected.teacher.nb_cours} cours
                       </p>
                     </div>
                   </div>
 
-                  <dl className="flex flex-col gap-2.5 border-y border-divider py-3.5 text-[14px] font-medium text-ink-muted">
+                  <dl className="flex flex-col gap-2.5 border-y border-divider py-3.5 text-petit font-medium text-ink-muted">
                     <DetailLine
                       label={`${formatWeekday(selected.slot.start_at)} ${formatDateShort(selected.slot.start_at)}`}
                       value={formatTimeRange(selected.slot.start_at, selected.slot.duree_min)}
@@ -452,7 +452,7 @@ export default function SchedulePage() {
                   </dl>
 
                   {plan.priority && (
-                    <p className="my-3.5 rounded-[11px] bg-accent-50 p-3 text-[14px] leading-relaxed text-accent-700">
+                    <p className="my-3.5 rounded-[11px] bg-accent-50 p-3 text-petit leading-relaxed text-accent-700">
                       Séance préparée sur <b>{plan.priority.label}</b>, ce que tu as à débloquer en ce moment.
                     </p>
                   )}
@@ -465,14 +465,14 @@ export default function SchedulePage() {
                           Séance en direct
                         </ButtonLink>
                       )}
-                      <div className="mb-2 flex items-center justify-center gap-2 rounded-xl bg-muted py-3.5 text-[14px] font-semibold text-ink-faint">
+                      <div className="mb-2 flex items-center justify-center gap-2 rounded-xl bg-muted py-3.5 text-petit font-semibold text-ink-faint">
                         <IconVideo size={16} />
                         Déjà réservé
                       </div>
                       <button
                         type="button"
                         onClick={() => bookingForSelected && cancelBooking(bookingForSelected.id)}
-                        className="w-full text-center text-[14px] font-semibold text-wrong-600 hover:underline"
+                        className="w-full text-center text-petit font-semibold text-wrong-600 hover:underline"
                       >
                         Annuler (gratuit jusqu'à 24h avant)
                       </button>
@@ -498,11 +498,11 @@ export default function SchedulePage() {
 
               <Card>
                 <CardTitle>Profs conseillés</CardTitle>
-                <p className="mb-3.5 text-[14px] leading-relaxed text-ink-subtle">
+                <p className="mb-3.5 text-petit leading-relaxed text-ink-subtle">
                   Ceux qui couvrent ce que tu dois débloquer.
                 </p>
                 {recommendedTeachers.length === 0 ? (
-                  <p className="text-[14px] text-ink-faint">
+                  <p className="text-petit text-ink-faint">
                     Plus de disponibilité cette semaine.
                   </p>
                 ) : (
@@ -521,11 +521,11 @@ export default function SchedulePage() {
                         <div className="min-w-0 flex-1">
                           <Link
                             to={`/profs/${teacher.id}`}
-                            className="block truncate text-[14px] font-semibold text-accent hover:text-accent-600"
+                            className="block truncate text-petit font-semibold text-accent hover:text-accent-600"
                           >
                             {teacher.nom_court}
                           </Link>
-                          <p className="text-[14px] leading-[18px] text-ink-faint">
+                          <p className="text-petit leading-[18px] text-ink-faint">
                             {free} créneau{free > 1 ? 'x' : ''} libre{free > 1 ? 's' : ''}
                           </p>
                         </div>
@@ -565,8 +565,8 @@ function SlotCell({
   if (item.isFull && !item.isBooked) {
     return (
       <div className="flex min-h-[44px] flex-1 flex-col justify-center rounded-[10px] border border-dashed border-line bg-muted px-2.5 py-2">
-        <p className="text-[14px] font-semibold leading-tight text-ink-faint">Complet</p>
-        <p className="truncate text-[14px] text-ink-faint">{item.teacher.nom_court}</p>
+        <p className="text-petit font-semibold leading-tight text-ink-faint">Complet</p>
+        <p className="truncate text-petit text-ink-faint">{item.teacher.nom_court}</p>
       </div>
     )
   }
@@ -586,7 +586,7 @@ function SlotCell({
     >
       <p
         className={cn(
-          'truncate text-[14px] font-semibold leading-tight',
+          'truncate text-petit font-semibold leading-tight',
           item.isBooked ? 'text-on-accent' : 'text-ink',
         )}
       >
@@ -595,7 +595,7 @@ function SlotCell({
       </p>
       <p
         className={cn(
-          'truncate text-[14px] leading-relaxed',
+          'truncate text-petit leading-relaxed',
           item.isBooked ? 'text-on-accent/80' : 'text-ink-subtle',
         )}
       >
@@ -637,7 +637,7 @@ function SlotRow({
       <div className="min-w-0 flex-1">
         <p
           className={cn(
-            'truncate text-[14px] font-semibold leading-snug',
+            'truncate text-petit font-semibold leading-snug',
             item.isFull && !item.isBooked ? 'text-ink-faint' : 'text-ink',
           )}
         >
@@ -647,7 +647,7 @@ function SlotRow({
           </Link>{' '}
           · {formatHour(item.slot.start_at)}
         </p>
-        <p className="truncate text-[14px] leading-relaxed text-ink-faint">
+        <p className="truncate text-petit leading-relaxed text-ink-faint">
           {item.isFull && !item.isBooked
             ? 'Complet'
             : `${item.slot.duree_min} min · ${formatEuros(item.slot.prix_eur)}`}
@@ -660,7 +660,7 @@ function SlotRow({
           <button
             type="button"
             onClick={onCancel}
-            className="text-[14px] font-semibold text-wrong-600"
+            className="text-petit font-semibold text-wrong-600"
           >
             Annuler
           </button>
@@ -687,7 +687,7 @@ function Puce({ actif, onClick, children }: { actif: boolean; onClick: () => voi
       aria-pressed={actif}
       onClick={onClick}
       className={cn(
-        'flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3 text-[14px] font-semibold transition',
+        'flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3 text-petit font-semibold transition',
         actif ? 'border-accent bg-accent-50 text-accent-700' : 'border-line bg-surface text-ink-muted hover:bg-muted',
       )}
     >
@@ -751,14 +751,14 @@ function FiltresDesProfs({
           onChange={(e) => changer({ nom: e.target.value })}
           placeholder="Chercher un professeur par son nom"
           aria-label="Chercher un professeur par son nom"
-          className="min-h-[44px] min-w-0 flex-1 basis-[220px] rounded-[10px] border border-line bg-surface px-3 text-[14px] text-ink placeholder:text-ink-faint"
+          className="min-h-[44px] min-w-0 flex-1 basis-[220px] rounded-[10px] border border-line bg-surface px-3 text-petit text-ink placeholder:text-ink-faint"
         />
         {(domainesEnseignes.length > 1 || notions.length > 0) && (
           <select
             value={valeurDuChoix}
             onChange={(e) => choisir(e.target.value)}
             aria-label="Domaine ou notion"
-            className="min-h-[44px] min-w-0 flex-1 basis-[180px] rounded-[10px] border border-line bg-surface px-3 text-[14px] text-ink sm:flex-none"
+            className="min-h-[44px] min-w-0 flex-1 basis-[180px] rounded-[10px] border border-line bg-surface px-3 text-petit text-ink sm:flex-none"
           >
             <option value="">Tous les domaines</option>
             {notions.length > 0 && (
@@ -784,7 +784,7 @@ function FiltresDesProfs({
             value={filtres.ville ?? ''}
             onChange={(e) => changer({ ville: e.target.value || null })}
             aria-label="Ville du professeur"
-            className="min-h-[44px] min-w-0 flex-1 basis-[150px] rounded-[10px] border border-line bg-surface px-3 text-[14px] text-ink sm:flex-none"
+            className="min-h-[44px] min-w-0 flex-1 basis-[150px] rounded-[10px] border border-line bg-surface px-3 text-petit text-ink sm:flex-none"
           >
             <option value="">Toutes les villes</option>
             {villes.map((v) => (
@@ -808,7 +808,7 @@ function FiltresDesProfs({
           <Puce key={t.id} actif={filtres.profs.has(t.id)} onClick={() => basculer(t.id)}>
             <Avatar initials={initiales(t.nom_court)} photo={t.photo_url} tone="neutral" size="sm" />
             {t.nom_court}
-            {tuteurs.has(t.id) && <span className="text-[14px] font-medium text-ink-faint">tuteur</span>}
+            {tuteurs.has(t.id) && <span className="text-petit font-medium text-ink-faint">tuteur</span>}
           </Puce>
         ))}
       </div>

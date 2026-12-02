@@ -24,12 +24,12 @@ export function CarteMessages({ className }: { className?: string }) {
         <span aria-hidden className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full bg-wrong ring-2 ring-accent motion-safe:animate-pulse" />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-[16px] font-bold">
+        <span className="text-corps font-bold">
           {total} nouveau{total > 1 ? 'x' : ''} message{total > 1 ? 's' : ''}
         </span>
-        <span className="text-[14px] opacity-90">De ton mentor : lis-le maintenant.</span>
+        <span className="text-petit opacity-90">De ton mentor : lis-le maintenant.</span>
       </span>
-      <span className="shrink-0 rounded-btn bg-on-accent px-3 py-2 text-[14px] font-bold text-accent-700">Lire</span>
+      <span className="shrink-0 rounded-btn bg-on-accent px-3 py-2 text-petit font-bold text-accent-700">Lire</span>
     </Link>
   )
 }

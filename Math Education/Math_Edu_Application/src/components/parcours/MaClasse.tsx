@@ -42,7 +42,7 @@ export function MaClasse({ progress, classe, onOuvrirGraphe, className }: MaClas
   if (parDomaine.length === 0) {
     return (
       <Card tone="flat" className={className}>
-        <p className="text-[14px] leading-relaxed text-ink-subtle">
+        <p className="text-petit leading-relaxed text-ink-subtle">
           Le contenu de <Level value={classe} /> n'est pas encore écrit. Ton parcours s'appuie sur les classes
           précédentes.
         </p>
@@ -58,8 +58,8 @@ export function MaClasse({ progress, classe, onOuvrirGraphe, className }: MaClas
         return (
           <Card key={domaine.id}>
             <div className="mb-1.5 flex items-baseline justify-between gap-3">
-              <h3 className="font-display text-[17px] font-medium text-ink">{domaine.name}</h3>
-              <span className="shrink-0 text-[14px] font-semibold text-ink-muted">
+              <h3 className="font-display text-corps font-medium text-ink">{domaine.name}</h3>
+              <span className="shrink-0 text-petit font-semibold text-ink-muted">
                 {stats.mastered} / {stats.total}
               </span>
             </div>
@@ -76,7 +76,7 @@ export function MaClasse({ progress, classe, onOuvrirGraphe, className }: MaClas
               <ListeCompetences titre="À travailler" competences={aTravailler} progress={progress} ton="travail" />
             )}
             {anterieures > 0 && (
-              <p className="mt-3 text-[14px] leading-relaxed text-ink-faint">
+              <p className="mt-3 text-petit leading-relaxed text-ink-faint">
                 Et {anterieures} compétence{anterieures > 1 ? 's' : ''} des classes précédentes à reprendre d'abord.
               </p>
             )}
@@ -109,7 +109,7 @@ function ListeCompetences({
   const visibles = deplie ? competences : competences.slice(0, VISIBLES)
   return (
     <div className="mb-3">
-      <p className="mb-1.5 text-[14px] font-semibold uppercase tracking-wide text-ink-faint">{titre}</p>
+      <p className="mb-1.5 text-petit font-semibold uppercase tracking-wide text-ink-faint">{titre}</p>
       <ul className="flex flex-col gap-1">
         {visibles.map((s) => {
           const statut = statusOf(progress, s.id)
@@ -124,7 +124,7 @@ function ListeCompetences({
             />
           )
           const texte = (
-            <span className="min-w-0 flex-1 text-[14px] leading-snug text-ink-soft">
+            <span className="min-w-0 flex-1 text-petit leading-snug text-ink-soft">
               {s.label}
               {ton === 'acquise' && estSupposee(progress[s.id]) && (
                 <span className="text-ink-faint"> · supposée au test</span>
@@ -157,7 +157,7 @@ function ListeCompetences({
           type="button"
           aria-expanded={deplie}
           onClick={() => setDeplie(!deplie)}
-          className="mt-1 min-h-[44px] px-2 text-[14px] font-semibold text-accent hover:text-accent-600"
+          className="mt-1 min-h-[44px] px-2 text-petit font-semibold text-accent hover:text-accent-600"
         >
           {deplie ? 'Replier' : `Voir les ${competences.length - VISIBLES} autres`}
         </button>

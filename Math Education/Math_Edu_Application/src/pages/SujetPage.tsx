@@ -264,8 +264,8 @@ function Sujet({ sujet, versions, version, composition, exerciceOuvert }: SujetC
     return (
       <FocusFrame title={sujet.titre} onQuit={quitter} libelleQuitter={libelleQuitter}>
         <Card className="animate-fade-up p-7 sm:p-9">
-          <p className="text-[14px] text-ink-subtle">{origineDuSujet(sujet)}</p>
-          <h1 className="mt-2 font-display text-[24px] font-medium leading-snug text-ink sm:text-[28px]">{sujet.titre}</h1>
+          <p className="text-petit text-ink-subtle">{origineDuSujet(sujet)}</p>
+          <h1 className="mt-2 font-display text-grand font-medium leading-snug text-ink sm:text-grand">{sujet.titre}</h1>
           <p className="mt-3 flex flex-wrap gap-2">
             <Badge>{duree(sujet.duree_min)}</Badge>
             {parties.length > 0 ? (
@@ -281,8 +281,8 @@ function Sujet({ sujet, versions, version, composition, exerciceOuvert }: SujetC
               {sujet.exercices.length} exercices, {sujet.total_points} points
             </Badge>
           </p>
-          {sujet.consignes && <RichText className="mt-5 text-[15px] leading-relaxed text-ink-muted">{sujet.consignes}</RichText>}
-          <p className="mt-4 text-[14px] leading-relaxed text-ink-subtle">
+          {sujet.consignes && <RichText className="mt-5 text-corps leading-relaxed text-ink-muted">{sujet.consignes}</RichText>}
+          <p className="mt-4 text-petit leading-relaxed text-ink-subtle">
             Racine corrige tes résultats ; ce qu’il ne peut pas corriger seul (une figure, une phrase), tu le notes toi-même
             face au corrigé, et ces points sont comptés à part. La rédaction n’est pas notée. Un sujet ne change pas tes
             niveaux : il te dit ce qui est à revoir.
@@ -298,8 +298,8 @@ function Sujet({ sujet, versions, version, composition, exerciceOuvert }: SujetC
               }}
               className="flex flex-col gap-1.5 rounded-card border border-accent-200 bg-accent-50 p-5 text-left hover:border-accent"
             >
-              <span className="text-[16px] font-semibold text-accent-700">{modes.epreuve}</span>
-              <span className="text-[14px] leading-relaxed text-ink-muted">
+              <span className="text-corps font-semibold text-accent-700">{modes.epreuve}</span>
+              <span className="text-petit leading-relaxed text-ink-muted">
                 Tout le sujet et un chronomètre de {duree(sujet.duree_min)}. Tu composes sur papier, puis tu saisis tes
                 résultats.
               </span>
@@ -312,8 +312,8 @@ function Sujet({ sujet, versions, version, composition, exerciceOuvert }: SujetC
               }}
               className="flex flex-col gap-1.5 rounded-card border border-line bg-surface p-5 text-left hover:border-accent"
             >
-              <span className="text-[16px] font-semibold text-ink">Exercice par exercice</span>
-              <span className="text-[14px] leading-relaxed text-ink-muted">
+              <span className="text-corps font-semibold text-ink">Exercice par exercice</span>
+              <span className="text-petit leading-relaxed text-ink-muted">
                 {modes.guide}
               </span>
             </button>
@@ -395,20 +395,20 @@ function Sujet({ sujet, versions, version, composition, exerciceOuvert }: SujetC
             {guide ? (
               <EnonceExercice ex={ex} />
             ) : (
-              <h2 className="font-display text-[20px] font-medium text-ink">
-                {ex.titre} <span className="text-[14px] font-normal text-ink-subtle">({ex.points} points)</span>
+              <h2 className="font-display text-titre font-medium text-ink">
+                {ex.titre} <span className="text-petit font-normal text-ink-subtle">({ex.points} points)</span>
               </h2>
             )}
             {ex.questions.map((q) =>
               q.etapes.length === 0 ? null : (
                 <Card key={q.key} className="flex flex-col gap-4 p-5 sm:p-6">
-                  <p className="text-[14px] font-semibold text-ink-subtle">
+                  <p className="text-petit font-semibold text-ink-subtle">
                     Question {q.key} · {q.points} point{q.points > 1 ? 's' : ''}
                   </p>
-                  {guide && <RichText className="text-[16px] leading-relaxed text-ink">{q.enonce}</RichText>}
+                  {guide && <RichText className="text-corps leading-relaxed text-ink">{q.enonce}</RichText>}
                   {q.etapes.map((e) => (
                     <div key={e.key} className="flex flex-col gap-3 border-t border-divider pt-4 first:border-t-0 first:pt-0">
-                      <RichText className="text-[15px] font-medium leading-relaxed text-ink">{e.statement}</RichText>
+                      <RichText className="text-corps font-medium leading-relaxed text-ink">{e.statement}</RichText>
                       <AnswerInput
                         exercise={etapeCommeExercice(sujet, e, repli)}
                         value={reponses[e.key] ?? ''}
@@ -423,7 +423,7 @@ function Sujet({ sujet, versions, version, composition, exerciceOuvert }: SujetC
           </div>
         ))}
         {erreur && (
-          <p role="alert" className="mt-4 rounded-card border border-progress-200 bg-progress-50 p-3 text-[14px] text-progress-900">
+          <p role="alert" className="mt-4 rounded-card border border-progress-200 bg-progress-50 p-3 text-petit text-progress-900">
             {erreur}
           </p>
         )}
@@ -485,16 +485,16 @@ function Sujet({ sujet, versions, version, composition, exerciceOuvert }: SujetC
 function EnonceExercice({ ex }: { ex: ExercicePublic }) {
   return (
     <Card className="mb-5 flex flex-col gap-3 p-5 sm:p-6">
-      <h2 className="font-display text-[20px] font-medium text-ink">
-        {ex.titre} <span className="text-[14px] font-normal text-ink-subtle">({ex.points} points)</span>
+      <h2 className="font-display text-titre font-medium text-ink">
+        {ex.titre} <span className="text-petit font-normal text-ink-subtle">({ex.points} points)</span>
       </h2>
-      <RichText className="text-[16px] leading-relaxed text-ink">{ex.contexte}</RichText>
+      <RichText className="text-corps leading-relaxed text-ink">{ex.contexte}</RichText>
       {ex.images.map((svg, i) => (
         <ExerciseFigure key={i} image={svg} className="my-2" />
       ))}
       <ol className="flex flex-col gap-2.5">
         {ex.questions.map((q) => (
-          <li key={q.key} className="flex gap-2 text-[16px] leading-relaxed text-ink">
+          <li key={q.key} className="flex gap-2 text-corps leading-relaxed text-ink">
             <span className="shrink-0 font-semibold">{q.key}.</span>
             <RichText as="inline">{q.enonce}</RichText>
           </li>
@@ -546,35 +546,35 @@ function Corrige({
   return (
     <div className="flex flex-col gap-5">
       <Card className="animate-fade-up p-6 sm:p-7">
-        <p className="text-[14px] font-semibold text-ink-subtle">{exercice ? 'Exercice corrigé' : 'Ta copie est corrigée'}</p>
-        <p className="mt-2 font-display text-[28px] font-medium text-ink">
+        <p className="text-petit font-semibold text-ink-subtle">{exercice ? 'Exercice corrigé' : 'Ta copie est corrigée'}</p>
+        <p className="mt-2 font-display text-grand font-medium text-ink">
           {passage.points_corriges} / {passage.total_corriges}
         </p>
-        <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{note}</p>
+        <p className="mt-2 text-corps leading-relaxed text-ink-muted">{note}</p>
         {aGrille && !autoFaite && (
-          <p className="mt-2 text-[14px] text-ink-subtle">
+          <p className="mt-2 text-petit text-ink-subtle">
             Encore {passage.total_auto} point{passage.total_auto > 1 ? 's' : ''} à te donner face au corrigé, plus bas.
           </p>
         )}
         {rendu.bilan.aRevoir.length > 0 ? (
           <div className="mt-5 flex flex-col gap-2">
-            <p className="text-[15px] font-semibold text-ink">À revoir</p>
+            <p className="text-corps font-semibold text-ink">À revoir</p>
             <ul className="flex flex-col gap-2">
               {rendu.bilan.aRevoir.map((id) => (
                 <li key={id}>
                   <Link
                     to={`/exercice/${id}`}
-                    className="flex min-h-[44px] items-center justify-between gap-3 rounded-btn border border-line px-3.5 text-[15px] text-ink hover:border-accent"
+                    className="flex min-h-[44px] items-center justify-between gap-3 rounded-btn border border-line px-3.5 text-corps text-ink hover:border-accent"
                   >
                     <span>{getSkill(id)?.label ?? id}</span>
-                    <span className="shrink-0 text-[14px] font-semibold text-accent-700">S’entraîner</span>
+                    <span className="shrink-0 text-petit font-semibold text-accent-700">S’entraîner</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
         ) : (
-          <p className="mt-5 text-[15px] text-mastered-700">Toutes les compétences du programme sont justes ici.</p>
+          <p className="mt-5 text-corps text-mastered-700">Toutes les compétences du programme sont justes ici.</p>
         )}
       </Card>
 
@@ -583,23 +583,23 @@ function Corrige({
 
       {exercices.map((ex) => (
         <section key={ex.key} aria-label={ex.titre} className="flex flex-col gap-4">
-          <h2 className="font-display text-[20px] font-medium text-ink">{ex.titre}</h2>
+          <h2 className="font-display text-titre font-medium text-ink">{ex.titre}</h2>
           {ex.questions.map((q) => {
             const cle = cleDe(ex.key, q.key)
             return (
               <Card key={q.key} className="flex flex-col gap-4 p-5 sm:p-6">
-                <p className="text-[14px] font-semibold text-ink-subtle">
+                <p className="text-petit font-semibold text-ink-subtle">
                   Question {q.key} · {q.points} point{q.points > 1 ? 's' : ''}
                 </p>
-                <RichText className="text-[16px] leading-relaxed text-ink">{q.enonce}</RichText>
+                <RichText className="text-corps leading-relaxed text-ink">{q.enonce}</RichText>
                 {q.etapes.map((e) => (
                   <EtapeCorrigee key={e.key} e={e} reponse={reponses[e.key] ?? ''} correction={rendu.corrections[e.key]} />
                 ))}
                 {cle && cle.corrige.length > 0 && (
                   <div className="rounded-[12px] bg-muted px-4 py-3">
-                    <p className="text-[14px] font-bold text-ink-soft">Corrigé</p>
+                    <p className="text-petit font-bold text-ink-soft">Corrigé</p>
                     {cle.corrige.map((l, i) => (
-                      <RichText key={i} className="mt-1.5 text-[15px] leading-relaxed text-ink">
+                      <RichText key={i} className="mt-1.5 text-corps leading-relaxed text-ink">
                         {l}
                       </RichText>
                     ))}
@@ -607,12 +607,12 @@ function Corrige({
                 )}
                 {cle && cle.grille.length > 0 && (
                   <fieldset className="flex flex-col gap-2 rounded-[12px] border border-accent-200 px-4 py-3">
-                    <legend className="px-1 text-[14px] font-bold text-accent-700">Face au corrigé, coche ce que tu as fait</legend>
+                    <legend className="px-1 text-petit font-bold text-accent-700">Face au corrigé, coche ce que tu as fait</legend>
                     {cle.grille.map((c, rang) => {
                       const k = cleCritere(ex.key, q.key, rang)
                       const valeur = autoFaite ? passage.auto_evaluation?.[k] === true : coches[k] === true
                       return (
-                        <label key={k} className="flex min-h-[44px] items-center gap-3 text-[15px] text-ink">
+                        <label key={k} className="flex min-h-[44px] items-center gap-3 text-corps text-ink">
                           <input
                             type="checkbox"
                             className="h-5 w-5 shrink-0 accent-[var(--accent)]"
@@ -621,7 +621,7 @@ function Corrige({
                             onChange={(ev) => setCoches((x) => ({ ...x, [k]: ev.target.checked }))}
                           />
                           <span className="flex-1">{c.critere}</span>
-                          <span className="shrink-0 text-[14px] text-ink-subtle">
+                          <span className="shrink-0 text-petit text-ink-subtle">
                             {c.points} pt{c.points > 1 ? 's' : ''}
                           </span>
                         </label>
@@ -637,11 +637,11 @@ function Corrige({
 
       {aGrille && !autoFaite && (
         <Card className="flex flex-col gap-3 p-5">
-          <p className="text-[15px] leading-relaxed text-ink">
+          <p className="text-corps leading-relaxed text-ink">
             Tes cases cochées comptent à part, comme points que tu t’es donnés. Elles s’enregistrent une seule fois.
           </p>
           {erreur && (
-            <p role="alert" className="text-[14px] text-progress-900">
+            <p role="alert" className="text-petit text-progress-900">
               {erreur}
             </p>
           )}
@@ -661,8 +661,8 @@ function EtapeCorrigee({ e, reponse, correction }: { e: EtapePublique; reponse: 
   const juste = correction.isCorrect
   return (
     <div className={cn('flex flex-col gap-1.5 rounded-[12px] border px-4 py-3', juste ? 'border-mastered-200 bg-mastered-50' : 'border-wrong-200 bg-wrong-50')}>
-      <RichText className="text-[15px] font-medium leading-relaxed text-ink">{e.statement}</RichText>
-      <p className="flex items-center gap-2 text-[15px] text-ink">
+      <RichText className="text-corps font-medium leading-relaxed text-ink">{e.statement}</RichText>
+      <p className="flex items-center gap-2 text-corps text-ink">
         {juste ? <IconCheck size={16} className="shrink-0 text-mastered-700" /> : <IconClose size={16} className="shrink-0 text-wrong-600" />}
         <span>
           Ta réponse : <strong>{reponseLisible(e, reponse)}</strong>
@@ -674,10 +674,10 @@ function EtapeCorrigee({ e, reponse, correction }: { e: EtapePublique; reponse: 
           )}
         </span>
       </p>
-      {!juste && correction.misconception && <p className="text-[14px] leading-relaxed text-ink-muted">{correction.misconception}</p>}
+      {!juste && correction.misconception && <p className="text-petit leading-relaxed text-ink-muted">{correction.misconception}</p>}
       {!juste &&
         correction.solutionSteps.map((s, i) => (
-          <RichText key={i} className="text-[14px] leading-relaxed text-ink-muted">
+          <RichText key={i} className="text-petit leading-relaxed text-ink-muted">
             {s}
           </RichText>
         ))}

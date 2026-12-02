@@ -84,10 +84,10 @@ export default function DefiPage() {
           <Badge tone="accent" className="mb-4">
             Défi terminé
           </Badge>
-          <h1 className="font-display text-[24px] font-medium leading-snug text-ink sm:text-[28px]">
+          <h1 className="font-display text-grand font-medium leading-snug text-ink sm:text-grand">
             {skill.label}
           </h1>
-          <p className="mx-auto mt-3 max-w-[420px] text-[14px] leading-relaxed text-ink-subtle">
+          <p className="mx-auto mt-3 max-w-[420px] text-petit leading-relaxed text-ink-subtle">
             Tu savais {sues} carte{sues > 1 ? 's' : ''} sur {vues} du premier coup.{' '}
             {sues === vues
               ? 'Elles reviendront de plus en plus espacées.'
@@ -124,21 +124,21 @@ export default function DefiPage() {
       progress={{ current: index + 1, total: file.length }}
       counter={`${index + 1} / ${file.length}`}
     >
-      <p className="mb-3 text-[14px] font-semibold uppercase tracking-wide text-ink-subtle">
+      <p className="mb-3 text-petit font-semibold uppercase tracking-wide text-ink-subtle">
         Carte défi · {skill.label}
       </p>
       <Card key={`${carte.id}-${index}`} className="animate-fade-up p-6 sm:p-8">
-        <RichText className="font-display text-[20px] font-medium leading-snug text-ink sm:text-[24px]">
+        <RichText className="font-display text-titre font-medium leading-snug text-ink sm:text-grand">
           {carte.recto}
         </RichText>
 
         {retournee ? (
           <div className="mt-6 animate-fade-up border-t border-divider pt-5">
-            <p className="mb-2 text-[14px] font-semibold uppercase tracking-wide text-accent">Réponse</p>
-            <RichText className="text-[15px] leading-relaxed text-ink">{carte.verso}</RichText>
+            <p className="mb-2 text-petit font-semibold uppercase tracking-wide text-accent">Réponse</p>
+            <RichText className="text-corps leading-relaxed text-ink">{carte.verso}</RichText>
           </div>
         ) : (
-          <p className="mt-6 text-[14px] leading-relaxed text-ink-subtle">
+          <p className="mt-6 text-petit leading-relaxed text-ink-subtle">
             Cherche la réponse dans ta tête, puis retourne la carte.
           </p>
         )}

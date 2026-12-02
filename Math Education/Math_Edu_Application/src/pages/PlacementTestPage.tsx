@@ -277,8 +277,8 @@ export default function PlacementTestPage() {
     return (
       <div className="flex min-h-full items-center justify-center bg-canvas px-5 py-10">
         <Card className="w-full max-w-[520px] p-7">
-          <h1 className="font-display text-[22px] font-medium leading-snug text-ink">Ton test n’est pas enregistré</h1>
-          <p className="mt-3 text-[14px] leading-relaxed text-ink-subtle">{enregistrement.erreur}</p>
+          <h1 className="font-display text-titre font-medium leading-snug text-ink">Ton test n’est pas enregistré</h1>
+          <p className="mt-3 text-petit leading-relaxed text-ink-subtle">{enregistrement.erreur}</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {enregistrement.recommencer ? (
               <Button onClick={recommencer}>Recommencer le test</Button>
@@ -315,14 +315,14 @@ export default function PlacementTestPage() {
       <header className="flex items-center gap-4 border-b border-divider bg-surface px-5 py-3.5 sm:gap-6 sm:px-8">
         <Wordmark className="hidden text-base sm:inline-flex" />
         <StepProgress current={state.domaineIndex} total={state.domaines.length} />
-        <span className="shrink-0 text-[14px] font-semibold text-ink-subtle">
+        <span className="shrink-0 text-petit font-semibold text-ink-subtle">
           Étape {state.domaineIndex + 1} sur {state.domaines.length}
         </span>
         {/* Pendant la correction, la reponse part au serveur : pas de pause avant qu'elle soit gardee. */}
         {!correcting && (
           <Link
             to="/travail"
-            className="flex min-h-[44px] shrink-0 items-center rounded-[10px] border border-line px-3.5 text-[14px] font-semibold text-ink-muted hover:bg-muted"
+            className="flex min-h-[44px] shrink-0 items-center rounded-[10px] border border-line px-3.5 text-petit font-semibold text-ink-muted hover:bg-muted"
           >
             <span className="sm:hidden">Pause</span>
             <span className="hidden sm:inline">Reprendre plus tard</span>
@@ -339,7 +339,7 @@ export default function PlacementTestPage() {
               <Badge tone="accent">{currentSkill.domain_name}</Badge>
             </div>
 
-            <RichText className="mb-7 font-display text-[22px] font-medium leading-snug text-ink sm:text-[27px]">
+            <RichText className="mb-7 font-display text-titre font-medium leading-snug text-ink sm:text-grand">
               {exercise.statement}
             </RichText>
 
@@ -354,7 +354,7 @@ export default function PlacementTestPage() {
             />
 
             {correctionError && (
-              <p role="alert" className="mt-5 text-[14px] font-medium text-wrong">
+              <p role="alert" className="mt-5 text-petit font-medium text-wrong">
                 {correctionError}
               </p>
             )}
@@ -364,7 +364,7 @@ export default function PlacementTestPage() {
                 type="button"
                 onClick={() => void skip()}
                 disabled={correcting}
-                className="min-h-[44px] text-[14px] font-medium text-ink-subtle underline underline-offset-4 hover:text-ink disabled:no-underline disabled:opacity-50"
+                className="min-h-[44px] text-petit font-medium text-ink-subtle underline underline-offset-4 hover:text-ink disabled:no-underline disabled:opacity-50"
               >
                 Je ne sais pas encore
               </button>
@@ -383,13 +383,13 @@ export default function PlacementTestPage() {
           {/* Le verdict de chaque question s'affiche apres elle (VerdictQuestion) ;
               la correction detaillee se lit a la fin, repliee. */}
           <SectionLabel className="mb-4">Ce que le test cherche</SectionLabel>
-          <p className="text-[14px] leading-relaxed text-ink-muted">
+          <p className="text-petit leading-relaxed text-ink-muted">
             Une ou deux questions par domaine des maths. Si une question est difficile, la suivante
             est plus simple. Tu ne sais pas ? Touche « Je ne sais pas encore » : c’est normal, et ça
             aide à trouver par où commencer.
           </p>
 
-          <p className="mt-7 rounded-card border border-divider bg-canvas p-4 text-[14px] leading-relaxed text-ink-subtle">
+          <p className="mt-7 rounded-card border border-divider bg-canvas p-4 text-petit leading-relaxed text-ink-subtle">
             Environ 10 à 15 minutes, avec une pause si tu veux : en revenant dans les 7 jours, tu
             reprends où tu en étais. Rien n'est noté : le test sert à construire ton parcours.
           </p>
@@ -422,27 +422,27 @@ function AccueilTest({
     <div className="flex min-h-full items-center justify-center bg-canvas px-5 py-10">
       <Card className="w-full max-w-[560px] p-7">
         <Wordmark className="mb-5 text-base" />
-        <h1 className="font-display text-[24px] font-medium leading-snug text-ink">
+        <h1 className="font-display text-grand font-medium leading-snug text-ink">
           {reprise ? `On reprend, ${prenom} ?` : `On fait le point, ${prenom} ?`}
         </h1>
         <dl className="mt-5 grid grid-cols-2 gap-3">
           <div className="rounded-xl bg-canvas p-3">
-            <dt className="text-[14px] text-ink-subtle">Ta classe</dt>
-            <dd className="text-[15px] font-semibold text-ink">{classe ? <Level value={classe} /> : 'Pas indiquée'}</dd>
+            <dt className="text-petit text-ink-subtle">Ta classe</dt>
+            <dd className="text-corps font-semibold text-ink">{classe ? <Level value={classe} /> : 'Pas indiquée'}</dd>
           </div>
           <div className="rounded-xl bg-canvas p-3">
-            <dt className="text-[14px] text-ink-subtle">Durée</dt>
-            <dd className="text-[15px] font-semibold text-ink">10 à 15 minutes</dd>
+            <dt className="text-petit text-ink-subtle">Durée</dt>
+            <dd className="text-corps font-semibold text-ink">10 à 15 minutes</dd>
           </div>
         </dl>
         {classe ? (
           <>
-            <p className="mt-4 text-[14px] leading-relaxed text-ink-subtle">
+            <p className="mt-4 text-petit leading-relaxed text-ink-subtle">
               {lycee && 'Le contenu va pour l’instant jusqu’à la 3e : le test porte sur le programme de 3e. '}
               {domaines} étapes, une par domaine des maths, avec une ou deux questions chacune. Rien
               n’est noté, et tu peux faire une pause.
             </p>
-            <p className="mt-2 text-[14px] text-ink-faint">
+            <p className="mt-2 text-petit text-ink-faint">
               Ce n'est pas ta classe ?{' '}
               <Link to="/profil" className="font-semibold text-accent hover:text-accent-600">
                 Corrige-la dans ton profil
@@ -451,7 +451,7 @@ function AccueilTest({
             </p>
           </>
         ) : (
-          <p className="mt-4 text-[14px] leading-relaxed text-ink-subtle">
+          <p className="mt-4 text-petit leading-relaxed text-ink-subtle">
             Le test part de ta classe :{' '}
             <Link to="/profil" className="font-semibold text-accent hover:text-accent-600">
               indique-la dans ton profil
@@ -460,7 +460,7 @@ function AccueilTest({
           </p>
         )}
         {erreur && (
-          <p role="alert" className="mt-4 text-[14px] font-medium text-wrong">
+          <p role="alert" className="mt-4 text-petit font-medium text-wrong">
             {erreur}
           </p>
         )}
@@ -509,7 +509,7 @@ function PlacementResultView({
   return (
     <div className="flex min-h-full items-center justify-center bg-canvas px-5 py-8 sm:py-12">
       <div className="w-full max-w-[560px] animate-fade-up">
-        <h1 className="font-display text-[26px] font-medium leading-tight tracking-[-0.015em] text-ink sm:text-[30px]">
+        <h1 className="font-display text-grand font-medium leading-tight tracking-[-0.015em] text-ink sm:text-grand">
           {prenom}, on sait par où commencer
         </h1>
 
@@ -521,7 +521,7 @@ function PlacementResultView({
           </ol>
         )}
 
-        <p className="mt-5 text-[14px] leading-relaxed text-ink-subtle">
+        <p className="mt-5 text-petit leading-relaxed text-ink-subtle">
           {!depart
             ? 'Le test est fini. Ton travail du jour t’attend.'
             : marche
@@ -540,14 +540,14 @@ function PlacementResultView({
         )}
 
         <details className="group mt-8 rounded-card border border-divider bg-surface">
-          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-4 text-[14px] font-semibold text-ink-muted">
+          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-4 text-petit font-semibold text-ink-muted">
             Pour ton parent : le détail du test
             <span aria-hidden className="text-ink-faint transition group-open:rotate-90">
               ›
             </span>
           </summary>
           <div className="border-t border-divider p-4">
-            <p className="mb-4 text-[14px] leading-relaxed text-ink-subtle">
+            <p className="mb-4 text-petit leading-relaxed text-ink-subtle">
               {result.questions_posees} questions, une ou deux par domaine, jusqu’à deux classes sous la sienne. Ce
               qui est en dessous est supposé acquis, puis vérifié par des rappels.
               {classe && surLaClasse && surLaClasse.total > 0 && (
@@ -573,8 +573,8 @@ function EtapeResultat({ titre, nom, active = false }: { titre: ReactNode; nom: 
     <li
       className={cn('rounded-card border px-4 py-3', active ? 'border-accent bg-accent-50' : 'border-divider bg-surface')}
     >
-      <p className={cn('text-[14px] font-semibold', active ? 'text-accent-700' : 'text-ink-subtle')}>{titre}</p>
-      <p className="mt-0.5 text-[15px] font-semibold leading-snug text-ink">{nom}</p>
+      <p className={cn('text-petit font-semibold', active ? 'text-accent-700' : 'text-ink-subtle')}>{titre}</p>
+      <p className="mt-0.5 text-corps font-semibold leading-snug text-ink">{nom}</p>
     </li>
   )
 }

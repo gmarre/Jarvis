@@ -216,7 +216,7 @@ export default function TeacherSchedulePage() {
 
             <div className="mb-5 flex flex-wrap gap-2">
               {selectedStarts.length === 0 ? (
-                <p className="text-[14px] leading-relaxed text-ink-faint">
+                <p className="text-petit leading-relaxed text-ink-faint">
                   Ajoute un ou plusieurs horaires, au quart d'heure. Deux cours d'une même
                   journée ne peuvent pas se chevaucher.
                 </p>
@@ -227,7 +227,7 @@ export default function TeacherSchedulePage() {
                     type="button"
                     onClick={() => removeStart(minutes)}
                     aria-label={`Retirer ${formatMinutes(minutes)}`}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-accent px-4 text-[14px] font-semibold text-on-accent transition hover:bg-accent-600"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-accent px-4 text-petit font-semibold text-on-accent transition hover:bg-accent-600"
                   >
                     {formatMinutes(minutes)} – {formatMinutes(minutes + duree)}
                     <IconClose size={13} />
@@ -246,7 +246,7 @@ export default function TeacherSchedulePage() {
                     type="button"
                     onClick={() => toggleDomain(domain.id)}
                     className={cn(
-                      'inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 text-[14px] font-semibold transition',
+                      'inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 text-petit font-semibold transition',
                       active
                         ? 'bg-accent-50 text-accent-700'
                         : 'border border-dashed border-locked-200 text-ink-faint hover:bg-muted',
@@ -261,10 +261,10 @@ export default function TeacherSchedulePage() {
 
             <div className="mb-5 flex items-center justify-between gap-4 rounded-xl border border-divider bg-canvas px-3.5 py-3">
               <div>
-                <p className="text-[14px] font-semibold leading-snug text-ink">
+                <p className="text-petit font-semibold leading-snug text-ink">
                   {offre ? `${offre.prix_eur} € pour ${dureeLisible(offre.duree_min)}` : `${PRIX_EUR} € pour 1 h 30`}
                 </p>
-                <p className="text-[14px] leading-relaxed text-ink-faint">
+                <p className="text-petit leading-relaxed text-ink-faint">
                   {offre
                     ? 'Prix affiché de ton offre ; rien n’est encaissé pendant la bêta'
                     : 'Tarif fixé par la plateforme, commission incluse'}
@@ -272,7 +272,7 @@ export default function TeacherSchedulePage() {
               </div>
             </div>
 
-            <p className="mb-2 text-[14px] font-semibold text-ink-soft">Ouvert à</p>
+            <p className="mb-2 text-petit font-semibold text-ink-soft">Ouvert à</p>
             <Segmented<'tous' | 'anciens' | 'mentores'>
               ariaLabel="Ouvert à"
               value={ouvertA}
@@ -284,7 +284,7 @@ export default function TeacherSchedulePage() {
                 { value: 'mentores', label: 'Mes mentorés' },
               ]}
             />
-            <p className="mb-4 text-[14px] text-ink-subtle">
+            <p className="mb-4 text-petit text-ink-subtle">
               {ouvertA === 'tous'
                 ? 'Tous les élèves voient ces créneaux.'
                 : ouvertA === 'anciens'
@@ -315,7 +315,7 @@ export default function TeacherSchedulePage() {
                 Mes créneaux · {formatWeekday(day.toISOString())} {formatDateShort(day.toISOString())}
               </CardTitle>
               {daySlots.length === 0 ? (
-                <p className="rounded-card border border-dashed border-locked-200 p-5 text-center text-[14px] leading-relaxed text-ink-subtle">
+                <p className="rounded-card border border-dashed border-locked-200 p-5 text-center text-petit leading-relaxed text-ink-subtle">
                   Aucun créneau ouvert ce jour-là.
                 </p>
               ) : (
@@ -328,11 +328,11 @@ export default function TeacherSchedulePage() {
                         className="flex items-center justify-between gap-3 rounded-xl border border-divider px-3.5 py-3"
                       >
                         <div>
-                          <p className="text-[14px] font-semibold text-ink">
+                          <p className="text-petit font-semibold text-ink">
                             {formatMinutes(minutesOf(new Date(slot.start_at)))} –{' '}
                             {formatMinutes(minutesOf(new Date(slot.start_at)) + slot.duree_min)}
                           </p>
-                          <p className="text-[14px] text-ink-faint">
+                          <p className="text-petit text-ink-faint">
                             {mesOffres.find((o) => o.id === slot.offer_id)?.titre ??
                               (slot.domaines
                                 .map((id) => domains.find((d) => d.id === id)?.name ?? id)

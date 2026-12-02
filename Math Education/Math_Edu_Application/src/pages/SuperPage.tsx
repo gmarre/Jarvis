@@ -75,23 +75,23 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
           <Badge tone="accent" className="mb-4">
             {MOTS.GrandProbleme} · dernière marche
           </Badge>
-          <h1 className="font-display text-[24px] font-medium leading-snug text-ink sm:text-[28px]">
+          <h1 className="font-display text-grand font-medium leading-snug text-ink sm:text-grand">
             {sx.title}
           </h1>
-          <p className="mt-3 text-[14px] leading-relaxed text-ink-subtle">
+          <p className="mt-3 text-petit leading-relaxed text-ink-subtle">
             Un problème d'environ {sx.duree_estimee_min} minutes, en {sx.questions.length} questions
             {primaire ? '' : ` notées sur ${total} points`}. Il porte sur « {porteuse?.label ?? sx.skill_id} » et fait aussi appel
             à {autres.length === 1 ? 'une autre compétence' : `${autres.length} autres compétences`} :{' '}
             {autres.map((s) => s?.label).filter(Boolean).join(', ')}.
           </p>
-          <ul className="mt-5 flex flex-col gap-2 text-[14px] leading-relaxed text-ink-muted">
+          <ul className="mt-5 flex flex-col gap-2 text-petit leading-relaxed text-ink-muted">
             <li>Lis tout l'énoncé avant de commencer : certaines informations ne servent à rien.</li>
             <li>L'énoncé reste affiché pendant toutes les questions.</li>
             <li>Tu peux revenir sur une question avant de rendre ta copie.</li>
             <li>Une calculatrice n'est pas nécessaire ; un brouillon, si.</li>
           </ul>
           {libre ? (
-            <p className="mt-7 rounded-xl border border-divider bg-canvas p-4 text-[14px] leading-relaxed text-ink-muted">
+            <p className="mt-7 rounded-xl border border-divider bg-canvas p-4 text-petit leading-relaxed text-ink-muted">
               Tu l'as passé il y a moins de 24 h. Tu pourras le repasser à partir du{' '}
               {libre.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })} à{' '}
               {libre.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} : d'ici là,
@@ -123,12 +123,12 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
           <Badge tone={bilan.reussi ? 'mastered' : 'accent'} className="mb-4">
             {bilan.reussi ? 'Épreuve réussie' : 'Pas encore'}
           </Badge>
-          <h1 className="font-display text-[24px] font-medium leading-snug text-ink sm:text-[28px]">
+          <h1 className="font-display text-grand font-medium leading-snug text-ink sm:text-grand">
             {primaire
               ? `${resultats.filter((r) => r.correction.isCorrect).length} questions réussies sur ${resultats.length}`
               : `${bilan.score} / ${bilan.total} points`}
           </h1>
-          <p className="mx-auto mt-3 max-w-[460px] text-[14px] leading-relaxed text-ink-subtle">
+          <p className="mx-auto mt-3 max-w-[460px] text-petit leading-relaxed text-ink-subtle">
             {bilan.reussi
               ? 'Tu as su lire un énoncé long et faire travailler ensemble plusieurs notions : c’est exactement ce qui est demandé.'
               : `${primaire ? 'Il en faut encore un peu pour réussir' : `Il faut ${bilan.seuil} points pour réussir`}. Relis les corrigés ci-dessous, puis retravaille ${
@@ -136,7 +136,7 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
                 } en cause avant de retenter.`}
           </p>
           {effet && effet.niveauApres !== effet.niveauAvant && (
-            <div className="mx-auto mt-4 flex flex-wrap items-center justify-center gap-2.5 text-[14px] font-semibold text-ink">
+            <div className="mx-auto mt-4 flex flex-wrap items-center justify-center gap-2.5 text-petit font-semibold text-ink">
               <NiveauMaitrise niveau={effet.niveauApres as Niveau} />
               <span>
                 « {porteuse?.label ?? sx.skill_id} » : niveau {effet.niveauAvant} → {effet.niveauApres} sur 5
@@ -144,14 +144,14 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
             </div>
           )}
           {effet?.justMastered && (
-            <p className="mx-auto mt-1.5 max-w-[460px] text-[14px] font-medium leading-relaxed text-mastered-700">
+            <p className="mx-auto mt-1.5 max-w-[460px] text-petit font-medium leading-relaxed text-mastered-700">
               Compétence acquise : elle ouvre la voie aux suivantes. Un premier rappel dans 3 jours
               vérifiera qu'elle tient.
             </p>
           )}
           {/* D2 du 10 novembre 2026 : le sans-faute n'ouvre plus le 5, il vaut une etoile. */}
           {premierPassage && bilan.reussi && bilan.score === bilan.total && (
-            <p className="mx-auto mt-1.5 max-w-[460px] text-[14px] font-medium leading-relaxed text-mastered-700">
+            <p className="mx-auto mt-1.5 max-w-[460px] text-petit font-medium leading-relaxed text-mastered-700">
               ★ Sans faute du premier coup : bravo !
             </p>
           )}
@@ -183,12 +183,12 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
                       {r.correction.isCorrect ? <IconCheck size={15} /> : <IconClose size={15} />}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[14px] font-semibold text-ink-subtle">
+                      <p className="text-petit font-semibold text-ink-subtle">
                         Question {i + 1}
                         {!primaire && ` · ${r.correction.isCorrect ? q.points : 0} / ${q.points} point${q.points > 1 ? 's' : ''}`}
                       </p>
-                      <RichText className="mt-1 text-[14px] leading-snug text-ink">{q.statement}</RichText>
-                      <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">
+                      <RichText className="mt-1 text-petit leading-snug text-ink">{q.statement}</RichText>
+                      <p className="mt-2 text-petit leading-relaxed text-ink-muted">
                         Ta réponse :{' '}
                         {r.reponse.trim() === '' ? 'aucune' : <RichText as="inline">{r.affichee}</RichText>}
                         {!r.correction.isCorrect && (
@@ -198,16 +198,16 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
                         )}
                       </p>
                       {r.correction.misconception && (
-                        <RichText className="mt-1.5 text-[14px] leading-relaxed text-progress-900/80">{r.correction.misconception}</RichText>
+                        <RichText className="mt-1.5 text-petit leading-relaxed text-progress-900/80">{r.correction.misconception}</RichText>
                       )}
                       <details className="mt-3" open={!r.correction.isCorrect}>
-                        <summary className="cursor-pointer text-[14px] font-semibold text-ink marker:text-ink-faint">
+                        <summary className="cursor-pointer text-petit font-semibold text-ink marker:text-ink-faint">
                           Le corrigé
                         </summary>
                         <ol className="mt-2 flex flex-col gap-2">
                           {r.correction.solutionSteps.map((step, n) => (
                             <li key={n}>
-                              <RichText className="text-[14px] leading-relaxed text-ink-muted">{step}</RichText>
+                              <RichText className="text-petit leading-relaxed text-ink-muted">{step}</RichText>
                             </li>
                           ))}
                         </ol>
@@ -279,19 +279,19 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
       counter={`${index + 1} / ${sx.questions.length}`}
     >
       <details open className="mb-5 rounded-card border border-divider bg-surface p-4 sm:p-5">
-        <summary className="cursor-pointer text-[14px] font-semibold uppercase tracking-wide text-ink-subtle marker:text-ink-faint">
+        <summary className="cursor-pointer text-petit font-semibold uppercase tracking-wide text-ink-subtle marker:text-ink-faint">
           L'énoncé
         </summary>
-        <RichText className="mt-3 text-[14.5px] leading-relaxed text-ink">{sx.contexte}</RichText>
+        <RichText className="mt-3 text-petit leading-relaxed text-ink">{sx.contexte}</RichText>
         {sx.image && <ExerciseFigure image={sx.image} className="mt-4" />}
       </details>
 
       <Card key={q.key} className="animate-fade-up p-6 sm:p-7">
-        <p className="mb-2 text-[14px] font-semibold text-ink-subtle">
+        <p className="mb-2 text-petit font-semibold text-ink-subtle">
           Question {index + 1}
           {!primaire && ` · ${q.points} point${q.points > 1 ? 's' : ''}`}
         </p>
-        <RichText className="mb-6 font-display text-[19px] font-medium leading-snug text-ink sm:text-[22px]">
+        <RichText className="mb-6 font-display text-titre font-medium leading-snug text-ink sm:text-titre">
           {q.statement}
         </RichText>
         <AnswerInput
@@ -307,13 +307,13 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
             {indices[q.key] ? (
               <div className="flex items-start gap-3 rounded-card border border-progress-200 bg-progress-50 p-4">
                 <IconHint size={18} className="mt-px shrink-0 text-progress-700" />
-                <RichText className="text-[14px] leading-relaxed text-progress-900">{q.hint}</RichText>
+                <RichText className="text-petit leading-relaxed text-progress-900">{q.hint}</RichText>
               </div>
             ) : (
               <button
                 type="button"
                 onClick={() => setIndices((v) => ({ ...v, [q.key]: true }))}
-                className="inline-flex items-center gap-2 text-[14px] font-semibold text-ink-subtle underline underline-offset-4 hover:text-ink"
+                className="inline-flex items-center gap-2 text-petit font-semibold text-ink-subtle underline underline-offset-4 hover:text-ink"
               >
                 <IconHint size={16} />
                 Un coup de pouce
@@ -324,7 +324,7 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
       </Card>
 
       {erreur && (
-        <p role="alert" className="mt-4 rounded-card border border-progress-200 bg-progress-50 p-3 text-[14px] text-progress-900">
+        <p role="alert" className="mt-4 rounded-card border border-progress-200 bg-progress-50 p-3 text-petit text-progress-900">
           {erreur}
         </p>
       )}
