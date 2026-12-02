@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 
 import { repository } from '@/data'
 import { activerNotificationsPoussees } from '@/lib/notificationsPoussees'
-import { mentoratOuvert, pointsSansReponse } from '@/lib/mentorat'
+import { mentoratOuvert, pointsSansReponse, semaineEnCours, SEMAINES_MENTORAT } from '@/lib/mentorat'
+import { jourLocal } from '@/lib/devoirs'
+import { cn } from '@/lib/cn'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { CarteMentorat } from '@/components/mentorat/Mentorat'
-import { IconMessage } from '@/components/ui/icons'
-import { LigneLien } from '@/components/ui/LigneLien'
+import { DevoirsEntrainement } from '@/components/suivi/DevoirsEntrainement'
+import { FilDeMessages } from '@/components/suivi/FilDeMessages'
 import { Notice } from '@/components/ui/Misc'
 import { useAuthenticatedSession } from '@/state/session'
 import { useNonLus } from '@/state/useNonLus'
@@ -67,6 +69,21 @@ export default function MentoratPage() {
   const ouverts = (mentorats ?? []).filter((m) => m.etat === 'propose' || m.etat === 'actif')
   const aMoi = prof ? ouverts : [mentoratOuvert(mentorats ?? [])].filter((m): m is Mentorat => m !== null)
   const ansEleve = age(session.profile.date_naissance)
+  const monMentorat = !prof && aMoi[0]?.etat === 'actif' ? aMoi[0] : null
+
+  // L'eleve en mentorat actif : un seul espace a trois onglets (option M2 de
+  // l'audit du 1er decembre 2026, acceptee le 2 decembre).
+  if (monMentorat) {
+    return (
+      <EspaceMentorat
+        m={monMentorat}
+        nom={nomDuProf(monMentorat.prof_id)}
+        nonLus={parFil.get(monMentorat.suivi_id) ?? 0}
+        erreur={erreur}
+        onChange={recharger}
+      />
+    )
+  }
 
   return (
     <AppShell>
@@ -94,24 +111,6 @@ export default function MentoratPage() {
                 {aMoi.some((m) => pointsSansReponse(m).length > 0) && ' Des points attendent ta réponse.'}
               </p>
             )}
-            {/* Option M2 (2 decembre 2026) : plus d'icone Messages dans l'en-tete de
-                l'eleve ; le fil s'ouvre d'ici et depuis la carte « Mon mentor » de l'accueil. */}
-            {!prof &&
-              aMoi
-                .filter((m) => m.etat === 'actif')
-                .map((m) => {
-                  const n = parFil.get(m.suivi_id) ?? 0
-                  return (
-                    <LigneLien
-                      key={`fil-${m.id}`}
-                      to={`/suivi/${m.suivi_id}`}
-                      icone={<IconMessage size={20} />}
-                      titre={`Messages avec ${nomDuProf(m.prof_id)}`}
-                      sous={n > 0 ? `${n} nouveau${n > 1 ? 'x' : ''} message${n > 1 ? 's' : ''}` : 'Écris à ton mentor'}
-                      className={n > 0 ? 'border-2 border-accent' : undefined}
-                    />
-                  )
-                })}
             {aMoi.map((m) => (
               <CarteMentorat
                 key={m.id}
@@ -147,6 +146,92 @@ export default function MentoratPage() {
             </Link>
           </section>
         )}
+      </PageBody>
+    </AppShell>
+  )
+}
+
+type Onglet = 'messages' | 'semaine' | 'objectifs'
+const ONGLETS: { id: Onglet; nom: string }[] = [
+  { id: 'messages', nom: 'Messages' },
+  { id: 'semaine', nom: 'Cette semaine' },
+  { id: 'objectifs', nom: 'Objectifs' },
+]
+
+/**
+ * L'espace Mentorat de l'eleve : Messages (le fil), Cette semaine (point,
+ * travail donne et echeances, reponses, prochain bilan), Objectifs (fiche,
+ * objectifs, bilans). L'onglet vit dans l'adresse (?onglet=semaine) : les
+ * notifications de message et de devoir y menent directement.
+ */
+function EspaceMentorat({
+  m,
+  nom,
+  nonLus,
+  erreur,
+  onChange,
+}: {
+  m: Mentorat
+  nom: string
+  nonLus: number
+  erreur: boolean
+  onChange: () => void
+}) {
+  const { session } = useAuthenticatedSession()
+  const [parametres, setParametres] = useSearchParams()
+  const demande = parametres.get('onglet')
+  const onglet: Onglet = demande === 'messages' || demande === 'semaine' || demande === 'objectifs' ? demande : nonLus > 0 ? 'messages' : 'semaine'
+  const semaine = semaineEnCours(m.debut, jourLocal())
+
+  return (
+    <AppShell>
+      <PageBody className="max-w-[820px]">
+        <PageHeader title={`${nom}, ton mentor`} subtitle={semaine ? `Semaine ${semaine} sur ${SEMAINES_MENTORAT}` : 'Les 9 semaines sont passées'} />
+        {erreur && (
+          <Notice tone="progress" className="mb-4">
+            Ton mentorat n’a pas pu être relu pour l’instant. Réessaie dans un moment.
+          </Notice>
+        )}
+        <div role="tablist" aria-label="Mon mentorat" className="mb-4 grid grid-cols-3 gap-1 rounded-card bg-muted p-1">
+          {ONGLETS.map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              role="tab"
+              aria-selected={onglet === o.id}
+              onClick={() => setParametres({ onglet: o.id }, { replace: true })}
+              className={cn(
+                'relative flex min-h-11 items-center justify-center gap-1.5 rounded-xl text-petit font-semibold transition-colors',
+                onglet === o.id ? 'bg-surface text-accent-700 shadow-card' : 'text-ink-subtle hover:text-ink',
+              )}
+            >
+              <span className="truncate">{o.nom}</span>
+              {o.id === 'messages' && nonLus > 0 && (
+                <span
+                  aria-label={`${nonLus} non lu${nonLus > 1 ? 's' : ''}`}
+                  className="grid h-5 min-w-5 place-items-center rounded-full bg-wrong px-1 text-petit font-bold leading-none text-on-accent"
+                >
+                  {nonLus > 9 ? '9+' : nonLus}
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+        <div role="tabpanel" aria-label={ONGLETS.find((o) => o.id === onglet)?.nom}>
+          {onglet === 'messages' && <FilDeMessages suiviId={m.suivi_id} />}
+          {onglet === 'semaine' && (
+            <div className="flex flex-col gap-4 rounded-panel border border-line bg-surface px-4 py-4 sm:px-5">
+              <CarteMentorat m={m} vue="eleve" nom={nom} peutAccepter={false} onChange={onChange} partie="semaine" />
+              {/* Les devoirs sur un sujet (devoir blanc, brevet) : une notification de devoir mene ici. */}
+              <DevoirsEntrainement eleveId={session.profile.id} pour="eleve" />
+            </div>
+          )}
+          {onglet === 'objectifs' && (
+            <div className="rounded-panel border border-line bg-surface px-4 py-4 sm:px-5">
+              <CarteMentorat m={m} vue="eleve" nom={nom} peutAccepter={false} onChange={onChange} partie="objectifs" />
+            </div>
+          )}
+        </div>
       </PageBody>
     </AppShell>
   )

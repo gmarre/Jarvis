@@ -30,10 +30,12 @@ describe('notifications poussees', () => {
   })
 
   it('garde un texte neutre, sans le contenu du message', () => {
-    expect(contenuMessage(true)).toEqual({ titre: 'Nouveau message', corps: 'Ton mentor t’a écrit.', route: '/messages' })
-    expect(contenuMessage(false).corps).toBe('Ton élève t’a écrit.')
-    expect(contenuDevoir(false).route).toBe('/travail')
-    expect(contenuDevoir(true).route).toBe('/devoirs-blancs')
+    // Option M2 (2 decembre 2026) : l'eleve arrive dans son espace Mentorat, sur le bon onglet.
+    expect(contenuMessage(true)).toEqual({ titre: 'Nouveau message', corps: 'Ton mentor t’a écrit.', route: '/mentorat?onglet=messages' })
+    expect(contenuMessage(false)).toEqual({ titre: 'Nouveau message', corps: 'Ton élève t’a écrit.', route: '/messages' })
+    expect(contenuDevoir().route).toBe('/mentorat?onglet=semaine')
+    for (const r of ['/mentorat?onglet=messages', '/mentorat?onglet=semaine']) expect(routeSure(r)).toBe(r)
+    expect(routeSure('/mentorat?onglet=autre')).toBeNull()
   })
 
   it('n ouvre que les ecrans prevus depuis une notification', () => {

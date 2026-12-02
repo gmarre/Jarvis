@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { Card } from '@/components/ui/Card'
@@ -21,7 +21,18 @@ interface Fil {
   etat: string
 }
 
+/**
+ * L'eleve lit ses messages dans l'onglet Messages de l'espace Mentorat (option
+ * M2, 2 decembre 2026) : une notification d'une application plus ancienne, ou
+ * un vieux lien, l'y mene. Le professeur et le parent gardent la liste.
+ */
 export default function MessagesPage() {
+  const { session } = useAuthenticatedSession()
+  if (session.profile.role === 'eleve') return <Navigate to="/mentorat?onglet=messages" replace />
+  return <ListeDesFils />
+}
+
+function ListeDesFils() {
   const { session, catalog } = useAuthenticatedSession()
   const moi = session.profile
   const { parFil } = useNonLus()

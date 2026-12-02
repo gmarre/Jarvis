@@ -40,23 +40,33 @@ export function destinataireDuMessage(
   return null
 }
 
+// Espace Mentorat de l'eleve (option M2, 2 decembre 2026) : un message du
+// mentor ouvre l'onglet Messages, un devoir l'onglet « Cette semaine », ou les
+// devoirs donnes sont listes avec leur echeance. Le professeur garde sa liste
+// de fils (plusieurs eleves).
+export const ROUTE_MESSAGES_ELEVE = '/mentorat?onglet=messages'
+export const ROUTE_SEMAINE_ELEVE = '/mentorat?onglet=semaine'
+
 export function contenuMessage(auteurEstLeProf: boolean): ContenuNotification {
   return auteurEstLeProf
-    ? { titre: 'Nouveau message', corps: 'Ton mentor t’a écrit.', route: '/messages' }
+    ? { titre: 'Nouveau message', corps: 'Ton mentor t’a écrit.', route: ROUTE_MESSAGES_ELEVE }
     : { titre: 'Nouveau message', corps: 'Ton élève t’a écrit.', route: '/messages' }
 }
 
-/** Devoir sur une competence (`/travail`) ou devoir d'entrainement sur un sujet. */
-export function contenuDevoir(surUnSujet: boolean): ContenuNotification {
+/** Devoir sur une competence ou devoir d'entrainement sur un sujet : les deux sont dans « Cette semaine ». */
+export function contenuDevoir(): ContenuNotification {
   return {
     titre: 'Nouveau devoir',
     corps: 'Ton mentor t’a donné un devoir.',
-    route: surUnSujet ? '/devoirs-blancs' : '/travail',
+    route: ROUTE_SEMAINE_ELEVE,
   }
 }
 
-/** Seules ces routes peuvent etre ouvertes depuis une notification. */
-export const ROUTES_NOTIFICATION = ['/messages', '/travail', '/devoirs-blancs'] as const
+/**
+ * Seules ces routes peuvent etre ouvertes depuis une notification. Les trois
+ * premieres restent pour une application installee avant le 2 decembre 2026.
+ */
+export const ROUTES_NOTIFICATION = ['/messages', '/travail', '/devoirs-blancs', ROUTE_MESSAGES_ELEVE, ROUTE_SEMAINE_ELEVE] as const
 
 export function routeSure(route: unknown): string | null {
   return typeof route === 'string' && (ROUTES_NOTIFICATION as readonly string[]).includes(route) ? route : null

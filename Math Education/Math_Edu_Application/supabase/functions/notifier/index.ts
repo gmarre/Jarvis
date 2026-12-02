@@ -64,7 +64,7 @@ async function aNotifier(
     const { data } = await admin.from('devoirs').select('prof_id, eleve_id, cree_le, sujet_id').eq('id', id).maybeSingle()
     const d = data as { prof_id: string; eleve_id: string; cree_le: string; sujet_id: string | null } | null
     if (!d || d.prof_id !== appelant || !encoreRecent(d.cree_le)) return null
-    return { destinataire: d.eleve_id, contenu: contenuDevoir(Boolean(d.sujet_id)) }
+    return { destinataire: d.eleve_id, contenu: contenuDevoir() }
   }
   return null
 }

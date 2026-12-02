@@ -203,8 +203,8 @@ export function CarteMonMentor({ ordi }: { ordi?: boolean }) {
       apercu = lecture.dernier ? `« ${lecture.dernier.texte.trim()} »` : 'Écris à ton mentor'
     }
   }
-  // Un message non lu ouvre le fil ; sinon, l'espace Mentorat.
-  const adresse = nonLus > 0 ? `/suivi/${m.suivi_id}` : '/mentorat'
+  // Un message non lu ouvre l'onglet Messages de l'espace Mentorat ; sinon, sa semaine.
+  const adresse = nonLus > 0 ? '/mentorat?onglet=messages' : m.etat === 'actif' ? '/mentorat?onglet=semaine' : '/mentorat'
 
   return (
     <Link
