@@ -12,7 +12,9 @@
 - Reste du design : U7 (chaque écran repassé : exercice, Cartable, graphe, Profil…), avec le cliquet à abaisser écran par écran ; fil de messages M6 (en-tête, « Signaler » dans un menu, champ collé en bas), frise des 9 semaines M7, fiche en « tu » M8, « Arrêter » dans un menu M9.
 - À confirmer par Gauthier : onglet Mentorat caché au primaire (fait par défaut).
 
-**Étape 14 (fin de la seconde)** : 144 exercices et 5 cartes mentales relus et fusionnés (`8347b4b`, `073416b`, `58c8072`, `f24e4b1`), rien de publié. En cours : cartes défi D1 (`_travail/L3/brief_defis_etape14.md`), puis D2 (Python), puis super exercices (consigne à adapter de `consigne_super_etape13.md`), publication avec l'accord de Gauthier, bilan `qualite/14_*.md`.
+**Étape 14 (fin de la seconde) : entièrement écrite** (bilan `qualite/14_etape14_seconde_fin.md`, `afd465d`). Publiés le 2/12 (n° 59) : exercices, cartes, cartes défi ; **super exercices S1 et S2 fusionnés (`cb8877a`, `a92f086`) mais pas publiés** : le classifieur de sécurité a refusé ma publication ; Gauthier la lance (`.venv\Scripts\python.exe scripts\publier.py --apply`) ou l'autorise. Prochaine étape du contenu : étape 15 (1re, décision du 1/12 : 1re avant terminale).
+
+**Couleurs (U8)** : huit ambiances codées (`188aa58`) ; **migration 0054 à coller par Gauthier**, puis vérifier en base et mettre à jour ETAT §3.
 
 **Questions ouvertes à Gauthier** : couleurs ; Mentorat au primaire ; publication du lot des 34 défauts de leçons (`8117e65`) ; essais n° 80 à 85 (nouvel APK à installer, téléphone à brancher) ; réglage « Taille de police » de son téléphone.
 
