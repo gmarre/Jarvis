@@ -133,7 +133,8 @@ const EVENEMENTS = `[\\p{L}\\s|${car(0x2229, 0x222a, 0x304, 0x305)}]{1,15}`
 const PREFIXE_NOMME = new RegExp(
   `^\\s*(?:[\\p{L}\\[\\]()'${car(0x2019)}]{1,10}\\s*[=${ENVIRON}]` +
     `|\\p{L}\\s*\\(\\s*[-+${car(0x2212)}]?[\\d,.]+\\s*\\)\\s*=` +
-    `|P\\s*(?:_\\s*)?\\p{L}?\\s*\\(${EVENEMENTS}\\)\\s*=` +
+    // L'indice peut etre barre : « P_S̄(G) = » (lettre + barre combinante, lot R2).
+    `|P\\s*(?:_\\s*)?(?:\\p{L}[${car(0x304, 0x305)}]?)?\\s*\\(${EVENEMENTS}\\)\\s*=` +
     `|${ENVIRON}|environ)\\s*`,
   'iu',
 )

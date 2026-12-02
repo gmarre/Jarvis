@@ -415,6 +415,8 @@ describe('checkAnswer, accents et unites en toutes lettres', () => {
       `P(A ${c(0x222a)} B) = 0,375`,
       `P(A${c(0x304)}) = 0,375`,
       'P(A|B) = 0,375',
+      `P_S${c(0x304)}(G) = 0,375`,
+      `PS${c(0x305)}(G)=0,375`,
       '0,375',
     ]) {
       expect(checkAnswer(proba, saisie).isCorrect).toBe(true)
