@@ -154,7 +154,10 @@ def _texte(x: float, y: float, t: str, taille: int = 14, ancre: str = "middle",
     pas = w / max(len(lettres), 1)
     morceaux = [f'<text x="{x:.1f}" y="{y:.1f}" font-size="{taille}" text-anchor="{ancre}" '
                 f'fill="{couleur}"{poids}>{_echapper(lettres)}</text>']
-    yb = y - 0.86 * taille
+    # Au-dessus de la hauteur des capitales (environ 0,72 de la taille) avec un
+    # blanc visible : a 0,86, la barre touchait le haut plat de T et R (T̄, R̄,
+    # relecture de MM-L-04, 2 decembre 2026).
+    yb = y - 0.98 * taille
     for i in barrees:
         x1, x2 = debut + pas * i + 0.12 * pas, debut + pas * (i + 1) - 0.12 * pas
         morceaux.append(f'<line x1="{x1:.1f}" y1="{yb:.1f}" x2="{x2:.1f}" y2="{yb:.1f}" '
@@ -6157,6 +6160,8 @@ def _arbre(p: dict) -> tuple[str, str]:
                  suivre une issue dans un corrige
       issues     true : chaque feuille ecrit son issue, noms accoles (« PF »)
       titres     ["1er tirage", "2e tirage"] : un titre par epreuve (facultatif)
+      grand_texte  true : noms en 15 px, probabilites, issues et titres en 14 px,
+                 branches plus espacees (lycee, cartes lues au telephone)
 
     Refus : plus de 3 epreuves ou de 12 feuilles (illisible a 360 px) ; branches
     soeurs dont les probabilites, toutes donnees, ne font pas 1, ou dont les
@@ -6214,14 +6219,19 @@ def _arbre(p: dict) -> tuple[str, str]:
                                or not all(isinstance(t, str) and 0 < len(t) <= 16 for t in titres)):
         raise FigureInvalide(f"titres : un texte de 16 caracteres au plus par epreuve ({D})")
     issues = bool(p.get("issues"))
+    grand = p.get("grand_texte", False)
+    if not isinstance(grand, bool):
+        raise FigureInvalide("grand_texte : true ou false")
 
-    L, taille, pas_v = 360.0, 13, 30.0
-    haut = 30 if titres else 12
+    # grand_texte etait accepte sans effet (relecture de MM-L-04, 2 decembre 2026).
+    L = 360.0
+    taille, tp, pas_v = (15, 14, 36.0) if grand else (13, 12, 30.0)
+    haut = (34 if grand else 30) if titres else 12
     x_racine = 14.0
     w_issues = 0.0
     marge = 18.0
     if issues:
-        w_issues = max(_largeur_texte("".join(noeuds[i][1] for i in _chemin_vers(noeuds, f)), 12)
+        w_issues = max(_largeur_texte("".join(noeuds[i][1] for i in _chemin_vers(noeuds, f)), tp)
                        for f in feuilles) + 14
     else:
         # Sans colonne d'issues, la derniere epreuve est centree pres du bord : un nom
@@ -6246,7 +6256,7 @@ def _arbre(p: dict) -> tuple[str, str]:
     boites: list[tuple] = []
     for i, (prof, nom, texte, chemin, parent) in enumerate(noeuds):
         w = _largeur_texte(nom, taille)
-        boites.append((X[i] - w / 2 - 1, Ypos[i] - 10, X[i] + w / 2 + 1, Ypos[i] + 4))
+        boites.append((X[i] - w / 2 - 1, Ypos[i] + 5 - 15 * taille / 13, X[i] + w / 2 + 1, Ypos[i] + 4))
     corps.append(f'<circle cx="{x_racine}" cy="{y_racine:.1f}" r="3" fill="{TRAIT}"/>')
     for i, (prof, nom, texte, chemin, parent) in enumerate(noeuds):
         if parent == -1:
@@ -6261,25 +6271,25 @@ def _arbre(p: dict) -> tuple[str, str]:
             t = 0.62
             mx, my = xa + t * (xb - xa), ya + t * (yb - ya)
             dessus = yb <= ya
-            ty = my - 5 if dessus else my + 14
-            wt = _largeur_texte(texte, 12)
-            boite = (mx - wt / 2 - 1, ty - 10, mx + wt / 2 + 1, ty + 3)
+            ty = my - 5 if dessus else my + tp + 2
+            wt = _largeur_texte(texte, tp)
+            boite = (mx - wt / 2 - 1, ty - 0.83 * tp, mx + wt / 2 + 1, ty + 3)
             for autre in boites:
                 if _se_touchent(boite, autre):
                     raise FigureInvalide(f"probabilite « {texte} » : chevauche un autre texte ; "
                                          f"noms ou probabilites trop longs")
             boites.append(boite)
-            corps.append(_texte_detoure(mx, ty, texte, 12, couleur=ACCENT if texte == "?" else TRAIT,
+            corps.append(_texte_detoure(mx, ty, texte, tp, couleur=ACCENT if texte == "?" else TRAIT,
                                         gras=texte == "?"))
     if issues:
         xi = X[feuilles[0]] + max(_largeur_texte(noeuds[f][1], taille) for f in feuilles) / 2 + 14
         for f in feuilles:
             nom_issue = "".join(noeuds[k][1] for k in _chemin_vers(noeuds, f))
-            corps.append(_texte(xi, Ypos[f] + 5, nom_issue, 12, ancre="start", couleur=DOUX))
+            corps.append(_texte(xi, Ypos[f] + 5, nom_issue, tp, ancre="start", couleur=DOUX))
     if titres:
         for d, t in enumerate(titres, start=1):
-            demi = _largeur_texte(t, 12) / 2
-            corps.append(_texte(min(max(x_racine + col * d, demi + 2), L - demi - 2), 16, t, 12, couleur=DOUX))
+            demi = _largeur_texte(t, tp) / 2
+            corps.append(_texte(min(max(x_racine + col * d, demi + 2), L - demi - 2), 18 if grand else 16, t, tp, couleur=DOUX))
     # Le nombre d'issues n'est pas dit : c'est souvent la question (L016).
     alt = f"Arbre de {D} épreuve{'s' if D > 1 else ''}"
     return _svg(L, H, corps, alt), alt

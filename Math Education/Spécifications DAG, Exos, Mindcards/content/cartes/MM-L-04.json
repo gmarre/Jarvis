@@ -1,0 +1,109 @@
+{
+  "id": "MM-L-04",
+  "title": "Probabilités conditionnelles et arbres pondérés (2nde)",
+  "domain": "L",
+  "skill_ids": [
+    "L014",
+    "L041",
+    "L042",
+    "L043"
+  ],
+  "school_levels": [
+    "2nde"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, Contenus : « Probabilité conditionnelle d’un évènement B sachant un évènement A de probabilité non nulle. Notation PA(B). » ; « Arbres de probabilité, application au calcul de probabilités. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, Capacités attendues : « Calculer des probabilités conditionnelles lorsque les évènements sont présentés sous forme de tableau croisé d’effectifs (tirage au sort avec équiprobabilité d’un individu dans une population) ou d’un arbre de probabilité. » ; « Construire un arbre pondéré ou un tableau en lien avec une situation donnée. Passer du registre de la langue naturelle au registre symbolique et inversement. » ; « Interpréter les pondérations de chaque branche d’un arbre en termes de probabilités, et notamment de probabilités conditionnelles. » ; « Faire le lien entre la définition des probabilités conditionnelles et la multiplication des probabilités des branches du chemin correspondant. » ; « Distinguer en situation PA(B) et PB(A), par exemple dans des situations de type « faux positifs. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, présentation : « Une population statistique peut être étudiée d’un point de vue probabiliste en considérant l’expérience aléatoire de tirage au sort avec équiprobabilité dans la population. » ; « En classe de seconde on insiste sur le fait qu’une loi de probabilité (par exemple une équiprobabilité) est une hypothèse du modèle choisi et ne se démontre pas. » ; « calculer des probabilités à l’aide de probabilités conditionnelles et d’arbres de probabilité. » ; « introduire la notion de probabilité conditionnelle, sous-jacente dans toute modélisation probabiliste, et mettre en évidence la problématique de l’inversion des conditionnements ; » ; « Ce travail permet notamment de donner du sens au vocabulaire des tests diagnostiques : faux positifs, faux négatifs, spécificité et sensibilité d’un test. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « On utilise la notation Card(A) pour le cardinal (nombre d’éléments) d’un ensemble fini A. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Automatismes, Probabilités : « Calculer la probabilité d’un évènement comme somme des probabilités des issues qui le composent. ».",
+  "markdown": "# Probabilités conditionnelles et arbres pondérés\n## Probabilité conditionnelle dans un tableau croisé (2nde)\n### Définition : tirer au sort un individu d'une population avec **équiprobabilité**, c'est donner à chaque individu la même probabilité d'être tiré ; le **cardinal** d'un évènement A, noté Card(A), est le nombre d'individus qui le réalisent, et $P(A) = \\frac{\\text{Card}(A)}{N}$, où N est l'effectif de la population\n### Définition : pour un évènement A de probabilité non nulle, la **probabilité conditionnelle** de B sachant A, notée $P_A(B)$, est la probabilité que B soit réalisé quand on sait que A l'est ; pour un tirage au sort avec équiprobabilité, $P_A(B) = \\frac{\\text{Card}(A \\cap B)}{\\text{Card}(A)}$\n### Propriété : l'équiprobabilité est une **hypothèse du modèle** : on la choisit parce que le tirage est fait au hasard, elle ne se démontre pas\n### Propriété : pour un tirage au sort avec équiprobabilité dans une population, $P_A(B)$ est la **fréquence conditionnelle** de B dans la sous-population A : on calcule comme si la population était réduite aux individus qui réalisent A\n### Propriété : pour un tirage au sort avec équiprobabilité dans une population, $P_A(B)$ et $P(A \\cap B)$ comptent les mêmes individus, ceux qui réalisent A et B à la fois, mais ne les rapportent pas au même effectif : Card(A) pour $P_A(B)$, l'effectif N de toute la population pour $P(A \\cap B)$\n### Méthode : calculer $P_A(B)$ dans un tableau croisé d'effectifs\n#### 1. Traduis la phrase : l'évènement qui suit « sachant que » est la condition A, écrite en indice\n#### 2. Lis Card(A), le total de la ligne ou de la colonne de A\n#### 3. Lis Card(A ∩ B), la case de A et de B à la fois\n#### 4. Divise Card(A ∩ B) par Card(A)\n### Exemple résolu : sur les 2 500 coureurs d'un trail, 500 sont licenciés en club (C) ; 245 licenciés et 620 non-licenciés finissent en moins de 5 h (R) ; on tire un coureur au sort ; la probabilité de R est-elle plus grande sachant C ou sachant $\\overline{C}$ ?\n#### $\\begin{array}{|c|c|c|c|} \\hline & C & \\overline{C} & \\text{Total} \\\\ \\hline R & 245 & 620 & 865 \\\\ \\hline \\overline{R} & 255 & 1\\,380 & 1\\,635 \\\\ \\hline \\text{Total} & 500 & 2\\,000 & 2\\,500 \\\\ \\hline \\end{array}$\n#### sachant C, on ne garde que les 500 licenciés : $P_C(R) = \\frac{245}{500} = 0{,}49$\n#### sachant $\\overline{C}$, on ne garde que les $2\\,500 - 500 = 2\\,000$ non-licenciés : $P_{\\overline{C}}(R) = \\frac{620}{2\\,000} = 0{,}31$\n#### $0{,}49 > 0{,}31$ : un coureur licencié a plus de chances de finir en moins de 5 h qu'un coureur non licencié\n### Erreur à éviter : pour un trail de 2 500 coureurs, dont 500 licenciés (C), 865 qui finissent en moins de 5 h (R) et 245 qui sont les deux à la fois, calculer $P_C(R)$ en divisant 865 par 500 ; c'est **faux**, on ne garde de R que les licenciés, Card(C ∩ R) = 245 : $P_C(R) = \\frac{245}{500} = 0{,}49$\n### Erreur à éviter : pour 2 500 coureurs, dont 500 licenciés (C), connaissant $P_C(R) = 0{,}49$, multiplier 0,49 par 2 500 pour trouver le nombre de licenciés qui réalisent R ; c'est **faux**, on trouverait 1 225, plus que les 500 licenciés : on multiplie par Card(C), $0{,}49 \\times 500 = 245$\n## Arbre pondéré : construire et lire les branches (2nde)\n### Définition : un **arbre pondéré** représente une expérience en plusieurs étapes, avec une probabilité écrite sur chaque branche ; souvent, de la racine partent les branches vers un évènement A et vers son contraire $\\overline{A}$, puis, de chacun de ces deux nœuds, les branches vers B et vers $\\overline{B}$ ; un nœud peut aussi avoir trois branches ou plus\n### Propriété : les branches issues de la racine portent P(A) et $P(\\overline{A})$ ; une branche du second niveau porte la probabilité **conditionnelle** de son extrémité sachant le nœud dont elle part : de A vers B, $P_A(B)$, probabilité de B sachant A ; de $\\overline{A}$ vers B, $P_{\\overline{A}}(B)$\n### Propriété : les probabilités des branches issues d'un **même nœud** ont pour somme 1 : $P(A) + P(\\overline{A}) = 1$, $P_A(B) + P_A(\\overline{B}) = 1$ et $P_{\\overline{A}}(B) + P_{\\overline{A}}(\\overline{B}) = 1$\n### Méthode : construire un arbre pondéré\n#### 1. Repère l'évènement A dont on connaît la part dans toute la population : il va au premier niveau, avec $\\overline{A}$\n#### 2. Repère, ou calcule, les parts prises parmi les A, puis parmi les $\\overline{A}$ : elles vont sur les branches qui partent de A, puis de $\\overline{A}$\n#### 3. Écris chaque probabilité en écriture décimale, ou en fraction quand elle n'a pas d'écriture décimale\n#### 4. Complète chaque nœud pour que ses branches aient pour somme 1\n### Exemple résolu : sur les 2 500 coureurs d'un trail, 500 sont licenciés (C) ; 245 licenciés et 620 non-licenciés finissent en moins de 5 h (R) ; construire l'arbre pondéré qui commence par C\n#### premier niveau : $P(C) = \\frac{500}{2\\,500} = 0{,}2$ et $P(\\overline{C}) = 1 - 0{,}2 = 0{,}8$\n#### branches issues de C : $P_C(R) = \\frac{245}{500} = 0{,}49$ et $P_C(\\overline{R}) = 1 - 0{,}49 = 0{,}51$\n#### branches issues de $\\overline{C}$, nœud des 2 000 non-licenciés : $P_{\\overline{C}}(R) = \\frac{620}{2\\,000} = 0{,}31$ et $P_{\\overline{C}}(\\overline{R}) = 1 - 0{,}31 = 0{,}69$\n#### contrôle : à chaque nœud, $0{,}2 + 0{,}8 = 1$, $0{,}49 + 0{,}51 = 1$ et $0{,}31 + 0{,}69 = 1$\n### Erreur à éviter : dans un arbre où C : « licencié » et R : « finit en moins de 5 h », avec $P_C(R) = 0{,}49$ et $P_{\\overline{C}}(R) = 0{,}31$, compléter la branche de $\\overline{C}$ vers $\\overline{R}$ avec la branche de C vers R, $1 - 0{,}49 = 0{,}51$ ; c'est **faux**, ces deux branches ne partent pas du même nœud : $P_{\\overline{C}}(\\overline{R}) = 1 - 0{,}31 = 0{,}69$\n## Probabilité d'un chemin (2nde)\n### Définition : dans un arbre pondéré, un **chemin** va de la racine à une extrémité en suivant des branches ; le chemin qui passe par A puis par B mène à l'issue $A \\cap B$\n### Propriété : la probabilité d'un chemin est le **produit** des probabilités de ses branches : pour P(A) non nulle, $P(A \\cap B) = P(A) \\times P_A(B)$, où $P_A(B)$ est la probabilité de B sachant A\n### Propriété : ce produit vient de la définition de $P_A(B)$ dans un tirage au sort avec équiprobabilité : le cardinal de A se simplifie\n#### par exemple, sur 2 500 coureurs, dont 500 licenciés (C), 245 licenciés finissent en moins de 5 h (R)\n#### $P(C) \\times P_C(R) = \\frac{500}{2\\,500} \\times \\frac{245}{500} = \\frac{245}{2\\,500}$, car le 500 du numérateur et celui du dénominateur se simplifient\n#### $\\frac{245}{2\\,500}$ est la part des coureurs licenciés et qui réalisent R : c'est $P(C \\cap R)$\n### Propriété : connaissant $P(A \\cap B)$ et P(A) non nulle, on retrouve la probabilité conditionnelle : $P_A(B) = \\frac{P(A \\cap B)}{P(A)}$\n### Propriété : quand un évènement est réalisé par deux chemins de l'arbre, ce sont deux issues qui ne peuvent pas se produire ensemble : sa probabilité est la **somme** des probabilités de ces deux chemins\n#### pour 2 500 coureurs d'un trail, C : « licencié », R : « finit en moins de 5 h » ; $P(C) = 0{,}2$, $P_C(R) = 0{,}49$ et $P_{\\overline{C}}(R) = 0{,}31$ ; R est réalisé par le chemin C puis R et par le chemin $\\overline{C}$ puis R\n#### $P(R) = 0{,}2 \\times 0{,}49 + 0{,}8 \\times 0{,}31 = 0{,}098 + 0{,}248 = 0{,}346$\n#### contrôle par les effectifs : 865 coureurs finissent en moins de 5 h, et $\\frac{865}{2\\,500} = 0{,}346$\n### Méthode : calculer la probabilité d'un chemin\n#### 1. Repère le chemin qui mène à l'issue cherchée, de la racine à son extrémité\n#### 2. Complète au besoin ses branches : à chaque nœud, les branches ont pour somme 1\n#### 3. Multiplie les probabilités des branches du chemin\n### Exemple résolu : dans un trail, 20 % des coureurs sont licenciés (C) et 31 % des non-licenciés finissent en moins de 5 h (R) ; quelle est la probabilité qu'un coureur tiré au sort ne soit pas licencié et ne finisse pas en moins de 5 h ?\n#### l'issue cherchée est $\\overline{C} \\cap \\overline{R}$ : chemin $\\overline{C}$ puis $\\overline{R}$\n#### branches du chemin : $P(\\overline{C}) = 1 - 0{,}2 = 0{,}8$ et $P_{\\overline{C}}(\\overline{R}) = 1 - 0{,}31 = 0{,}69$\n#### $P(\\overline{C} \\cap \\overline{R}) = 0{,}8 \\times 0{,}69 = 0{,}552$\n### Erreur à éviter : pour 2 500 coureurs avec $P(C) = 0{,}2$, $P(R) = 0{,}346$ et $P_C(R) = 0{,}49$, calculer $P(C \\cap R)$ par $0{,}2 \\times 0{,}346 = 0{,}0692$ ; c'est **faux**, la seconde branche du chemin C puis R porte $P_C(R)$, part de R parmi les licenciés : $P(C \\cap R) = 0{,}2 \\times 0{,}49 = 0{,}098$\n### Erreur à éviter : pour retrouver $P_C(R)$, probabilité de R sachant C, à partir de $P(C \\cap R)$, diviser $P(C \\cap R)$ par $P(R)$ ; c'est **faux**, $P_C(R)$ est une part des seuls licenciés : on divise par la probabilité de la condition, $P(C)$\n## Inverser le conditionnement, tests de dépistage (2nde)\n### Définition : pour un test de dépistage, on note M : « la personne est malade » et T : « le test est positif » ; un **faux positif** est une personne non malade dont le test est positif, un **faux négatif** une personne malade dont le test est négatif\n### Définition : la **sensibilité** du test est $P_M(T)$, probabilité d'un test positif sachant que la personne est malade ; sa **spécificité** est $P_{\\overline{M}}(\\overline{T})$, probabilité d'un test négatif sachant que la personne n'est pas malade\n### Propriété : $P_A(B)$ et $P_B(A)$ n'ont pas la même condition, donc pas la même sous-population de référence : en général, elles sont différentes\n### Propriété : $P_T(M)$, probabilité d'être malade sachant que le test est positif, se calcule parmi tous les tests positifs, faux positifs compris : en général, elle n'est pas égale à la sensibilité $P_M(T)$, calculée parmi les seuls malades\n### Méthode : calculer $P_T(M)$ avec une population fictive\n#### 1. Choisis un effectif fictif assez grand pour que tous les effectifs soient entiers\n#### 2. Calcule le nombre de malades, puis, avec la sensibilité, celui des malades au test positif\n#### 3. Calcule le nombre de non-malades, puis, avec la spécificité, celui des non-malades au test négatif ; les autres sont les faux positifs\n#### 4. Range ces effectifs dans un tableau croisé : $P_T(M)$ est le nombre de malades au test positif divisé par le nombre de tests positifs\n### Exemple résolu : une maladie touche 7 % d'une population ; un test a une sensibilité de 0,99 et une spécificité de 0,97 ; pour une personne au test positif, la probabilité d'être malade est-elle proche de la sensibilité ?\n#### sur 10 000 personnes fictives : 700 malades, dont $0{,}99 \\times 700 = 693$ au test positif\n#### $10\\,000 - 700 = 9\\,300$ non-malades, dont $0{,}97 \\times 9\\,300 = 9\\,021$ au test négatif, et $9\\,300 - 9\\,021 = 279$ faux positifs\n#### $\\begin{array}{|c|c|c|c|} \\hline & T & \\overline{T} & \\text{Total} \\\\ \\hline M & 693 & 7 & 700 \\\\ \\hline \\overline{M} & 279 & 9\\,021 & 9\\,300 \\\\ \\hline \\text{Total} & 972 & 9\\,028 & 10\\,000 \\\\ \\hline \\end{array}$\n#### tests positifs : $693 + 279 = 972$, et $P_T(M) = \\frac{693}{972} \\approx 0{,}71$\n#### c'est nettement moins que la sensibilité, 0,99 : les 279 faux positifs comptent aussi parmi les tests positifs\n### Erreur à éviter : pour un test de spécificité 0,97 passé par 9 300 personnes non malades, compter 97 % d'entre elles comme tests positifs ; c'est **faux**, ces 97 % ont un test **négatif**, soit $0{,}97 \\times 9\\,300 = 9\\,021$ personnes : les faux positifs sont les autres, $9\\,300 - 9\\,021 = 279$\n### Erreur à éviter : appeler faux négatif une personne non malade dont le test est positif ; c'est **faux**, le test la déclare positive à tort : c'est un faux positif ; un faux négatif est une personne malade dont le test est négatif",
+  "autrement": [
+    {
+      "id": "MM-L-04-A01",
+      "idee": "Définition : pour un évènement A de probabilité non nulle",
+      "methode": "mots",
+      "titre": "« Sachant » : on tire parmi",
+      "texte": "Un trail compte 2 500 coureurs, dont 500 licenciés (C) ; 245 licenciés finissent en moins de 5 h (R). Lis $P_C(R)$ à voix haute : « probabilité de R sachant C ». Sachant que le coureur tiré est licencié, on oublie les 2 000 autres : on tire **parmi les 500 licenciés**, et 245 d'entre eux réalisent R, d'où $P_C(R) = \\frac{245}{500} = 0{,}49$. La condition, écrite en indice, dit parmi qui l'on tire.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-04-A02",
+      "idee": "Propriété : l'équiprobabilité est une **hypothèse du modèle**",
+      "methode": "concret",
+      "titre": "Des dossards dans une urne",
+      "texte": "Pour tirer au sort un coureur, on met tous les dossards, sur des papiers identiques, dans une urne bien mélangée : chaque coureur a la même probabilité d'être tiré. C'est un choix du modèle, pas le résultat d'un calcul. Si l'on prenait plutôt un coureur parmi les premiers arrivés, un coureur rapide aurait plus de chances d'être pris qu'un coureur lent : le choix ne serait plus **équiprobable**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-04-A03",
+      "idee": "Erreur à éviter : pour un trail de 2 500 coureurs",
+      "methode": "autocontrole",
+      "titre": "Plus grand que 1 ?",
+      "texte": "Regarde la taille de ta réponse. Diviser les 865 coureurs de R par les 500 licenciés donne un quotient plus grand que 1, puisque 865 dépasse 500 : une probabilité ne dépasse jamais 1, la règle est fausse. Parmi les 500 licenciés, ceux qui réalisent R ne peuvent pas être plus de 500 : ils sont Card(C ∩ R) = 245, et $P_C(R) = 0{,}49$, probabilité de R sachant C.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-04-A04",
+      "idee": "Méthode : construire un arbre pondéré",
+      "methode": "image",
+      "titre": "L'arbre des 500 coureurs",
+      "texte": "L'arbre décrit les 2 500 coureurs du trail. De la racine partent C, licencié, avec 0,2, et $\\overline{C}$ avec 0,8 : des parts de tous les coureurs. Du nœud C partent R, moins de 5 h, avec 0,49, et $\\overline{R}$ avec 0,51 : des parts des seuls licenciés. Du nœud $\\overline{C}$, 0,31 et 0,69 sont des parts des seuls non-licenciés. À chaque nœud, les branches font 1.",
+      "image": "figures/MM-L-04-A04",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-04-A05",
+      "idee": "Erreur à éviter : dans un arbre où",
+      "methode": "concret",
+      "titre": "Deux clubs, deux totaux",
+      "texte": "Au club Rouge, 49 % des membres courent en moins de 5 h ; au club Bleu, 31 %. Ceux du club Bleu qui ne le font pas sont 69 % du club Bleu : on complète avec le Bleu, jamais avec les 49 % du Rouge. Dans l'arbre, les nœuds C et $\\overline{C}$ jouent le rôle des deux clubs : on complète à 1 avec les branches **du même nœud**, et la branche de $\\overline{C}$ vers $\\overline{R}$ vaut $1 - 0{,}31 = 0{,}69$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-04-A06",
+      "idee": "Propriété : la probabilité d'un chemin est le **produit**",
+      "methode": "plusieurs_methodes",
+      "titre": "Multiplier ou compter",
+      "texte": "Deux façons de trouver la probabilité qu'un des 2 500 coureurs ne soit pas licencié et ne finisse pas en moins de 5 h. Par l'arbre : $0{,}8 \\times 0{,}69 = 0{,}552$. Par l'effectif : 1 380 coureurs sont dans ce cas, et $\\frac{1\\,380}{2\\,500} = 0{,}552$. Même arrivée, car $0{,}8 = \\frac{2\\,000}{2\\,500}$ et $0{,}69 = \\frac{1\\,380}{2\\,000}$ : le produit vaut $\\frac{1\\,380}{2\\,500}$. La probabilité d'un chemin est le **produit** de ses branches.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-04-A07",
+      "idee": "Propriété : quand un évènement est réalisé par deux chemins",
+      "methode": "image",
+      "titre": "Deux chemins vers R",
+      "texte": "Les deux chemins en couleur finissent par R, moins de 5 h : C puis R, et $\\overline{C}$ puis R. Ils ne peuvent pas se produire ensemble, car un coureur est licencié ou ne l'est pas. Leurs probabilités sont $0{,}2 \\times 0{,}49 = 0{,}098$ et $0{,}8 \\times 0{,}31 = 0{,}248$. On les **ajoute** : $0{,}098 + 0{,}248 = 0{,}346$, la probabilité de R.",
+      "image": "figures/MM-L-04-A07",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-04-A08",
+      "idee": "Erreur à éviter : pour 2 500 coureurs avec $P(C) = 0{,}2$, $P(R) = 0{,}346$ et $P_C(R)",
+      "methode": "exemple_resolu",
+      "titre": "Le calcul de Noé",
+      "texte": "Noé calcule $P(C \\cap R)$ par $0{,}2 \\times 0{,}346 = 0{,}0692$, avec 0,346, la part de R parmi tous les coureurs. C'est **faux** : le chemin passe par le nœud C, et sa branche porte $P_C(R) = 0{,}49$, probabilité de R sachant C. Le bon calcul est $0{,}2 \\times 0{,}49 = 0{,}098$, et les effectifs le confirment : 245 coureurs sur 2 500, $\\frac{245}{2\\,500} = 0{,}098$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-04-A09",
+      "idee": "Définition : la **sensibilité** du test",
+      "methode": "mots",
+      "titre": "Parmi qui compte-t-on ?",
+      "texte": "Lis chaque mot en disant parmi qui l'on compte. Sensibilité : **parmi les malades**, la part des tests positifs, ceux que le test repère. Spécificité : **parmi les non-malades**, la part des tests négatifs, ceux qu'il ne prend pas pour des malades. Dans les deux cas, la condition est l'état de la personne : $P_M(T)$ se lit « T sachant M », et $P_{\\overline{M}}(\\overline{T})$ se lit « $\\overline{T}$ sachant $\\overline{M}$ ».",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-04-A10",
+      "idee": "Propriété : $P_T(M)$, probabilité d'être malade",
+      "methode": "image",
+      "titre": "Des positifs des deux côtés",
+      "texte": "L'arbre décrit un test de dépistage : 7 % de malades, sensibilité 0,99, spécificité 0,97. Les tests positifs arrivent par deux chemins : M puis T, et $\\overline{M}$ puis T, avec 0,03 sur sa branche. Sur 10 000 personnes, cela donne 693 malades et 279 non-malades au test positif. Parmi les 972 positifs, la part des malades, $P_T(M) \\approx 0{,}71$, probabilité de M sachant T, est loin de 0,99 : ce n'est pas la sensibilité.",
+      "image": "figures/MM-L-04-A10",
+      "review_status": "relu_agent"
+    }
+  ]
+}
