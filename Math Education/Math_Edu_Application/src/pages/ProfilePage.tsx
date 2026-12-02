@@ -1,7 +1,9 @@
 import { Fenetre } from '@/components/ui/Fenetre'
 import { MonPlanDeRevision } from '@/components/annales/PlanDeRevision'
 import { MonParent } from '@/components/compte/MonParent'
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { BandeauSemaine } from '@/components/accueil/BandeauxR6'
+import { resumeSemaine } from '@/lib/resumeSemaine'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
 import { classeEnClair, formatDateLong, formatEuros, initials } from '@/lib/format'
@@ -67,6 +69,9 @@ export default function ProfilePage() {
   // depuis les reglages (abonnement, mes profs) y revient.
   const onglet: Onglet = parametres.get('onglet') === 'reglages' ? 'reglages' : 'progres'
   const choisir = (o: Onglet) => setParametres(o === 'progres' ? {} : { onglet: o }, { replace: true })
+  // « Mes 7 derniers jours » a quitte l'accueil pour Profil (option A de
+  // l'accueil, decision du 2 decembre 2026).
+  const semaine = useMemo(() => resumeSemaine(session, new Date()), [session])
 
   if (!isStudent) {
     return (
@@ -106,6 +111,7 @@ export default function ProfilePage() {
                 </div>
               </div>
               <ConsentementNotice />
+              <BandeauSemaine semaine={semaine} grand />
               <MonPlanDeRevision />
               <MesProgres ordinateur />
             </div>
@@ -157,6 +163,7 @@ export default function ProfilePage() {
         <div role="tabpanel">
           {onglet === 'progres' ? (
             <div className="flex flex-col gap-4">
+              <BandeauSemaine semaine={semaine} />
               <MonPlanDeRevision />
               <MesProgres ordinateur={false} />
             </div>

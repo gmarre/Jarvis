@@ -1,116 +1,15 @@
-import { type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 
-import { domains } from '@/content'
-import { cn } from '@/lib/cn'
-import { COULEURS_DOMAINES } from '@/lib/couleurs'
-import { domainProgress } from '@/lib/dag'
 import { Button, ButtonLink } from '@/components/ui/Button'
-import { Level } from '@/components/ui/Misc'
-import { IconChevronRight } from '@/components/ui/icons'
-import { useAuthenticatedSession } from '@/state/session'
 import { useSeanceEnCours } from '@/state/useSeanceEnCours'
 import type { DailyPlan } from '@/state/usePlan'
-import type { SchoolLevel } from '@/types/content'
 
 // Ce qui reste des bandeaux de l'ancien /travail (audit UX, AUDIT_UX.md §3) :
-// les domaines, repris par l'accueil, et la suite d'une seance. Les autres
+// la suite d'une seance (les domaines ont quitte l'accueil avec l'option A,
+// 2 decembre 2026 ; ils sont dans Graphe). Les autres
 // (flammes, controle, a debloquer, seance du jour, ensuite, sept jours) ne
 // servaient plus depuis la refonte du 8 novembre ; retires le 10 novembre
 // (audit R4, T10) pour ne pas laisser un second affichage du niveau qui
 // diverge de lib/niveaux.ts.
-
-const CADRE = 'rounded-panel border border-line bg-surface px-4 py-3'
-const TOUCHABLE = 'transition hover:border-accent-200 active:bg-muted'
-
-function Bandeau({
-  vers,
-  className,
-  children,
-  label,
-}: {
-  vers?: string
-  className?: string
-  children: ReactNode
-  label?: string
-}) {
-  if (!vers) return <section aria-label={label} className={cn(CADRE, className)}>{children}</section>
-  return (
-    <Link to={vers} aria-label={label} className={cn(CADRE, TOUCHABLE, 'flex items-center gap-3', className)}>
-      <div className="min-w-0 flex-1">{children}</div>
-      <IconChevronRight size={18} className="shrink-0 text-ink-faint" />
-    </Link>
-  )
-}
-
-function jusquA(niveau: SchoolLevel, primaire: boolean) {
-  if (niveau === 'CP') return <>du CP</>
-  return (
-    <>
-      du CP {primaire ? 'au' : 'à la'} <Level value={niveau} />
-    </>
-  )
-}
-
-/**
- * 4. Les domaines, jusqu'a sa classe (Q1) : de petites barres sans nom a la
- * couleur du domaine, le suppose (test de depart) en teinte claire, et un
- * total. Le premier jour, pas de total : un « 0 sur 131 » decourage.
- */
-export function BandeauDomaines({ niveau, primaire, premierJour }: { niveau: SchoolLevel | null; primaire: boolean; premierJour: boolean }) {
-  const { session } = useAuthenticatedSession()
-  const lignes = domains
-    .map((d) => domainProgress(session.progress, d.id, niveau ?? undefined, true))
-    .filter((d) => d.total > 0)
-  const total = lignes.reduce((n, d) => n + d.total, 0)
-  const acquises = lignes.reduce((n, d) => n + d.mastered, 0)
-
-  return (
-    <Bandeau vers="/parcours?onglet=classe" label="Mes domaines">
-      <p className="flex items-baseline justify-between gap-3 text-petit font-semibold text-ink">
-        <span>Mes domaines {niveau ? jusquA(niveau, primaire) : ''}</span>
-        {!premierJour && (
-          <span className="shrink-0 text-petit text-ink-subtle">
-            {acquises} sur {total}
-          </span>
-        )}
-      </p>
-      <ul className="mt-2.5 flex gap-1 lg:hidden" aria-label="Avancée par domaine">
-        {lignes.map((d) => {
-          const travaillees = d.mastered - d.supposees
-          return (
-            <li key={d.id} className="flex h-2 flex-1 overflow-hidden rounded-full bg-muted">
-              <span className="sr-only">
-                {d.name} : {d.mastered} sur {d.total}
-              </span>
-              <span aria-hidden className="h-full" style={{ width: `${(travaillees / d.total) * 100}%`, background: COULEURS_DOMAINES[d.id] }} />
-              <span
-                aria-hidden
-                className="h-full opacity-40"
-                style={{ width: `${(d.supposees / d.total) * 100}%`, background: COULEURS_DOMAINES[d.id] }}
-              />
-            </li>
-          )
-        })}
-      </ul>
-      {/* Sur ordinateur, la place permet le nom et le compte de chaque domaine. */}
-      <ul className="mt-2.5 hidden flex-col gap-1.5 lg:flex">
-        {lignes.map((d) => (
-          <li key={d.id} className="grid grid-cols-[minmax(0,1fr)_64px_48px] items-center gap-2 text-petit">
-            <span className="truncate font-medium text-ink">{d.name}</span>
-            <span className="flex h-2 overflow-hidden rounded-full bg-muted">
-              <span className="h-full" style={{ width: `${((d.mastered - d.supposees) / d.total) * 100}%`, background: COULEURS_DOMAINES[d.id] }} />
-              <span className="h-full opacity-40" style={{ width: `${(d.supposees / d.total) * 100}%`, background: COULEURS_DOMAINES[d.id] }} />
-            </span>
-            <span className="text-right text-ink-subtle">
-              {d.mastered} / {d.total}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </Bandeau>
-  )
-}
 
 /**
  * La suite d'une seance (bilan d'un exercice, fin d'un defi) : un seul bouton

@@ -20,9 +20,10 @@ async function toutTient(page) {
       (n) => n.getBoundingClientRect().height > 0 && getComputedStyle(n).position === 'fixed',
     )
     const haut = onglets ? onglets.getBoundingClientRect().top : window.innerHeight
-    // Le coeur de l'accueil (planning et revision, ou le test de depart) tient sans defiler ;
-    // Ma seance et Ma semaine (combinaison A, R1 du 10 novembre) viennent dessous.
-    const coeur = ['Mon planning', 'Ma révision', 'Test de départ']
+    // Le coeur de l'accueil (le bandeau du jour et son Go, ou le test de depart) tient
+    // sans defiler ; le mentor, la semaine et les raccourcis viennent dessous (option A,
+    // 2 decembre 2026).
+    const coeur = ['Ma révision', 'Test de départ']
       .flatMap((nom) => [...document.querySelectorAll(`main section[aria-label="${nom}"]`)])
     const bas = Math.max(...coeur.map((e) => e.getBoundingClientRect().bottom))
     return bas - haut
@@ -368,38 +369,37 @@ test('eleve : la lecon en cartes, son sommaire et « Je vérifie »', async ({ p
   await expect(page.getByRole('dialog', { name: 'Carte mentale' })).toBeVisible()
 })
 
-test('eleve : accueil, ma seance cochee au fil de Go, mes 7 derniers jours, mes cours', async ({ page }) => {
+test('eleve : accueil A, etapes dans le bandeau du jour, semaine sur 7 colonnes, mes 7 derniers jours dans Profil', async ({ page }) => {
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)
-  const seance = page.getByRole('region', { name: 'Ma séance d’aujourd’hui' })
-  await expect(seance).toBeVisible()
-  await expect(seance.getByText(/^\d+ étapes?/)).toBeVisible()
-  // Une reponse hier : Mes 7 derniers jours apparait, avec les niveaux du travail recent.
+  const jour = page.getByRole('region', { name: 'Ma révision' })
+  await expect(jour).toBeVisible()
+  await expect(jour.getByLabel('Les étapes de ta séance')).toBeVisible()
+  await expect(jour.getByRole('link', { name: 'Pourquoi cette notion ?' })).toBeVisible()
+  // Ma semaine : toujours 7 cases de meme largeur, au telephone comme sur ordinateur.
+  const semaine = page.getByRole('region', { name: 'Ma semaine' })
+  await expect(semaine).toBeVisible()
+  const largeurs = await semaine.locator('button[aria-pressed]').evaluateAll((l) => l.map((b) => Math.round(b.getBoundingClientRect().width)))
+  expect(largeurs.length % 7).toBe(0)
+  expect(new Set(largeurs).size).toBe(1)
+  // Une reponse hier : Mes 7 derniers jours apparait, dans Profil.
   await page.evaluate(() => {
     const s = JSON.parse(window.localStorage.getItem('racine.session.v2'))
     const hier = new Date(Date.now() - 86400000).toISOString()
     s.attempts.push({ id: 'r6-1', exercise_id: 'EX-A001-E-01', skill_id: 'A001', answer: '1', is_correct: true, duration_s: 30, created_at: hier })
     window.localStorage.setItem('racine.session.v2', JSON.stringify(s))
   })
-  await page.reload()
-  const semaine = page.getByRole('region', { name: 'Mes 7 derniers jours' })
-  await expect(semaine).toBeVisible()
-  await expect(semaine.getByText('Tes niveaux aujourd’hui, sur ce que tu as travaillé')).toBeVisible()
-  // Go lance la seance ; revenu a l'accueil, la premiere etape faite est cochee.
-  await page.goto('/go')
-  await page.getByRole('button', { name: 'C’est parti' }).click()
-  await page.evaluate(() => {
-    const s = JSON.parse(window.sessionStorage.getItem('racine.seance.v1'))
-    s.faites = 1
-    window.sessionStorage.setItem('racine.seance.v1', JSON.stringify(s))
-  })
+  await page.goto('/profil')
+  const sept = page.getByRole('region', { name: 'Mes 7 derniers jours' })
+  await expect(sept).toBeVisible()
+  await expect(sept.getByText('Tes niveaux aujourd’hui, sur ce que tu as travaillé')).toBeVisible()
   await page.goto('/travail')
-  const ordinateur = (page.viewportSize()?.width ?? 0) >= 1024
-  if (ordinateur) {
-    await expect(seance.getByText('Fait', { exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Mes 7 derniers jours' })).toHaveCount(0)
+  if ((page.viewportSize()?.width ?? 0) >= 1024) {
     await expect(page.getByRole('region', { name: 'Mes cours' })).toBeVisible()
+    await expect(page.getByRole('link', { name: /Mes progrès/ })).toBeVisible()
   } else {
-    await expect(seance.getByRole('button', { name: /: fait\.$/ })).toHaveCount(1)
+    await expect(page.getByRole('link', { name: /Réserver un cours/ })).toBeVisible()
   }
 })
 
@@ -428,7 +428,7 @@ test.describe('accueil a 360 x 640 : le coeur tient sans defiler', () => {
   test('E1 normal', async ({ page }) => {
     await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
     await expect(page).toHaveURL(/\/travail/)
-    await expect(page.getByText('Un contrôle bientôt ?')).toBeVisible()
+    await expect(page.getByText('J’ai un contrôle bientôt')).toBeVisible()
     await toutTient(page)
   })
 
@@ -436,7 +436,7 @@ test.describe('accueil a 360 x 640 : le coeur tient sans defiler', () => {
     await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
     await expect(page).toHaveURL(/\/travail/)
     // « Ajoute-le » ouvre le formulaire d'office.
-    await page.getByText('Un contrôle bientôt ?').click()
+    await page.getByText('J’ai un contrôle bientôt').click()
     const dans7 = new Date(Date.now() + 7 * 86400000)
     const jour = `${dans7.getFullYear()}-${String(dans7.getMonth() + 1).padStart(2, '0')}-${String(dans7.getDate()).padStart(2, '0')}`
     await page.getByLabel('Date du contrôle').fill(jour)
@@ -495,13 +495,11 @@ test('eleve : annuaire des professeurs, proposition recue puis acceptee', async 
   await page.getByRole('button', { name: 'Demander un suivi' }).first().click()
   await expect(page.getByText('Demande envoyée')).toBeVisible()
 
-  // Sur ordinateur, l'accueil montre le professeur qui la suit (R6, Mon prof).
-  if ((page.viewportSize()?.width ?? 0) >= 1024) {
-    await page.getByRole('link', { name: 'Accueil', exact: true }).first().click()
-    const monProf = page.getByRole('region', { name: 'Mon prof' })
-    await expect(monProf).toBeVisible()
-    await expect(monProf.getByRole('link', { name: 'Écrire' })).toBeVisible()
-  }
+  // L'accueil n'a plus de carte « Mon prof » (option A, 2 decembre 2026) : le
+  // professeur se retrouve dans Mes profs ; seule la carte « Mon mentor » reste,
+  // pendant un mentorat.
+  await page.getByRole('link', { name: 'Accueil', exact: true }).first().click()
+  await expect(page.getByRole('region', { name: 'Mon prof' })).toHaveCount(0)
 })
 
 test('professeur : trouver des eleves et proposer un suivi', async ({ page }) => {

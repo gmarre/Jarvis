@@ -42,9 +42,9 @@ const horsUi = (chemin: string) => !chemin.startsWith('components/ui/')
  */
 const PLAFONDS = {
   tailleDeTexteEnDur: { motif: /text-\[/g, plafond: 8 }, // 1 081 le 2/12 au matin ; restent les etiquettes de graphiques (tailleTexte.test.ts) et une taille relative
-  hauteurEnDur: { motif: /(?<![\w-])h-\[/g, plafond: 43 },
-  hauteurMinimaleEnDur: { motif: /min-h-\[/g, plafond: 124 },
-  arrondiEnDur: { motif: /rounded-\[/g, plafond: 84 },
+  hauteurEnDur: { motif: /(?<![\w-])h-\[/g, plafond: 37 },
+  hauteurMinimaleEnDur: { motif: /min-h-\[/g, plafond: 119 },
+  arrondiEnDur: { motif: /rounded-\[/g, plafond: 83 },
 }
 
 describe('finition : valeurs ecrites en dur (cliquet)', () => {
@@ -55,9 +55,9 @@ describe('finition : valeurs ecrites en dur (cliquet)', () => {
     })
   }
 
-  it("l'arrondi de bouton n'est pas recopie hors de components/ui (16 fichiers au plus)", () => {
+  it("l'arrondi de bouton n'est pas recopie hors de components/ui (13 fichiers au plus)", () => {
     const n = SOURCES.filter((s) => horsUi(s.chemin) && /rounded-btn\b/.test(s.texte)).length
-    expect(n, 'un bouton fait main : passer par Button ou ButtonLink').toBeLessThanOrEqual(16)
+    expect(n, 'un bouton fait main : passer par Button ou ButtonLink').toBeLessThanOrEqual(13)
   })
 })
 

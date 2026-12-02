@@ -177,3 +177,23 @@ export function maSeance(prevues: EtapeSeance[], lancee: SeanceEnCours | null, j
     lancee: memes,
   }
 }
+
+/**
+ * « Rappel, Rappel, Rappel, Leçon » devient « 3 rappels, leçon » : les etapes
+ * identiques qui se suivent sont comptees, pour tenir sur une ligne a 360 px.
+ */
+export function etapesEnClair(courts: string[]): string {
+  const groupes: { mot: string; n: number }[] = []
+  for (const c of courts) {
+    const dernier = groupes[groupes.length - 1]
+    if (dernier && dernier.mot === c) dernier.n += 1
+    else groupes.push({ mot: c, n: 1 })
+  }
+  const texte = groupes
+    .map(({ mot, n }) => {
+      const m = mot.toLowerCase()
+      return n > 1 ? `${n} ${m.endsWith('s') ? m : `${m}s`}` : m
+    })
+    .join(', ')
+  return texte.charAt(0).toUpperCase() + texte.slice(1)
+}

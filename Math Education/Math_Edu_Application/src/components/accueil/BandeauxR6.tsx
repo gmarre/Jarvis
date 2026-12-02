@@ -1,145 +1,18 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { NiveauMaitrise } from '@/components/ui/NiveauMaitrise'
-import { IconCheck, IconChevronRight } from '@/components/ui/icons'
+import { IconChevronRight } from '@/components/ui/icons'
 import { getDomain, getSkill } from '@/content'
 import { cn } from '@/lib/cn'
-import type { MaSeance as DonneesSeance } from '@/lib/seanceDuJour'
 import type { SemaineDeLEleve } from '@/lib/resumeSemaine'
 import type { EnrichedBooking, EnrichedSlot } from '@/state/useBookings'
 
-// Les bandeaux de l'accueil retenus en R1 (10 novembre 2026, combinaison A au
-// telephone, trois colonnes sur ordinateur ; maquettes
-// `Management de Projet/maquettes/R1_accueil/`) : Ma séance d'aujourd'hui,
-// Mes 7 derniers jours, et Mes cours sur ordinateur. Un bandeau sans rien de
-// vrai a dire ne s'affiche pas.
+// Mes 7 derniers jours (dans Profil depuis l'option A de l'accueil, 2 decembre
+// 2026) et Mes cours (accueil, ordinateur). « Ma séance d'aujourd'hui » est
+// entree dans le bandeau du jour. Un bandeau sans rien de vrai a dire ne
+// s'affiche pas.
 
 const CARTE = 'rounded-panel border border-line bg-surface'
-
-const STYLE_ROND: Record<DonneesSeance['etapes'][number]['etat'], string> = {
-  faite: 'border-mastered bg-mastered text-on-accent',
-  prochaine: 'border-accent bg-accent-50 text-accent-700 ring-2 ring-accent-200',
-  a_faire: 'border-line bg-surface text-ink-soft',
-}
-
-function phraseEtape(quoi: string, etat: DonneesSeance['etapes'][number]['etat']): string {
-  if (etat === 'faite') return `${quoi} : fait.`
-  if (etat === 'prochaine') return `${quoi} : c’est maintenant.`
-  // Pas de « ensuite » a chaque ligne (retours du 25 novembre 2026, S2) : le
-  // numero du rond dit deja l'ordre.
-  return `${quoi}.`
-}
-
-/** « 5 étapes, 20 min environ ». */
-function enTete(n: number, minutes: number | null): string {
-  const etapes = `${n} étape${n > 1 ? 's' : ''}`
-  return minutes ? `${etapes}, ${minutes} min environ` : etapes
-}
-
-/**
- * Ma séance d'aujourd'hui : les etapes de Go dans l'ordre, cochees au fil de
- * la seance. Telephone : une rangee de ronds, toucher un rond le decrit.
- * Ordinateur : une liste (la colonne de suivi de seance de la feuille de route).
- */
-export function BandeauSeance({
-  seance,
-  minutes,
-  minutesFaites,
-  liste,
-}: {
-  seance: DonneesSeance
-  minutes: number | null
-  /** Minutes de travail aujourd'hui, pour « Faite » ; null si rien n'est compte. */
-  minutesFaites: number | null
-  liste?: boolean
-}) {
-  const i = seance.etapes.findIndex((e) => e.etat === 'prochaine')
-  const [choisie, setChoisie] = useState(i >= 0 ? i : 0)
-  const n = seance.etapes.length
-  if (n === 0 && !seance.faite) return null
-
-  const titre = <h2 className={cn('font-semibold text-ink', liste ? 'text-corps' : 'text-petit')}>Ma séance d’aujourd’hui</h2>
-  const sous = seance.faite
-    ? minutesFaites
-      ? `Faite : ${minutesFaites} min de travail aujourd’hui.`
-      : 'Faite pour aujourd’hui.'
-    : enTete(n, minutes)
-
-  if (liste) {
-    return (
-      <section aria-label="Ma séance d’aujourd’hui" className={cn(CARTE, 'flex flex-col gap-3 px-5 py-4')}>
-        <div className="flex flex-col gap-0.5">
-          {titre}
-          <span className="text-petit text-ink-muted">{sous}</span>
-        </div>
-        {n > 0 && (
-          <ol className="flex flex-col">
-            {seance.etapes.map((e, k) => (
-              <li key={`${e.adresse}-${k}`} className="flex items-center gap-3 border-t border-divider py-2.5 first:border-t-0">
-                <span
-                  className={cn('grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 text-petit font-bold', STYLE_ROND[e.etat])}
-                  aria-hidden
-                >
-                  {e.etat === 'faite' ? <IconCheck size={15} /> : k + 1}
-                </span>
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className={cn('text-petit font-semibold', e.etat === 'faite' ? 'text-ink-muted' : 'text-ink')}>{e.quoi}</span>
-                  {/* Rien sous une etape a venir : le numero dit l'ordre (S2). */}
-                  {e.etat !== 'a_faire' && (
-                    <span className={cn('text-petit', e.etat === 'prochaine' ? 'font-semibold text-accent-700' : 'text-ink-subtle')}>
-                      {e.etat === 'faite' ? 'Fait' : 'C’est maintenant'}
-                    </span>
-                  )}
-                </span>
-              </li>
-            ))}
-          </ol>
-        )}
-        {!seance.faite && <p className="text-petit leading-[19px] text-ink-subtle">Go enchaîne ces étapes dans cet ordre.</p>}
-      </section>
-    )
-  }
-
-  const detail = seance.etapes[Math.min(choisie, n - 1)]
-  return (
-    <section aria-label="Ma séance d’aujourd’hui" className={cn(CARTE, 'flex flex-col gap-2 px-3 py-2.5')}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-        {titre}
-        <span className="text-petit text-ink-muted">{sous}</span>
-      </div>
-      {n > 0 && (
-        <>
-          {/* Quatre etapes au plus par ligne, trois au-dela : a 14 px (decision 22),
-              six mots sur une ligne de 360 px se coupaient (« Rap… », « Exercic… »). */}
-          <ol className="grid items-start gap-x-1 gap-y-2" style={{ gridTemplateColumns: `repeat(${n <= 4 ? n : 3}, minmax(0, 1fr))` }}>
-            {seance.etapes.map((e, k) => (
-              <li key={`${e.adresse}-${k}`} className="flex min-w-0 flex-col items-center">
-                <button
-                  type="button"
-                  onClick={() => setChoisie(k)}
-                  aria-pressed={k === choisie}
-                  aria-label={phraseEtape(e.quoi, e.etat)}
-                  className="flex min-h-[44px] w-full flex-col items-center gap-1"
-                >
-                  <span className={cn('grid h-7 w-7 place-items-center rounded-full border-2 text-petit font-bold', STYLE_ROND[e.etat])}>
-                    {e.etat === 'faite' ? <IconCheck size={13} /> : k + 1}
-                  </span>
-                  <span className={cn('max-w-full truncate text-petit font-medium', k === choisie ? 'text-accent-700' : 'text-ink-soft')}>{e.court}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-          {detail && (
-            <p className="text-petit leading-[18px] text-ink-muted" aria-live="polite">
-              {phraseEtape(detail.quoi, detail.etat)}
-            </p>
-          )}
-        </>
-      )}
-    </section>
-  )
-}
 
 /** Mes 7 derniers jours : les chiffres du resume du parent, et les niveaux du travail recent. */
 export function BandeauSemaine({ semaine, grand }: { semaine: SemaineDeLEleve; grand?: boolean }) {

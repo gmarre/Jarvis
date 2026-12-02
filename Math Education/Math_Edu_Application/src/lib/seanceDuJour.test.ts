@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { getMindmap, getSkill } from '@/content'
-import { entreeDe, etapesDe, maSeance, motCourt, quoiDuRappel } from './seanceDuJour'
+import { entreeDe, etapesDe, etapesEnClair, maSeance, motCourt, quoiDuRappel } from './seanceDuJour'
 import type { SeanceEnCours } from './seanceEnCours'
 import type { Session } from '@/data/repository'
 import type { DailyPlan } from '@/state/usePlan'
@@ -137,5 +137,20 @@ describe('cherche d’abord avant la leçon (décision 10)', () => {
     const e = entreeDe(plan, sessionAvec())
     expect(e.chercheDAbord).toBe(false)
     expect(etapesDe(plan, e).some((x) => x.adresse.endsWith('/cherche'))).toBe(false)
+  })
+})
+
+describe('etapesEnClair (accueil A, 2 decembre 2026)', () => {
+  it('compte les etapes identiques qui se suivent', () => {
+    expect(etapesEnClair(['Rappel', 'Rappel', 'Rappel', 'Leçon', 'Défis', 'Exercices'])).toBe('3 rappels, leçon, défis, exercices')
+  })
+  it('ne double pas le s d un mot deja au pluriel', () => {
+    expect(etapesEnClair(['Exercices', 'Exercices'])).toBe('2 exercices')
+  })
+  it('garde les etapes separees qui ne se suivent pas', () => {
+    expect(etapesEnClair(['Rappel', 'Leçon', 'Rappel'])).toBe('Rappel, leçon, rappel')
+  })
+  it('liste vide : texte vide', () => {
+    expect(etapesEnClair([])).toBe('')
   })
 })
