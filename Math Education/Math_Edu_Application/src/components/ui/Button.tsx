@@ -21,12 +21,16 @@ const VARIANTS: Record<ButtonVariant, string> = {
 }
 
 const SIZES: Record<ButtonSize, string> = {
+  // Trois roles, trois hauteurs (decision du 2 decembre 2026) : compact 44,
+  // standard 48, principal 56. Une hauteur minimale et non fixe : le texte du
+  // telephone peut grandir de 20 % (MainActivity), un libelle coupe serait
+  // pire qu'un bouton plus haut ; on ecrit donc des libelles courts, qui
+  // tiennent sur une ligne a 120 %.
   // Arrondi de l'ambiance (--radius-btn, themes.css) : 10, 12 et 14 px en
   // Racine clair, plus rond en Vif et colore.
-  // 44 px au moins, meme en petit : la cible tactile minimale (audit UX).
-  sm: 'min-h-[44px] px-4 text-[14px] rounded-[calc(var(--radius-btn)-2px)]',
-  md: 'min-h-[44px] px-5 text-[14px] rounded-btn',
-  lg: 'min-h-[52px] px-7 text-[15px] rounded-[calc(var(--radius-btn)+2px)]',
+  sm: 'min-h-btn-compact px-4 text-petit rounded-[calc(var(--radius-btn)-2px)]',
+  md: 'min-h-btn-standard px-5 text-corps rounded-btn',
+  lg: 'min-h-btn-principal px-7 text-corps rounded-[calc(var(--radius-btn)+2px)]',
 }
 
 const BASE =

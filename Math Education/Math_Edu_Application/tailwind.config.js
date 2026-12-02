@@ -130,6 +130,24 @@ export default {
         sans: ['var(--font-sans)'],
         mono: ['ui-monospace', 'Menlo', 'monospace'],
       },
+      // Echelle de texte de l'interface (decision du 2 decembre 2026, audit
+      // `_travail/design/socle_technique/rapport.md`) : quatre tailles, et deux
+      // de titre. Plus de `text-[Npx]` dans un ecran refait : le test cliquet
+      // (`src/lib/finition.test.ts`) interdit d'en ajouter. Chaque taille
+      // porte son interligne, pour que deux textes de meme role s'alignent.
+      fontSize: {
+        petit: ['14px', '20px'], // meta, legendes, libelles de bouton compact
+        corps: ['16px', '22px'], // texte courant, libelles de bouton
+        titre: ['20px', '26px'], // titre de carte, de section
+        grand: ['28px', '34px'], // titre d'ecran
+        enorme: ['36px', '42px'], // chiffre mis en avant (score, serie)
+      },
+      // Trois hauteurs de bouton, pas une de plus (audit de l'accueil, §3.3).
+      minHeight: {
+        'btn-compact': '44px',
+        'btn-standard': '48px',
+        'btn-principal': '56px',
+      },
       borderRadius: {
         card: 'var(--radius-card)',
         panel: 'var(--radius-panel)',

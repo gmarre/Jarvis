@@ -4,7 +4,7 @@
 >
 > Règles : une case cochée = livré **et** vérifié (tests, ou essai de Gauthier noté dans `TESTS_MANUELS.md`). On coche `[x]` en ajoutant la date et le commit en fin de ligne. Une case commencée reste vide, avec « en cours » en fin de ligne. Le texte d'origine est recopié mot pour mot au §16.
 
-**Avancement : 56 / 77** (à recompter à chaque case cochée ; 70 cases du 25/11 et 7 cases de design ajoutées le 1/12, §14 bis)
+**Avancement : 57 / 78** (à recompter à chaque case cochée ; 70 cases du 25/11, 7 cases de design ajoutées le 1/12 et U8 le 2/12, §14 bis)
 
 ## 0. Ordre de passage (chef de projet, 25/11/2026)
 
@@ -140,13 +140,14 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 
 > « L'application mobile pour moi n'est pas au niveau, tout comme l'application web. » Ces cases comptent avec les 70 autres. Texte d'origine au §17.
 
-- [ ] **U1** Un agent expert en interface : il audite les vrais écrans (téléphone et ordinateur), propose des maquettes, Gauthier choisit, puis on code. (agent `.claude/agents/ui-designer.md` créé le 1/12 ; première mission : l'accueil, en cours)
+- [x] **U1** Un agent expert en interface : il audite les vrais écrans (téléphone et ordinateur), propose des maquettes, Gauthier choisit, puis on code. (agent `.claude/agents/ui-designer.md` créé le 1/12 ; audits de l'accueil et du socle rendus le 1/12, `_travail/design/` ; **toutes les recommandations acceptées par Gauthier le 2/12** : socle durci, texte jusqu'à 120 %, accueil A, Messages M2 et écran Mentorat unique, devoirs vers « Cette semaine », règles de finition partout)
 - [ ] **U2** Écran d'accueil beaucoup plus clair, sur téléphone comme sur ordinateur.
 - [ ] **U3** Place de Messages : pas forcément en haut, à décider sur maquettes.
 - [ ] **U4** Lien vers le mentorat bien fait : depuis l'accueil, une notification ou un message, on arrive au bon endroit.
 - [ ] **U5** La pastille et la bannière d'un message s'effacent dès que le message est lu. (codé le 1/12 : compteur relu à l'ouverture du fil ; essai n° 82)
 - [ ] **U6** La barre du bas (Accueil, Graphe, Cartable, Profil) s'efface au défilement vers le bas et revient en remontant. (codé le 1/12 ; essai n° 82)
 - [ ] **U7** Toute l'application « au niveau » : après l'accueil, chaque écran repassé par l'agent d'interface (mobile et web).
+- [ ] **U8** Jeux de couleurs retravaillés : plusieurs palettes proposées en maquettes, Gauthier en sélectionne. (« Travaille aussi les jeux de couleurs encore et on en sélectionnera », 2/12)
 
 ## 15. Hygiène de la liste
 

@@ -127,10 +127,23 @@ describe('taille du texte (decision 22)', () => {
     },
   )
 
-  it('tailwind.config.js ne redefinit pas les tailles de texte', () => {
-    // Sinon `text-sm` ou une taille nommee pourrait descendre sous 14 px sans que les motifs le voient.
+  it("l'echelle de texte de tailwind.config.js ne descend pas sous 14 px", () => {
+    // Une taille nommee echappe aux motifs ci-dessus : on lit l'echelle elle-meme
+    // (decision du 2 decembre 2026 : text-petit, text-corps, text-titre, text-grand, text-enorme).
     const config = readFileSync(resolve(SRC, '../tailwind.config.js'), 'utf8')
-    expect(config).not.toMatch(/fontSize/)
+    const bloc = config.match(/fontSize:\s*\{([^}]*)\}/)?.[1] ?? ''
+    const tailles = [...bloc.matchAll(/(\w+):\s*\[\s*'([^']+)'/g)].map((m) => ({ nom: m[1], taille: m[2] }))
+    expect(tailles.length).toBeGreaterThan(0)
+    // Un seul bloc fontSize, et chaque entree de la forme nom: ['Npx', 'Npx'].
+    expect(config.match(/fontSize/g)).toHaveLength(1)
+    expect(bloc.match(/\w+:/g)).toHaveLength(tailles.length)
+    for (const { nom, taille } of tailles) {
+      expect(taille, nom).toMatch(/^\d+px$/)
+      expect(parseFloat(taille), nom).toBeGreaterThanOrEqual(14)
+    }
+    // Les tailles de Tailwind ne sont pas redefinies (text-xs reste 12 px, donc interdit par le motif).
+    expect(tailles.map((t) => t.nom)).not.toContain('xs')
+    expect(tailles.map((t) => t.nom)).not.toContain('sm')
   })
 
   it('le motif reconnait bien les tailles interdites', () => {
