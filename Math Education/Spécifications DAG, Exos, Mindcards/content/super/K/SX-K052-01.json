@@ -1,0 +1,123 @@
+{
+  "id": "SX-K052-01",
+  "skill_id": "K052",
+  "skill_ids": [
+    "K052",
+    "E042",
+    "L038"
+  ],
+  "school_level": "2nde",
+  "title": "Le covoiturage dans l'entreprise",
+  "contexte": "Une entreprise a interrogé ses 2 500 salariés sur leur trajet entre domicile et travail.\n\n- 36 % des salariés habitent à plus de 20 km de l'entreprise.\n- Parmi les salariés qui habitent à plus de 20 km, 80 % font du covoiturage.\n- Parmi les salariés qui habitent à 20 km ou moins, 5 % font du covoiturage.\n- Parmi les covoitureurs qui habitent à plus de 20 km, 30 % roulent dans une voiture électrique.\n\nLe journal interne titre : « 30 % des covoitureurs de l'entreprise roulent en voiture électrique. »\n\nL'entreprise a 3 sites et un parking de 290 places. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E042",
+      "statement": "Quel pourcentage de l'ensemble des salariés sont des covoitureurs qui habitent à plus de 20 km et ne roulent pas dans une voiture électrique ?",
+      "type": "numerique",
+      "answer": {
+        "value": 20.16,
+        "unit": "%",
+        "accepted": [
+          "0,2016",
+          "20,16 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Parmi les covoitureurs qui habitent à plus de 20 km, $100 - 30 = 70$ % ne roulent pas en électrique.",
+        "Les pourcentages s'emboîtent : 36 % des salariés, puis 80 % d'entre eux, puis 70 % de ces derniers : $0{,}36 × 0{,}8 × 0{,}7 = 0{,}2016$.",
+        "Ce sont **20,16 %** des salariés."
+      ],
+      "hint": "Repère l'ensemble de référence de chaque pourcentage."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L038",
+      "statement": "On tire au sort un salarié de l'entreprise. Quelle est la probabilité qu'il habite à 20 km ou moins et fasse du covoiturage ? Donne-la sous forme de fraction.",
+      "type": "texte",
+      "answer": {
+        "value": "4/125",
+        "accepted": [
+          "80/2500",
+          "8/250",
+          "32/1000",
+          "0,032",
+          "3,2 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Salariés qui habitent à 20 km ou moins : $100 - 36 = 64$ % des $2\\,500$ salariés, soit $0{,}64 × 2\\,500 = 1\\,600$.",
+        "Parmi eux, 5 % font du covoiturage : $0{,}05 × 1\\,600 = 80$ salariés.",
+        "Chaque salarié a la même chance d'être tiré : probabilité $= \\dfrac{80}{2\\,500} = \\dfrac{4}{125}$."
+      ],
+      "hint": "Combien de salariés habitent à 20 km ou moins, et combien d'entre eux font du covoiturage ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "K052",
+      "statement": "Le titre du journal interne est-il justifié par l'enquête ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Non : les 30 % ne portent que sur les covoitureurs qui habitent à plus de 20 km.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Oui : c'est exactement la dernière information donnée par l'enquête de l'entreprise.",
+          "misconception": "La dernière information porte sur les covoitureurs qui habitent à plus de 20 km, pas sur tous les covoitureurs : le titre oublie la sous-population."
+        },
+        {
+          "key": "c",
+          "text": "Oui : 30 % des covoitureurs qui habitent loin, c'est aussi 30 % de tous les covoitureurs.",
+          "misconception": "Rien ne dit que les covoitureurs qui habitent à 20 km ou moins roulent en électrique dans la même proportion."
+        },
+        {
+          "key": "d",
+          "text": "Non : les 30 % sont une part des salariés qui habitent à plus de 20 km, pas des covoitureurs.",
+          "misconception": "Les 30 % se rapportent bien à des covoitureurs, ceux qui habitent à plus de 20 km."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 3,
+      "solution_steps": [
+        "L'enquête dit : « parmi les covoitureurs qui habitent à plus de 20 km, 30 % roulent dans une voiture électrique ». La population de référence est celle des covoitureurs qui habitent à plus de 20 km.",
+        "Le titre parle de tous les covoitureurs : l'enquête ne dit rien des covoitureurs qui habitent à 20 km ou moins.",
+        "**Réponse a** : le titre change la population de référence."
+      ],
+      "hint": "Compare la population à laquelle se rapportent les 30 % dans l'enquête et dans le titre."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K052",
+      "statement": "Parmi les covoitureurs de l'entreprise, quelle est la fréquence de ceux qui habitent à plus de 20 km ? Donne-la en écriture décimale.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.9,
+        "accepted": [
+          "0,90",
+          "90 %",
+          "9/10",
+          "720/800"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Salariés qui habitent à plus de 20 km : $0{,}36 × 2\\,500 = 900$ ; à 20 km ou moins : $2\\,500 - 900 = 1\\,600$.",
+        "Covoitureurs : $0{,}8 × 900 = 720$ parmi les premiers et $0{,}05 × 1\\,600 = 80$ parmi les seconds, soit $720 + 80 = 800$ covoitureurs.",
+        "Fréquence de ceux qui habitent à plus de 20 km parmi les covoitureurs : $720 ÷ 800 = 0{,}9$.",
+        "La fréquence est **0,9** : ce n'est pas 0,8, qui est la part des covoitureurs parmi les salariés qui habitent à plus de 20 km."
+      ],
+      "hint": "Construis le tableau croisé des effectifs : distance au travail et covoiturage."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Calculer des fréquences conditionnelles et des fréquences marginales."
+}

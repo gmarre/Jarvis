@@ -1,0 +1,107 @@
+{
+  "id": "SX-K014-01",
+  "skill_id": "K014",
+  "skill_ids": [
+    "K014",
+    "L008",
+    "E040"
+  ],
+  "school_level": "2nde",
+  "title": "Les élèves du conservatoire",
+  "contexte": "Un conservatoire de musique accueille 400 élèves, enfants ou adultes. Chaque élève apprend un seul instrument, à cordes ou à vent.\n\nOn sait que :\n- 163 élèves sont des adultes ;\n- 156 élèves jouent d'un instrument à vent ;\n- parmi les élèves qui jouent d'un instrument à vent, 127 sont des enfants.\n\nLa mairie a versé une aide, partagée entre la section des enfants et celle des adultes proportionnellement à leurs nombres d'élèves : la section des adultes a reçu 1 956 €.\n\nLe conservatoire emploie 26 professeurs, et les cours ont lieu dans 17 salles. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E040",
+      "statement": "Quelle somme, en euros, la section des enfants a-t-elle reçue ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2844,
+        "unit": "€",
+        "accepted": [
+          "2 844 €",
+          "2844 €",
+          "2 844 euros",
+          "2 844"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Il y a 163 adultes et $400 - 163 = 237$ enfants : l'aide est partagée dans le ratio $163 : 237$.",
+        "Chaque adulte compte pour une part : une part vaut $1\\,956 ÷ 163 = 12$ €.",
+        "Les enfants reçoivent $237 × 12 = 2\\,844$ €, soit **2 844 €**."
+      ],
+      "hint": "Combien vaut la part d'un élève ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "L008",
+      "statement": "On tire au sort un élève du conservatoire. Quelle est la probabilité que ce soit un adulte ou un élève qui joue d'un instrument à vent ? Donne-la sous forme décimale.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.725,
+        "accepted": [
+          "290/400",
+          "29/40",
+          "72,5 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Adultes qui jouent d'un instrument à vent : $156 - 127 = 29$.",
+        "Probabilités : adulte $\\dfrac{163}{400}$ ; instrument à vent $\\dfrac{156}{400}$ ; les deux à la fois $\\dfrac{29}{400}$.",
+        "$P(A \\text{ ou } V) = P(A) + P(V) - P(A \\text{ et } V) = \\dfrac{163 + 156 - 29}{400} = \\dfrac{290}{400}$.",
+        "$290 ÷ 400 = 0{,}725$ : la probabilité est **0,725**."
+      ],
+      "hint": "Les adultes qui jouent d'un instrument à vent ne doivent être comptés qu'une fois."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K014",
+      "statement": "Combien d'enfants apprennent un instrument à cordes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 110,
+        "accepted": [
+          "110 enfants",
+          "110 élèves"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Enfants : $400 - 163 = 237$.",
+        "Parmi eux, 127 jouent d'un instrument à vent.",
+        "Enfants qui jouent d'un instrument à cordes : $237 - 127 = 110$. **110 enfants**."
+      ],
+      "hint": "Complète le tableau croisé, une case après l'autre, avec les totaux des lignes et des colonnes."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K014",
+      "statement": "Quelle est, par rapport à l'effectif total, la fréquence des adultes qui apprennent un instrument à cordes ? Donne-la en pourcentage.",
+      "type": "numerique",
+      "answer": {
+        "value": 33.5,
+        "unit": "%",
+        "accepted": [
+          "0,335",
+          "134/400",
+          "67/200",
+          "33,5 pour cent"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Adultes qui jouent d'un instrument à vent : $156 - 127 = 29$.",
+        "Adultes qui jouent d'un instrument à cordes : $163 - 29 = 134$.",
+        "On rapporte cet effectif à l'effectif total, 400 élèves : $134 ÷ 400 = 0{,}335$.",
+        "La fréquence est **33,5 %**. Diviser par 163, le nombre d'adultes, donnerait une autre fréquence, celle des cordes parmi les adultes."
+      ],
+      "hint": "Quel est l'effectif de référence demandé ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Tableau croisé d’effectifs."
+}

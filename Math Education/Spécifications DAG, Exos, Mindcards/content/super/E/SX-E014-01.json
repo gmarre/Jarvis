@@ -1,0 +1,112 @@
+{
+  "id": "SX-E014-01",
+  "skill_id": "E014",
+  "skill_ids": [
+    "E014",
+    "K005",
+    "P036"
+  ],
+  "school_level": "2nde",
+  "title": "La récolte du verger",
+  "contexte": "Une coopérative suit la récolte de pommes de son verger.\n\nEn 2022, elle a récolté 67,5 tonnes de pommes, qu'elle a toutes vendues, en moyenne 1,31 € le kilogramme. Ensuite, la récolte a évolué ainsi d'une année à l'autre :\n- de 2022 à 2023 : +19 % ;\n- de 2023 à 2024 : −33 % (année de grêle) ;\n- de 2024 à 2025 : +23 %.\n\nChaque taux est calculé sur la récolte de l'année précédente. Pour 2026, la coopérative a planté de nouveaux arbres et soigne ses vergers contre la grêle : elle espère une forte hausse.\n\nLe verger compte 1 840 pommiers, la coopérative 7 associés, et elle emploie 9 saisonniers à l'automne. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K005",
+      "statement": "En 2022, quelle masse moyenne de pommes un pommier du verger a-t-il donnée ? Donne-la en kilogrammes, arrondie au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 36.7,
+        "unit": "kg",
+        "tolerance": 0.05,
+        "accepted": [
+          "36,7 kg",
+          "36,7 kilogrammes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "67,5 tonnes font $67\\,500$ kg, récoltés sur 1 840 pommiers.",
+        "Masse moyenne par pommier : masse totale ÷ nombre de pommiers $= 67\\,500 ÷ 1\\,840 ≈ 36{,}68$.",
+        "Un pommier a donné en moyenne **36,7 kg** de pommes en 2022."
+      ],
+      "hint": "La moyenne se calcule à partir du total et de l'effectif."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P036",
+      "statement": "Quelle somme, en euros, la coopérative a-t-elle encaissée en vendant sa récolte de 2022 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 88425,
+        "unit": "€",
+        "accepted": [
+          "88 425 €",
+          "88425 €",
+          "88 425 euros",
+          "88425 euros",
+          "88 425"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "67,5 tonnes font $67\\,500$ kg.",
+        "Le prix moyen dit ce que rapporte un kilogramme : somme $=$ prix au kilogramme $×$ masse $= 1{,}31 × 67\\,500 = 88\\,425$.",
+        "La coopérative a encaissé **88 425 €**."
+      ],
+      "hint": "Écris d'abord la masse en kilogrammes."
+    },
+    {
+      "key": "q3",
+      "skill_id": "E014",
+      "statement": "Quelle masse de pommes la coopérative a-t-elle récoltée en 2025 ? Donne-la en tonnes, arrondie au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 66.2,
+        "unit": "t",
+        "tolerance": 0.05,
+        "accepted": [
+          "66,2 tonnes",
+          "66,2 t"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les coefficients multiplicateurs sont $1{,}19$, $1 - 0{,}33 = 0{,}67$ et $1{,}23$.",
+        "Des évolutions successives se composent : coefficient global $= 1{,}19 × 0{,}67 × 1{,}23 = 0{,}980679$.",
+        "Récolte de 2025 : $67{,}5 × 0{,}980679 ≈ 66{,}196$, soit **66,2 tonnes** au dixième près."
+      ],
+      "hint": "Une évolution de +19 % multiplie la récolte par quel nombre ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "E014",
+      "statement": "La coopérative veut qu'en 2026 sa récolte dépasse de 12 % celle de 2022. Quel taux d'évolution doit-elle atteindre de 2025 à 2026 ? Donne-le en pourcentage, avec son signe, arrondi au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 14.2,
+        "unit": "%",
+        "accepted": [
+          "+14,2 %",
+          "+14,2",
+          "0,142",
+          "+0,142",
+          "14,2 pour cent"
+        ],
+        "tolerance": 0.05
+      },
+      "points": 4,
+      "solution_steps": [
+        "De 2022 à 2025, le coefficient global est $1{,}19 × 0{,}67 × 1{,}23 = 0{,}980679$.",
+        "De 2022 à 2026, il faut un coefficient global de $1{,}12$ : $0{,}980679 × c = 1{,}12$.",
+        "$c = 1{,}12 ÷ 0{,}980679 ≈ 1{,}1421$, donc le taux est $1{,}1421 - 1 = 0{,}1421$, soit **+14,2 %**.",
+        "Retrancher la somme des taux ($12 - 9 = 3$ %) ne convient pas : les taux successifs ne s'additionnent pas."
+      ],
+      "hint": "Écris le coefficient global de 2022 à 2026 de deux façons."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Évolutions successives, évolution réciproque : relation sur les coefficients multiplicateurs (produit, inverse)."
+}

@@ -1,0 +1,103 @@
+{
+  "id": "SX-K048-01",
+  "skill_id": "K048",
+  "skill_ids": [
+    "K048",
+    "F025",
+    "L003"
+  ],
+  "school_level": "2nde",
+  "title": "Les courses de taxi",
+  "contexte": "Une chauffeuse de taxi note toutes ses courses.\n\nSa compagnie applique le tarif A : 3,85 € de prise en charge, plus 2,45 € par kilomètre parcouru. Une compagnie concurrente applique le tarif B : 8,80 € de prise en charge, plus 1,90 € par kilomètre.\n\n**Lundi**, elle a fait 19 courses, toutes au tarif A. Elle a encaissé en moyenne 21,98 € par course.\n\n**Mardi**, son logiciel affichait 16 courses, d'une longueur moyenne de 9,7 km ; 8 d'entre elles avaient été payées par carte bancaire, dont une course saisie par erreur. Elle a supprimé cette course : la longueur moyenne des 15 courses restantes est 9,3 km.\n\nSon taxi consomme 6,4 L de gazole aux 100 km. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "F025",
+      "statement": "Pour quelle longueur de course les tarifs A et B coûtent-ils le même prix ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9,
+        "unit": "km",
+        "accepted": [
+          "9 km",
+          "9 kilomètres",
+          "x = 9"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Pour une course de $x$ km : tarif A $= 3{,}85 + 2{,}45x$ et tarif B $= 8{,}8 + 1{,}9x$.",
+        "$3{,}85 + 2{,}45x = 8{,}8 + 1{,}9x$, donc $2{,}45x - 1{,}9x = 8{,}8 - 3{,}85$, soit $0{,}55x = 4{,}95$.",
+        "$x = 4{,}95 ÷ 0{,}55 = 9$ : les deux tarifs coûtent le même prix pour **9 km**."
+      ],
+      "hint": "Écris le prix de chaque tarif pour une course de $x$ km."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L003",
+      "statement": "On tire au hasard une des 15 courses restantes de mardi. Quelle est la probabilité qu'elle n'ait pas été payée par carte bancaire ? Donne-la sous forme de fraction.",
+      "type": "texte",
+      "answer": {
+        "value": "8/15",
+        "accepted": [
+          "16/30"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La course supprimée était payée par carte : parmi les 15 courses restantes, $8 - 1 = 7$ ont été payées par carte.",
+        "L'évènement « payée par carte » a pour probabilité $\\dfrac{7}{15}$ ; l'évènement demandé est son contraire : $1 - \\dfrac{7}{15} = \\dfrac{8}{15}$.",
+        "La probabilité est **$\\dfrac{8}{15}$**."
+      ],
+      "hint": "Combien des 15 courses restantes ont été payées par carte ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "K048",
+      "statement": "Quelle est la longueur moyenne d'une course de lundi, en kilomètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 7.4,
+        "unit": "km",
+        "accepted": [
+          "7,4 km",
+          "7,4 kilomètres",
+          "7,40 km"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Chaque prix vaut $2{,}45 × d + 3{,}85$, où $d$ est la longueur de la course : la moyenne des prix vaut donc $2{,}45 × m + 3{,}85$, où $m$ est la longueur moyenne.",
+        "$2{,}45 × m + 3{,}85 = 21{,}98$, donc $2{,}45 × m = 18{,}13$ et $m = 18{,}13 ÷ 2{,}45 = 7{,}4$.",
+        "La longueur moyenne d'une course de lundi est **7,4 km**, sans connaître les courses une par une."
+      ],
+      "hint": "La moyenne des prix se calcule à partir de la longueur moyenne comme chaque prix à partir de sa longueur."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K048",
+      "statement": "Quelle était la longueur de la course supprimée mardi, en kilomètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 15.7,
+        "unit": "km",
+        "accepted": [
+          "15,7 km",
+          "15,7 kilomètres"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Longueur totale des 16 courses affichées : $16 × 9{,}7 = 155{,}2$ km.",
+        "Longueur totale des 15 courses restantes : $15 × 9{,}3 = 139{,}5$ km.",
+        "La course supprimée mesure la différence : $155{,}2 - 139{,}5 = 15{,}7$ km.",
+        "La course supprimée mesurait **15,7 km** : plus longue que la moyenne, son retrait fait baisser la moyenne."
+      ],
+      "hint": "Passe par les longueurs totales : effectif × moyenne."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Linéarité de la moyenne."
+}

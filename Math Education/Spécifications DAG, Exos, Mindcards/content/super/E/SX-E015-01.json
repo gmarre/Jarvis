@@ -1,0 +1,123 @@
+{
+  "id": "SX-E015-01",
+  "skill_id": "E015",
+  "skill_ids": [
+    "E015",
+    "B048",
+    "P036"
+  ],
+  "school_level": "2nde",
+  "title": "Les lacs de retenue",
+  "contexte": "Le lac de retenue de la Verdière alimente plusieurs villages en eau. Cet été a été très sec.\n\n- En juillet, le volume d'eau du lac a baissé de 13 %, soit une perte de 416 000 m³.\n- En août, il a encore baissé de 17 % par rapport à fin juillet, soit une perte de 473 280 m³.\n\nEn septembre, la rivière qui alimente le lac lui apporte en moyenne 2 320 m³ d'eau par heure.\n\nDans la vallée voisine, les gestionnaires du lac du Ruisseau annoncent : « Notre lac a perdu 22 % de son volume cet été. Une hausse de 27 % de son volume le ramènera à son volume du 1er juillet. »\n\nLe barrage de la Verdière mesure 41 m de haut. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "B048",
+      "statement": "On compte une perte d'eau comme une variation négative. Quelle a été la variation du volume du lac de la Verdière du 1er juillet au 31 août, en m³ ?",
+      "type": "numerique",
+      "answer": {
+        "value": -889280,
+        "unit": "m³",
+        "accepted": [
+          "−889 280 m³",
+          "-889 280 m³",
+          "−889 280",
+          "-889 280",
+          "−889280"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Juillet : variation de $-416\\,000$ m³ ; août : variation de $-473\\,280$ m³.",
+        "Variation sur les deux mois : $(-416\\,000) + (-473\\,280) = -889\\,280$.",
+        "Le volume a varié de **$-889\\,280$ m³** : c'est une baisse."
+      ],
+      "hint": "Les deux variations sont négatives : additionne-les en gardant leur signe."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P036",
+      "statement": "Combien d'heures faut-il à la rivière pour apporter au lac un volume égal à celui qu'il a perdu en août ?",
+      "type": "numerique",
+      "answer": {
+        "value": 204,
+        "unit": "h",
+        "accepted": [
+          "204 heures",
+          "204 h"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le débit est de 2 320 m³ par heure, et il faut apporter 473 280 m³.",
+        "Durée = volume ÷ débit : $473\\,280 ÷ 2\\,320 = 204$.",
+        "Il faut **204 heures**."
+      ],
+      "hint": "Le débit dit quel volume arrive en une heure."
+    },
+    {
+      "key": "q3",
+      "skill_id": "E015",
+      "statement": "Que penser de l'annonce des gestionnaires du lac du Ruisseau ?",
+      "type": "qcm",
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Une baisse de 22 % a pour coefficient $0{,}78$ ; l'évolution qui ramène au volume du 1er juillet a pour coefficient l'inverse, $1 ÷ 0{,}78 ≈ 1{,}2821$, soit une hausse d'environ 28,21 %.",
+        "Avec une hausse de 27 % seulement : $0{,}78 × 1{,}27 = 0{,}9906$. Le produit des coefficients ne vaut pas 1.",
+        "Le lac aura $99{,}06$ % de son volume du 1er juillet : l'annonce est inexacte, de peu. **Réponse c.**"
+      ],
+      "hint": "Deux évolutions qui se compensent ont des coefficients dont le produit vaut 1.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle est exacte : le lac retrouvera exactement son volume du 1er juillet.",
+          "misconception": "Les coefficients ne sont pas inverses : $0{,}78 × 1{,}27 = 0{,}9906$, et non 1."
+        },
+        {
+          "key": "b",
+          "text": "Elle est inexacte : le lac aura alors 105 % de son volume du 1er juillet.",
+          "misconception": "Les pourcentages ne s'ajoutent pas ($100 - 22 + 27 = 105$) : la hausse de 27 % se calcule sur le volume de fin d'été, $0{,}78 × 1{,}27 = 0{,}9906$."
+        },
+        {
+          "key": "c",
+          "text": "Elle est inexacte : le lac aura alors 99,06 % de son volume du 1er juillet.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Elle est inexacte : une hausse de 22 % suffirait à le ramener à son volume du 1er juillet.",
+          "misconception": "Une hausse de 22 % donnerait $0{,}78 × 1{,}22 = 0{,}9516$ du volume : une baisse ne se compense pas par une hausse du même taux."
+        }
+      ]
+    },
+    {
+      "key": "q4",
+      "skill_id": "E015",
+      "statement": "De quel pourcentage le volume du lac de la Verdière doit-il augmenter, à partir de fin août, pour retrouver son volume du 1er juillet ? Donne ce pourcentage sans signe, arrondi au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 38.5,
+        "unit": "%",
+        "accepted": [
+          "0,385",
+          "38,5 pour cent"
+        ],
+        "tolerance": 0.05
+      },
+      "points": 4,
+      "solution_steps": [
+        "Coefficient de juillet : $1 - 0{,}13 = 0{,}87$ ; d'août : $1 - 0{,}17 = 0{,}83$ ; sur l'été : $0{,}87 × 0{,}83 = 0{,}7221$.",
+        "L'évolution qui ramène au volume du 1er juillet a pour coefficient l'inverse : $1 ÷ 0{,}7221 ≈ 1{,}385$.",
+        "Le volume doit augmenter d'environ **38,5 %**, bien plus que $13 + 17 = 30$ %."
+      ],
+      "hint": "Commence par le coefficient multiplicateur de l'été entier."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Évolutions successives, évolution réciproque : relation sur les coefficients multiplicateurs (produit, inverse)."
+}

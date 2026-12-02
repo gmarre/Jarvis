@@ -1,0 +1,122 @@
+{
+  "id": "SX-K051-01",
+  "skill_id": "K051",
+  "skill_ids": [
+    "K051",
+    "P027",
+    "E036"
+  ],
+  "school_level": "2nde",
+  "title": "Les deux lignes de bus",
+  "contexte": "Une association d'usagers relève, pendant 25 jours de classe, le retard au départ du bus de 7 h 48, en minutes, sur deux lignes.\n\n**Ligne Bleue**, retard et nombre de jours :\n- 1 min : 6 jours ; 2 min : 1 jour ; 3 min : 8 jours ; 5 min : 3 jours ;\n- 7 min : 3 jours ; 8 min : 3 jours ; 28 min : 1 jour (accident sur la route).\n\n**Ligne Verte**, indicateurs calculés par l'association : moyenne 3,8 min ; écart type 2,04 min ; médiane 5 min ; premier quartile 3 min ; troisième quartile 6 min.\n\nSur la ligne Bleue, le trajet prévu dure 37 min. L'association compte 64 adhérents. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P027",
+      "statement": "Le jour de l'accident, le bus de la ligne Bleue est arrivé au terminus à 9 h 08 min. Combien de minutes son trajet a-t-il duré ?",
+      "type": "numerique",
+      "answer": {
+        "value": 52,
+        "unit": "min",
+        "accepted": [
+          "52 minutes",
+          "52 min",
+          "52 mn",
+          "0 h 52 min"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Ce jour-là, le bus est parti avec 28 min de retard : 7 h 48 min + 28 min = 7 h 76 min = 8 h 16 min.",
+        "De 8 h 16 min à 9 h 00 min, il y a 44 min ; de 9 h 00 min à 9 h 08 min, 8 min.",
+        "Le trajet a duré 44 min + 8 min = **52 min**."
+      ],
+      "hint": "Trouve d'abord l'heure de départ réelle du bus ce jour-là."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E036",
+      "statement": "Sur la ligne Bleue, pendant quel pourcentage des 25 jours le retard a-t-il été d'au moins 8 minutes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 16,
+        "unit": "%",
+        "accepted": [
+          "0,16",
+          "4/25",
+          "16 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "« Au moins 8 minutes » : les retards de 8 min et de 28 min, soit $3 + 1 = 4$ jours.",
+        "$4 ÷ 25 = 0{,}16$.",
+        "Le retard a été d'au moins 8 minutes pendant **16 %** des jours."
+      ],
+      "hint": "« Au moins 8 minutes » : relis quels retards cela regroupe."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K051",
+      "statement": "On retire le jour de l'accident. Quel est l'écart interquartile des retards des 24 autres jours de la ligne Bleue, en minutes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4,
+        "unit": "min",
+        "accepted": [
+          "4 minutes",
+          "4 min"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Sans le jour de l'accident, effectifs cumulés croissants : 6 (1 min) ; 7 (2 min) ; 15 (3 min) ; 18 (5 min) ; 21 (7 min) ; 24 (8 min).",
+        "Premier quartile : $24 × 0{,}25 = 6$, c'est la 6e valeur, $Q_1 = 1$ min. Troisième quartile : $24 × 0{,}75 = 18$, c'est la 18e valeur, $Q_3 = 5$ min.",
+        "Écart interquartile : $Q_3 - Q_1 = 5 - 1 = 4$ min, soit **4 min**."
+      ],
+      "hint": "Repère la 6e et la 18e valeur grâce aux effectifs cumulés."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K051",
+      "statement": "Sur les 25 jours, laquelle de ces conclusions est la mieux justifiée ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La ligne Verte a les retards les plus faibles : la moyenne de ses retards est la plus basse.",
+          "misconception": "La moyenne de la ligne Bleue, 4,8 min, est gonflée par un seul retard de 28 min : avec une valeur extrême, on compare les médianes et les écarts interquartiles."
+        },
+        {
+          "key": "b",
+          "text": "La ligne Bleue a des retards plus faibles et plus regroupés autour de leur médiane.",
+          "misconception": "La position est juste, mais l'écart interquartile de la ligne Bleue, 5 min sur les 25 jours, dépasse celui de la ligne Verte, 3 min."
+        },
+        {
+          "key": "c",
+          "text": "On ne peut pas comparer les deux lignes, car la ligne Bleue a une valeur extrême qui fausse tous ses indicateurs.",
+          "misconception": "La médiane et l'écart interquartile sont peu touchés par une valeur extrême : ils permettent la comparaison."
+        },
+        {
+          "key": "d",
+          "text": "La ligne Bleue a des retards plus faibles, mais plus dispersés autour de leur médiane.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 4,
+      "solution_steps": [
+        "La ligne Bleue a une valeur extrême (28 min, un accident) : sa moyenne et son écart type en sont tirés vers le haut ; on compare donc les deux lignes par leur médiane et leur écart interquartile.",
+        "Ligne Bleue, sur les 25 jours : 13e valeur 3 min, donc médiane 3 min ; 7e valeur 2 min et 19e valeur 7 min, donc écart interquartile $7 - 2 = 5$ min. Ligne Verte : médiane 5 min, écart interquartile $6 - 3 = 3$ min.",
+        "La ligne Bleue a des retards plus faibles (médiane plus petite), mais plus dispersés autour de leur médiane (écart interquartile plus grand) : **réponse d**."
+      ],
+      "hint": "Une valeur extrême touche-t-elle de la même façon la moyenne et la médiane ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Décrire les différences entre deux séries statistiques, en s’appuyant sur des indicateurs ou couples d’indicateurs (moyenne- écart type/ médiane-écart interquartile), sur des représentations graphiques données."
+}

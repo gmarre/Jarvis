@@ -1,0 +1,115 @@
+{
+  "id": "SX-E041-01",
+  "skill_id": "E041",
+  "skill_ids": [
+    "E041",
+    "K044",
+    "L038"
+  ],
+  "school_level": "2nde",
+  "title": "Les prêts des médiathèques",
+  "contexte": "Le réseau de lecture d'une ville compte deux médiathèques.\n\nEn 2026, la médiathèque des Tilleuls a enregistré 9 225 prêts, soit 615 prêts de moins qu'en 2025. Un prêt y dure 1, 2, 3 ou 4 semaines. Voici la répartition de ses prêts de 2026 selon leur durée :\n- 1 semaine : 2 585 prêts ;\n- 2 semaines : 3 688 prêts ;\n- 3 semaines : 1 843 prêts ;\n- 4 semaines : 1 109 prêts.\n\nLa médiathèque du Port a enregistré 16 236 prêts en 2026, d'une durée moyenne de 2,8 semaines, après une hausse de 10 % de son nombre de prêts par rapport à 2025.\n\nLe réseau compte 5 870 lecteurs inscrits, et la carte annuelle coûte 14 €. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K044",
+      "statement": "Quelle est, en semaines, la durée moyenne d'un prêt fait en 2026 dans l'ensemble des deux médiathèques ? Arrondis au centième.",
+      "type": "numerique",
+      "answer": {
+        "value": 2.57,
+        "unit": "semaines",
+        "tolerance": 0.005,
+        "accepted": [
+          "2,57 semaines",
+          "2,57 semaine",
+          "2,57 sem"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Tilleuls : chaque durée compte autant de fois que son effectif, $1 × 2\\,585 + 2 × 3\\,688 + 3 × 1\\,843 + 4 × 1\\,109 = 19\\,926$ semaines de prêt.",
+        "Port : $16\\,236$ prêts de $2{,}8$ semaines en moyenne, soit $16\\,236 × 2{,}8 = 45\\,460{,}8$ semaines de prêt.",
+        "Ensemble : $19\\,926 + 45\\,460{,}8 = 65\\,386{,}8$ semaines pour $9\\,225 + 16\\,236 = 25\\,461$ prêts ; $65\\,386{,}8 ÷ 25\\,461 ≈ 2{,}5681$.",
+        "La durée moyenne est d'environ **2,57 semaines**. La moyenne des deux moyennes ne convient pas : les deux médiathèques n'ont pas le même nombre de prêts."
+      ],
+      "hint": "Calcule le nombre total de semaines de prêt de chaque médiathèque."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L038",
+      "statement": "On tire au hasard un des prêts faits aux Tilleuls en 2026. Quelle est la probabilité que ce prêt ait duré au moins 3 semaines ? Donne-la en pourcentage.",
+      "type": "numerique",
+      "answer": {
+        "value": 32,
+        "unit": "%",
+        "accepted": [
+          "0,32",
+          "8/25",
+          "2952/9225",
+          "32 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les prêts d'au moins 3 semaines sont ceux de 3 et de 4 semaines : $1\\,843 + 1\\,109 = 2\\,952$.",
+        "Chaque prêt a la même chance d'être tiré : probabilité $= 2\\,952 ÷ 9\\,225 = 0{,}32$.",
+        "La probabilité est **32 %**."
+      ],
+      "hint": "« Au moins 3 semaines » : relis quelles durées cela regroupe."
+    },
+    {
+      "key": "q3",
+      "skill_id": "E041",
+      "statement": "Quel est le taux d'évolution du nombre de prêts des Tilleuls de 2025 à 2026 ? Donne-le en pourcentage, avec son signe.",
+      "type": "numerique",
+      "answer": {
+        "value": -6.25,
+        "unit": "%",
+        "accepted": [
+          "−6,25 %",
+          "-0,0625",
+          "−0,0625",
+          "-1/16",
+          "-6,25 pour cent",
+          "-615/9840"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "En 2025, il y avait 615 prêts de plus : $V_1 = 9\\,225 + 615 = 9\\,840$ ; en 2026, $V_2 = 9\\,225$.",
+        "Taux d'évolution $t = (V_2 - V_1) ÷ V_1 = -615 ÷ 9\\,840 = -0{,}0625$.",
+        "Le taux est **$-6{,}25$ %** : c'est une baisse, le taux est négatif, et l'écart se divise par la valeur de départ, celle de 2025."
+      ],
+      "hint": "Retrouve d'abord le nombre de prêts de 2025 : c'est la valeur de départ."
+    },
+    {
+      "key": "q4",
+      "skill_id": "E041",
+      "statement": "Quel est le taux d'évolution du nombre total de prêts des deux médiathèques réunies, de 2025 à 2026 ? Donne-le en pourcentage, avec son signe.",
+      "type": "numerique",
+      "answer": {
+        "value": 3.5,
+        "unit": "%",
+        "accepted": [
+          "+3,5 %",
+          "+3,5",
+          "0,035",
+          "+0,035",
+          "3,5 pour cent"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Port : $V_2 = (1 + 0{,}1) × V_1$, donc $V_1 = 16\\,236 ÷ 1{,}1 = 14\\,760$ prêts en 2025.",
+        "Tilleuls : $9\\,840$ prêts en 2025 et $9\\,225$ en 2026.",
+        "Ensemble : $9\\,840 + 14\\,760 = 24\\,600$ prêts en 2025 et $9\\,225 + 16\\,236 = 25\\,461$ en 2026.",
+        "Taux global : $(25\\,461 - 24\\,600) ÷ 24\\,600 = 861 ÷ 24\\,600 = 0{,}035$, soit **+3,5 %**. Ajouter les deux taux ne convient pas : les deux médiathèques ne partent pas du même nombre de prêts."
+      ],
+      "hint": "Il faut les nombres de prêts de 2025 des deux médiathèques ; pour le Port, la hausse se calcule sur 2025."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Évolution : variation absolue (variation additive) V2 – V1, coefficient multiplicateur (variation multiplicative)"
+}

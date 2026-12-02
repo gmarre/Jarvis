@@ -1,0 +1,100 @@
+{
+  "id": "SX-K049-01",
+  "skill_id": "K049",
+  "skill_ids": [
+    "K049",
+    "F025",
+    "L006"
+  ],
+  "school_level": "2nde",
+  "title": "Le point relais",
+  "contexte": "Un point relais pèse les colis qu'on lui confie. Les masses, en kilogrammes, sont regroupées en classes de même amplitude.\n\n**Samedi**, 80 colis ont été déposés :\n- [0 ; 2[ : 24 colis ;\n- [2 ; 4[ : 31 colis ;\n- [4 ; 6[ : 18 colis ;\n- [6 ; 8[ : 7 colis.\n\n**Dimanche**, 20 colis ont été déposés ; leur masse moyenne exacte est 3,4 kg.\n\n**Lundi**, le tableau a été taché : on lit 15 colis dans [0 ; 2[, 32 dans [2 ; 4[ et 10 dans [4 ; 6[, mais plus l'effectif de [6 ; 8[. Le logiciel du point relais, qui prend le centre de chaque classe, annonce une masse moyenne estimée de 3,5 kg pour lundi.\n\nDeux transporteurs proposent leurs tarifs : le transporteur A prend 5,10 € plus 0,30 € par kilogramme, le transporteur B prend 2,70 € plus 0,70 € par kilogramme. Le point relais est ouvert 52 heures par semaine. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "F025",
+      "statement": "Combien des colis déposés samedi auraient coûté moins cher avec le transporteur B qu'avec le transporteur A ?",
+      "type": "numerique",
+      "answer": {
+        "value": 73,
+        "accepted": [
+          "73 colis"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Pour une masse de $x$ kg : prix A $= 5{,}1 + 0{,}3x$ et prix B $= 2{,}7 + 0{,}7x$. Les prix sont égaux quand $5{,}1 + 0{,}3x = 2{,}7 + 0{,}7x$, soit $2{,}4 = 0{,}4x$, donc $x = 6$.",
+        "Pour un colis de 0 kg, B coûte 2,70 € et A 5,10 € : B est moins cher en dessous de 6 kg, et plus cher au-dessus.",
+        "Les colis de moins de 6 kg sont ceux des classes [0 ; 2[, [2 ; 4[ et [4 ; 6[ : $24 + 31 + 18 = 73$. **73 colis** auraient coûté moins cher avec B."
+      ],
+      "hint": "Cherche d'abord la masse pour laquelle les deux prix sont égaux."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L006",
+      "statement": "On tire au hasard un des colis déposés samedi. Quelle est la probabilité qu'il pèse moins de 4 kg ? Donne-la sous forme décimale.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.6875,
+        "accepted": [
+          "55/80",
+          "11/16",
+          "68,75 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les colis de moins de 4 kg sont ceux des classes [0 ; 2[ et [2 ; 4[ : $24 + 31 = 55$ colis.",
+        "Il y a 80 colis, tous ayant la même chance d'être tirés : probabilité $= 55 ÷ 80 = 0{,}6875$.",
+        "La probabilité est **0,6875**."
+      ],
+      "hint": "Quelles classes contiennent des masses inférieures à 4 kg ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "K049",
+      "statement": "En prenant pour les colis de samedi le centre de chaque classe, estime la masse moyenne de l'ensemble des colis déposés samedi et dimanche, en kilogrammes.",
+      "type": "numerique",
+      "answer": {
+        "value": 3.24,
+        "unit": "kg",
+        "accepted": [
+          "3,24 kg",
+          "3,24 kilogrammes"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Centres des classes : 1 ; 3 ; 5 ; 7. Masse estimée des colis de samedi : $24 × 1 + 31 × 3 + 18 × 5 + 7 × 7 = 24 + 93 + 90 + 49 = 256$ kg.",
+        "Masse des colis de dimanche : $20 × 3{,}4 = 68$ kg.",
+        "Moyenne des $80 + 20 = 100$ colis : $(256 + 68) ÷ 100 = 3{,}24$ kg, soit **3,24 kg**. Faire la moyenne des deux moyennes ne convient pas : les deux jours n'ont pas le même nombre de colis."
+      ],
+      "hint": "Passe par la masse totale de chaque jour."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K049",
+      "statement": "Combien de colis de la classe [6 ; 8[ ont été déposés lundi ?",
+      "type": "numerique",
+      "answer": {
+        "value": 11,
+        "accepted": [
+          "11 colis",
+          "x = 11"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Notons $x$ l'effectif de [6 ; 8[. Avec les centres : masse totale estimée $= 15 × 1 + 32 × 3 + 10 × 5 + 7x = 161 + 7x$, pour $57 + x$ colis.",
+        "La masse totale vaut aussi effectif × moyenne : $3{,}5 × (57 + x) = 199{,}5 + 3{,}5x$. Donc $161 + 7x = 199{,}5 + 3{,}5x$.",
+        "$7x - 3{,}5x = 199{,}5 - 161$, soit $3{,}5x = 38{,}5$, donc $x = 11$.",
+        "Lundi, **11 colis** étaient dans la classe [6 ; 8[ ; contrôle : $(161 + 77) ÷ 68 = 3{,}5$."
+      ],
+      "hint": "Appelle $x$ l'effectif effacé et écris la moyenne estimée en fonction de $x$."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Regroupement par classes de même amplitude d’une série statistique continue"
+}

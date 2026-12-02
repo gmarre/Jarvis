@@ -1,0 +1,104 @@
+{
+  "id": "SX-K011-01",
+  "skill_id": "K011",
+  "skill_ids": [
+    "K011",
+    "E039",
+    "L038"
+  ],
+  "school_level": "2nde",
+  "title": "Les sachets de farine",
+  "contexte": "Un moulin remplit des sachets de farine de 1 kg avec trois machines. Pour les contrôler, on pèse des sachets au gramme près.\n\n**Machine A.** Sur un grand nombre de sachets pesés, les masses relevées et leurs fréquences sont :\n- 992 g : 26 % ;\n- 997 g : 22 % ;\n- 1 002 g : 18 % ;\n- 1 007 g : 34 %.\n\n**Machine B.** On a pesé 8 sachets : 1 007 g ; 1 003 g ; 1 001 g ; 995 g ; 998 g ; 1 002 g ; 1 000 g ; et un dernier sachet dont l'étiquette est devenue illisible. On sait que la masse moyenne de ces 8 sachets est exactement 1 000 g.\n\n**Machine C.** Elle est neuve et ne produit que des sachets de 996 g, de 1 000 g et de 1 004 g ; il y a autant de sachets de 996 g que de 1 004 g. Son fabricant annonce une moyenne de 1 000 g et un écart type de 2 g.\n\nLa machine A a rempli 4 400 sachets lundi. Le moulin vend le sachet 1,85 €. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E039",
+      "statement": "D'après les fréquences relevées, estime le nombre de sachets, parmi les 4 400 remplis lundi par la machine A, qui pesaient plus de 1 kg.",
+      "type": "numerique",
+      "answer": {
+        "value": 2288,
+        "accepted": [
+          "2 288 sachets",
+          "2288 sachets",
+          "2 288"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Plus de 1 kg, c'est plus de 1 000 g : 1 002 g et 1 007 g, de fréquences $18 + 34 = 52$ %.",
+        "$52$ % de $4\\,400$ : $0{,}52 × 4\\,400 = 2\\,288$.",
+        "Environ **2 288 sachets** pesaient plus de 1 kg."
+      ],
+      "hint": "Repère les masses supérieures à 1 kg, puis applique leur fréquence au nombre de sachets."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L038",
+      "statement": "On prend au hasard un sachet rempli par la machine A. On admet que la probabilité d'une masse est sa fréquence. Quelle est la probabilité que le sachet pèse au plus 1 002 g ? Donne-la sous forme de fraction.",
+      "type": "texte",
+      "answer": {
+        "value": "33/50",
+        "accepted": [
+          "66/100",
+          "0,66",
+          "66 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les masses d'au plus 1 002 g sont 992 g, 997 g et 1 002 g : $26 + 22 + 18 = 66$ %.",
+        "$66$ % s'écrit $\\dfrac{66}{100} = \\dfrac{33}{50}$.",
+        "La probabilité est **$\\dfrac{33}{50}$**."
+      ],
+      "hint": "« Au plus 1 002 g » : repère toutes les masses concernées."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K011",
+      "statement": "On admet l'annonce du fabricant de la machine C. Lundi, la machine C a rempli autant de sachets que la machine A. Combien de ces sachets, environ, pesaient 1 000 g ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3300,
+        "accepted": [
+          "3 300 sachets",
+          "3300 sachets",
+          "3 300"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Notons $p$ la fréquence des sachets de 996 g ; c'est aussi celle des sachets de 1 004 g.",
+        "Écarts à la moyenne de 1 000 g : $-4$ ; $0$ ; $4$, de carrés $16$ ; $0$ ; $16$. Moyenne des carrés, pondérée par les fréquences : $16p + 16p = 32p$.",
+        "L'écart type est la racine carrée de cette moyenne : $\\sqrt{32p} = 2$, donc $32p = 4$ et $p = 0{,}125$.",
+        "Fréquence des sachets de 1 000 g : $1 - 2 × 0{,}125 = 0{,}75$. Sur $4\\,400$ sachets : $0{,}75 × 4\\,400 = 3\\,300$. **3 300 sachets** pesaient 1 000 g."
+      ],
+      "hint": "Appelle $p$ la fréquence des sachets de 996 g et écris la moyenne des carrés des écarts en fonction de $p$."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K011",
+      "statement": "Quel est l'écart type des masses des 8 sachets pesés de la machine B, en grammes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4,
+        "unit": "g",
+        "accepted": [
+          "4 grammes",
+          "4 g"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les 8 masses ont pour moyenne 1 000 g, donc pour somme $8 × 1\\,000 = 8\\,000$ g. Les 7 masses lisibles font $1\\,007 + 1\\,003 + 1\\,001 + 995 + 998 + 1\\,002 + 1\\,000 = 7\\,006$ g : la masse illisible est $8\\,000 - 7\\,006 = 994$ g.",
+        "Écarts à 1 000 g : $7$ ; $3$ ; $1$ ; $-5$ ; $-2$ ; $2$ ; $0$ ; $-6$. Carrés : $49$ ; $9$ ; $1$ ; $25$ ; $4$ ; $4$ ; $0$ ; $36$, de somme $128$.",
+        "Moyenne des carrés : $128 ÷ 8 = 16$ ; écart type : $\\sqrt{16} = 4$.",
+        "L'écart type est **4 g**."
+      ],
+      "hint": "Retrouve d'abord la masse illisible grâce à la moyenne."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Indicateurs de dispersion : écart type."
+}

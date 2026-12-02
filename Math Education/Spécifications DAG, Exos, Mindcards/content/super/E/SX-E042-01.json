@@ -1,0 +1,105 @@
+{
+  "id": "SX-E042-01",
+  "skill_id": "E042",
+  "skill_ids": [
+    "E042",
+    "K012",
+    "L003"
+  ],
+  "school_level": "2nde",
+  "title": "Le festival des fanfares",
+  "contexte": "Le festival des fanfares a accueilli 25 000 festivaliers cet été. Chacun avait soit un pass de 3 jours, soit un billet d'un jour.\n\nUne enquête menée auprès de tous les festivaliers donne ces résultats :\n- 72 % des festivaliers avaient un pass de 3 jours ;\n- parmi les festivaliers qui avaient un pass de 3 jours, 42 % ont dormi au camping du festival.\n\nLe festival a aussi publié un diagramme circulaire de la provenance des festivaliers. Ses secteurs mesurent 171° pour « même région », 108° pour « région voisine », 54° pour « autre région » et 27° pour « étranger ».\n\nCette année, 46 fanfares ont joué, et le pass de 3 jours coûtait 58 €. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K012",
+      "statement": "Combien de festivaliers venaient d'une autre région ou de l'étranger ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5625,
+        "accepted": [
+          "5 625 festivaliers",
+          "5625 festivaliers",
+          "5 625",
+          "5 625 personnes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Dans un diagramme circulaire, l'angle d'un secteur est proportionnel à l'effectif : les 360° représentent les 25 000 festivaliers.",
+        "Les secteurs « autre région » et « étranger » mesurent ensemble $54 + 27 = 81$°, soit $81 ÷ 360 = 0{,}225$ du disque.",
+        "$0{,}225 × 25\\,000 = 5\\,625$ : **5 625 festivaliers** venaient d'une autre région ou de l'étranger."
+      ],
+      "hint": "Repère les secteurs concernés, puis la part du disque qu'ils occupent ensemble."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L003",
+      "statement": "On tire au sort un festivalier. Quelle est la probabilité qu'il ne vienne pas de la même région que le festival ? Donne-la sous forme décimale.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.525,
+        "accepted": [
+          "21/40",
+          "52,5 %",
+          "189/360"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'évènement « vient de la même région » a pour probabilité $171 ÷ 360 = 0{,}475$, part du disque occupée par son secteur.",
+        "L'évènement demandé est son contraire : $1 - 0{,}475 = 0{,}525$.",
+        "La probabilité est **0,525**."
+      ],
+      "hint": "Commence par l'évènement contraire, qui se lit sur un seul secteur."
+    },
+    {
+      "key": "q3",
+      "skill_id": "E042",
+      "statement": "Combien de festivaliers avaient un pass de 3 jours et n'ont pas dormi au camping ?",
+      "type": "numerique",
+      "answer": {
+        "value": 10440,
+        "accepted": [
+          "10 440 festivaliers",
+          "10440 festivaliers",
+          "10 440",
+          "10 440 personnes"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les 42 % se rapportent aux festivaliers qui avaient un pass de 3 jours ; parmi eux, $100 - 42 = 58$ % n'ont pas dormi au camping.",
+        "Part de l'ensemble des festivaliers : $0{,}72 × 0{,}58 = 0{,}4176$, soit 41,76 %.",
+        "Effectif : $0{,}4176 × 25\\,000 = 10\\,440$. **10 440 festivaliers** avaient un pass de 3 jours et n'ont pas dormi au camping."
+      ],
+      "hint": "Demande-toi à quel ensemble se rapporte chaque pourcentage."
+    },
+    {
+      "key": "q4",
+      "skill_id": "E042",
+      "statement": "Les organisateurs annoncent : « 26,46 % des festivaliers avaient un pass de 3 jours, ont dormi au camping et y ont pris le petit-déjeuner. » Quel pourcentage des campeurs qui avaient un pass de 3 jours ont pris le petit-déjeuner au camping ?",
+      "type": "numerique",
+      "answer": {
+        "value": 87.5,
+        "unit": "%",
+        "accepted": [
+          "0,875",
+          "7/8",
+          "87,5 pour cent"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les campeurs qui avaient un pass de 3 jours représentent $0{,}72 × 0{,}42 = 0{,}3024$ des festivaliers.",
+        "Ceux qui ont pris le petit-déjeuner en représentent $0{,}2646$ : c'est la part cherchée $p$ multipliée par $0{,}3024$, donc $p = 0{,}2646 ÷ 0{,}3024 = 0{,}875$.",
+        "**87,5 %** des campeurs qui avaient un pass de 3 jours ont pris le petit-déjeuner au camping."
+      ],
+      "hint": "L'ensemble de référence de la réponse est celui des campeurs qui avaient un pass de 3 jours."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Ensembles de référence inclus les uns dans les autres : pourcentage de pourcentage."
+}

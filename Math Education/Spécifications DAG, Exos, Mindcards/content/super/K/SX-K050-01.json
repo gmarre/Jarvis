@@ -1,0 +1,134 @@
+{
+  "id": "SX-K050-01",
+  "skill_id": "K050",
+  "skill_ids": [
+    "K050",
+    "F034",
+    "E039"
+  ],
+  "school_level": "2nde",
+  "title": "L'autonomie des trottinettes",
+  "contexte": "Un loueur possède 300 trottinettes électriques. Il a mesuré l'autonomie de chacune, batterie pleine : la distance, en kilomètres, qu'elle parcourt avant de s'arrêter. Les résultats sont regroupés en classes :\n- [10 ; 15[ : 9 % des trottinettes ;\n- [15 ; 20[ : 33 % ;\n- [20 ; 25[ : 24 % ;\n- [25 ; 30[ : 21 % ;\n- [30 ; 35[ : 13 %.\n\nUne trottinette peut faire un trajet sans recharge si son autonomie est au moins égale à la longueur du trajet.\n\nLes trottinettes sont louées 0,25 € la minute, et une batterie se recharge en 5 heures. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E039",
+      "statement": "Combien des 300 trottinettes du loueur ont une autonomie d'au moins 25 km ?",
+      "type": "numerique",
+      "answer": {
+        "value": 102,
+        "accepted": [
+          "102 trottinettes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une autonomie d'au moins 25 km est dans $[25 ; 30[$ ou dans $[30 ; 35[$ : $21 + 13 = 34$ % des trottinettes.",
+        "$34$ % de 300 : $0{,}34 × 300 = 102$.",
+        "**102 trottinettes** ont une autonomie d'au moins 25 km."
+      ],
+      "hint": "Repère d'abord les classes concernées."
+    },
+    {
+      "key": "q2",
+      "skill_id": "F034",
+      "statement": "Les trottinettes qui peuvent faire sans recharge un trajet de 20 km, mais pas un trajet de 30 km, forment deux classes. Quel intervalle forment ces deux classes réunies ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$]20 ; 30]$",
+          "misconception": "Une autonomie de 20 km tout juste permet le trajet de 20 km, et une autonomie de 30 km permet celui de 30 km : 20 est dans l'intervalle, 30 n'y est pas."
+        },
+        {
+          "key": "b",
+          "text": "$[20 ; 30]$",
+          "misconception": "Une trottinette d'autonomie 30 km peut faire le trajet de 30 km : 30 n'est pas dans l'intervalle."
+        },
+        {
+          "key": "c",
+          "text": "$[20 ; 30[$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$[20 ; 25[$",
+          "misconception": "C'est une seule classe : les autonomies de 25 km à moins de 30 km permettent aussi le trajet de 20 km sans permettre celui de 30 km."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Faire 20 km : l'autonomie $x$ vérifie $x ⩾ 20$. Ne pas pouvoir faire 30 km : $x < 30$.",
+        "Les autonomies cherchées vérifient $20 ⩽ x < 30$ : ce sont les classes $[20 ; 25[$ et $[25 ; 30[$, réunies en $[20 ; 30[$.",
+        "**Réponse c.**"
+      ],
+      "hint": "Traduis chaque condition par une inégalité sur l'autonomie $x$."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K050",
+      "statement": "Le loueur trace le polygone des fréquences cumulées croissantes de cette série, les fréquences étant écrites en décimal. Lequel de ces points est un sommet de ce polygone ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$(22{,}5 ; 0{,}66)$",
+          "misconception": "Les points du polygone se placent aux bornes supérieures des classes, pas à leurs centres."
+        },
+        {
+          "key": "b",
+          "text": "$(25 ; 0{,}66)$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$(20 ; 0{,}66)$",
+          "misconception": "À 20 km, seules les classes $[10 ; 15[$ et $[15 ; 20[$ sont complètes : la fréquence cumulée y vaut $0{,}42$."
+        },
+        {
+          "key": "d",
+          "text": "$(25 ; 0{,}24)$",
+          "misconception": "$0{,}24$ est la fréquence de la seule classe $[20 ; 25[$ ; le polygone porte les fréquences cumulées."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Fréquences cumulées croissantes, à la fin de chaque classe : $0{,}09$ ; $0{,}09 + 0{,}33 = 0{,}42$ ; $0{,}42 + 0{,}24 = 0{,}66$ ; $0{,}87$ ; $1$.",
+        "Chaque sommet du polygone a pour abscisse la borne supérieure d'une classe et pour ordonnée la fréquence cumulée jusqu'à cette borne : $(15 ; 0{,}09)$, $(20 ; 0{,}42)$, $(25 ; 0{,}66)$, $(30 ; 0{,}87)$, $(35 ; 1)$.",
+        "Le point $(25 ; 0{,}66)$ en fait partie : **réponse b**."
+      ],
+      "hint": "Où place-t-on, en abscisse, le point qui correspond à une classe ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "K050",
+      "statement": "En supposant la répartition uniforme dans chaque classe, estime le pourcentage des trottinettes dont l'autonomie est inférieure à 23 km.",
+      "type": "numerique",
+      "answer": {
+        "value": 56.4,
+        "unit": "%",
+        "accepted": [
+          "0,564",
+          "56,4 pour cent"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les classes $[10 ; 15[$ et $[15 ; 20[$ regroupent $9 + 33 = 42$ % des trottinettes, toutes en dessous de 20 km.",
+        "Dans $[20 ; 25[$, de largeur 5 km, les 24 % sont répartis uniformément ; de 20 à 23 km, il y a 3 km sur 5 : $24 × \\dfrac{3}{5} = 14{,}4$ %.",
+        "Estimation : $42 + 14{,}4 = 56{,}4$. Environ **56,4 %** des trottinettes ont une autonomie inférieure à 23 km."
+      ],
+      "hint": "Cumule d'abord les classes entièrement situées sous 23 km, puis prends la part de la classe suivante."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Représentation graphique : histogramme, polygone des fréquences cumulées."
+}
