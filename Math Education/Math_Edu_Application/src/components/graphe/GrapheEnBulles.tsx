@@ -105,7 +105,10 @@ export function GrapheEnBulles({
       </nav>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <LegendeDomaine longue={large} />
+        <div className="flex min-w-0 flex-col gap-1">
+          <LegendeDomaine longue={large} />
+          {!fiche && <p className="text-petit text-ink-muted">Touchez un point pour voir sa fiche.</p>}
+        </div>
         <button
           type="button"
           onClick={() => setTout((t) => !t)}
@@ -127,11 +130,14 @@ export function GrapheEnBulles({
             onChoisir={choisir}
           />
         </div>
-        <section
-          aria-label="Fiche de la compétence"
-          className={cn('rounded-card border border-line bg-surface px-4 py-3.5', large && 'w-[320px] shrink-0')}
-        >
-          {fiche ? (
+        {/* Retour de Gauthier du 3 decembre 2026 : sans point choisi, aucune case a cote
+            (elle prenait la moitie de la largeur) ; le graphe a toute la place. La fiche
+            s'ouvre a droite sur ordinateur, dessous au telephone, quand on touche un point. */}
+        {fiche && (
+          <section
+            aria-label={`Fiche de la compétence, graphe de ${prenom}`}
+            className={cn('rounded-card border border-line bg-surface px-4 py-3.5', large && 'sticky top-4 w-[320px] shrink-0')}
+          >
             <FicheDuPoint
               fiche={fiche}
               progress={progress}
@@ -141,12 +147,8 @@ export function GrapheEnBulles({
               large={large}
               lectureSeule={{ onAllerA: allerA }}
             />
-          ) : (
-            <p className="text-petit leading-5 text-ink-muted">
-              Touchez un point du graphe de {prenom} : sa fiche dit son niveau, ce qui bloque et ce que ça ouvre.
-            </p>
-          )}
-        </section>
+          </section>
+        )}
       </div>
     </div>
   )

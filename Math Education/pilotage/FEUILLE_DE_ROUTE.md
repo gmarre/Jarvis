@@ -138,6 +138,7 @@ Fait en C5 : nom de famille (1), profil du professeur depuis /cours (2), carte m
 ## Plus tard
 
 - **Lycée** (seconde, première et terminale spécialité, programmes déjà extraits dans `_travail/programmes/`) : domaines H (géométrie analytique), I (trigonométrie), J (fonctions), M (suites), N (analyse), O (espace et vecteurs), K et L. **À ne pas commencer avant que le collège soit fini et testé par de vrais élèves.** Un plan qui reviendrait sur cette règle est proposé dans `PLAN_LYCEE.md` (7 novembre 2026), en attente de la réponse de Gauthier.
+- **Publicités sur le site web, en option** (demande de Gauthier du 3 décembre 2026) : quelques emplacements raisonnables sur les côtés de la version ordinateur (là où les marges sont vides), jamais dans l'application du téléphone, jamais pendant un exercice ou une séance, jamais pour un enfant de moins de 15 ans sans réflexion RGPD et sans l'accord du parent (publicité non ciblée au minimum). À trancher avant le bloc D : régie, revenus attendus, image du produit.
 - **Version « classe »** pour les professeurs de mathématiques (niveau de chaque élève, forces et faiblesses, devoirs personnalisés). Vente aux établissements par le **GAR** et contraintes RGPD fortes. C'est un autre produit : rien avant que l'offre élève fonctionne.
 - Rien de l'« itération 2 » (paiement, classe entière) avant de vrais élèves. Pas de paiement tant que la progression n'est pas entièrement côté serveur.
 

@@ -217,7 +217,9 @@ test('parent de demonstration : synthese de Lea, puis son graphe en bulles (reto
   await expect(page.getByRole('region', { name: 'Synthèse de Léa' })).toBeVisible({ timeout: 30_000 })
   await page.getByRole('button', { name: 'Voir le graphe de Léa' }).click()
   await expect(page.getByRole('navigation', { name: 'Domaines' })).toBeVisible()
-  await expect(page.getByText(/Touchez un point du graphe de Léa/)).toBeVisible()
+  // Sans point choisi, une phrase courte et aucune case a cote du graphe (retour du 3/12/2026).
+  await expect(page.getByText('Touchez un point pour voir sa fiche.')).toBeVisible()
+  await expect(page.getByRole('region', { name: /Fiche de la compétence/ })).toHaveCount(0)
 })
 
 test('eleve : test d entree par domaine, pause puis reprise', async ({ page }) => {

@@ -61,7 +61,9 @@ export default function ParentPage() {
 
   return (
     <AppShell>
-      <PageBody className="max-w-[820px]">
+      {/* Plus large sur ordinateur (retour du 3 decembre 2026) : le graphe de l'enfant
+          tenait dans 820 px avec de grandes marges vides de chaque cote. */}
+      <PageBody className="max-w-[820px] lg:max-w-[1200px]">
         <PageHeader
           title={`Bonjour ${profile.prenom}`}
           subtitle="Le suivi de vos enfants, en lecture seule, sans note ni classement."
