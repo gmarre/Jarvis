@@ -21,8 +21,8 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 | R17 paramètres | R1 à R3 | non | R1 à R3 faits le 26/11 |
 | R18 professeur | P1, P2, P5 | non | **fait** le 26/11 (P2 avec R13) |
 | **Visuels** (contenu, en parallèle) | V1 à V5 | non | V1 et V2 : 100 % des parties CP à 3e, publiées le 1/12 ; reste l'essai n° 80 ; V5 mesure en place |
-| **Lycée** (contenu, en parallèle) | L1 à L9 | non | L2 fait ; **pilote de seconde publié le 26/11** (34 compétences, 204 exercices, 7 cartes, 163 défis, 34 super exercices) ; **étape 13 (suite de la seconde : arithmétique, calcul, vecteurs, droites) publiée le 1/12** (29 compétences, 174 exercices, 6 cartes, 104 défis, 29 super exercices) ; bilans ensuite |
-| **Design** (ajout du 1/12, important) | U1 à U7 | non | agent `ui-designer` créé le 1/12 ; U5 et U6 codés (essai n° 82) ; audit de l'accueil ensuite |
+| **Lycée** (contenu, en parallèle) | L1 à L9 | non | L2 fait ; **pilote de seconde publié le 26/11** (34 compétences, 204 exercices, 7 cartes, 163 défis, 34 super exercices) ; **étape 13 (suite de la seconde : arithmétique, calcul, vecteurs, droites) publiée le 1/12** (29 compétences, 174 exercices, 6 cartes, 104 défis, 29 super exercices) ; **étape 14 (fin de la seconde : information chiffrée, statistiques, probabilités conditionnelles, Python) publiée entière le 3/12** (24 compétences, 144 exercices, 5 cartes, 92 défis, 24 super exercices) : **la seconde est complète** ; reste la 1re, puis la terminale |
+| **Design** (ajout du 1/12, important) | U1 à U8 | 0054 | U1 fait ; U2 à U6 et U8 codés du 1/12 au 2/12 (socle, accueil A, M2, espace Mentorat, huit ambiances ; 0054 en base le 3/12), essais n° 82 à 86 ; reste U7 (chaque écran) |
 
 ---
 
@@ -142,12 +142,12 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 
 - [x] **U1** Un agent expert en interface : il audite les vrais écrans (téléphone et ordinateur), propose des maquettes, Gauthier choisit, puis on code. (agent `.claude/agents/ui-designer.md` créé le 1/12 ; audits de l'accueil et du socle rendus le 1/12, `_travail/design/` ; **toutes les recommandations acceptées par Gauthier le 2/12** : socle durci, texte jusqu'à 120 %, accueil A, Messages M2 et écran Mentorat unique, devoirs vers « Cette semaine », règles de finition partout)
 - [ ] **U2** Écran d'accueil beaucoup plus clair, sur téléphone comme sur ordinateur. (accueil A codé le 2/12, `af1a71b` ; socle et échelle de texte `9a1fae3`, `e92b1d2` ; essais n° 83 et 84)
-- [ ] **U3** Place de Messages : pas forcément en haut, à décider sur maquettes. (option M2 codée le 2/12 : plus d'icône pour l'élève, carte « Mon mentor » à l'accueil, pastille sur l'onglet Mentorat, fil ouvert depuis Mentorat ; reste l'écran Mentorat unique à trois onglets)
-- [ ] **U4** Lien vers le mentorat bien fait : depuis l'accueil, une notification ou un message, on arrive au bon endroit. (carte « Mon mentor » : non-lu vers le fil, sinon Mentorat ; reste : notifications de devoir vers « Cette semaine »)
+- [ ] **U3** Place de Messages : pas forcément en haut, à décider sur maquettes. (option M2 codée le 2/12 : plus d'icône pour l'élève, carte « Mon mentor » à l'accueil, pastille sur l'onglet Mentorat ; espace Mentorat à trois onglets `2e17d95` ; pas de Mentorat au primaire, confirmé le 3/12 ; essais n° 84 et 85)
+- [ ] **U4** Lien vers le mentorat bien fait : depuis l'accueil, une notification ou un message, on arrive au bon endroit. (carte « Mon mentor » : non-lu vers l'onglet Messages, sinon « Cette semaine » ; notifications de message et de devoir vers le bon onglet, `notifier` v3 ; essai n° 85)
 - [ ] **U5** La pastille et la bannière d'un message s'effacent dès que le message est lu. (codé le 1/12 : compteur relu à l'ouverture du fil ; essai n° 82)
 - [ ] **U6** La barre du bas (Accueil, Graphe, Cartable, Profil) s'efface au défilement vers le bas et revient en remontant. (codé le 1/12 ; essai n° 82)
 - [ ] **U7** Toute l'application « au niveau » : après l'accueil, chaque écran repassé par l'agent d'interface (mobile et web).
-- [ ] **U8** Jeux de couleurs retravaillés : plusieurs palettes proposées en maquettes, Gauthier en sélectionne. (« Travaille aussi les jeux de couleurs encore et on en sélectionnera », 2/12) (Gauthier garde les huit palettes le 2/12 ; codées, migration 0054 à coller, essai n° 86)
+- [ ] **U8** Jeux de couleurs retravaillés : plusieurs palettes proposées en maquettes, Gauthier en sélectionne. (« Travaille aussi les jeux de couleurs encore et on en sélectionnera », 2/12) (Gauthier garde les huit palettes le 2/12 ; codées `188aa58`, 0054 collée et vérifiée le 3/12 ; essai n° 86)
 
 ## 15. Hygiène de la liste
 
