@@ -1,4 +1,4 @@
-import type { Mentorat } from '@/types/domain'
+import type { ExerciseAttempt, Mentorat, ObjectifMentorat, VerdictMentorat } from '@/types/domain'
 
 // Le mentorat, formule A (M1, decisions de Gauthier du 23 novembre 2026) :
 // 9 semaines, bilans a 3, 6 et 9 semaines. Meme calcul que
@@ -91,4 +91,83 @@ export function planDuMentorat(m: Pick<Mentorat, 'etat' | 'debut' | 'semaines' |
 export function regularite(plan: SemaineDuPlan[]): { faits: number; attendus: number } {
   const attendus = plan.filter((s) => s.etat !== 'a_venir').length
   return { faits: plan.filter((s) => s.etat !== 'a_venir' && s.point).length, attendus }
+}
+
+// --- Espace Mentorat v2 : objectifs concrets et mesures (0056, 3 decembre 2026) ---------
+//
+// Decisions de Gauthier : 1 a 3 objectifs a la fois ; une notion compte comme
+// reussie au niveau 4 sur 5 (« l'important c'est d'avoir min 4/5 ») ; le taux
+// se lit dans un anneau. Rapport : `_travail/design/U3_mentorat_v2/rapport.md` §4.
+
+/** Le niveau a partir duquel une notion de l'objectif compte comme reussie. */
+export const NIVEAU_REUSSI = 4
+/** Fenetre de la reussite aux exercices, et nombre minimal d'exercices pour en donner un taux. */
+export const JOURS_REUSSITE = 14
+export const EXERCICES_MIN_TAUX = 5
+
+type Niveaux = Record<string, { niveau?: number } | undefined>
+
+/** Les notions d'un objectif concret (0056), ou rien pour un objectif d'avant (texte seul). */
+export function notionsDe(o: Pick<ObjectifMentorat, 'notions'>): string[] {
+  return o.notions ?? []
+}
+
+/**
+ * Avancement de l'anneau, de 0 a 100 : la somme des niveaux des notions, chacun
+ * plafonne a 4, sur 4 fois le nombre de notions. Il bouge des le premier
+ * exercice reussi, ce qui compte pour un collegien ; 100 = objectif atteint.
+ */
+export function avancementObjectif(notions: string[], progres: Niveaux): number {
+  if (notions.length === 0) return 0
+  const somme = notions.reduce((s, id) => s + Math.min(progres[id]?.niveau ?? 0, NIVEAU_REUSSI), 0)
+  return Math.round((100 * somme) / (NIVEAU_REUSSI * notions.length))
+}
+
+/** « 1 sur 4 » : les notions de l'objectif au niveau 4 ou plus. */
+export function notionsReussies(notions: string[], progres: Niveaux): number {
+  return notions.filter((id) => (progres[id]?.niveau ?? 0) >= NIVEAU_REUSSI).length
+}
+
+/** Atteint : toutes les notions au niveau 4 ou plus (jamais pour un objectif sans notion). */
+export function objectifAtteint(notions: string[], progres: Niveaux): boolean {
+  return notions.length > 0 && notionsReussies(notions, progres) === notions.length
+}
+
+/**
+ * Reussite aux exercices des notions de l'objectif, sur les 14 derniers jours.
+ * Sous 5 exercices, pas de taux : un chiffre sur 2 exercices tromperait.
+ */
+export function reussiteRecente(
+  notions: string[],
+  tentatives: Pick<ExerciseAttempt, 'skill_id' | 'is_correct' | 'created_at'>[],
+  maintenant: Date,
+): { faits: number; justes: number; taux: number | null } {
+  const depuis = maintenant.getTime() - JOURS_REUSSITE * 86_400_000
+  const lot = new Set(notions)
+  const recentes = tentatives.filter((t) => lot.has(t.skill_id) && Date.parse(t.created_at) >= depuis)
+  const justes = recentes.filter((t) => t.is_correct).length
+  return {
+    faits: recentes.length,
+    justes,
+    taux: recentes.length >= EXERCICES_MIN_TAUX ? Math.round((100 * justes) / recentes.length) : null,
+  }
+}
+
+/** Le verdict que Racine propose au mentor au bilan : il tranche, ceci n'est qu'une suggestion. */
+export function verdictPropose(avancement: number): VerdictMentorat {
+  if (avancement >= 100) return 'atteint'
+  if (avancement >= 50) return 'en_partie'
+  return 'pas_atteint'
+}
+
+/** L'objectif a montrer en grand : le premier en cours, sinon le dernier fixe. */
+export function objectifEnTete<O extends Pick<ObjectifMentorat, 'rang' | 'etat'>>(objectifs: O[]): O | null {
+  const tries = [...objectifs].sort((a, b) => a.rang - b.rang)
+  return tries.find((o) => (o.etat ?? 'en_cours') === 'en_cours') ?? tries[tries.length - 1] ?? null
+}
+
+/** Le prochain bilan (3, 6 ou 9) a partir d'une semaine du mentorat, ou null apres la 9e. */
+export function prochainBilan(semaine: number | null): 3 | 6 | 9 | null {
+  if (semaine === null) return null
+  return SEMAINES_BILAN.find((s) => s >= semaine) ?? null
 }

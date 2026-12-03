@@ -456,9 +456,56 @@ export interface Mentorat {
   debut: string | null
   accepte_le: string | null
   termine_le: string | null
-  objectifs: { rang: number; texte: string }[]
-  semaines: { semaine: number; point: string | null; point_le: string | null; reponse: string | null; reponse_le: string | null }[]
-  bilans: { semaine: 3 | 6 | 9; texte: string; ecrit_le: string }[]
+  objectifs: ObjectifMentorat[]
+  semaines: SemaineMentorat[]
+  bilans: BilanMentorat[]
+}
+
+/**
+ * Un objectif du mentorat. Depuis 0056 (espace Mentorat v2, 3 decembre 2026),
+ * il se rattache au graphe : notion visee, 1 a 6 notions, titre, etat. Les
+ * objectifs d'avant 0056 n'ont que `texte` : ils restent affiches en liste.
+ */
+export interface ObjectifMentorat {
+  rang: number
+  /** Avant 0056 : l'objectif en texte libre ; depuis : « pourquoi ça compte ». */
+  texte: string
+  skill_id?: string | null
+  notions?: string[] | null
+  titre?: string | null
+  etat?: EtatObjectifMentorat
+  fixe_le?: string | null
+  atteint_le?: string | null
+}
+
+export type EtatObjectifMentorat = 'en_cours' | 'atteint' | 'en_partie' | 'pas_atteint' | 'abandonne'
+export type VerdictMentorat = 'atteint' | 'en_partie' | 'pas_atteint'
+export type AvanceeMentorat = 'bien' | 'un_peu' | 'bloque'
+export type RaisonBilan = 'classe_ancienne' | 'moins_de_temps' | 'trop_difficile' | 'pas_assez_exercices' | 'objectif_trop_large' | 'autre'
+export type SuiteBilan = 'garder' | 'passer' | 'reduire' | 'rythme'
+
+export interface SemaineMentorat {
+  semaine: number
+  point: string | null
+  point_le: string | null
+  reponse: string | null
+  reponse_le: string | null
+  /** 0056 : comment j'avance, mon ressenti avec mon mentor (1 a 4, lu par le mentor et le parent), mon avis avant un bilan. */
+  avancee?: AvanceeMentorat | null
+  ressenti?: number | null
+  avis_verdict?: VerdictMentorat | null
+  avis_texte?: string | null
+}
+
+export interface BilanMentorat {
+  semaine: 3 | 6 | 9
+  texte: string
+  ecrit_le: string
+  /** 0056 : verdict par objectif ({"1": "atteint"}), raisons, suite, avancement fige ({"1": 56}). */
+  verdicts?: Record<string, VerdictMentorat> | null
+  raisons?: RaisonBilan[] | null
+  suite?: SuiteBilan | null
+  avancements?: Record<string, number> | null
 }
 
 /** Competence a travailler avant une date, donnee par le professeur d'un suivi actif (migration 0027). */

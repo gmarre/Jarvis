@@ -1477,6 +1477,54 @@ export const supabaseRepository: DataRepository = {
     if (error) throw erreurMentorat(error)
   },
 
+  // --- Espace Mentorat v2 (0056) ---
+  async fixerObjectifMentorat(mentoratId, rang, o) {
+    const db = requireSupabase()
+    const { error } = await db.rpc('fixer_objectif_mentorat', {
+      mentorat: mentoratId,
+      numero: rang,
+      visee: o.visee,
+      a_travailler: o.notions,
+      titre_eleve: o.titre,
+      pourquoi: o.pourquoi,
+    })
+    if (error) throw erreurMentorat(error)
+  },
+
+  async retirerObjectifMentorat(mentoratId, rang) {
+    const db = requireSupabase()
+    const { error } = await db.rpc('retirer_objectif_mentorat', { mentorat: mentoratId, numero: rang })
+    if (error) throw erreurMentorat(error)
+  },
+
+  async ecrireSemaineMentorat(mentoratId, c) {
+    const db = requireSupabase()
+    const { data, error } = await db.rpc('ecrire_semaine_mentorat', {
+      mentorat: mentoratId,
+      son_avancee: c.avancee ?? null,
+      son_ressenti: c.ressenti ?? null,
+      son_point: c.point ?? null,
+      son_avis: c.avis ?? null,
+      son_avis_texte: c.avisTexte ?? null,
+    })
+    if (error) throw erreurMentorat(error)
+    return data as number
+  },
+
+  async ecrireBilanStructure(mentoratId, semaine, b) {
+    const db = requireSupabase()
+    const { error } = await db.rpc('ecrire_bilan_mentorat', {
+      mentorat: mentoratId,
+      numero: semaine,
+      texte: b.texte,
+      ses_verdicts: b.verdicts,
+      ses_raisons: b.raisons,
+      sa_suite: b.suite,
+      ses_avancements: b.avancements,
+    })
+    if (error) throw erreurMentorat(error)
+  },
+
   async getDevoirsSujetsEleve(eleveId) {
     const db = requireSupabase()
     const { data, error } = await db

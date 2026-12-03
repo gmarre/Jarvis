@@ -70,7 +70,10 @@ import type {
   ObjectifPeriode,
   CompteRendu,
   DevoirSujet,
+  BilanMentorat,
   Mentorat,
+  ObjectifMentorat,
+  SemaineMentorat,
   ReponseSeance,
   SeanceDirect,
   PlanRevision,
@@ -1328,6 +1331,87 @@ export const mockRepository: DataRepository = {
     if (!m || en === null || en < semaine) throw new RepositoryError('Bilan des semaines 3, 6 ou 9, une fois la semaine atteinte.')
     const bilan = { semaine, texte: texte.trim(), ecrit_le: new Date().toISOString() }
     mentoratsMock = mentoratsMock.map((x) => (x.id === mentoratId ? { ...x, bilans: [...x.bilans.filter((b) => b.semaine !== semaine), bilan] } : x))
+    return wait(undefined)
+  },
+
+  // --- Espace Mentorat v2 (0056) : memes regles que les fonctions de la base ---
+  async fixerObjectifMentorat(mentoratId, rang, o) {
+    const { profile } = exigerSession()
+    const m = mentoratsMock.find((x) => x.id === mentoratId && (x.etat === 'actif' || x.etat === 'propose') && x.prof_id === profile.id)
+    if (!m) throw new RepositoryError('Seul le mentor fixe les objectifs, pendant le mentorat.')
+    if (rang < 1 || rang > 3) throw new RepositoryError('Objectif 1, 2 ou 3.')
+    if (o.notions.length < 1 || o.notions.length > 6) throw new RepositoryError('De 1 à 6 notions par objectif.')
+    if (!o.notions.includes(o.visee)) throw new RepositoryError('La notion visée fait partie des notions de l’objectif.')
+    const objectif: ObjectifMentorat = {
+      rang,
+      texte: o.pourquoi?.trim() || o.titre.trim(),
+      skill_id: o.visee,
+      notions: o.notions,
+      titre: o.titre.trim(),
+      etat: 'en_cours',
+      fixe_le: new Date().toISOString(),
+      atteint_le: null,
+    }
+    mentoratsMock = mentoratsMock.map((x) =>
+      x.id === mentoratId ? { ...x, objectifs: [...x.objectifs.filter((y) => y.rang !== rang), objectif].sort((a, b) => a.rang - b.rang) } : x,
+    )
+    return wait(undefined)
+  },
+
+  async retirerObjectifMentorat(mentoratId, rang) {
+    const { profile } = exigerSession()
+    const m = mentoratsMock.find((x) => x.id === mentoratId && x.prof_id === profile.id)
+    if (!m) throw new RepositoryError('Seul le mentor retire un objectif.')
+    if (m.objectifs.length <= 1) throw new RepositoryError('Un objectif au moins.')
+    mentoratsMock = mentoratsMock.map((x) => (x.id === mentoratId ? { ...x, objectifs: x.objectifs.filter((y) => y.rang !== rang) } : x))
+    return wait(undefined)
+  },
+
+  async ecrireSemaineMentorat(mentoratId, c) {
+    const { profile } = exigerSession()
+    const m = mentoratsMock.find((x) => x.id === mentoratId && x.etat === 'actif' && x.eleve_id === profile.id)
+    if (!m) throw new RepositoryError('Seul l’élève écrit sa semaine, pendant le mentorat.')
+    const semaine = semaineEnCours(m.debut, jourLocal())
+    if (semaine === null) throw new RepositoryError('En dehors des 9 semaines.')
+    if (c.avis && ![3, 6, 9].includes(semaine)) throw new RepositoryError('L’avis avant le bilan se donne aux semaines 3, 6 et 9.')
+    const avant = m.semaines.find((s) => s.semaine === semaine)
+    const point = c.point?.trim() || null
+    const ligne: SemaineMentorat = {
+      semaine,
+      point: point ?? avant?.point ?? null,
+      point_le: point ? new Date().toISOString() : (avant?.point_le ?? null),
+      reponse: avant?.reponse ?? null,
+      reponse_le: avant?.reponse_le ?? null,
+      avancee: c.avancee ?? avant?.avancee ?? null,
+      ressenti: c.ressenti ?? avant?.ressenti ?? null,
+      avis_verdict: c.avis ?? avant?.avis_verdict ?? null,
+      avis_texte: c.avisTexte?.trim() || avant?.avis_texte || null,
+    }
+    mentoratsMock = mentoratsMock.map((x) =>
+      x.id === mentoratId ? { ...x, semaines: [...x.semaines.filter((s) => s.semaine !== semaine), ligne].sort((a, b) => a.semaine - b.semaine) } : x,
+    )
+    return wait(semaine)
+  },
+
+  async ecrireBilanStructure(mentoratId, semaine, b) {
+    const { profile } = exigerSession()
+    const m = mentoratsMock.find((x) => x.id === mentoratId && x.etat === 'actif' && x.prof_id === profile.id)
+    const en = m ? semaineEnCours(m.debut, jourLocal()) : null
+    if (!m || en === null || en < semaine) throw new RepositoryError('Bilan des semaines 3, 6 ou 9, une fois la semaine atteinte.')
+    const maintenant = new Date().toISOString()
+    const bilan: BilanMentorat = { semaine, texte: b.texte.trim(), ecrit_le: maintenant, verdicts: b.verdicts, raisons: b.raisons, suite: b.suite, avancements: b.avancements }
+    mentoratsMock = mentoratsMock.map((x) =>
+      x.id === mentoratId
+        ? {
+            ...x,
+            objectifs: x.objectifs.map((o) => {
+              const v = b.verdicts[String(o.rang)]
+              return v ? { ...o, etat: v, atteint_le: v === 'atteint' ? (o.atteint_le ?? maintenant) : null } : o
+            }),
+            bilans: [...x.bilans.filter((y) => y.semaine !== semaine), bilan],
+          }
+        : x,
+    )
     return wait(undefined)
   },
 

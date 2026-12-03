@@ -63,7 +63,11 @@ import type {
   ChampsCompteRendu,
   CompteRendu,
   DevoirSujet,
+  AvanceeMentorat,
   Mentorat,
+  RaisonBilan,
+  SuiteBilan,
+  VerdictMentorat,
   PlanRevision,
   AncienEleve,
   AncienProf,
@@ -445,6 +449,14 @@ export interface DataRepository {
   ecrirePointMentorat(mentoratId: string, texte: string): Promise<number>
   repondrePointMentorat(mentoratId: string, semaine: number, texte: string): Promise<void>
   ecrireBilanMentorat(mentoratId: string, semaine: 3 | 6 | 9, texte: string): Promise<void>
+  /** 0056 : le mentor fixe (ou remplace) l'objectif d'un rang, 1 a 3, rattache a 1 a 6 notions du graphe. */
+  fixerObjectifMentorat(mentoratId: string, rang: number, objectif: ObjectifAFixer): Promise<void>
+  /** 0056 : le mentor retire un objectif ; il en reste toujours un. */
+  retirerObjectifMentorat(mentoratId: string, rang: number): Promise<void>
+  /** 0056 : l'eleve ecrit sa semaine (avancee, ressenti, point, avis avant un bilan) ; un champ absent garde l'ancien. Rend la semaine. */
+  ecrireSemaineMentorat(mentoratId: string, champs: ChampsSemaineMentorat): Promise<number>
+  /** 0056 : le bilan structure du mentor (verdict par objectif, raisons, suite, avancement fige). */
+  ecrireBilanStructure(mentoratId: string, semaine: 3 | 6 | 9, bilan: BilanAEcrire): Promise<void>
 
   /** Devoirs d'un eleve, lus par son professeur ou son parent. */
   getDevoirsEleve(eleveId: string): Promise<Devoir[]>
@@ -544,4 +556,28 @@ export class RepositoryError extends Error {
     super(message)
     this.name = 'RepositoryError'
   }
+}
+
+/** Objectif concret d'un mentorat (0056). */
+export interface ObjectifAFixer {
+  visee: string
+  notions: string[]
+  titre: string
+  pourquoi: string | null
+}
+
+export interface ChampsSemaineMentorat {
+  avancee?: AvanceeMentorat
+  ressenti?: number
+  point?: string
+  avis?: VerdictMentorat
+  avisTexte?: string
+}
+
+export interface BilanAEcrire {
+  texte: string
+  verdicts: Record<string, VerdictMentorat>
+  raisons: RaisonBilan[]
+  suite: SuiteBilan | null
+  avancements: Record<string, number>
 }

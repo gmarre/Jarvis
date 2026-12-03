@@ -1,6 +1,19 @@
 import { describe, expect, it } from 'vitest'
 
-import { bilanAttendu, mentoratOuvert, pointDeLaSemaine, pointsSansReponse, semaineEnCours } from '@/lib/mentorat'
+import {
+  avancementObjectif,
+  bilanAttendu,
+  mentoratOuvert,
+  notionsReussies,
+  objectifAtteint,
+  objectifEnTete,
+  pointDeLaSemaine,
+  pointsSansReponse,
+  prochainBilan,
+  reussiteRecente,
+  semaineEnCours,
+  verdictPropose,
+} from '@/lib/mentorat'
 import type { Mentorat } from '@/types/domain'
 
 describe('mentorat, formule A (M1)', () => {
@@ -68,5 +81,58 @@ describe('fiche synthese du mentorat (retours du 25 novembre, M1 a M7)', () => {
     const plan = planDuMentorat({ ...base, etat: 'propose', debut: null }, '2026-11-26')
     expect(plan[0].du).toBe('2026-11-26')
     expect(plan.every((s) => s.etat === 'a_venir')).toBe(true)
+  })
+})
+
+describe('espace Mentorat v2 : objectifs concrets (0056)', () => {
+  const progres = { C910: { niveau: 4 }, C911: { niveau: 2 }, C912: { niveau: 3 }, C913: { niveau: 5 } }
+
+  it('avancement : niveaux plafonnes a 4, sur 4 par notion', () => {
+    // 4 + 2 + 3 + 0 = 9 sur 16.
+    expect(avancementObjectif(['C910', 'C911', 'C912', 'C999'], progres)).toBe(56)
+    expect(avancementObjectif(['C913'], progres)).toBe(100)
+    expect(avancementObjectif([], progres)).toBe(0)
+  })
+
+  it('notions reussies au niveau 4 ou plus, objectif atteint quand toutes le sont', () => {
+    expect(notionsReussies(['C910', 'C911', 'C913'], progres)).toBe(2)
+    expect(objectifAtteint(['C910', 'C913'], progres)).toBe(true)
+    expect(objectifAtteint(['C910', 'C911'], progres)).toBe(false)
+    expect(objectifAtteint([], progres)).toBe(false)
+  })
+
+  it('reussite sur 14 jours, sans taux sous 5 exercices', () => {
+    const maintenant = new Date('2026-12-03T12:00:00Z')
+    const t = (skill_id: string, is_correct: boolean, jours: number) => ({
+      skill_id,
+      is_correct,
+      created_at: new Date(maintenant.getTime() - jours * 86_400_000).toISOString(),
+    })
+    const quatre = [t('C910', true, 1), t('C910', false, 2), t('C911', true, 3), t('C911', true, 4)]
+    expect(reussiteRecente(['C910', 'C911'], quatre, maintenant)).toEqual({ faits: 4, justes: 3, taux: null })
+    const six = [...quatre, t('C910', true, 5), t('C912', false, 6), t('C910', false, 20), t('Z000', true, 1)]
+    // La tentative de 20 jours et celle d'une autre notion ne comptent pas.
+    expect(reussiteRecente(['C910', 'C911', 'C912'], six, maintenant)).toEqual({ faits: 6, justes: 4, taux: 67 })
+  })
+
+  it('verdict propose : atteint a 100, en partie des 50', () => {
+    expect(verdictPropose(100)).toBe('atteint')
+    expect(verdictPropose(56)).toBe('en_partie')
+    expect(verdictPropose(49)).toBe('pas_atteint')
+  })
+
+  it('objectif en tete : le premier en cours, sinon le dernier', () => {
+    expect(objectifEnTete([{ rang: 2, etat: 'en_cours' as const }, { rang: 1, etat: 'atteint' as const }])?.rang).toBe(2)
+    expect(objectifEnTete([{ rang: 1, etat: 'atteint' as const }, { rang: 2, etat: 'pas_atteint' as const }])?.rang).toBe(2)
+    // Un objectif d'avant 0056 n'a pas d'etat : il est en cours.
+    expect(objectifEnTete([{ rang: 1 }])?.rang).toBe(1)
+    expect(objectifEnTete([])).toBeNull()
+  })
+
+  it('prochain bilan', () => {
+    expect(prochainBilan(1)).toBe(3)
+    expect(prochainBilan(3)).toBe(3)
+    expect(prochainBilan(7)).toBe(9)
+    expect(prochainBilan(null)).toBeNull()
   })
 })
