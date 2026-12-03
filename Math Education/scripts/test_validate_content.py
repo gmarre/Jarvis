@@ -655,3 +655,44 @@ class FiguresDesExplications(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ParcoursLycee(unittest.TestCase):
+    """Parcours de 1re et de terminale (decision de Gauthier du 3 decembre 2026)."""
+
+    @staticmethod
+    def noeud(id_, niveau, prerequis=(), parcours=None):
+        s = {"id": id_, "school_level": niveau, "prerequisites": list(prerequis)}
+        if parcours is not None:
+            s["parcours"] = parcours
+        return s
+
+    def controler(self, *noeuds):
+        skills = list(noeuds)
+        return v.controles_parcours(skills, {s["id"]: s for s in skills})
+
+    def test_chaine_complete(self):
+        self.assertEqual(self.controler(
+            self.noeud("F080", "2nde"),
+            self.noeud("N001", "1ere", ["F080"], ["specialite", "techno"]),
+            self.noeud("N002", "1ere", ["N001"], ["techno"]),
+        ), [])
+
+    def test_premiere_sans_parcours(self):
+        erreurs = self.controler(self.noeud("N001", "1ere"))
+        self.assertTrue(any("n'a pas de parcours" in e for e in erreurs))
+
+    def test_parcours_hors_lycee(self):
+        erreurs = self.controler(self.noeud("F080", "2nde", parcours=["specialite"]))
+        self.assertTrue(any("reserve a la 1re" in e for e in erreurs))
+
+    def test_chaine_incomplete(self):
+        erreurs = self.controler(
+            self.noeud("N001", "1ere", parcours=["specialite"]),
+            self.noeud("N002", "1ere", ["N001"], ["specialite", "integree"]),
+        )
+        self.assertTrue(any("N002 (parcours integree) depend de N001" in e for e in erreurs))
+
+    def test_parcours_inconnu(self):
+        erreurs = self.controler(self.noeud("N001", "1ere", parcours=["pro"]))
+        self.assertTrue(any("parcours inconnu" in e for e in erreurs))

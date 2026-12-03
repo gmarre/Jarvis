@@ -148,6 +148,14 @@
           "description": "Carte mentale de rattachement, ou null si la competence n'en a pas encore. Plusieurs competences partagent la meme carte : une carte couvre un chapitre."
         },
 
+        "parcours": {
+          "type": "array",
+          "description": "1re et terminale seulement (decision du 3 decembre 2026) : les parcours qui etudient la competence. specialite = specialite maths ; integree = maths integrees a l'enseignement scientifique (generale sans specialite) ; techno = tronc commun technologique. Une notion commune est un seul noeud avec plusieurs parcours.",
+          "items": { "type": "string", "enum": ["specialite", "integree", "techno"] },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+
         "programme_ref": {
           "type": "array",
           "description": "Tracabilite pedagogique : citation du programme officiel justifiant le niveau retenu. Non requis par le schema, mais attendu sur toute competence dont le niveau a ete corrige.",

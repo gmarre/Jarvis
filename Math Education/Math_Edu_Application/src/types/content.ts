@@ -58,7 +58,16 @@ export interface Skill {
   exercise_ids: string[]
   mindmap_id: string | null
   programme_ref?: ProgrammeRef[]
+  /**
+   * 1re et terminale seulement (decision du 3 decembre 2026) : les parcours qui
+   * etudient la competence. L'eleve ne voit que les noeuds du sien
+   * (lib/parcoursLycee.ts) ; la 2nde et le college sont communs a tous.
+   */
+  parcours?: ParcoursContenu[]
 }
+
+/** specialite maths ; maths integrees a l'enseignement scientifique ; tronc commun techno. */
+export type ParcoursContenu = 'specialite' | 'integree' | 'techno'
 
 export interface SkillsDag {
   metadata: {

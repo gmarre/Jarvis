@@ -55,6 +55,39 @@ errors: list[str] = []
 warnings: list[str] = []
 
 
+
+PARCOURS = ("specialite", "integree", "techno")
+
+
+def controles_parcours(skills: list, by_id: dict) -> list[str]:
+    """Parcours du lycee (decision de Gauthier du 3 decembre 2026).
+
+    La 1re et la terminale ont trois parcours (specialite maths, maths integrees
+    a l'enseignement scientifique, tronc commun techno) ; l'application ne
+    montre a l'eleve que les noeuds du sien. Une notion commune est un seul
+    noeud qui liste ses parcours, et chaque parcours doit avoir sa chaine
+    complete : un prerequis de 1re ou de terminale porte tous les parcours du
+    noeud qui s'appuie sur lui (la 2nde et le college sont communs a tous).
+    """
+    erreurs = []
+    for s in skills:
+        pc = s.get("parcours")
+        if pc is not None and s["school_level"] not in ("1ere", "Terminale"):
+            erreurs.append(f"DAG : {s['id']} ({s['school_level']}) a un champ parcours, reserve a la 1re et a la terminale")
+        if s["school_level"] == "1ere" and not pc:
+            erreurs.append(f"DAG : {s['id']} (1re) n'a pas de parcours ({', '.join(PARCOURS)})")
+        for x in pc or []:
+            if x not in PARCOURS:
+                erreurs.append(f"DAG : {s['id']} a un parcours inconnu '{x}'")
+        for p in s["prerequisites"]:
+            parent = by_id.get(p)
+            if not parent or not pc or not parent.get("parcours"):
+                continue
+            manquants = [x for x in pc if x not in parent["parcours"]]
+            if manquants:
+                erreurs.append(f"DAG : {s['id']} (parcours {', '.join(manquants)}) depend de {p}, absent de ce parcours : chaine incomplete")
+    return erreurs
+
 def err(msg: str) -> None:
     errors.append(msg)
 
@@ -150,6 +183,13 @@ def check_dag(dag: dict, exercises: dict | None, mindmaps: dict | None) -> None:
                 level_issues += 1
     if level_issues == 0:
         print("  coherence des niveaux OK")
+
+    # --- parcours du lycee (decision de Gauthier du 3 decembre 2026) ---
+    erreurs_parcours = controles_parcours(skills, by_id)
+    for e in erreurs_parcours:
+        err(e)
+    if not erreurs_parcours:
+        print("  parcours du lycee     OK")
 
     # --- noeuds orphelins (ni prerequis, ni consequence) ---
     for node in graph.nodes:
