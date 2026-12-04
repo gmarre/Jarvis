@@ -705,3 +705,46 @@ class ParcoursLycee(unittest.TestCase):
     def test_parcours_inconnu(self):
         erreurs = self.controler(self.noeud("N001", "1ere", parcours=["pro"]))
         self.assertTrue(any("parcours inconnu" in e for e in erreurs))
+
+
+class VocabulairePremiere(unittest.TestCase):
+    """Vocabulaire reserve de la 1re (lot R1 de l'etape 15, 4 decembre 2026)."""
+
+    DAG = {"skills": [
+        {"id": "M001", "school_level": "1ere", "prerequisites": []},
+        {"id": "M006", "school_level": "1ere", "prerequisites": ["M001"]},
+        {"id": "M007", "school_level": "1ere", "prerequisites": ["M006"]},
+        {"id": "M010", "school_level": "1ere", "prerequisites": ["M001"]},
+        {"id": "F030", "school_level": "2nde", "prerequisites": []},
+    ]}
+
+    def setUp(self):
+        v.errors.clear()
+
+    def tearDown(self):
+        v.errors.clear()
+
+    def test_chaque_mot_a_sa_competence(self):
+        for cle, (_, _, premiere, sources) in v.VOCABULAIRE_PREMIERE.items():
+            self.assertEqual(premiere, "1ere", cle)
+            self.assertTrue(sources, cle)
+
+    def test_mot_hors_de_la_chaine_refuse(self):
+        exos = {"exercises": [
+            exercice("EX-M006-D-01", "M006", "Cette suite arithmétique a pour raison 3."),
+            exercice("EX-M007-D-01", "M007", "Somme des termes d'une suite arithmétique."),
+            exercice("EX-M010-D-01", "M010", "Est-ce une suite arithmétique ?"),
+            exercice("EX-M001-D-01", "M001", "Calcule u_2.", corrige=["C'est une suite géométrique."]),
+        ]}
+        v.check_notations(self.DAG, exos)
+        fautifs = sorted({e.split()[2] for e in v.errors})
+        self.assertEqual(fautifs, ["EX-M001-D-01", "EX-M010-D-01"])
+
+    def test_plancher_de_classe_et_mots_libres(self):
+        exos = {"exercises": [
+            exercice("EX-F030-D-01", "F030", "Calcule le discriminant."),
+            exercice("EX-F030-D-02", "F030", "Trace la parabole, son axe de symétrie et le nuage de points ; la limite est 3."),
+        ]}
+        v.check_notations_lycee_classe(self.DAG, exos, None)
+        self.assertEqual(len(v.errors), 1)
+        self.assertIn("EX-F030-D-01", v.errors[0])

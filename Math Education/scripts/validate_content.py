@@ -852,10 +852,60 @@ NOTATIONS_LYCEE = {
 }
 
 
+# Etape 15 (1re, 4 decembre 2026) : vocabulaire reserve a sa competence
+# introductrice (`_travail/L4/etape15_dag_L4.md` §10). Un mot de cours employe
+# avant d'etre enseigne fait croire a l'eleve qu'il a manque une lecon ; le
+# controle etait fait par les scripts des redacteurs seulement (lot R1).
+# Meme forme que NOTATIONS_LYCEE : plancher de classe, puis chaine du DAG.
+# Non reserves : « radian », « indépendance » seule, « parabole », « axe de
+# symétrie », « nuage de points », « limite » (employes avant la 1re).
+def _mot(motif: str) -> re.Pattern:
+    return re.compile(motif, re.I)
+
+
+VOCABULAIRE_PREMIERE = {
+    "mot_recurrence": (_mot(r"relations?\s+de\s+récurrence|par\s+récurrence"), "« relation de récurrence »", "1ere", ("M003",)),
+    "mot_arithmetique": (_mot(r"suites?\s+arithmétiques?"), "« suite arithmétique »", "1ere", ("M006",)),
+    "mot_geometrique": (_mot(r"suites?\s+géométriques?"), "« suite géométrique »", "1ere", ("M010",)),
+    "mot_croissance_lineaire": (_mot(r"croissance\s+linéaire"), "« croissance linéaire »", "1ere", ("M016",)),
+    "mot_croissance_exponentielle": (_mot(r"(?:dé)?croissance\s+exponentielle"), "« croissance exponentielle »", "1ere", ("M017",)),
+    "mot_racine_evidente": (_mot(r"racines?\s+évidentes?"), "« racine évidente »", "1ere", ("F086",)),
+    "mot_forme_canonique": (_mot(r"formes?\s+canoniques?"), "« forme canonique »", "1ere", ("F040",)),
+    "mot_discriminant": (_mot(r"discriminant"), "« discriminant »", "1ere", ("F041",)),
+    "mot_taux_variation": (_mot(r"taux\s+de\s+variation"), "« taux de variation »", "1ere", ("N006",)),
+    "mot_nombre_derive": (_mot(r"nombres?\s+dérivés?"), "« nombre dérivé »", "1ere", ("N007",)),
+    "mot_fonction_derivee": (_mot(r"fonctions?\s+dérivées?|dérivable"), "« fonction dérivée », « dérivable »", "1ere", ("N009",)),
+    "mot_approximation_affine": (_mot(r"approximation\s+affine"), "« approximation affine »", "1ere", ("N037",)),
+    "mot_parite": (_mot(r"fonctions?\s+(?:im)?paires?"), "« fonction paire », « fonction impaire »", "1ere", ("N044",)),
+    "mot_fonction_exponentielle": (_mot(r"fonctions?\s+exponentielles?"), "« fonction exponentielle »", "1ere", ("N039", "N041")),
+    "mot_taux_moyen": (_mot(r"taux\s+d.évolution\s+moyen|racine\s+n-ième"), "« taux d'évolution moyen »", "1ere", ("N043",)),
+    "mot_cercle_trigo": (_mot(r"cercle\s+trigonométrique"), "« cercle trigonométrique »", "1ere", ("I003",)),
+    "mot_produit_scalaire": (_mot(r"produits?\s+scalaires?|projeté\s+orthogonal"), "« produit scalaire », « projeté orthogonal »", "1ere", ("H013",)),
+    "mot_vecteur_normal": (_mot(r"vecteurs?\s+norma(?:l|ux)"), "« vecteur normal »", "1ere", ("H020",)),
+    "mot_al_kashi": (_mot(r"Al-Kashi"), "« Al-Kashi »", "1ere", ("H032",)),
+    "mot_independants": (_mot(r"(?:évènements?|événements?)\s+indépendants?|indépendance\s+de\s+deux"), "« évènements indépendants »", "1ere", ("L015",)),
+    "mot_probabilites_totales": (_mot(r"probabilités\s+totales|partition\s+de\s+l.univers"), "« probabilités totales »", "1ere", ("L044",)),
+    "mot_epreuve_bernoulli": (_mot(r"épreuves?\s+de\s+Bernoulli"), "« épreuve de Bernoulli »", "1ere", ("L045",)),
+    "mot_loi_bernoulli": (_mot(r"lois?\s+de\s+Bernoulli"), "« loi de Bernoulli »", "1ere", ("L047",)),
+    "mot_variable_aleatoire": (_mot(r"variables?\s+aléatoires?"), "« variable aléatoire »", "1ere", ("L017",)),
+    "mot_esperance": (_mot(r"espérance"), "« espérance »", "1ere", ("L019",)),
+    "mot_variance": (_mot(r"variance|König"), "« variance »", "1ere", ("L020",)),
+    "mot_point_moyen": (_mot(r"points?\s+moyens?"), "« point moyen »", "1ere", ("K053",)),
+    "mot_ajustement": (_mot(r"ajustements?\s+affines?|droite\s+de\s+Mayer|moindres\s+carrés"), "« ajustement affine »", "1ere", ("K054",)),
+    "mot_interpolation": (_mot(r"interpol|extrapol"), "« interpoler », « extrapoler »", "1ere", ("K055",)),
+    "mot_comprehension": (_mot(r"en\s+compréhension"), "« en compréhension »", "1ere", ("Q022",)),
+}
+
+
+def _motifs_lycee() -> dict:
+    """Notations du lycee et vocabulaire reserve de la 1re, controles ensemble."""
+    return {**NOTATIONS_LYCEE, **VOCABULAIRE_PREMIERE}
+
+
 def _notations_lycee_nommees() -> dict:
     """Les entrees du lycee dont la competence introductrice est nommee, au format de NOTATIONS."""
     return {sources: (motif, libelle)
-            for motif, libelle, _, sources in NOTATIONS_LYCEE.values() if sources}
+            for motif, libelle, _, sources in _motifs_lycee().values() if sources}
 
 
 def _zones_notation(ex: dict) -> list[tuple[str, str]]:
@@ -876,7 +926,7 @@ def check_notations_lycee_classe(dag: dict, exercises: dict | None, mindmaps: di
     niveau = {s["id"]: s["school_level"] for s in dag["skills"]}
     for ex in (exercises or {}).get("exercises", []):
         nv = niveau.get(ex["skill_id"], "")
-        for motif, libelle, premiere, _ in NOTATIONS_LYCEE.values():
+        for motif, libelle, premiere, _ in _motifs_lycee().values():
             if not _avant(nv, premiere):
                 continue
             touchees = [nom for nom, z in _zones_notation(ex) if motif.search(z)]
@@ -889,7 +939,7 @@ def check_notations_lycee_classe(dag: dict, exercises: dict | None, mindmaps: di
         if not classes:
             continue
         nv = min(classes, key=CURSUS.index)
-        for motif, libelle, premiere, _ in NOTATIONS_LYCEE.values():
+        for motif, libelle, premiere, _ in _motifs_lycee().values():
             if _avant(nv, premiere) and motif.search(mm.get("title", "") + "\n" + mm.get("markdown", "")):
                 err(f"Notation : carte {mm['id']} (des la {nv}) emploie {libelle} ; permise a partir de la {premiere}")
 
@@ -1884,7 +1934,7 @@ def check_autrement(dag: dict, exercises: dict | None, mindmaps: dict | None, de
                 for motif, libelle, premier in VOCABULAIRE_PROPORTIONNALITE:
                     if _avant(classe, premier) and motif.search(texte_eleve):
                         err(f"Vocabulaire : {a['id']} (partie de {classe}) emploie {libelle}")
-                for motif, libelle, premiere, _ in NOTATIONS_LYCEE.values():
+                for motif, libelle, premiere, _ in _motifs_lycee().values():
                     if _avant(classe, premiere) and motif.search(texte_eleve):
                         err(f"Notation : {a['id']} (partie de {classe}) emploie {libelle} ; "
                             f"permise a partir de la {premiere}")
