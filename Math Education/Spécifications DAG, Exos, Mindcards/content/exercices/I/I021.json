@@ -1,0 +1,183 @@
+[
+  {
+    "id": "EX-I021-D-01",
+    "skill_id": "I021",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "$M$ est l'image de $\\frac{\\pi}{3}$ sur le cercle trigonométrique ci-dessous. Quel point est l'image de $-\\frac{\\pi}{3}$ ?",
+    "image": "figures/EX-I021-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$A$",
+        "misconception": "L'élève prend le symétrique par rapport à l'axe des ordonnées : $A$ est l'image de $\\pi - \\frac{\\pi}{3}$."
+      },
+      {
+        "key": "b",
+        "text": "$B$",
+        "misconception": "L'élève prend le symétrique par rapport à l'origine : $B$ est l'image de $\\pi + \\frac{\\pi}{3}$."
+      },
+      {
+        "key": "c",
+        "text": "$C$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "L'image de $-x$ est le symétrique de l'image de $x$ par rapport à l'axe des abscisses : même abscisse, ordonnée opposée.",
+      "C'est le point $C$ : $\\cos(-\\frac{\\pi}{3}) = \\cos \\frac{\\pi}{3}$ et $\\sin(-\\frac{\\pi}{3}) = -\\sin \\frac{\\pi}{3}$."
+    ],
+    "hint": "Quelle symétrie échange les images de $x$ et de $-x$ ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-I021-D-02",
+    "skill_id": "I021",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On sait que $\\cos x = 0{,}3$. Que vaut $\\cos(\\pi - x)$ ?",
+    "image": null,
+    "answer": {
+      "value": -0.3
+    },
+    "solution_steps": [
+      "Les images de $x$ et de $\\pi - x$ sont symétriques par rapport à l'axe des ordonnées : leurs abscisses sont opposées.",
+      "$\\cos(\\pi - x) = -\\cos x = -0{,}3$."
+    ],
+    "hint": "Place les images de $x$ et de $\\pi - x$ : quelle symétrie les échange ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥. »"
+  },
+  {
+    "id": "EX-I021-E-01",
+    "skill_id": "I021",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On sait que $\\sin x = 0{,}4$. Que vaut $\\cos(\\frac{\\pi}{2} - x)$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$0{,}4$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$-0{,}4$",
+        "misconception": "L'élève change le signe comme pour $\\pi - x$ : passer de $x$ à $\\frac{\\pi}{2} - x$ échange abscisse et ordonnée sans changer les signes."
+      },
+      {
+        "key": "c",
+        "text": "$0{,}6$",
+        "misconception": "L'élève calcule $1 - 0{,}4$, comme si le cosinus et le sinus avaient pour somme 1."
+      },
+      {
+        "key": "d",
+        "text": "$\\sqrt{0{,}84}$",
+        "misconception": "L'élève calcule une valeur possible de $\\cos x$ par $\\cos^2 x + \\sin^2 x = 1$, au lieu de $\\cos(\\frac{\\pi}{2} - x)$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Angles associés : pour tout réel $x$, $\\cos(\\frac{\\pi}{2} - x) = \\sin x$ (l'abscisse de l'image de $\\frac{\\pi}{2} - x$ est l'ordonnée de l'image de $x$).",
+      "$\\cos(\\frac{\\pi}{2} - x) = \\sin x = 0{,}4$."
+    ],
+    "hint": "Quelle relation entre angles associés lie $\\cos(\\frac{\\pi}{2} - x)$ à $\\cos x$ ou à $\\sin x$ ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥. »"
+  },
+  {
+    "id": "EX-I021-E-02",
+    "skill_id": "I021",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Donne le réel $x$ de $]\\frac{3\\pi}{2} ; 2\\pi[$ tel que $\\cos x = \\frac{1}{2}$.",
+    "image": null,
+    "answer": {
+      "value": "5pi/3",
+      "forme": "expression",
+      "variables": []
+    },
+    "solution_steps": [
+      "Pour $x$ dans $]\\frac{3\\pi}{2} ; 2\\pi[$, le point image est dans le quart en bas à droite.",
+      "$\\cos \\frac{\\pi}{3} = \\frac{1}{2}$ et $\\cos(-\\frac{\\pi}{3}) = \\cos \\frac{\\pi}{3} = \\frac{1}{2}$. Mais $-\\frac{\\pi}{3}$ n'appartient pas à $]\\frac{3\\pi}{2} ; 2\\pi[$ : on ajoute un tour, $-\\frac{\\pi}{3} + 2\\pi = \\frac{5\\pi}{3}$, qui a la même image et appartient à l'intervalle.",
+      "C'est le seul : dans ce quart du cercle, un seul point a pour abscisse $\\frac{1}{2}$."
+    ],
+    "hint": "Pars de $\\cos \\frac{\\pi}{3} = \\frac{1}{2}$ et cherche le point symétrique qui convient.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥. »"
+  },
+  {
+    "id": "EX-I021-M-01",
+    "skill_id": "I021",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "$a$ est un réel tel que $\\cos a = 0{,}81$. Que vaut $\\cos(a - \\pi)$ ?",
+    "image": null,
+    "answer": {
+      "value": -0.81
+    },
+    "solution_steps": [
+      "$a - \\pi = -(\\pi - a)$, et $\\cos(-y) = \\cos y$ : $\\cos(a - \\pi) = \\cos(\\pi - a)$.",
+      "$\\cos(\\pi - a) = -\\cos a = -0{,}81$."
+    ],
+    "hint": "Écris $a - \\pi$ comme l'opposé de $\\pi - a$, puis utilise les angles associés.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥. »"
+  },
+  {
+    "id": "EX-I021-M-02",
+    "skill_id": "I021",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "$A$, $B$ et $C$ sont les images de $\\frac{\\pi}{6}$, $\\frac{7\\pi}{6}$ et $\\frac{2\\pi}{3}$ sur le cercle trigonométrique. Quel est le périmètre du triangle $ABC$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$1 + 2\\sqrt{2}$",
+        "misconception": "L'élève prend $AB$ pour un rayon : $A$ et $B$ sont symétriques par rapport à $O$, et $[AB]$ est un diamètre, de longueur 2."
+      },
+      {
+        "key": "b",
+        "text": "$4$",
+        "misconception": "L'élève croit qu'une corde d'un quart de tour mesure autant que le rayon : $AC$ et $BC$ mesurent $\\sqrt{2}$, pas 1."
+      },
+      {
+        "key": "c",
+        "text": "$3\\sqrt{2}$",
+        "misconception": "L'élève croit le triangle équilatéral : $AB$ est un diamètre, de longueur 2, et non $\\sqrt{2}$."
+      },
+      {
+        "key": "d",
+        "text": "$2 + 2\\sqrt{2}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "$\\frac{7\\pi}{6} = \\pi + \\frac{\\pi}{6}$ : $B$ est le symétrique de $A$ par rapport à $O$. $[AB]$ est un diamètre du cercle, et $AB = 2$.",
+      "De $A$ à $C$, on tourne de $\\frac{2\\pi}{3} - \\frac{\\pi}{6} = \\frac{\\pi}{2}$, soit 90° : le triangle $OAC$ est rectangle en $O$, avec $OA = OC = 1$. Théorème de Pythagore : $AC^2 = 1 + 1 = 2$, donc $AC = \\sqrt{2}$.",
+      "De $C$ à $B$, on tourne de $\\frac{7\\pi}{6} - \\frac{2\\pi}{3} = \\frac{\\pi}{2}$ : de même, $BC = \\sqrt{2}$.",
+      "Le périmètre vaut $2 + \\sqrt{2} + \\sqrt{2} = 2 + 2\\sqrt{2}$."
+    ],
+    "hint": "Quelle symétrie échange les images de $x$ et de $\\pi + x$ ? De combien tourne-t-on de $A$ à $C$ ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥. »"
+  }
+]

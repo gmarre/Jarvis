@@ -1,0 +1,169 @@
+[
+  {
+    "id": "EX-N039-D-01",
+    "skill_id": "N039",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "$a$ est un réel tel que $e^{a} = 10$. Que vaut $e^{-2a}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$-100$",
+        "misconception": "L'élève croit qu'un exposant négatif rend le nombre négatif : il calcule $-(e^{a})^{2} = -100$."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{1}{100}$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$-20$",
+        "misconception": "L'élève multiplie $e^{a}$ par l'exposant $-2$ au lieu de l'élever à la puissance $-2$ : il calcule $-2 \\times 10 = -20$."
+      },
+      {
+        "key": "d",
+        "text": "$\\frac{1}{20}$",
+        "misconception": "L'élève écrit $e^{2a} = 2e^{a} = 20$ : il multiplie par 2 au lieu d'élever au carré."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$-2a$ est le produit du réel $a$ par l'entier $-2$, et $e^{nx} = (e^{x})^{n}$ pour tout entier $n$ : $e^{-2a} = (e^{a})^{-2}$.",
+      "Donc $e^{-2a} = 10^{-2} = \\frac{1}{10^{2}} = \\frac{1}{100}$.",
+      "Autre chemin : $e^{-2a} = \\frac{1}{e^{2a}}$, et $e^{2a} = (e^{a})^{2} = 100$."
+    ],
+    "hint": "Écris $e^{-2a}$ à l'aide de $e^{a}$ : $-2a = (-2) \\times a$.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Transformer une expression en utilisant les propriétés algébriques de la fonction exponentielle. »"
+  },
+  {
+    "id": "EX-N039-D-02",
+    "skill_id": "N039",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Pour tout réel $x$, $f(x) = 3e^{x} - x^2 + 5x$. Que vaut $f'(0)$ ?",
+    "image": null,
+    "answer": {
+      "value": 8
+    },
+    "solution_steps": [
+      "La fonction exponentielle est sa propre dérivée : $(e^{x})' = e^{x}$.",
+      "Avec $(kf)' = kf'$ et la dérivée d'une somme : $f'(x) = 3e^{x} - 2x + 5$.",
+      "$f'(0) = 3e^{0} - 0 + 5 = 3 \\times 1 + 5 = 8$, car $e^{0} = 1$."
+    ],
+    "hint": "Dérive chaque terme ; souviens-toi que $e^{0} = 1$.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « L’existence et l’unicité sont admises. »"
+  },
+  {
+    "id": "EX-N039-E-01",
+    "skill_id": "N039",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "$a$ et $b$ sont deux réels tels que $e^{a} = 2$ et $e^{b} = 5$. Que vaut $e^{2a - b}$ ?",
+    "image": null,
+    "answer": {
+      "value": 0.8,
+      "accepted": [
+        "4/5"
+      ]
+    },
+    "solution_steps": [
+      "$e^{2a - b} = \\frac{e^{2a}}{e^{b}}$, et $e^{2a} = (e^{a})^{2}$.",
+      "Donc $e^{2a - b} = \\frac{2^{2}}{5} = \\frac{4}{5} = 0{,}8$."
+    ],
+    "hint": "Écris $e^{2a - b}$ à l'aide de $e^{a}$ et de $e^{b}$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Transformer une expression en utilisant les propriétés algébriques de la fonction exponentielle. »"
+  },
+  {
+    "id": "EX-N039-E-02",
+    "skill_id": "N039",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "$a$ est un réel tel que $e^{a} = 3$. Vrai ou faux : $e^{a + 2} = 3e^{2}$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Une somme dans l'exposant vient d'un produit : $e^{a + 2} = e^{a} \\times e^{2}$.",
+      "Donc $e^{a + 2} = 3 \\times e^{2} = 3e^{2}$ : c'est vrai."
+    ],
+    "hint": "Décompose $e^{a + 2}$ en un produit de deux puissances de $e$.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Transformer une expression en utilisant les propriétés algébriques de la fonction exponentielle. »"
+  },
+  {
+    "id": "EX-N039-M-01",
+    "skill_id": "N039",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Laquelle de ces fonctions $f$, définies sur $\\mathbb{R}$, vérifie $f' = f$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$x \\mapsto e^{x + 3}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$x \\mapsto e^{x} + 3$",
+        "misconception": "L'élève dérive la constante 3 en elle-même : la dérivée est $e^{x}$, pas $e^{x} + 3$."
+      },
+      {
+        "key": "c",
+        "text": "$x \\mapsto e^{x} + x$",
+        "misconception": "L'élève croit que la dérivée de $x$ est $x$ : la dérivée est $e^{x} + 1$."
+      },
+      {
+        "key": "d",
+        "text": "$x \\mapsto ex$",
+        "misconception": "L'élève confond le produit $e \\times x$ avec $e^{x}$ : la dérivée de $ex$ est le nombre $e$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "$e^{x + 3} = e^{3} \\times e^{x}$, avec $e^{3}$ constant : sa dérivée est $e^{3} \\times e^{x} = e^{x + 3}$. Elle est égale à sa dérivée.",
+      "Les autres : $(e^{x} + 3)' = e^{x}$ ; $(e^{x} + x)' = e^{x} + 1$ ; la dérivée de $x \\mapsto ex$ est le nombre $e$ : aucune n'est égale à sa dérivée.",
+      "Une fonction égale à sa dérivée n'est donc pas forcément $\\exp$ : $x \\mapsto e^{x + 3}$ vaut $e^{3}$ en 0, et non 1."
+    ],
+    "hint": "Écris $e^{x + 3}$ comme un nombre fois $e^{x}$.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « L’existence et l’unicité sont admises. »"
+  },
+  {
+    "id": "EX-N039-M-02",
+    "skill_id": "N039",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "La tangente à la courbe de la fonction exponentielle au point d'abscisse 2 passe par le point $B$ d'abscisse 3. Donne la valeur exacte de l'ordonnée de $B$.",
+    "image": null,
+    "answer": {
+      "value": "2e^2",
+      "forme": "expression",
+      "variables": []
+    },
+    "solution_steps": [
+      "Le point de contact est $A(2 ; e^{2})$, et la pente de la tangente est le nombre dérivé $\\exp'(2) = e^{2}$.",
+      "De $A$ à $B$, l'abscisse augmente de 1 : sur la tangente, l'ordonnée augmente de la pente, $e^{2} \\times 1$.",
+      "L'ordonnée de $B$ est $e^{2} + e^{2} = 2e^{2}$."
+    ],
+    "hint": "La pente de la tangente au point d'abscisse 2 est le nombre dérivé en 2, et $\\exp' = \\exp$.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « L’existence et l’unicité sont admises. »"
+  }
+]

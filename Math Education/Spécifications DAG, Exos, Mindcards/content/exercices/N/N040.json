@@ -1,0 +1,162 @@
+[
+  {
+    "id": "EX-N040-D-01",
+    "skill_id": "N040",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Les trois courbes tracées représentent $x \\mapsto e^{x}$, $x \\mapsto e^{x} + 1$ et $x \\mapsto 2e^{x}$, dans un ordre inconnu. Laquelle représente $x \\mapsto e^{x} + 1$ ?",
+    "image": "figures/EX-N040-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\mathcal{C}_1$",
+        "misconception": "L'élève oublie le $+ 1$ : cette courbe passe par $(0 ; 1)$."
+      },
+      {
+        "key": "b",
+        "text": "$\\mathcal{C}_2$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$\\mathcal{C}_3$",
+        "misconception": "L'élève s'arrête au point $(0 ; 2)$ : cette courbe passe sous la droite d'équation $y = 1$, alors que $e^{x} + 1 > 1$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "En 0, $e^{0} + 1 = 2$ : la courbe cherchée passe par le point $(0 ; 2)$, comme $\\mathcal{C}_2$ et $\\mathcal{C}_3$.",
+      "Comme $e^{x} > 0$, $e^{x} + 1 > 1$ pour tout réel $x$ : la courbe reste au-dessus de la droite d'équation $y = 1$.",
+      "C'est $\\mathcal{C}_2$. $\\mathcal{C}_3$ passe sous la droite d'équation $y = 1$ : c'est $2e^{x}$. $\\mathcal{C}_1$ passe par $(0 ; 1)$ : c'est $e^{x}$."
+    ],
+    "hint": "Quelles courbes passent par le point $(0 ; 2)$ ? Laquelle reste au-dessus de la droite d'équation $y = 1$ ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-N040-D-02",
+    "skill_id": "N040",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Résous dans $\\mathbb{R}$ l'équation $e^{5x - 1} = e^{2x + 11}$. Donne sa solution.",
+    "image": null,
+    "answer": {
+      "value": 4
+    },
+    "solution_steps": [
+      "$e^{a} = e^{b}$ si et seulement si $a = b$ : l'équation équivaut à $5x - 1 = 2x + 11$.",
+      "$3x = 12$, donc $x = 4$."
+    ],
+    "hint": "Deux puissances de $e$ sont égales quand leurs exposants le sont.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques. »"
+  },
+  {
+    "id": "EX-N040-E-01",
+    "skill_id": "N040",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Résous dans $\\mathbb{R}$ l'équation $(3x^2 - 7x)e^{x} = 0$.",
+    "image": null,
+    "answer": {
+      "value": "0 ; 7/3",
+      "forme": "solutions"
+    },
+    "solution_steps": [
+      "Un produit est nul si et seulement si l'un de ses facteurs est nul.",
+      "Or $e^{x} > 0$ pour tout réel $x$ : le facteur $e^{x}$ ne s'annule jamais.",
+      "L'équation équivaut donc à $3x^2 - 7x = 0$, soit $x(3x - 7) = 0$ : $x = 0$ ou $x = \\frac{7}{3}$."
+    ],
+    "hint": "Le facteur $e^{x}$ peut-il être nul ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques. »"
+  },
+  {
+    "id": "EX-N040-E-02",
+    "skill_id": "N040",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "$(u_n)$ est la suite géométrique de premier terme $u_0 = 9$ et de raison $e^{0{,}4}$. Que vaut $u_5$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$9e^{2{,}4}$",
+        "misconception": "L'élève multiplie six fois par la raison au lieu de cinq : il décale le rang, $9 \\times (e^{0{,}4})^{6} = 9e^{2{,}4}$."
+      },
+      {
+        "key": "b",
+        "text": "$45e^{0{,}4}$",
+        "misconception": "L'élève écrit $u_0 \\times q \\times n$ au lieu de $u_0 \\times q^{n}$ : $9 \\times e^{0{,}4} \\times 5 = 45e^{0{,}4}$."
+      },
+      {
+        "key": "c",
+        "text": "$9^{5}e^{2}$",
+        "misconception": "L'élève élève aussi le premier terme à la puissance 5 : il calcule $(9e^{0{,}4})^{5}$."
+      },
+      {
+        "key": "d",
+        "text": "$9e^{2}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Une suite géométrique de premier terme $u_0$ et de raison $q$ vérifie $u_n = u_0 \\times q^{n}$ : ici $u_5 = 9 \\times (e^{0{,}4})^{5}$.",
+      "Or $(e^{0{,}4})^{5} = e^{5 \\times 0{,}4} = e^{2}$, car $(e^{a})^{n} = e^{na}$ : $u_5 = 9e^{2}$."
+    ],
+    "hint": "Écris $u_5 = u_0 \\times q^{5}$, puis simplifie $(e^{0{,}4})^{5}$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques. »"
+  },
+  {
+    "id": "EX-N040-M-01",
+    "skill_id": "N040",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour tout réel $x$, $f(x) = e^{x - 4} - x$. Quel est le minimum de $f$ sur $\\mathbb{R}$ ?",
+    "image": null,
+    "answer": {
+      "value": -3
+    },
+    "solution_steps": [
+      "$e^{x - 4} = e^{-4} \\times e^{x}$, donc $f'(x) = e^{-4}e^{x} - 1 = e^{x - 4} - 1$.",
+      "$f'(x) \\geqslant 0$ équivaut à $e^{x - 4} \\geqslant e^{0}$, soit $x - 4 \\geqslant 0$ : la fonction exponentielle est strictement croissante.",
+      "$f$ est décroissante sur $]-\\infty ; 4]$ et croissante sur $[4 ; +\\infty[$ : son minimum est $f(4) = e^{0} - 4 = -3$."
+    ],
+    "hint": "Écris $e^{x - 4}$ comme un nombre fois $e^{x}$ pour dériver, puis compare $e^{x - 4}$ à $e^{0} = 1$.",
+    "estimated_duration_s": 130,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques. »"
+  },
+  {
+    "id": "EX-N040-M-02",
+    "skill_id": "N040",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : l'équation $e^{x^2 + 7} = e^{4x}$ a au moins une solution réelle.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$e^{a} = e^{b}$ si et seulement si $a = b$ : l'équation équivaut à $x^2 + 7 = 4x$, soit $x^2 - 4x + 7 = 0$.",
+      "On pose $g(x) = x^2 - 4x + 7$. Alors $g'(x) = 2x - 4$, négative sur $]-\\infty ; 2]$ et positive sur $[2 ; +\\infty[$ : $g$ décroît, puis croît.",
+      "Le minimum de $g$ sur $\\mathbb{R}$ est donc $g(2) = 4 - 8 + 7 = 3$ : $g(x) \\geqslant 3 > 0$ pour tout réel $x$, et $g$ ne s'annule pas.",
+      "L'équation n'a aucune solution réelle : c'est faux."
+    ],
+    "hint": "Ramène-toi à une équation du second degré, puis étudie les variations de $x \\mapsto x^2 - 4x + 7$.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques. »"
+  }
+]

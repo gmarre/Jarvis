@@ -1,0 +1,182 @@
+[
+  {
+    "id": "EX-N011-D-01",
+    "skill_id": "N011",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Les trois courbes tracées représentent $t \\mapsto e^{0{,}5t}$, $t \\mapsto e^{t}$ et $t \\mapsto e^{-0{,}5t}$, dans un ordre inconnu. Laquelle représente $t \\mapsto e^{-0{,}5t}$ ?",
+    "image": "figures/EX-N011-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\mathcal{C}_1$",
+        "misconception": "L'élève regarde le nombre 0,5 sans son signe : cette courbe monte."
+      },
+      {
+        "key": "b",
+        "text": "$\\mathcal{C}_2$",
+        "misconception": "L'élève prend la courbe qui monte le plus vite, sans voir que le coefficient $-0{,}5$ est négatif : la courbe doit descendre."
+      },
+      {
+        "key": "c",
+        "text": "$\\mathcal{C}_3$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "La dérivée de $t \\mapsto e^{-0{,}5t}$ est $t \\mapsto -0{,}5e^{-0{,}5t}$, strictement négative : cette fonction est strictement décroissante.",
+      "Les dérivées de $t \\mapsto e^{0{,}5t}$ et de $t \\mapsto e^{t}$ sont $0{,}5e^{0{,}5t}$ et $e^{t}$, strictement positives : ces deux fonctions croissent.",
+      "Seule $\\mathcal{C}_3$ descend : c'est la courbe de $t \\mapsto e^{-0{,}5t}$."
+    ],
+    "hint": "Quel est le signe de la dérivée de $t \\mapsto e^{-0{,}5t}$ ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Pour une valeur numérique strictement positive de k, représenter graphiquement les fonctions t ↦ e–kt et t ↦ ekt. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-N011-D-02",
+    "skill_id": "N011",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Pour tout réel $t$, $m(t) = 5e^{-2t}$. Que vaut $m'(1)$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$5e^{-2}$",
+        "misconception": "L'élève oublie le facteur $-2$ en dérivant $e^{-2t}$ : il garde $m'(t) = 5e^{-2t}$."
+      },
+      {
+        "key": "b",
+        "text": "$-2e^{-2}$",
+        "misconception": "L'élève oublie le coefficient 5 : il dérive $e^{-2t}$ seul."
+      },
+      {
+        "key": "c",
+        "text": "$10e^{-2}$",
+        "misconception": "L'élève perd le signe du facteur $-2$ et lit une croissance."
+      },
+      {
+        "key": "d",
+        "text": "$-10e^{-2}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "La dérivée de $t \\mapsto e^{at}$ est $t \\mapsto ae^{at}$ : ici $a = -2$, et $m'(t) = 5 \\times (-2)e^{-2t} = -10e^{-2t}$.",
+      "$m'(1) = -10e^{-2 \\times 1} = -10e^{-2}$."
+    ],
+    "hint": "Dérive $m(t)$ sans oublier le facteur $a$ de $e^{at}$, puis remplace $t$ par 1.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Pour a réel, dérivée de la fonction t ↦ eat. »"
+  },
+  {
+    "id": "EX-N011-E-01",
+    "skill_id": "N011",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une quantité vaut $Q(t) = Ce^{kt}$ à l'instant $t$, où $C$ et $k$ sont deux réels. On sait que $Q(0) = 50$ et $Q'(0) = -10$. Que vaut $k$ ?",
+    "image": null,
+    "answer": {
+      "value": -0.2
+    },
+    "solution_steps": [
+      "$Q(0) = Ce^{0} = C$, donc $C = 50$.",
+      "$Q'(t) = Cke^{kt}$, donc $Q'(0) = Ck = 50k$.",
+      "$50k = -10$ donne $k = -0{,}2$ : la quantité décroît."
+    ],
+    "hint": "Calcule $Q(0)$, puis $Q'(0)$, en fonction de $C$ et de $k$.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Modéliser une situation par une croissance, une décroissance exponentielle (par exemple évolution d’un capital à taux fixe, décroissance radioactive). »"
+  },
+  {
+    "id": "EX-N011-E-02",
+    "skill_id": "N011",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Pour tout réel $t$, $h(t) = 2e^{-t} + 2t$. Vrai ou faux : $h$ est croissante sur $\\mathbb{R}$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$h'(t) = 2 \\times (-1)e^{-t} + 2 = 2 - 2e^{-t}$.",
+      "$h'(t) \\geqslant 0$ équivaut à $e^{-t} \\leqslant 1 = e^{0}$, soit $-t \\leqslant 0$, c'est-à-dire $t \\geqslant 0$.",
+      "$h'(t) < 0$ pour $t < 0$ : $h$ est strictement décroissante sur $]-\\infty ; 0]$, donc $h(-1) > h(0)$. Elle n'est pas croissante sur $\\mathbb{R}$ : c'est faux."
+    ],
+    "hint": "Compare $e^{-t}$ à $e^{0} = 1$ pour trouver le signe de $h'(t)$.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Pour a réel, dérivée de la fonction t ↦ eat. »"
+  },
+  {
+    "id": "EX-N011-M-01",
+    "skill_id": "N011",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un café posé sur une table a pour température $T(t) = 20 + 60e^{-0{,}05t}$, en °C, au bout de $t$ minutes. Que vaut $T'(0)$ ?",
+    "image": null,
+    "answer": {
+      "value": -3
+    },
+    "solution_steps": [
+      "La constante 20 a pour dérivée 0, et la dérivée de $t \\mapsto e^{-0{,}05t}$ est $t \\mapsto -0{,}05e^{-0{,}05t}$.",
+      "$T'(t) = 60 \\times (-0{,}05)e^{-0{,}05t} = -3e^{-0{,}05t}$.",
+      "$T'(0) = -3e^{0} = -3$ : au départ, la température baisse de 3 °C par minute."
+    ],
+    "hint": "Dérive $e^{-0{,}05t}$ sans oublier le facteur $-0{,}05$.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Modéliser une situation par une croissance, une décroissance exponentielle (par exemple évolution d’un capital à taux fixe, décroissance radioactive). »"
+  },
+  {
+    "id": "EX-N011-M-02",
+    "skill_id": "N011",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Laquelle de ces fonctions est croissante sur $\\mathbb{R}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$t \\mapsto -3e^{-t}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$t \\mapsto 3e^{-t}$",
+        "misconception": "L'élève lit une croissance parce que le coefficient 3 est positif, sans voir l'exposant $-t$."
+      },
+      {
+        "key": "c",
+        "text": "$t \\mapsto -e^{t}$",
+        "misconception": "L'élève lit une croissance parce que l'exposant est $t$, sans voir le signe moins devant."
+      },
+      {
+        "key": "d",
+        "text": "$t \\mapsto e^{-t} + 3$",
+        "misconception": "L'élève croit qu'ajouter 3 change le sens de variation."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La dérivée de $t \\mapsto -3e^{-t}$ est $t \\mapsto -3 \\times (-1)e^{-t} = 3e^{-t}$, strictement positive : cette fonction est strictement croissante.",
+      "Les dérivées des autres sont $-3e^{-t}$, $-e^{t}$ et $-e^{-t}$, strictement négatives : ces fonctions décroissent."
+    ],
+    "hint": "Calcule chaque dérivée et regarde son signe, sans oublier le facteur $a$ de $e^{at}$.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Pour a réel, dérivée de la fonction t ↦ eat. »"
+  }
+]

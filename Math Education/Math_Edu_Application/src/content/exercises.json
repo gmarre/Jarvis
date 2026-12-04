@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 4806,
+    "total_exercises": 4860,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -96655,6 +96655,916 @@
       "methode": "exemple_resolu"
     },
     {
+      "id": "EX-I002-D-01",
+      "skill_id": "I002",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Un carrousel fait un tour complet en 30 secondes, à vitesse constante. De quel angle, en radians, a-t-il tourné au bout de 5 secondes ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{\\pi}{36}$",
+          "misconception": "L'élève prend 5 pour une mesure en degrés : $5 \\times \\frac{\\pi}{180} = \\frac{\\pi}{36}$."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{\\pi}{6}$",
+          "misconception": "L'élève prend $\\pi$ pour un tour complet : $\\frac{1}{6} \\times \\pi = \\frac{\\pi}{6}$."
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{\\pi}{3}$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$12\\pi$",
+          "misconception": "L'élève divise 30 par 5 au lieu de 5 par 30 : $6 \\times 2\\pi = 12\\pi$."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "En 30 secondes, le carrousel fait un tour complet, soit $2\\pi$ radians.",
+        "En 5 secondes, il fait $\\frac{5}{30} = \\frac{1}{6}$ de tour : $\\frac{1}{6} \\times 2\\pi = \\frac{\\pi}{3}$ radians."
+      ],
+      "hint": "Quelle fraction de tour le carrousel fait-il en 5 secondes ? Un tour mesure $2\\pi$ radians.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Cercle trigonométrique. Longueur d’arc. Radian. »"
+    },
+    {
+      "id": "EX-I002-D-02",
+      "skill_id": "I002",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Sur un cercle de rayon 8 cm, un arc mesure 6 cm. Quelle est la mesure, en radians, de l'angle au centre qui l'intercepte ?",
+      "image": null,
+      "answer": {
+        "value": 0.75,
+        "accepted": [
+          "3/4",
+          "3/4 rad",
+          "0,75 radian",
+          "0,75 radians",
+          "3/4 radian"
+        ],
+        "unit": "rad"
+      },
+      "solution_steps": [
+        "Sur un cercle de rayon $r$, un angle au centre de $\\alpha$ radians intercepte un arc de longueur $r \\times \\alpha$.",
+        "Ici $8 \\times \\alpha = 6$, donc $\\alpha = \\frac{6}{8} = 0{,}75$ radian."
+      ],
+      "hint": "La longueur de l'arc vaut le rayon fois l'angle en radians.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Cercle trigonométrique. Longueur d’arc. Radian. »"
+    },
+    {
+      "id": "EX-I002-E-01",
+      "skill_id": "I002",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Sur un cercle, un angle au centre de $\\frac{3\\pi}{8}$ radian intercepte un arc de longueur $6\\pi$ cm. Quel est le rayon du cercle, en cm ?",
+      "image": null,
+      "answer": {
+        "value": 16,
+        "unit": "cm"
+      },
+      "solution_steps": [
+        "Longueur de l'arc = rayon × angle en radians : $r \\times \\frac{3\\pi}{8} = 6\\pi$.",
+        "$r = 6\\pi \\times \\frac{8}{3\\pi} = \\frac{48}{3} = 16$ : le rayon mesure 16 cm."
+      ],
+      "hint": "Écris l'égalité « longueur = rayon × angle », puis isole le rayon.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Cercle trigonométrique. Longueur d’arc. Radian. »"
+    },
+    {
+      "id": "EX-I002-E-02",
+      "skill_id": "I002",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "On prend 3,14 pour valeur approchée de $\\pi$. Lequel de ces angles est le plus grand ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "2 radians",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "110°",
+          "misconception": "L'élève compare 110 et 2 sans convertir : 2 radians valent environ 114,6°."
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{5\\pi}{8}$ radian",
+          "misconception": "L'élève croit qu'un angle écrit avec $\\pi$ dépasse toujours un angle écrit sans $\\pi$ : $\\frac{5\\pi}{8}$ radian vaut 112,5°."
+        },
+        {
+          "key": "d",
+          "text": "$\\frac{7\\pi}{12}$ radian",
+          "misconception": "L'élève compare les numérateurs 7 et 5 sans les dénominateurs : $\\frac{7\\pi}{12}$ radian vaut 105°."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On convertit tout en degrés : $\\pi$ radians valent 180°.",
+        "2 radians valent $2 \\times \\frac{180}{\\pi} \\approx \\frac{360}{3{,}14} \\approx 114{,}6$° ; $\\frac{5\\pi}{8}$ radian vaut $\\frac{5 \\times 180}{8} = 112{,}5$° ; $\\frac{7\\pi}{12}$ radian vaut $\\frac{7 \\times 180}{12} = 105$°.",
+        "Le plus grand est l'angle de 2 radians."
+      ],
+      "hint": "Convertis chaque angle en degrés : 180° correspondent à $\\pi$ radians.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Cercle trigonométrique. Longueur d’arc. Radian. »"
+    },
+    {
+      "id": "EX-I002-M-01",
+      "skill_id": "I002",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une figure est formée de deux rayons d'un cercle de rayon 4 cm et de l'arc qu'ils interceptent. Son périmètre est 15 cm. Quelle est la mesure, en radians, de l'angle au centre ?",
+      "image": null,
+      "answer": {
+        "value": 1.75,
+        "accepted": [
+          "7/4",
+          "7/4 rad",
+          "1,75 radian",
+          "1,75 radians",
+          "7/4 radian",
+          "7/4 radians"
+        ],
+        "unit": "rad"
+      },
+      "solution_steps": [
+        "Le périmètre compte deux rayons et l'arc : l'arc mesure $15 - 2 \\times 4 = 7$ cm.",
+        "Arc = rayon × angle en radians : $4 \\times \\alpha = 7$, d'où $\\alpha = \\frac{7}{4} = 1{,}75$ radian."
+      ],
+      "hint": "Retire les deux rayons du périmètre pour trouver la longueur de l'arc.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Cercle trigonométrique. Longueur d’arc. Radian. »"
+    },
+    {
+      "id": "EX-I002-M-02",
+      "skill_id": "I002",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : un angle de 1 radian mesure moins de 60°.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "$\\pi$ radians valent 180°, donc 1 radian vaut $\\frac{180}{\\pi}$ degrés.",
+        "$\\pi > 3$, donc $\\frac{180}{\\pi} < \\frac{180}{3} = 60$ : 1 radian mesure moins de 60° (environ 57,3°). C'est vrai."
+      ],
+      "hint": "Combien de degrés vaut 1 radian ? Compare $\\pi$ à 3.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Cercle trigonométrique. Longueur d’arc. Radian. »"
+    },
+    {
+      "id": "EX-I003-D-01",
+      "skill_id": "I003",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Sur le cercle trigonométrique ci-dessous, les petits traits marquent les multiples de $\\frac{\\pi}{6}$. Quel point est l'image du réel $\\frac{19\\pi}{6}$ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 300\" width=\"328\" height=\"300\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Cercle trigonométrique gradué avec trois points P, Q et R</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"28.0\" y1=\"150.0\" x2=\"300.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"286.0\" x2=\"164.0\" y2=\"14.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M306.0,150.0 l-9,-4.5 v9 z\" fill=\"#334155\"/><path d=\"M164.0,8.0 l-4.5,9 h9 z\" fill=\"#334155\"/><circle cx=\"164.0\" cy=\"150.0\" r=\"110.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"269.0\" y1=\"150.0\" x2=\"279.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"254.9\" y1=\"97.5\" x2=\"263.6\" y2=\"92.5\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"216.5\" y1=\"59.1\" x2=\"221.5\" y2=\"50.4\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"45.0\" x2=\"164.0\" y2=\"35.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"111.5\" y1=\"59.1\" x2=\"106.5\" y2=\"50.4\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"73.1\" y1=\"97.5\" x2=\"64.4\" y2=\"92.5\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"59.0\" y1=\"150.0\" x2=\"49.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"73.1\" y1=\"202.5\" x2=\"64.4\" y2=\"207.5\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"111.5\" y1=\"240.9\" x2=\"106.5\" y2=\"249.6\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"255.0\" x2=\"164.0\" y2=\"265.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"216.5\" y1=\"240.9\" x2=\"221.5\" y2=\"249.6\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"254.9\" y1=\"202.5\" x2=\"263.6\" y2=\"207.5\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"155.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#334155\">O</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"279.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#334155\">I</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"155.0\" y=\"35.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#334155\">J</text><circle cx=\"274.0\" cy=\"150.0\" r=\"3.5\" fill=\"#334155\"/><circle cx=\"164.0\" cy=\"40.0\" r=\"3.5\" fill=\"#334155\"/><circle cx=\"68.7\" cy=\"205.0\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"54.0\" y=\"218.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">P</text><circle cx=\"68.7\" cy=\"95.0\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"54.0\" y=\"91.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">Q</text><circle cx=\"259.3\" cy=\"95.0\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"274.0\" y=\"91.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">R</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$Q$",
+          "misconception": "L'élève tourne dans le sens des aiguilles d'une montre pour un réel positif : $Q$ est l'image de $-\\frac{19\\pi}{6}$."
+        },
+        {
+          "key": "b",
+          "text": "$P$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$R$",
+          "misconception": "L'élève retire $\\pi$ au lieu d'un tour complet : $R$ est l'image de $\\frac{19\\pi}{6} - \\pi$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "$\\frac{19\\pi}{6} = \\frac{12\\pi}{6} + \\frac{7\\pi}{6} = 2\\pi + \\frac{7\\pi}{6}$ : on fait un tour complet, qui ramène en $I$, puis $\\frac{7\\pi}{6}$ de plus.",
+        "$\\frac{19\\pi}{6}$ est positif : on tourne dans le sens direct, contraire des aiguilles d'une montre. $\\frac{7\\pi}{6}$, c'est 7 graduations de $\\frac{\\pi}{6}$ : on dépasse d'une graduation le point d'abscisse $-1$, sous l'axe des abscisses.",
+        "C'est $P$."
+      ],
+      "hint": "Retire un tour complet, $2\\pi$, à $\\frac{19\\pi}{6}$ : que reste-t-il ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Placer un point sur le cercle trigonométrique. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-I003-D-02",
+      "skill_id": "I003",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Sur le cercle trigonométrique, $J$ est le point de coordonnées $(0 ; 1)$. Vrai ou faux : $J$ est l'image du réel $-\\frac{\\pi}{2}$.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Pour un réel négatif, on tourne à partir de $I$ dans le sens des aiguilles d'une montre.",
+        "Un quart de tour dans ce sens mène au point de coordonnées $(0 ; -1)$ : c'est l'image de $-\\frac{\\pi}{2}$.",
+        "$J$ est l'image de $\\frac{\\pi}{2}$, pas de $-\\frac{\\pi}{2}$ : c'est faux."
+      ],
+      "hint": "Dans quel sens tourne-t-on pour un réel négatif ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Enroulement de la droite sur le cercle trigonométrique. Image d’un nombre réel. »"
+    },
+    {
+      "id": "EX-I003-E-01",
+      "skill_id": "I003",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "$M$ est un point du cercle trigonométrique ci-dessous, gradué de $\\frac{\\pi}{6}$ en $\\frac{\\pi}{6}$. Donne le réel de l'intervalle $[2\\pi ; 4\\pi[$ dont $M$ est l'image.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 300\" width=\"328\" height=\"300\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Cercle trigonométrique gradué avec un point M</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"28.0\" y1=\"150.0\" x2=\"300.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"286.0\" x2=\"164.0\" y2=\"14.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M306.0,150.0 l-9,-4.5 v9 z\" fill=\"#334155\"/><path d=\"M164.0,8.0 l-4.5,9 h9 z\" fill=\"#334155\"/><circle cx=\"164.0\" cy=\"150.0\" r=\"110.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"269.0\" y1=\"150.0\" x2=\"279.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"254.9\" y1=\"97.5\" x2=\"263.6\" y2=\"92.5\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"216.5\" y1=\"59.1\" x2=\"221.5\" y2=\"50.4\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"45.0\" x2=\"164.0\" y2=\"35.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"111.5\" y1=\"59.1\" x2=\"106.5\" y2=\"50.4\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"73.1\" y1=\"97.5\" x2=\"64.4\" y2=\"92.5\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"59.0\" y1=\"150.0\" x2=\"49.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"73.1\" y1=\"202.5\" x2=\"64.4\" y2=\"207.5\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"111.5\" y1=\"240.9\" x2=\"106.5\" y2=\"249.6\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"255.0\" x2=\"164.0\" y2=\"265.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"216.5\" y1=\"240.9\" x2=\"221.5\" y2=\"249.6\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"254.9\" y1=\"202.5\" x2=\"263.6\" y2=\"207.5\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"155.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#334155\">O</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"279.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#334155\">I</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"155.0\" y=\"35.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#334155\">J</text><circle cx=\"274.0\" cy=\"150.0\" r=\"3.5\" fill=\"#334155\"/><circle cx=\"164.0\" cy=\"40.0\" r=\"3.5\" fill=\"#334155\"/><circle cx=\"259.3\" cy=\"205.0\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"274.0\" y=\"218.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">M</text></svg>",
+      "answer": {
+        "value": "23pi/6",
+        "forme": "expression",
+        "variables": []
+      },
+      "solution_steps": [
+        "Depuis $I$, dans le sens des aiguilles d'une montre, on atteint $M$ après une graduation : $M$ est l'image de $-\\frac{\\pi}{6}$.",
+        "Les réels qui ont $M$ pour image sont les $-\\frac{\\pi}{6} + 2k\\pi$, avec $k$ entier. Avec $k = 2$ : $-\\frac{\\pi}{6} + 4\\pi = \\frac{23\\pi}{6}$.",
+        "$2\\pi = \\frac{12\\pi}{6} \\leqslant \\frac{23\\pi}{6} < \\frac{24\\pi}{6} = 4\\pi$ : c'est le réel cherché. Avec $k = 1$, $\\frac{11\\pi}{6}$ est trop petit."
+      ],
+      "hint": "Trouve d'abord un réel dont $M$ est l'image, puis ajoute des tours complets de $2\\pi$.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Enroulement de la droite sur le cercle trigonométrique. Image d’un nombre réel. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-I003-E-02",
+      "skill_id": "I003",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "$M$ est l'image du réel $\\frac{\\pi}{3}$ sur le cercle trigonométrique. Combien de réels de l'intervalle $[-2\\pi ; 5\\pi]$ ont $M$ pour image ?",
+      "image": null,
+      "answer": {
+        "value": 4
+      },
+      "solution_steps": [
+        "Les réels qui ont $M$ pour image sont les $\\frac{\\pi}{3} + 2k\\pi$, avec $k$ entier.",
+        "Dans $[-2\\pi ; 5\\pi]$ : $-\\frac{5\\pi}{3}$, $\\frac{\\pi}{3}$, $\\frac{7\\pi}{3}$ et $\\frac{13\\pi}{3}$ ($k = -1, 0, 1, 2$).",
+        "$\\frac{19\\pi}{3}$ dépasse $5\\pi = \\frac{15\\pi}{3}$, et $-\\frac{11\\pi}{3}$ est plus petit que $-2\\pi = -\\frac{6\\pi}{3}$ : il y en a 4."
+      ],
+      "hint": "Ajoute ou retire des tours complets de $2\\pi$ à $\\frac{\\pi}{3}$.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Enroulement de la droite sur le cercle trigonométrique. Image d’un nombre réel. »"
+    },
+    {
+      "id": "EX-I003-M-01",
+      "skill_id": "I003",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Un point part de $I$ et parcourt le cercle trigonométrique dans le sens direct, à la vitesse d'une unité de longueur par seconde. Au bout de combien de secondes passe-t-il pour la deuxième fois en $J(0 ; 1)$ ? Donne la valeur exacte.",
+      "image": null,
+      "answer": {
+        "value": "5pi/2",
+        "forme": "expression",
+        "variables": [],
+        "unit": "s"
+      },
+      "solution_steps": [
+        "Le cercle trigonométrique a pour rayon 1 : la longueur parcourue depuis $I$ dans le sens direct est le réel dont le point atteint est l'image.",
+        "$J$ est l'image de $\\frac{\\pi}{2}$ et de $\\frac{\\pi}{2} + 2\\pi$, $\\frac{\\pi}{2} + 4\\pi$, … : le point y passe aux instants $\\frac{\\pi}{2}$, $\\frac{\\pi}{2} + 2\\pi$, …",
+        "La deuxième fois, c'est au bout de $\\frac{\\pi}{2} + 2\\pi = \\frac{5\\pi}{2}$ secondes."
+      ],
+      "hint": "Un tour complet du cercle trigonométrique mesure $2\\pi$.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Enroulement de la droite sur le cercle trigonométrique. Image d’un nombre réel. »"
+    },
+    {
+      "id": "EX-I003-M-02",
+      "skill_id": "I003",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "$M$ est l'image d'un réel $x$ sur le cercle trigonométrique ci-dessous, gradué de $\\frac{\\pi}{6}$ en $\\frac{\\pi}{6}$. Quel point est l'image de $x + \\frac{\\pi}{2}$ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 300\" width=\"328\" height=\"300\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Cercle trigonométrique gradué avec cinq points M, A, B, C et D</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"28.0\" y1=\"150.0\" x2=\"300.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"286.0\" x2=\"164.0\" y2=\"14.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M306.0,150.0 l-9,-4.5 v9 z\" fill=\"#334155\"/><path d=\"M164.0,8.0 l-4.5,9 h9 z\" fill=\"#334155\"/><circle cx=\"164.0\" cy=\"150.0\" r=\"110.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"269.0\" y1=\"150.0\" x2=\"279.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"254.9\" y1=\"97.5\" x2=\"263.6\" y2=\"92.5\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"216.5\" y1=\"59.1\" x2=\"221.5\" y2=\"50.4\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"45.0\" x2=\"164.0\" y2=\"35.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"111.5\" y1=\"59.1\" x2=\"106.5\" y2=\"50.4\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"73.1\" y1=\"97.5\" x2=\"64.4\" y2=\"92.5\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"59.0\" y1=\"150.0\" x2=\"49.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"73.1\" y1=\"202.5\" x2=\"64.4\" y2=\"207.5\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"111.5\" y1=\"240.9\" x2=\"106.5\" y2=\"249.6\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"255.0\" x2=\"164.0\" y2=\"265.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"216.5\" y1=\"240.9\" x2=\"221.5\" y2=\"249.6\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"254.9\" y1=\"202.5\" x2=\"263.6\" y2=\"207.5\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"155.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#334155\">O</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"279.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#334155\">I</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"155.0\" y=\"35.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#334155\">J</text><circle cx=\"274.0\" cy=\"150.0\" r=\"3.5\" fill=\"#334155\"/><circle cx=\"164.0\" cy=\"40.0\" r=\"3.5\" fill=\"#334155\"/><circle cx=\"259.3\" cy=\"95.0\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"274.0\" y=\"91.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">M</text><circle cx=\"109.0\" cy=\"54.7\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"100.5\" y=\"45.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">A</text><circle cx=\"219.0\" cy=\"245.3\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"227.5\" y=\"265.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">B</text><circle cx=\"219.0\" cy=\"54.7\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"227.5\" y=\"45.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">C</text><circle cx=\"68.7\" cy=\"205.0\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"54.0\" y=\"218.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">D</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$B$",
+          "misconception": "L'élève tourne d'un quart de tour dans le sens des aiguilles d'une montre : $B$ est l'image de $x - \\frac{\\pi}{2}$."
+        },
+        {
+          "key": "b",
+          "text": "$C$",
+          "misconception": "L'élève avance d'une seule graduation au lieu de trois : $C$ est l'image de $x + \\frac{\\pi}{6}$."
+        },
+        {
+          "key": "c",
+          "text": "$D$",
+          "misconception": "L'élève fait un demi-tour au lieu d'un quart de tour : $D$ est l'image de $x + \\pi$."
+        },
+        {
+          "key": "d",
+          "text": "$A$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Ajouter $\\frac{\\pi}{2}$ à $x$, c'est tourner d'un quart de tour à partir de $M$, dans le sens direct (contraire des aiguilles d'une montre).",
+        "Un quart de tour, c'est trois graduations de $\\frac{\\pi}{6}$ : on arrive en $A$."
+      ],
+      "hint": "Ajouter $\\frac{\\pi}{2}$ revient à tourner d'un quart de tour : dans quel sens ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Placer un point sur le cercle trigonométrique. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-I004-D-01",
+      "skill_id": "I004",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Lequel de ces points du cercle trigonométrique est l'image d'un réel $x$ tel que $\\cos x < 0$ et $\\sin x > 0$ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 300\" width=\"328\" height=\"300\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Cercle trigonométrique avec quatre points A, B, C et D</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"28.0\" y1=\"150.0\" x2=\"300.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"286.0\" x2=\"164.0\" y2=\"14.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M306.0,150.0 l-9,-4.5 v9 z\" fill=\"#334155\"/><path d=\"M164.0,8.0 l-4.5,9 h9 z\" fill=\"#334155\"/><circle cx=\"164.0\" cy=\"150.0\" r=\"110.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"155.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#334155\">O</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"279.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#334155\">I</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"155.0\" y=\"35.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#334155\">J</text><circle cx=\"274.0\" cy=\"150.0\" r=\"3.5\" fill=\"#334155\"/><circle cx=\"164.0\" cy=\"40.0\" r=\"3.5\" fill=\"#334155\"/><circle cx=\"219.0\" cy=\"54.7\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"227.5\" y=\"45.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">A</text><circle cx=\"86.2\" cy=\"72.2\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"74.2\" y=\"65.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">B</text><circle cx=\"68.7\" cy=\"205.0\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"54.0\" y=\"218.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">C</text><circle cx=\"259.3\" cy=\"205.0\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"274.0\" y=\"218.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">D</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$A$",
+          "misconception": "L'élève ne regarde que $\\sin x > 0$ : $A$ est au-dessus de l'axe des abscisses, mais à droite de l'axe des ordonnées."
+        },
+        {
+          "key": "b",
+          "text": "$B$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$C$",
+          "misconception": "L'élève ne regarde que $\\cos x < 0$ : $C$ est à gauche de l'axe des ordonnées, mais au-dessous de l'axe des abscisses."
+        },
+        {
+          "key": "d",
+          "text": "$D$",
+          "misconception": "L'élève échange abscisse et ordonnée : $D$ a une abscisse positive et une ordonnée négative."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "$\\cos x$ est l'abscisse du point image de $x$, et $\\sin x$ son ordonnée.",
+        "Une abscisse négative et une ordonnée positive : le point est dans le quart en haut à gauche. C'est $B$."
+      ],
+      "hint": "$\\cos x$ se lit sur l'axe des abscisses, $\\sin x$ sur l'axe des ordonnées.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Cosinus et sinus d’un nombre réel. Lien avec le sinus et le cosinus dans un triangle rectangle. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-I004-D-02",
+      "skill_id": "I004",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "On sait que $\\cos x = 0{,}7$. Que vaut $\\sin^2 x$ ?",
+      "image": null,
+      "answer": {
+        "value": 0.51
+      },
+      "solution_steps": [
+        "Pour tout réel $x$, $\\cos^2 x + \\sin^2 x = 1$ : c'est le théorème de Pythagore dans le cercle de rayon 1.",
+        "$\\sin^2 x = 1 - 0{,}7^2 = 1 - 0{,}49 = 0{,}51$."
+      ],
+      "hint": "Utilise la relation entre $\\cos^2 x$ et $\\sin^2 x$.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Cosinus et sinus d’un nombre réel. Lien avec le sinus et le cosinus dans un triangle rectangle. »"
+    },
+    {
+      "id": "EX-I004-E-01",
+      "skill_id": "I004",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "On sait seulement que $\\cos x = -\\frac{1}{3}$. Quelles valeurs $\\sin x$ peut-il prendre ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\sqrt{\\frac{8}{9}}$ seulement",
+          "misconception": "L'élève oublie que $\\sin x$ peut être négatif : le quart du cercle n'est pas donné."
+        },
+        {
+          "key": "b",
+          "text": "$\\sqrt{\\frac{2}{3}}$ ou $-\\sqrt{\\frac{2}{3}}$",
+          "misconception": "L'élève calcule $1 - \\frac{1}{3}$ sans élever $\\cos x$ au carré."
+        },
+        {
+          "key": "c",
+          "text": "$-\\sqrt{\\frac{8}{9}}$ seulement",
+          "misconception": "L'élève croit que $\\sin x$ a toujours le signe de $\\cos x$."
+        },
+        {
+          "key": "d",
+          "text": "$\\sqrt{\\frac{8}{9}}$ ou $-\\sqrt{\\frac{8}{9}}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "$\\sin^2 x = 1 - \\cos^2 x = 1 - \\frac{1}{9} = \\frac{8}{9}$.",
+        "Les nombres dont le carré vaut $\\frac{8}{9}$ sont $\\sqrt{\\frac{8}{9}}$ et $-\\sqrt{\\frac{8}{9}}$ : $\\sin x = \\sqrt{\\frac{8}{9}}$ ou $\\sin x = -\\sqrt{\\frac{8}{9}}$.",
+        "Sans le quart du cercle, les deux sont possibles : deux points du cercle ont pour abscisse $-\\frac{1}{3}$, symétriques par rapport à l'axe des abscisses."
+      ],
+      "hint": "Calcule $\\sin^2 x$, puis pense aux deux signes possibles.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Cosinus et sinus d’un nombre réel. Lien avec le sinus et le cosinus dans un triangle rectangle. »"
+    },
+    {
+      "id": "EX-I004-E-02",
+      "skill_id": "I004",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : le point de coordonnées $(0{,}4 ; 0{,}9)$ est sur le cercle trigonométrique.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Le cercle trigonométrique a pour centre $O$ et pour rayon 1 : un point $(a ; b)$ y est si et seulement si $a^2 + b^2 = 1$ (théorème de Pythagore).",
+        "$0{,}4^2 + 0{,}9^2 = 0{,}16 + 0{,}81 = 0{,}97$, différent de 1 : le point n'est pas sur le cercle. C'est faux."
+      ],
+      "hint": "Calcule le carré de la distance du point à $O$.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Cosinus et sinus d’un nombre réel. Lien avec le sinus et le cosinus dans un triangle rectangle. »"
+    },
+    {
+      "id": "EX-I004-M-01",
+      "skill_id": "I004",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "On sait que $0 < x < \\frac{\\pi}{2}$ et que $\\cos x = 2\\sin x$. Que vaut $\\sin^2 x$ ?",
+      "image": null,
+      "answer": {
+        "value": 0.2,
+        "accepted": [
+          "1/5"
+        ]
+      },
+      "solution_steps": [
+        "$\\cos^2 x + \\sin^2 x = 1$ et $\\cos x = 2\\sin x$ donnent $(2\\sin x)^2 + \\sin^2 x = 1$, soit $4\\sin^2 x + \\sin^2 x = 1$.",
+        "$5\\sin^2 x = 1$, donc $\\sin^2 x = \\frac{1}{5} = 0{,}2$."
+      ],
+      "hint": "Remplace $\\cos x$ par $2\\sin x$ dans $\\cos^2 x + \\sin^2 x = 1$.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Cosinus et sinus d’un nombre réel. Lien avec le sinus et le cosinus dans un triangle rectangle. »"
+    },
+    {
+      "id": "EX-I004-M-02",
+      "skill_id": "I004",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "On sait que $\\pi < x < \\frac{3\\pi}{2}$. Lequel de ces couples peut être $(\\cos x ; \\sin x)$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$(-\\frac{\\sqrt{5}}{3} ; \\frac{2}{3})$",
+          "misconception": "L'élève oublie que le sinus est négatif dans le quart en bas à gauche."
+        },
+        {
+          "key": "b",
+          "text": "$(\\frac{\\sqrt{5}}{3} ; -\\frac{2}{3})$",
+          "misconception": "L'élève place l'image de $x$ dans le quart en bas à droite, où le cosinus est positif."
+        },
+        {
+          "key": "c",
+          "text": "$(-\\frac{\\sqrt{5}}{3} ; -\\frac{2}{3})$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$(-\\frac{2}{3} ; -\\frac{1}{3})$",
+          "misconception": "L'élève vérifie les signes mais pas la relation $\\cos^2 x + \\sin^2 x = 1$ : la somme des carrés vaut $\\frac{5}{9}$."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Pour $\\pi < x < \\frac{3\\pi}{2}$, le point image est dans le quart en bas à gauche : $\\cos x < 0$ et $\\sin x < 0$.",
+        "Restent $(-\\frac{\\sqrt{5}}{3} ; -\\frac{2}{3})$ et $(-\\frac{2}{3} ; -\\frac{1}{3})$. Pour le premier, $\\frac{5}{9} + \\frac{4}{9} = 1$ ; pour le second, $\\frac{4}{9} + \\frac{1}{9} = \\frac{5}{9}$, différent de 1.",
+        "Le seul couple possible est $(-\\frac{\\sqrt{5}}{3} ; -\\frac{2}{3})$."
+      ],
+      "hint": "Vérifie les signes selon le quart du cercle, puis la relation $\\cos^2 x + \\sin^2 x = 1$.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Cosinus et sinus d’un nombre réel. Lien avec le sinus et le cosinus dans un triangle rectangle. »"
+    },
+    {
+      "id": "EX-I007-D-01",
+      "skill_id": "I007",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Pour quel réel $x$ de $[0 ; \\frac{\\pi}{2}]$ a-t-on $\\sin x = \\frac{\\sqrt{3}}{2}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{\\pi}{6}$",
+          "misconception": "L'élève échange les valeurs du cosinus et du sinus : $\\cos \\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$, mais $\\sin \\frac{\\pi}{6} = \\frac{1}{2}$."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{\\pi}{3}$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{\\pi}{4}$",
+          "misconception": "L'élève confond $\\frac{\\sqrt{3}}{2}$ et $\\frac{\\sqrt{2}}{2}$ : $\\sin \\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Dans le premier quart, le point du cercle d'ordonnée $\\frac{\\sqrt{3}}{2}$ est l'image de $\\frac{\\pi}{3}$ : $\\sin \\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}$.",
+        "Les autres valeurs : $\\sin \\frac{\\pi}{6} = \\frac{1}{2}$ et $\\sin \\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$, différentes de $\\frac{\\sqrt{3}}{2}$."
+      ],
+      "hint": "Cherche sur le cercle le point du premier quart dont l'ordonnée vaut $\\frac{\\sqrt{3}}{2}$.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Valeurs remarquables. »"
+    },
+    {
+      "id": "EX-I007-D-02",
+      "skill_id": "I007",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : $\\cos \\pi + \\sin \\frac{\\pi}{2} = 0$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "L'image de $\\pi$ est le point de coordonnées $(-1 ; 0)$, au bout d'un demi-tour : $\\cos \\pi = -1$.",
+        "L'image de $\\frac{\\pi}{2}$ est le point $J$, de coordonnées $(0 ; 1)$ : $\\sin \\frac{\\pi}{2} = 1$.",
+        "$\\cos \\pi + \\sin \\frac{\\pi}{2} = -1 + 1 = 0$ : c'est vrai."
+      ],
+      "hint": "Place les images de $\\pi$ et de $\\frac{\\pi}{2}$ sur le cercle : quelles sont leurs coordonnées ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Valeurs remarquables. »"
+    },
+    {
+      "id": "EX-I007-E-01",
+      "skill_id": "I007",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "$A$ est l'image de $\\frac{\\pi}{6}$ et $B$ celle de $\\frac{\\pi}{2}$ sur le cercle trigonométrique. Quelle est la longueur $AB$ ?",
+      "image": null,
+      "answer": {
+        "value": 1
+      },
+      "solution_steps": [
+        "$A$ a pour coordonnées $(\\cos \\frac{\\pi}{6} ; \\sin \\frac{\\pi}{6}) = (\\frac{\\sqrt{3}}{2} ; \\frac{1}{2})$, et $B$ pour coordonnées $(0 ; 1)$.",
+        "Le triangle rectangle de côtés parallèles aux axes a des côtés de l'angle droit de longueurs $\\frac{\\sqrt{3}}{2}$ et $1 - \\frac{1}{2} = \\frac{1}{2}$.",
+        "Théorème de Pythagore : $AB^2 = \\frac{3}{4} + \\frac{1}{4} = 1$, donc $AB = 1$.",
+        "Contrôle : le triangle $OAB$ a deux côtés de longueur 1 et un angle de $\\frac{\\pi}{2} - \\frac{\\pi}{6} = \\frac{\\pi}{3}$, soit 60°, en $O$ : il est équilatéral."
+      ],
+      "hint": "Écris les coordonnées de $A$ et de $B$, puis utilise le théorème de Pythagore.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Valeurs remarquables. »"
+    },
+    {
+      "id": "EX-I007-E-02",
+      "skill_id": "I007",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Lequel de ces nombres est le plus grand ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\cos \\frac{\\pi}{3}$",
+          "misconception": "L'élève croit que le cosinus grandit avec le réel : $\\frac{\\pi}{3}$ est le plus grand des réels écrits."
+        },
+        {
+          "key": "b",
+          "text": "$\\sin \\frac{\\pi}{4}$",
+          "misconception": "L'élève pense que la valeur du milieu du premier quart est la plus grande."
+        },
+        {
+          "key": "c",
+          "text": "$\\sin \\frac{\\pi}{6}$",
+          "misconception": "L'élève échange les valeurs de $\\frac{\\pi}{6}$ et de $\\frac{\\pi}{3}$ : il croit $\\sin \\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$."
+        },
+        {
+          "key": "d",
+          "text": "$\\cos \\frac{\\pi}{6}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "$\\cos \\frac{\\pi}{3} = \\frac{1}{2}$, $\\sin \\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2} \\approx 0{,}71$, $\\cos \\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2} \\approx 0{,}87$ et $\\sin \\frac{\\pi}{6} = \\frac{1}{2}$.",
+        "Le plus grand est $\\cos \\frac{\\pi}{6}$ : l'image de $\\frac{\\pi}{6}$ est la plus à droite des trois points du premier quart."
+      ],
+      "hint": "Donne la valeur exacte de chacun, puis compare $\\frac{1}{2}$, $\\frac{\\sqrt{2}}{2}$ et $\\frac{\\sqrt{3}}{2}$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Valeurs remarquables. »"
+    },
+    {
+      "id": "EX-I007-M-01",
+      "skill_id": "I007",
+      "level": "maitrise",
+      "type": "ordre",
+      "statement": "$M$ est l'image de $\\frac{\\pi}{3}$ sur le cercle trigonométrique, et $I$ le point de coordonnées $(1 ; 0)$. On veut démontrer que $\\cos \\frac{\\pi}{3} = \\frac{1}{2}$. Remets les étapes dans l'ordre.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "L'abscisse de $M$ est donc $OH = \\frac{1}{2}$, d'où $\\cos \\frac{\\pi}{3} = \\frac{1}{2}$.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Dans ce triangle équilatéral, la hauteur issue de $M$ est aussi une médiane : elle coupe $[OI]$ en son milieu $H$.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Ce point $H$ est sur l'axe des abscisses, à la verticale de $M$ : il a la même abscisse que $M$, et $OH = \\frac{OI}{2} = \\frac{1}{2}$.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Le triangle $OIM$ est isocèle en $O$, car $OI = OM = 1$, et son angle en $O$ mesure $\\frac{\\pi}{3}$, soit 60° ; ses deux autres angles, égaux, mesurent $(180° - 60°) \\div 2 = 60°$ : il est équilatéral.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d,b,c,a"
+      },
+      "solution_steps": [
+        "On reconnaît d'abord un triangle équilatéral, puis on utilise sa hauteur.",
+        "Ordre : d (le triangle $OIM$ est équilatéral), b (sa hauteur issue de $M$ est une médiane), c ($H$ est sur l'axe des abscisses, à la verticale de $M$), a (conclusion)."
+      ],
+      "hint": "Quelle est la nature du triangle $OIM$ ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Démonstration : « Calcul de cos »"
+    },
+    {
+      "id": "EX-I007-M-02",
+      "skill_id": "I007",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "$A$ et $B$ sont les images de $\\frac{\\pi}{4}$ et de $\\frac{\\pi}{6}$ sur le cercle trigonométrique ; $H$ et $K$ sont les points de l'axe des abscisses qui ont la même abscisse que $A$ et que $B$. Quelle est la longueur $HK$ ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "$H$ a pour abscisse $\\cos \\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$, et $K$ a pour abscisse $\\cos \\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$.",
+        "$\\frac{\\sqrt{3}}{2} > \\frac{\\sqrt{2}}{2}$, donc $HK = \\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{2}}{2} = \\frac{\\sqrt{3} - \\sqrt{2}}{2}$."
+      ],
+      "hint": "L'abscisse d'un point image est le cosinus du réel : quelles sont les valeurs exactes de $\\cos \\frac{\\pi}{4}$ et de $\\cos \\frac{\\pi}{6}$ ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Valeurs remarquables. »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{\\sqrt{2} - 1}{2}$",
+          "misconception": "L'élève échange les valeurs de $\\frac{\\pi}{6}$ et de $\\frac{\\pi}{3}$ : il prend $\\cos \\frac{\\pi}{6} = \\frac{1}{2}$."
+        },
+        {
+          "key": "b",
+          "text": "$\\sqrt{3} - \\sqrt{2}$",
+          "misconception": "L'élève oublie le dénominateur 2 des deux cosinus."
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{\\sqrt{3} - \\sqrt{2}}{2}$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$\\frac{\\sqrt{2} - \\sqrt{3}}{2}$",
+          "misconception": "L'élève soustrait dans le mauvais ordre : une longueur est positive."
+        }
+      ]
+    },
+    {
+      "id": "EX-I021-D-01",
+      "skill_id": "I021",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "$M$ est l'image de $\\frac{\\pi}{3}$ sur le cercle trigonométrique ci-dessous. Quel point est l'image de $-\\frac{\\pi}{3}$ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 300\" width=\"328\" height=\"300\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Cercle trigonométrique avec le point M et trois points A, B et C</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"28.0\" y1=\"150.0\" x2=\"300.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"286.0\" x2=\"164.0\" y2=\"14.0\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M306.0,150.0 l-9,-4.5 v9 z\" fill=\"#334155\"/><path d=\"M164.0,8.0 l-4.5,9 h9 z\" fill=\"#334155\"/><circle cx=\"164.0\" cy=\"150.0\" r=\"110.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"155.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#334155\">O</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"279.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#334155\">I</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"155.0\" y=\"35.0\" font-size=\"15\" text-anchor=\"end\" fill=\"#334155\">J</text><circle cx=\"274.0\" cy=\"150.0\" r=\"3.5\" fill=\"#334155\"/><circle cx=\"164.0\" cy=\"40.0\" r=\"3.5\" fill=\"#334155\"/><circle cx=\"219.0\" cy=\"54.7\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"227.5\" y=\"45.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">M</text><circle cx=\"109.0\" cy=\"54.7\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"100.5\" y=\"45.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">A</text><circle cx=\"109.0\" cy=\"245.3\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"100.5\" y=\"265.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">B</text><circle cx=\"219.0\" cy=\"245.3\" r=\"4\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"227.5\" y=\"265.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">C</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"204.0\" y=\"85.7\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">π/3</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$A$",
+          "misconception": "L'élève prend le symétrique par rapport à l'axe des ordonnées : $A$ est l'image de $\\pi - \\frac{\\pi}{3}$."
+        },
+        {
+          "key": "b",
+          "text": "$B$",
+          "misconception": "L'élève prend le symétrique par rapport à l'origine : $B$ est l'image de $\\pi + \\frac{\\pi}{3}$."
+        },
+        {
+          "key": "c",
+          "text": "$C$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "L'image de $-x$ est le symétrique de l'image de $x$ par rapport à l'axe des abscisses : même abscisse, ordonnée opposée.",
+        "C'est le point $C$ : $\\cos(-\\frac{\\pi}{3}) = \\cos \\frac{\\pi}{3}$ et $\\sin(-\\frac{\\pi}{3}) = -\\sin \\frac{\\pi}{3}$."
+      ],
+      "hint": "Quelle symétrie échange les images de $x$ et de $-x$ ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-I021-D-02",
+      "skill_id": "I021",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "On sait que $\\cos x = 0{,}3$. Que vaut $\\cos(\\pi - x)$ ?",
+      "image": null,
+      "answer": {
+        "value": -0.3
+      },
+      "solution_steps": [
+        "Les images de $x$ et de $\\pi - x$ sont symétriques par rapport à l'axe des ordonnées : leurs abscisses sont opposées.",
+        "$\\cos(\\pi - x) = -\\cos x = -0{,}3$."
+      ],
+      "hint": "Place les images de $x$ et de $\\pi - x$ : quelle symétrie les échange ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥. »"
+    },
+    {
+      "id": "EX-I021-E-01",
+      "skill_id": "I021",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "On sait que $\\sin x = 0{,}4$. Que vaut $\\cos(\\frac{\\pi}{2} - x)$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$0{,}4$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$-0{,}4$",
+          "misconception": "L'élève change le signe comme pour $\\pi - x$ : passer de $x$ à $\\frac{\\pi}{2} - x$ échange abscisse et ordonnée sans changer les signes."
+        },
+        {
+          "key": "c",
+          "text": "$0{,}6$",
+          "misconception": "L'élève calcule $1 - 0{,}4$, comme si le cosinus et le sinus avaient pour somme 1."
+        },
+        {
+          "key": "d",
+          "text": "$\\sqrt{0{,}84}$",
+          "misconception": "L'élève calcule une valeur possible de $\\cos x$ par $\\cos^2 x + \\sin^2 x = 1$, au lieu de $\\cos(\\frac{\\pi}{2} - x)$."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Angles associés : pour tout réel $x$, $\\cos(\\frac{\\pi}{2} - x) = \\sin x$ (l'abscisse de l'image de $\\frac{\\pi}{2} - x$ est l'ordonnée de l'image de $x$).",
+        "$\\cos(\\frac{\\pi}{2} - x) = \\sin x = 0{,}4$."
+      ],
+      "hint": "Quelle relation entre angles associés lie $\\cos(\\frac{\\pi}{2} - x)$ à $\\cos x$ ou à $\\sin x$ ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥. »"
+    },
+    {
+      "id": "EX-I021-E-02",
+      "skill_id": "I021",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Donne le réel $x$ de $]\\frac{3\\pi}{2} ; 2\\pi[$ tel que $\\cos x = \\frac{1}{2}$.",
+      "image": null,
+      "answer": {
+        "value": "5pi/3",
+        "forme": "expression",
+        "variables": []
+      },
+      "solution_steps": [
+        "Pour $x$ dans $]\\frac{3\\pi}{2} ; 2\\pi[$, le point image est dans le quart en bas à droite.",
+        "$\\cos \\frac{\\pi}{3} = \\frac{1}{2}$ et $\\cos(-\\frac{\\pi}{3}) = \\cos \\frac{\\pi}{3} = \\frac{1}{2}$. Mais $-\\frac{\\pi}{3}$ n'appartient pas à $]\\frac{3\\pi}{2} ; 2\\pi[$ : on ajoute un tour, $-\\frac{\\pi}{3} + 2\\pi = \\frac{5\\pi}{3}$, qui a la même image et appartient à l'intervalle.",
+        "C'est le seul : dans ce quart du cercle, un seul point a pour abscisse $\\frac{1}{2}$."
+      ],
+      "hint": "Pars de $\\cos \\frac{\\pi}{3} = \\frac{1}{2}$ et cherche le point symétrique qui convient.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥. »"
+    },
+    {
+      "id": "EX-I021-M-01",
+      "skill_id": "I021",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "$a$ est un réel tel que $\\cos a = 0{,}81$. Que vaut $\\cos(a - \\pi)$ ?",
+      "image": null,
+      "answer": {
+        "value": -0.81
+      },
+      "solution_steps": [
+        "$a - \\pi = -(\\pi - a)$, et $\\cos(-y) = \\cos y$ : $\\cos(a - \\pi) = \\cos(\\pi - a)$.",
+        "$\\cos(\\pi - a) = -\\cos a = -0{,}81$."
+      ],
+      "hint": "Écris $a - \\pi$ comme l'opposé de $\\pi - a$, puis utilise les angles associés.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥. »"
+    },
+    {
+      "id": "EX-I021-M-02",
+      "skill_id": "I021",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "$A$, $B$ et $C$ sont les images de $\\frac{\\pi}{6}$, $\\frac{7\\pi}{6}$ et $\\frac{2\\pi}{3}$ sur le cercle trigonométrique. Quel est le périmètre du triangle $ABC$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$1 + 2\\sqrt{2}$",
+          "misconception": "L'élève prend $AB$ pour un rayon : $A$ et $B$ sont symétriques par rapport à $O$, et $[AB]$ est un diamètre, de longueur 2."
+        },
+        {
+          "key": "b",
+          "text": "$4$",
+          "misconception": "L'élève croit qu'une corde d'un quart de tour mesure autant que le rayon : $AC$ et $BC$ mesurent $\\sqrt{2}$, pas 1."
+        },
+        {
+          "key": "c",
+          "text": "$3\\sqrt{2}$",
+          "misconception": "L'élève croit le triangle équilatéral : $AB$ est un diamètre, de longueur 2, et non $\\sqrt{2}$."
+        },
+        {
+          "key": "d",
+          "text": "$2 + 2\\sqrt{2}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "$\\frac{7\\pi}{6} = \\pi + \\frac{\\pi}{6}$ : $B$ est le symétrique de $A$ par rapport à $O$. $[AB]$ est un diamètre du cercle, et $AB = 2$.",
+        "De $A$ à $C$, on tourne de $\\frac{2\\pi}{3} - \\frac{\\pi}{6} = \\frac{\\pi}{2}$, soit 90° : le triangle $OAC$ est rectangle en $O$, avec $OA = OC = 1$. Théorème de Pythagore : $AC^2 = 1 + 1 = 2$, donc $AC = \\sqrt{2}$.",
+        "De $C$ à $B$, on tourne de $\\frac{7\\pi}{6} - \\frac{2\\pi}{3} = \\frac{\\pi}{2}$ : de même, $BC = \\sqrt{2}$.",
+        "Le périmètre vaut $2 + \\sqrt{2} + \\sqrt{2} = 2 + 2\\sqrt{2}$."
+      ],
+      "hint": "Quelle symétrie échange les images de $x$ et de $\\pi + x$ ? De combien tourne-t-on de $A$ à $C$ ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥. »"
+    },
+    {
       "id": "EX-J001-D-01",
       "skill_id": "J001",
       "level": "decouverte",
@@ -122602,6 +123512,186 @@
       "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Fonction dérivée des fonctions carré, cube, inverse, racine carrée. »"
     },
     {
+      "id": "EX-N011-D-01",
+      "skill_id": "N011",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Les trois courbes tracées représentent $t \\mapsto e^{0{,}5t}$, $t \\mapsto e^{t}$ et $t \\mapsto e^{-0{,}5t}$, dans un ordre inconnu. Laquelle représente $t \\mapsto e^{-0{,}5t}$ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 224 256\" width=\"224\" height=\"256\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère avec trois courbes exponentielles numérotées</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"216.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"216.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"216.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"216.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"216.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"216.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"190.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"190.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"190.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"190.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"190.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"190.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"190.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"190.0\" x2=\"203.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M209.0,190.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"112.0\" y1=\"229.0\" x2=\"112.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M112.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"186.0\" x2=\"34.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−3</text><line x1=\"60.0\" y1=\"186.0\" x2=\"60.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"60.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−2</text><line x1=\"86.0\" y1=\"186.0\" x2=\"86.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"112.0\" y1=\"186.0\" x2=\"112.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"186.0\" x2=\"138.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"164.0\" y1=\"186.0\" x2=\"164.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"190.0\" y1=\"186.0\" x2=\"190.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"108.0\" y1=\"216.0\" x2=\"116.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"221.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"108.0\" y1=\"190.0\" x2=\"116.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"108.0\" y1=\"164.0\" x2=\"116.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"108.0\" y1=\"138.0\" x2=\"116.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"143.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"108.0\" y1=\"112.0\" x2=\"116.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"108.0\" y1=\"86.0\" x2=\"116.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"108.0\" y1=\"60.0\" x2=\"116.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"108.0\" y1=\"34.0\" x2=\"116.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">6</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"209.0\" y=\"226.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">t</text><path d=\"M34.0,184.2 L35.0,184.1 L36.0,184.0 L36.9,183.9 L37.9,183.7 L38.9,183.6 L39.9,183.5 L39.9,183.5 L40.8,183.4 L41.8,183.3 L42.8,183.1 L43.8,183.0 L44.7,182.9 L45.1,182.8 L45.7,182.7 L46.7,182.6 L47.6,182.5 L48.6,182.3 L49.6,182.2 L49.9,182.1 L50.6,182.0 L51.5,181.9 L52.5,181.7 L53.5,181.6 L54.3,181.4 L54.5,181.4 L55.5,181.2 L56.4,181.1 L57.4,180.9 L58.3,180.7 L58.4,180.7 L59.4,180.6 L60.3,180.4 L61.3,180.2 L62.1,180.0 L62.3,180.0 L63.2,179.8 L64.2,179.6 L65.2,179.4 L65.6,179.4 L66.2,179.2 L67.2,179.0 L68.1,178.8 L68.8,178.7 L69.1,178.6 L70.1,178.4 L71.1,178.2 L71.9,178.0 L72.0,177.9 L73.0,177.7 L74.0,177.5 L74.8,177.3 L74.9,177.2 L75.9,177.0 L76.9,176.8 L77.6,176.6 L77.9,176.5 L78.8,176.3 L79.8,176.0 L80.2,175.9 L80.8,175.7 L81.8,175.5 L82.7,175.2 L82.8,175.2 L83.7,174.9 L84.7,174.6 L85.1,174.5 L85.7,174.3 L86.7,174.0 L87.3,173.8 L87.6,173.7 L88.6,173.4 L89.5,173.1 L89.6,173.1 L90.5,172.8 L91.5,172.5 L91.6,172.4 L92.5,172.1 L93.5,171.8 L93.6,171.7 L94.5,171.4 L95.4,171.1 L95.6,171.1 L96.4,170.7 L97.4,170.4 L97.4,170.4 L98.4,170.0 L99.2,169.7 L99.3,169.6 L100.3,169.2 L101.0,169.0 L101.3,168.8 L102.2,168.4 L102.6,168.3 L103.2,168.0 L104.2,167.6 L104.3,167.6 L105.2,167.2 L105.9,166.9 L106.1,166.8 L107.1,166.3 L107.4,166.2 L108.1,165.9 L108.9,165.5 L109.1,165.4 L110.0,165.0 L110.3,164.8 L111.0,164.5 L111.7,164.1 L112.0,164.0 L113.0,163.5 L113.1,163.4 L114.0,163.0 L114.4,162.7 L114.9,162.5 L115.8,162.1 L115.9,162.0 L116.9,161.4 L117.0,161.4 L117.9,160.9 L118.3,160.7 L118.8,160.4 L119.5,160.0 L119.8,159.8 L120.7,159.3 L120.8,159.2 L121.8,158.6 L121.8,158.6 L122.7,158.0 L123.0,157.9 L123.7,157.4 L124.1,157.2 L124.7,156.8 L125.2,156.5 L125.6,156.2 L126.2,155.8 L126.6,155.6 L127.3,155.1 L127.6,154.9 L128.3,154.4 L128.6,154.2 L129.3,153.7 L129.6,153.6 L130.3,153.1 L130.5,152.9 L131.2,152.4 L131.5,152.2 L132.2,151.7 L132.5,151.5 L133.1,151.0 L133.4,150.7 L134.0,150.3 L134.4,150.0 L134.9,149.6 L135.4,149.2 L135.8,148.9 L136.4,148.5 L136.7,148.2 L137.4,147.7 L137.5,147.5 L138.3,146.9 L138.4,146.8 L139.2,146.1 L139.3,146.0 L140.0,145.4 L140.3,145.2 L140.8,144.8 L141.2,144.4 L141.6,144.1 L142.2,143.5 L142.4,143.4 L143.1,142.7 L143.2,142.6 L143.9,142.0 L144.2,141.7 L144.6,141.3 L145.2,140.8 L145.4,140.6 L146.1,139.9 L146.1,139.9 L146.8,139.2 L147.1,138.9 L147.5,138.5 L148.1,138.0 L148.2,137.8 L148.9,137.1 L149.1,137.0 L149.6,136.4 L150.0,136.0 L150.2,135.8 L150.9,135.1 L151.0,135.0 L151.5,134.4 L152.0,133.9 L152.2,133.7 L152.8,133.0 L152.9,132.9 L153.5,132.3 L153.9,131.8 L154.1,131.6 L154.7,130.9 L154.9,130.7 L155.3,130.2 L155.9,129.5 L155.9,129.5 L156.5,128.8 L156.8,128.4 L157.1,128.1 L157.6,127.5 L157.8,127.2 L158.2,126.8 L158.8,126.1 L158.8,126.1 L159.3,125.4 L159.8,124.8 L159.9,124.7 L160.4,124.0 L160.8,123.6 L161.0,123.3 L161.5,122.6 L161.7,122.4 L162.1,121.9 L162.6,121.2 L162.7,121.1 L163.1,120.5 L163.6,119.8 L163.7,119.8 L164.1,119.1 L164.6,118.5 L164.7,118.4 L165.1,117.8 L165.6,117.1 L165.6,117.1 L166.1,116.4 L166.6,115.7 L166.6,115.7 L167.1,115.0 L167.6,114.3 L167.6,114.3 L168.0,113.6 L168.5,112.9 L168.5,112.9 L169.0,112.2 L169.4,111.5 L169.5,111.4 L169.9,110.8 L170.3,110.2 L170.5,109.9 L170.8,109.5 L171.2,108.8 L171.5,108.4 L171.7,108.1 L172.1,107.4 L172.5,106.9 L172.6,106.7 L173.0,106.0 L173.4,105.3 L173.4,105.3 L173.8,104.6 L174.3,103.9 L174.4,103.7 L174.7,103.2 L175.1,102.5 L175.4,102.0 L175.5,101.8 L175.9,101.2 L176.3,100.5 L176.3,100.4 L176.7,99.8 L177.1,99.1 L177.3,98.7 L177.5,98.4 L177.9,97.7 L178.3,97.0 L178.3,97.0 L178.7,96.3 L179.0,95.6 L179.3,95.2 L179.4,94.9 L179.8,94.2 L180.2,93.5 L180.2,93.4 L180.5,92.9 L180.9,92.2 L181.2,91.6 L181.3,91.5 L181.6,90.8 L182.0,90.1 L182.2,89.7 L182.4,89.4 L182.7,88.7 L183.1,88.0 L183.2,87.8 L183.4,87.3 L183.8,86.6 L184.1,85.9 L184.2,85.9 L184.5,85.2 L184.8,84.5 L185.1,83.9 L185.1,83.9 L185.5,83.2 L185.8,82.5 L186.1,81.9 L186.2,81.8 L186.5,81.1 L186.8,80.4 L187.1,79.8 L187.1,79.7 L187.5,79.0 L187.8,78.3 L188.0,77.8 L188.1,77.6 L188.4,76.9 L188.7,76.2 L189.0,75.6 L189.1,75.6 L189.4,74.9 L189.7,74.2 L190.0,73.5\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.1\" y=\"98.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">𝒞1</text><path d=\"M34.0,188.7 L34.8,188.7 L35.6,188.6 L36.3,188.6 L37.1,188.5 L37.9,188.5 L38.7,188.5 L39.5,188.4 L40.2,188.4 L41.0,188.3 L41.8,188.3 L42.6,188.2 L43.3,188.1 L44.1,188.1 L44.9,188.0 L45.7,188.0 L46.5,187.9 L47.2,187.8 L48.0,187.8 L48.5,187.7 L48.8,187.7 L49.6,187.6 L50.4,187.6 L51.1,187.5 L51.9,187.4 L52.7,187.3 L53.5,187.3 L54.2,187.2 L55.0,187.1 L55.8,187.0 L56.6,186.9 L57.4,186.8 L57.8,186.8 L58.1,186.7 L58.9,186.6 L59.7,186.5 L60.5,186.4 L61.3,186.3 L62.0,186.2 L62.8,186.1 L63.6,186.0 L64.4,185.8 L64.6,185.8 L65.1,185.7 L65.9,185.6 L66.7,185.4 L67.5,185.3 L68.3,185.2 L69.0,185.0 L69.8,184.9 L70.0,184.8 L70.6,184.7 L71.4,184.5 L72.2,184.4 L72.9,184.2 L73.7,184.0 L74.4,183.9 L74.5,183.9 L75.3,183.7 L76.0,183.5 L76.8,183.3 L77.6,183.1 L78.2,182.9 L78.4,182.9 L79.2,182.6 L79.9,182.4 L80.7,182.2 L81.5,182.0 L81.6,181.9 L82.3,181.7 L83.1,181.5 L83.8,181.2 L84.5,181.0 L84.6,180.9 L85.4,180.7 L86.2,180.4 L86.9,180.1 L87.1,180.0 L87.7,179.8 L88.5,179.5 L89.3,179.1 L89.5,179.0 L90.1,178.8 L90.8,178.5 L91.6,178.1 L91.7,178.1 L92.4,177.8 L93.2,177.4 L93.8,177.1 L94.0,177.0 L94.7,176.6 L95.5,176.2 L95.7,176.1 L96.3,175.8 L97.1,175.4 L97.4,175.2 L97.9,174.9 L98.6,174.5 L99.0,174.2 L99.4,174.0 L100.2,173.5 L100.6,173.2 L101.0,173.0 L101.7,172.5 L102.0,172.3 L102.5,171.9 L103.3,171.4 L103.4,171.3 L104.1,170.8 L104.7,170.3 L104.9,170.2 L105.6,169.6 L106.0,169.4 L106.4,169.0 L107.2,168.4 L107.2,168.4 L108.0,167.7 L108.3,167.4 L108.8,167.1 L109.4,166.5 L109.5,166.4 L110.3,165.6 L110.5,165.5 L111.1,164.9 L111.5,164.5 L111.9,164.1 L112.4,163.6 L112.6,163.3 L113.4,162.6 L113.4,162.5 L114.2,161.7 L114.3,161.6 L115.0,160.8 L115.1,160.7 L115.8,160.0 L116.0,159.7 L116.5,159.0 L116.8,158.7 L117.3,158.1 L117.6,157.8 L118.1,157.1 L118.4,156.8 L118.9,156.1 L119.1,155.8 L119.7,155.1 L119.8,154.9 L120.4,154.0 L120.5,153.9 L121.2,152.9 L121.2,152.9 L121.9,152.0 L122.0,151.8 L122.5,151.0 L122.8,150.7 L123.2,150.0 L123.5,149.5 L123.8,149.1 L124.3,148.2 L124.4,148.1 L125.0,147.1 L125.1,147.0 L125.6,146.2 L125.9,145.7 L126.2,145.2 L126.7,144.3 L126.7,144.2 L127.2,143.3 L127.4,142.9 L127.8,142.3 L128.2,141.5 L128.3,141.3 L128.8,140.4 L129.0,140.0 L129.3,139.4 L129.8,138.5 L129.8,138.4 L130.3,137.5 L130.6,136.9 L130.8,136.5 L131.2,135.5 L131.3,135.3 L131.7,134.6 L132.1,133.6 L132.1,133.6 L132.6,132.6 L132.9,131.9 L133.0,131.7 L133.4,130.7 L133.7,130.2 L133.9,129.7 L134.3,128.8 L134.4,128.4 L134.7,127.8 L135.1,126.8 L135.2,126.5 L135.5,125.9 L135.9,124.9 L136.0,124.5 L136.3,123.9 L136.6,123.0 L136.8,122.6 L137.0,122.0 L137.4,121.0 L137.6,120.5 L137.7,120.1 L138.1,119.1 L138.3,118.4 L138.4,118.1 L138.8,117.2 L139.1,116.2 L139.1,116.2 L139.5,115.2 L139.8,114.3 L139.9,114.0 L140.1,113.3 L140.5,112.3 L140.7,111.7 L140.8,111.4 L141.1,110.4 L141.4,109.4 L141.5,109.3 L141.7,108.5 L142.0,107.5 L142.2,106.8 L142.3,106.5 L142.6,105.6 L142.9,104.6 L143.0,104.3 L143.2,103.6 L143.5,102.7 L143.8,101.7 L143.8,101.7 L144.1,100.7 L144.4,99.7 L144.6,99.0 L144.6,98.8 L144.9,97.8 L145.2,96.8 L145.3,96.2 L145.4,95.9 L145.7,94.9 L146.0,93.9 L146.1,93.4 L146.2,93.0 L146.5,92.0 L146.8,91.0 L146.9,90.5 L147.0,90.1 L147.3,89.1 L147.5,88.1 L147.7,87.4 L147.7,87.2 L148.0,86.2 L148.2,85.2 L148.5,84.3 L148.5,84.3 L148.7,83.3 L148.9,82.3 L149.2,81.4 L149.2,81.1 L149.4,80.4 L149.6,79.4 L149.9,78.5 L150.0,77.8 L150.1,77.5 L150.3,76.5 L150.5,75.6 L150.7,74.6 L150.8,74.4 L151.0,73.6 L151.2,72.7 L151.4,71.7 L151.6,70.9 L151.6,70.7 L151.8,69.8 L152.0,68.8 L152.2,67.8 L152.4,67.2 L152.4,66.9 L152.6,65.9 L152.8,64.9 L153.0,64.0 L153.1,63.5 L153.2,63.0 L153.4,62.0 L153.6,61.1 L153.8,60.1 L153.9,59.7 L154.0,59.1 L154.2,58.2 L154.4,57.2 L154.6,56.2 L154.7,55.7 L154.8,55.3 L155.0,54.3 L155.1,53.3 L155.3,52.4 L155.5,51.6 L155.5,51.4 L155.7,50.4 L155.9,49.5 L156.0,48.5 L156.2,47.5 L156.2,47.4 L156.4,46.6 L156.6,45.6 L156.7,44.6 L156.9,43.7 L157.0,43.1 L157.1,42.7 L157.3,41.7 L157.4,40.8 L157.6,39.8 L157.8,38.8 L157.8,38.6 L157.9,37.9 L158.1,36.9 L158.3,35.9 L158.4,35.0 L158.6,34.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.7\" y=\"69.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#c2410c\" font-weight=\"600\">𝒞2</text><path d=\"M34.0,73.5 L34.3,74.2 L34.6,74.9 L34.9,75.6 L35.0,75.6 L35.3,76.2 L35.6,76.9 L35.9,77.6 L36.0,77.8 L36.2,78.3 L36.5,79.0 L36.9,79.7 L36.9,79.8 L37.2,80.4 L37.5,81.1 L37.8,81.8 L37.9,81.9 L38.2,82.5 L38.5,83.2 L38.9,83.9 L38.9,83.9 L39.2,84.5 L39.5,85.2 L39.9,85.9 L39.9,85.9 L40.2,86.6 L40.6,87.3 L40.8,87.8 L40.9,88.0 L41.3,88.7 L41.6,89.4 L41.8,89.7 L42.0,90.1 L42.4,90.8 L42.7,91.5 L42.8,91.6 L43.1,92.2 L43.5,92.9 L43.8,93.4 L43.8,93.5 L44.2,94.2 L44.6,94.9 L44.7,95.2 L45.0,95.6 L45.3,96.3 L45.7,97.0 L45.7,97.0 L46.1,97.7 L46.5,98.4 L46.7,98.7 L46.9,99.1 L47.3,99.8 L47.6,100.4 L47.7,100.5 L48.1,101.2 L48.5,101.8 L48.6,102.0 L48.9,102.5 L49.3,103.2 L49.6,103.7 L49.7,103.9 L50.2,104.6 L50.6,105.3 L50.6,105.3 L51.0,106.0 L51.4,106.7 L51.5,106.9 L51.9,107.4 L52.3,108.1 L52.5,108.4 L52.8,108.8 L53.2,109.5 L53.5,109.9 L53.7,110.2 L54.1,110.8 L54.5,111.4 L54.6,111.5 L55.0,112.2 L55.5,112.9 L55.5,112.9 L56.0,113.6 L56.4,114.3 L56.4,114.3 L56.9,115.0 L57.4,115.7 L57.4,115.7 L57.9,116.4 L58.4,117.1 L58.4,117.1 L58.9,117.8 L59.4,118.4 L59.4,118.5 L59.9,119.1 L60.3,119.8 L60.4,119.8 L60.9,120.5 L61.3,121.1 L61.4,121.2 L61.9,121.9 L62.3,122.4 L62.5,122.6 L63.0,123.3 L63.2,123.6 L63.6,124.0 L64.1,124.7 L64.2,124.8 L64.7,125.4 L65.2,126.1 L65.2,126.1 L65.8,126.8 L66.2,127.2 L66.4,127.5 L66.9,128.1 L67.2,128.4 L67.5,128.8 L68.1,129.5 L68.1,129.5 L68.7,130.2 L69.1,130.7 L69.3,130.9 L69.9,131.6 L70.1,131.8 L70.5,132.3 L71.1,132.9 L71.2,133.0 L71.8,133.7 L72.0,133.9 L72.5,134.4 L73.0,135.0 L73.1,135.1 L73.8,135.8 L74.0,136.0 L74.4,136.4 L74.9,137.0 L75.1,137.1 L75.8,137.8 L75.9,138.0 L76.5,138.5 L76.9,138.9 L77.2,139.2 L77.9,139.9 L77.9,139.9 L78.6,140.6 L78.8,140.8 L79.4,141.3 L79.8,141.7 L80.1,142.0 L80.8,142.6 L80.9,142.7 L81.6,143.4 L81.8,143.5 L82.4,144.1 L82.8,144.4 L83.2,144.8 L83.7,145.2 L84.0,145.4 L84.7,146.0 L84.8,146.1 L85.6,146.8 L85.7,146.9 L86.5,147.5 L86.7,147.7 L87.3,148.2 L87.6,148.5 L88.2,148.9 L88.6,149.2 L89.1,149.6 L89.6,150.0 L90.0,150.3 L90.5,150.7 L90.9,151.0 L91.5,151.5 L91.8,151.7 L92.5,152.2 L92.8,152.4 L93.5,152.9 L93.7,153.1 L94.5,153.6 L94.7,153.7 L95.4,154.2 L95.7,154.4 L96.4,154.9 L96.7,155.1 L97.4,155.6 L97.8,155.8 L98.4,156.2 L98.8,156.5 L99.3,156.8 L99.9,157.2 L100.3,157.4 L101.0,157.9 L101.3,158.0 L102.2,158.6 L102.2,158.6 L103.2,159.2 L103.3,159.3 L104.2,159.8 L104.5,160.0 L105.2,160.4 L105.7,160.7 L106.1,160.9 L107.0,161.4 L107.1,161.4 L108.1,162.0 L108.2,162.1 L109.1,162.5 L109.6,162.7 L110.0,163.0 L110.9,163.4 L111.0,163.5 L112.0,164.0 L112.3,164.1 L113.0,164.5 L113.7,164.8 L114.0,165.0 L114.9,165.4 L115.1,165.5 L115.9,165.9 L116.6,166.2 L116.9,166.3 L117.9,166.8 L118.1,166.9 L118.8,167.2 L119.7,167.6 L119.8,167.6 L120.8,168.0 L121.4,168.3 L121.8,168.4 L122.7,168.8 L123.0,169.0 L123.7,169.2 L124.7,169.6 L124.8,169.7 L125.6,170.0 L126.6,170.4 L126.6,170.4 L127.6,170.7 L128.4,171.1 L128.6,171.1 L129.6,171.4 L130.4,171.7 L130.5,171.8 L131.5,172.1 L132.4,172.4 L132.5,172.5 L133.4,172.8 L134.4,173.1 L134.5,173.1 L135.4,173.4 L136.4,173.7 L136.7,173.8 L137.4,174.0 L138.3,174.3 L138.9,174.5 L139.3,174.6 L140.3,174.9 L141.2,175.2 L141.3,175.2 L142.2,175.5 L143.2,175.7 L143.8,175.9 L144.2,176.0 L145.2,176.3 L146.1,176.5 L146.4,176.6 L147.1,176.8 L148.1,177.0 L149.1,177.2 L149.2,177.3 L150.0,177.5 L151.0,177.7 L152.0,177.9 L152.1,178.0 L152.9,178.2 L153.9,178.4 L154.9,178.6 L155.2,178.7 L155.9,178.8 L156.8,179.0 L157.8,179.2 L158.4,179.4 L158.8,179.4 L159.8,179.6 L160.8,179.8 L161.7,180.0 L161.9,180.0 L162.7,180.2 L163.7,180.4 L164.7,180.6 L165.6,180.7 L165.7,180.7 L166.6,180.9 L167.6,181.1 L168.5,181.2 L169.5,181.4 L169.7,181.4 L170.5,181.6 L171.5,181.7 L172.5,181.9 L173.4,182.0 L174.1,182.1 L174.4,182.2 L175.4,182.3 L176.3,182.5 L177.3,182.6 L178.3,182.7 L178.9,182.8 L179.3,182.9 L180.2,183.0 L181.2,183.1 L182.2,183.3 L183.2,183.4 L184.1,183.5 L184.2,183.5 L185.1,183.6 L186.1,183.7 L187.1,183.9 L188.0,184.0 L189.0,184.1 L190.0,184.2\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"162.6\" y=\"170.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">𝒞3</text><text x=\"118.0\" y=\"205.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\mathcal{C}_1$",
+          "misconception": "L'élève regarde le nombre 0,5 sans son signe : cette courbe monte."
+        },
+        {
+          "key": "b",
+          "text": "$\\mathcal{C}_2$",
+          "misconception": "L'élève prend la courbe qui monte le plus vite, sans voir que le coefficient $-0{,}5$ est négatif : la courbe doit descendre."
+        },
+        {
+          "key": "c",
+          "text": "$\\mathcal{C}_3$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "La dérivée de $t \\mapsto e^{-0{,}5t}$ est $t \\mapsto -0{,}5e^{-0{,}5t}$, strictement négative : cette fonction est strictement décroissante.",
+        "Les dérivées de $t \\mapsto e^{0{,}5t}$ et de $t \\mapsto e^{t}$ sont $0{,}5e^{0{,}5t}$ et $e^{t}$, strictement positives : ces deux fonctions croissent.",
+        "Seule $\\mathcal{C}_3$ descend : c'est la courbe de $t \\mapsto e^{-0{,}5t}$."
+      ],
+      "hint": "Quel est le signe de la dérivée de $t \\mapsto e^{-0{,}5t}$ ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Pour une valeur numérique strictement positive de k, représenter graphiquement les fonctions t ↦ e–kt et t ↦ ekt. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-N011-D-02",
+      "skill_id": "N011",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Pour tout réel $t$, $m(t) = 5e^{-2t}$. Que vaut $m'(1)$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$5e^{-2}$",
+          "misconception": "L'élève oublie le facteur $-2$ en dérivant $e^{-2t}$ : il garde $m'(t) = 5e^{-2t}$."
+        },
+        {
+          "key": "b",
+          "text": "$-2e^{-2}$",
+          "misconception": "L'élève oublie le coefficient 5 : il dérive $e^{-2t}$ seul."
+        },
+        {
+          "key": "c",
+          "text": "$10e^{-2}$",
+          "misconception": "L'élève perd le signe du facteur $-2$ et lit une croissance."
+        },
+        {
+          "key": "d",
+          "text": "$-10e^{-2}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "La dérivée de $t \\mapsto e^{at}$ est $t \\mapsto ae^{at}$ : ici $a = -2$, et $m'(t) = 5 \\times (-2)e^{-2t} = -10e^{-2t}$.",
+        "$m'(1) = -10e^{-2 \\times 1} = -10e^{-2}$."
+      ],
+      "hint": "Dérive $m(t)$ sans oublier le facteur $a$ de $e^{at}$, puis remplace $t$ par 1.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Pour a réel, dérivée de la fonction t ↦ eat. »"
+    },
+    {
+      "id": "EX-N011-E-01",
+      "skill_id": "N011",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une quantité vaut $Q(t) = Ce^{kt}$ à l'instant $t$, où $C$ et $k$ sont deux réels. On sait que $Q(0) = 50$ et $Q'(0) = -10$. Que vaut $k$ ?",
+      "image": null,
+      "answer": {
+        "value": -0.2
+      },
+      "solution_steps": [
+        "$Q(0) = Ce^{0} = C$, donc $C = 50$.",
+        "$Q'(t) = Cke^{kt}$, donc $Q'(0) = Ck = 50k$.",
+        "$50k = -10$ donne $k = -0{,}2$ : la quantité décroît."
+      ],
+      "hint": "Calcule $Q(0)$, puis $Q'(0)$, en fonction de $C$ et de $k$.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Modéliser une situation par une croissance, une décroissance exponentielle (par exemple évolution d’un capital à taux fixe, décroissance radioactive). »"
+    },
+    {
+      "id": "EX-N011-E-02",
+      "skill_id": "N011",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Pour tout réel $t$, $h(t) = 2e^{-t} + 2t$. Vrai ou faux : $h$ est croissante sur $\\mathbb{R}$.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "$h'(t) = 2 \\times (-1)e^{-t} + 2 = 2 - 2e^{-t}$.",
+        "$h'(t) \\geqslant 0$ équivaut à $e^{-t} \\leqslant 1 = e^{0}$, soit $-t \\leqslant 0$, c'est-à-dire $t \\geqslant 0$.",
+        "$h'(t) < 0$ pour $t < 0$ : $h$ est strictement décroissante sur $]-\\infty ; 0]$, donc $h(-1) > h(0)$. Elle n'est pas croissante sur $\\mathbb{R}$ : c'est faux."
+      ],
+      "hint": "Compare $e^{-t}$ à $e^{0} = 1$ pour trouver le signe de $h'(t)$.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Pour a réel, dérivée de la fonction t ↦ eat. »"
+    },
+    {
+      "id": "EX-N011-M-01",
+      "skill_id": "N011",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Un café posé sur une table a pour température $T(t) = 20 + 60e^{-0{,}05t}$, en °C, au bout de $t$ minutes. Que vaut $T'(0)$ ?",
+      "image": null,
+      "answer": {
+        "value": -3
+      },
+      "solution_steps": [
+        "La constante 20 a pour dérivée 0, et la dérivée de $t \\mapsto e^{-0{,}05t}$ est $t \\mapsto -0{,}05e^{-0{,}05t}$.",
+        "$T'(t) = 60 \\times (-0{,}05)e^{-0{,}05t} = -3e^{-0{,}05t}$.",
+        "$T'(0) = -3e^{0} = -3$ : au départ, la température baisse de 3 °C par minute."
+      ],
+      "hint": "Dérive $e^{-0{,}05t}$ sans oublier le facteur $-0{,}05$.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Modéliser une situation par une croissance, une décroissance exponentielle (par exemple évolution d’un capital à taux fixe, décroissance radioactive). »"
+    },
+    {
+      "id": "EX-N011-M-02",
+      "skill_id": "N011",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Laquelle de ces fonctions est croissante sur $\\mathbb{R}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$t \\mapsto -3e^{-t}$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$t \\mapsto 3e^{-t}$",
+          "misconception": "L'élève lit une croissance parce que le coefficient 3 est positif, sans voir l'exposant $-t$."
+        },
+        {
+          "key": "c",
+          "text": "$t \\mapsto -e^{t}$",
+          "misconception": "L'élève lit une croissance parce que l'exposant est $t$, sans voir le signe moins devant."
+        },
+        {
+          "key": "d",
+          "text": "$t \\mapsto e^{-t} + 3$",
+          "misconception": "L'élève croit qu'ajouter 3 change le sens de variation."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "La dérivée de $t \\mapsto -3e^{-t}$ est $t \\mapsto -3 \\times (-1)e^{-t} = 3e^{-t}$, strictement positive : cette fonction est strictement croissante.",
+        "Les dérivées des autres sont $-3e^{-t}$, $-e^{t}$ et $-e^{-t}$, strictement négatives : ces fonctions décroissent."
+      ],
+      "hint": "Calcule chaque dérivée et regarde son signe, sans oublier le facteur $a$ de $e^{at}$.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Pour a réel, dérivée de la fonction t ↦ eat. »"
+    },
+    {
       "id": "EX-N016-D-01",
       "skill_id": "N016",
       "level": "decouverte",
@@ -123448,6 +124538,501 @@
       "estimated_duration_s": 100,
       "review_status": "relu_agent",
       "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Approximation linéaire : fonction affine tangente »"
+    },
+    {
+      "id": "EX-N038-D-01",
+      "skill_id": "N038",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "$f$ et $g$ sont deux fonctions définies sur $[0 ; 7]$. La fonction $d = f - g$ a le tableau de variations ci-dessous. Que peut-on dire des courbes de $f$ et de $g$ sur $[0 ; 7]$ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 142\" width=\"280\" height=\"142\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Tableau de variations de la fonction d</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"1\" y=\"1\" width=\"50.2\" height=\"140.0\" fill=\"#f1f5f9\"/><rect x=\"1\" y=\"1\" width=\"278.2\" height=\"140.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"51.2\" y1=\"1.0\" x2=\"51.2\" y2=\"141.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"1.0\" y1=\"37.0\" x2=\"279.2\" y2=\"37.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"25.6\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">x</text><text x=\"25.6\" y=\"94.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">d(x)</text><text x=\"69.2\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">0</text><text x=\"165.2\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">3</text><text x=\"261.2\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">7</text><text x=\"69.2\" y=\"61.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">5</text><text x=\"165.2\" y=\"129.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">1</text><text x=\"261.2\" y=\"61.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"78.4\" y1=\"65.0\" x2=\"150.9\" y2=\"107.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M156.1,111.0 L145.2,109.8 L149.8,102.0 z\" fill=\"#2563eb\"/><line x1=\"174.4\" y1=\"111.0\" x2=\"246.9\" y2=\"68.1\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M252.1,65.0 L245.8,74.0 L241.2,66.2 z\" fill=\"#2563eb\"/></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elles se touchent au point d'abscisse 3",
+          "misconception": "L'élève prend l'abscisse du minimum de $d$ pour celle d'un point commun, sans voir que ce minimum vaut 1 et non 0."
+        },
+        {
+          "key": "b",
+          "text": "La courbe de $f$ est strictement au-dessus de celle de $g$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "La courbe de $f$ est au-dessus de celle de $g$ seulement sur $[3 ; 7]$",
+          "misconception": "L'élève confond « $d$ croissante » et « $d$ positive »."
+        },
+        {
+          "key": "d",
+          "text": "La courbe de $f$ est au-dessous de celle de $g$ sur $[0 ; 3]$",
+          "misconception": "L'élève lit la flèche qui descend comme un signe négatif de $d$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "D'après le tableau, $d$ décroît sur $[0 ; 3]$ puis croît sur $[3 ; 7]$ : son minimum sur $[0 ; 7]$ est $d(3) = 1$.",
+        "Donc $d(x) \\geqslant 1 > 0$ pour tout $x$ de $[0 ; 7]$, c'est-à-dire $f(x) > g(x)$.",
+        "La courbe de $f$ est strictement au-dessus de celle de $g$ sur $[0 ; 7]$ : les deux courbes n'ont aucun point commun."
+      ],
+      "hint": "Quel est le minimum de $d$ sur $[0 ; 7]$ ? Est-il positif ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Capacités attendues : « Exploiter les variations d’une fonction pour établir une inégalité. Étudier la position relative de deux courbes représentatives. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-N038-D-02",
+      "skill_id": "N038",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "$f$ et $g$ sont deux fonctions dérivables sur $\\mathbb{R}$, et $d = f - g$. Pour tout réel $x$, $d'(x) = 2x - 12$, et $d(6) = 2$. Vrai ou faux : la courbe de $f$ est au-dessus de celle de $g$ sur $\\mathbb{R}$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "$d'(x) = 2x - 12$ est négative sur $]-\\infty ; 6]$ et positive sur $[6 ; +\\infty[$ : $d$ décroît, puis croît.",
+        "Le minimum de $d$ sur $\\mathbb{R}$ est donc $d(6) = 2$, et $d(x) \\geqslant 2 > 0$ pour tout réel $x$.",
+        "Ainsi $f(x) > g(x)$ pour tout réel $x$ : la courbe de $f$ est au-dessus de celle de $g$, sans point commun. C'est vrai."
+      ],
+      "hint": "Étudie le signe de $d'(x)$ pour trouver le minimum de $d$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Capacités attendues : « Exploiter les variations d’une fonction pour établir une inégalité. Étudier la position relative de deux courbes représentatives. »"
+    },
+    {
+      "id": "EX-N038-E-01",
+      "skill_id": "N038",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Pour tout réel $x$, $f(x) = x^3 + 3$ et $g(x) = -2x$. Combien de points communs ont les courbes de $f$ et de $g$ ?",
+      "image": null,
+      "answer": {
+        "value": 1
+      },
+      "solution_steps": [
+        "On pose $d(x) = f(x) - g(x) = x^3 + 2x + 3$. Alors $d'(x) = 3x^2 + 2$, et $3x^2 + 2 \\geqslant 2 > 0$ pour tout réel $x$ : $d$ est strictement croissante sur $\\mathbb{R}$.",
+        "Une fonction strictement croissante ne prend jamais deux fois la même valeur : $d$ s'annule au plus une fois.",
+        "Or $-1$ est une racine évidente : $d(-1) = -1 - 2 + 3 = 0$. Donc $d$ s'annule exactement une fois, en $-1$.",
+        "Les courbes ont 1 point commun, d'abscisse $-1$ : la courbe de $f$ est au-dessous de celle de $g$ pour $x < -1$, au-dessus pour $x > -1$."
+      ],
+      "hint": "Étudie les variations de $d = f - g$ : combien de fois peut-elle s'annuler ? Cherche ensuite une valeur qui l'annule.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Capacités attendues : « Exploiter les variations d’une fonction pour établir une inégalité. Étudier la position relative de deux courbes représentatives. »"
+    },
+    {
+      "id": "EX-N038-E-02",
+      "skill_id": "N038",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Pour $x \\geqslant 0$, on pose $d(x) = x^3 - 7x^2 + 8x + 10$ et on admet que $d'(x) = (x - 4)(3x - 2)$. Vrai ou faux : $x^3 + 8x + 10 \\geqslant 7x^2$ pour tout réel $x \\geqslant 0$.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "$d(x) = x^3 + 8x + 10 - 7x^2$ : l'inégalité revient à $d(x) \\geqslant 0$.",
+        "$d'(x)$ est positive sur $[0 ; \\frac{2}{3}]$, négative sur $[\\frac{2}{3} ; 4]$, positive sur $[4 ; +\\infty[$ : $d$ croît, décroît, puis croît.",
+        "Sur $[0 ; +\\infty[$, le minimum de $d$ est donc le plus petit de $d(0) = 10$ et $d(4) = 64 - 112 + 32 + 10 = -6$ : c'est $-6$.",
+        "$d(4) < 0$ : en 4, $x^3 + 8x + 10 = 106$ et $7x^2 = 112$. L'inégalité n'est pas vraie pour tout $x \\geqslant 0$ : c'est faux, même si $d(0) > 0$."
+      ],
+      "hint": "Le minimum de $d$ sur $[0 ; +\\infty[$ est-il positif ou nul ? Compare $d(0)$ et la valeur de $d$ au point où elle cesse de décroître.",
+      "estimated_duration_s": 110,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Capacités attendues : « Exploiter les variations d’une fonction pour établir une inégalité. Étudier la position relative de deux courbes représentatives. »"
+    },
+    {
+      "id": "EX-N038-M-01",
+      "skill_id": "N038",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Quel est le plus petit réel $c$ tel que $x^3 + c \\geqslant 4x^2 + 16x$ pour tout réel $x \\geqslant 0$ ?",
+      "image": null,
+      "answer": {
+        "value": 64
+      },
+      "solution_steps": [
+        "On pose $d(x) = x^3 - 4x^2 - 16x + c$ : il faut que $d(x) \\geqslant 0$ pour tout $x \\geqslant 0$.",
+        "$d'(x) = 3x^2 - 8x - 16$. Le réel 4 est une racine évidente : $3 \\times 16 - 8 \\times 4 - 16 = 0$, et $3x^2 - 8x - 16 = (x - 4)(3x + 4)$.",
+        "Pour $x \\geqslant 0$, $3x + 4 > 0$ : $d'(x)$ est négative sur $[0 ; 4]$ et positive sur $[4 ; +\\infty[$. Le minimum de $d$ sur $[0 ; +\\infty[$ est $d(4) = 64 - 64 - 64 + c = c - 64$.",
+        "L'inégalité est vraie pour tout $x \\geqslant 0$ si et seulement si $c - 64 \\geqslant 0$, soit $c \\geqslant 64$ : le plus petit réel qui convient est 64."
+      ],
+      "hint": "Étudie $d(x) = x^3 - 4x^2 - 16x + c$ : son minimum sur $[0 ; +\\infty[$ dépend de $c$.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Capacités attendues : « Exploiter les variations d’une fonction pour établir une inégalité. Étudier la position relative de deux courbes représentatives. »"
+    },
+    {
+      "id": "EX-N038-M-02",
+      "skill_id": "N038",
+      "level": "maitrise",
+      "type": "ordre",
+      "statement": "On veut démontrer que $x^3 + 5x + 50 \\geqslant 8x^2$ pour tout réel $x \\geqslant 0$. Remets les étapes dans l'ordre.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le signe de ce produit donne les variations de $d$ : croissante sur $[0 ; \\frac{1}{3}]$, décroissante sur $[\\frac{1}{3} ; 5]$, croissante sur $[5 ; +\\infty[$.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Ce minimum étant nul, $d(x) \\geqslant 0$ pour tout $x \\geqslant 0$, c'est-à-dire $x^3 + 5x + 50 \\geqslant 8x^2$.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "On pose $d(x) = x^3 - 8x^2 + 5x + 50$ pour $x \\geqslant 0$ ; alors $d'(x) = 3x^2 - 16x + 5 = (x - 5)(3x - 1)$.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "D'après ces variations, le minimum de $d$ sur $[0 ; +\\infty[$ est le plus petit de $d(0) = 50$ et $d(5) = 0$ : c'est 0.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c,a,d,b"
+      },
+      "solution_steps": [
+        "On étudie la différence $d$ des deux membres, puis son signe par ses variations.",
+        "Ordre : c (la fonction $d$ et sa dérivée factorisée), a (les variations, lues sur le signe du produit), d (le minimum sur $[0 ; +\\infty[$), b (la conclusion).",
+        "Contrôle : $d(\\frac{1}{3})$ est plus grand que $d(0)$ et ne compte pas pour le minimum ; le minimum est atteint en 5, où les deux courbes se touchent."
+      ],
+      "hint": "Commence par poser la fonction à étudier et calculer sa dérivée.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Capacités attendues : « Exploiter les variations d’une fonction pour établir une inégalité. Étudier la position relative de deux courbes représentatives. »"
+    },
+    {
+      "id": "EX-N039-D-01",
+      "skill_id": "N039",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "$a$ est un réel tel que $e^{a} = 10$. Que vaut $e^{-2a}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$-100$",
+          "misconception": "L'élève croit qu'un exposant négatif rend le nombre négatif : il calcule $-(e^{a})^{2} = -100$."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{1}{100}$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$-20$",
+          "misconception": "L'élève multiplie $e^{a}$ par l'exposant $-2$ au lieu de l'élever à la puissance $-2$ : il calcule $-2 \\times 10 = -20$."
+        },
+        {
+          "key": "d",
+          "text": "$\\frac{1}{20}$",
+          "misconception": "L'élève écrit $e^{2a} = 2e^{a} = 20$ : il multiplie par 2 au lieu d'élever au carré."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "$-2a$ est le produit du réel $a$ par l'entier $-2$, et $e^{nx} = (e^{x})^{n}$ pour tout entier $n$ : $e^{-2a} = (e^{a})^{-2}$.",
+        "Donc $e^{-2a} = 10^{-2} = \\frac{1}{10^{2}} = \\frac{1}{100}$.",
+        "Autre chemin : $e^{-2a} = \\frac{1}{e^{2a}}$, et $e^{2a} = (e^{a})^{2} = 100$."
+      ],
+      "hint": "Écris $e^{-2a}$ à l'aide de $e^{a}$ : $-2a = (-2) \\times a$.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Transformer une expression en utilisant les propriétés algébriques de la fonction exponentielle. »"
+    },
+    {
+      "id": "EX-N039-D-02",
+      "skill_id": "N039",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Pour tout réel $x$, $f(x) = 3e^{x} - x^2 + 5x$. Que vaut $f'(0)$ ?",
+      "image": null,
+      "answer": {
+        "value": 8
+      },
+      "solution_steps": [
+        "La fonction exponentielle est sa propre dérivée : $(e^{x})' = e^{x}$.",
+        "Avec $(kf)' = kf'$ et la dérivée d'une somme : $f'(x) = 3e^{x} - 2x + 5$.",
+        "$f'(0) = 3e^{0} - 0 + 5 = 3 \\times 1 + 5 = 8$, car $e^{0} = 1$."
+      ],
+      "hint": "Dérive chaque terme ; souviens-toi que $e^{0} = 1$.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « L’existence et l’unicité sont admises. »"
+    },
+    {
+      "id": "EX-N039-E-01",
+      "skill_id": "N039",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "$a$ et $b$ sont deux réels tels que $e^{a} = 2$ et $e^{b} = 5$. Que vaut $e^{2a - b}$ ?",
+      "image": null,
+      "answer": {
+        "value": 0.8,
+        "accepted": [
+          "4/5"
+        ]
+      },
+      "solution_steps": [
+        "$e^{2a - b} = \\frac{e^{2a}}{e^{b}}$, et $e^{2a} = (e^{a})^{2}$.",
+        "Donc $e^{2a - b} = \\frac{2^{2}}{5} = \\frac{4}{5} = 0{,}8$."
+      ],
+      "hint": "Écris $e^{2a - b}$ à l'aide de $e^{a}$ et de $e^{b}$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Transformer une expression en utilisant les propriétés algébriques de la fonction exponentielle. »"
+    },
+    {
+      "id": "EX-N039-E-02",
+      "skill_id": "N039",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "$a$ est un réel tel que $e^{a} = 3$. Vrai ou faux : $e^{a + 2} = 3e^{2}$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Une somme dans l'exposant vient d'un produit : $e^{a + 2} = e^{a} \\times e^{2}$.",
+        "Donc $e^{a + 2} = 3 \\times e^{2} = 3e^{2}$ : c'est vrai."
+      ],
+      "hint": "Décompose $e^{a + 2}$ en un produit de deux puissances de $e$.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Capacités attendues : « Transformer une expression en utilisant les propriétés algébriques de la fonction exponentielle. »"
+    },
+    {
+      "id": "EX-N039-M-01",
+      "skill_id": "N039",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Laquelle de ces fonctions $f$, définies sur $\\mathbb{R}$, vérifie $f' = f$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$x \\mapsto e^{x + 3}$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$x \\mapsto e^{x} + 3$",
+          "misconception": "L'élève dérive la constante 3 en elle-même : la dérivée est $e^{x}$, pas $e^{x} + 3$."
+        },
+        {
+          "key": "c",
+          "text": "$x \\mapsto e^{x} + x$",
+          "misconception": "L'élève croit que la dérivée de $x$ est $x$ : la dérivée est $e^{x} + 1$."
+        },
+        {
+          "key": "d",
+          "text": "$x \\mapsto ex$",
+          "misconception": "L'élève confond le produit $e \\times x$ avec $e^{x}$ : la dérivée de $ex$ est le nombre $e$."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "$e^{x + 3} = e^{3} \\times e^{x}$, avec $e^{3}$ constant : sa dérivée est $e^{3} \\times e^{x} = e^{x + 3}$. Elle est égale à sa dérivée.",
+        "Les autres : $(e^{x} + 3)' = e^{x}$ ; $(e^{x} + x)' = e^{x} + 1$ ; la dérivée de $x \\mapsto ex$ est le nombre $e$ : aucune n'est égale à sa dérivée.",
+        "Une fonction égale à sa dérivée n'est donc pas forcément $\\exp$ : $x \\mapsto e^{x + 3}$ vaut $e^{3}$ en 0, et non 1."
+      ],
+      "hint": "Écris $e^{x + 3}$ comme un nombre fois $e^{x}$.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « L’existence et l’unicité sont admises. »"
+    },
+    {
+      "id": "EX-N039-M-02",
+      "skill_id": "N039",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "La tangente à la courbe de la fonction exponentielle au point d'abscisse 2 passe par le point $B$ d'abscisse 3. Donne la valeur exacte de l'ordonnée de $B$.",
+      "image": null,
+      "answer": {
+        "value": "2e^2",
+        "forme": "expression",
+        "variables": []
+      },
+      "solution_steps": [
+        "Le point de contact est $A(2 ; e^{2})$, et la pente de la tangente est le nombre dérivé $\\exp'(2) = e^{2}$.",
+        "De $A$ à $B$, l'abscisse augmente de 1 : sur la tangente, l'ordonnée augmente de la pente, $e^{2} \\times 1$.",
+        "L'ordonnée de $B$ est $e^{2} + e^{2} = 2e^{2}$."
+      ],
+      "hint": "La pente de la tangente au point d'abscisse 2 est le nombre dérivé en 2, et $\\exp' = \\exp$.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « L’existence et l’unicité sont admises. »"
+    },
+    {
+      "id": "EX-N040-D-01",
+      "skill_id": "N040",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Les trois courbes tracées représentent $x \\mapsto e^{x}$, $x \\mapsto e^{x} + 1$ et $x \\mapsto 2e^{x}$, dans un ordre inconnu. Laquelle représente $x \\mapsto e^{x} + 1$ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 224 256\" width=\"224\" height=\"256\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère avec trois courbes exponentielles numérotées</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"216.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"216.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"216.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"216.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"216.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"216.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"190.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"190.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"190.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"190.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"190.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"190.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"190.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"190.0\" x2=\"203.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M209.0,190.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"138.0\" y1=\"229.0\" x2=\"138.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M138.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"186.0\" x2=\"34.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−4</text><line x1=\"60.0\" y1=\"186.0\" x2=\"60.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"60.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−3</text><line x1=\"86.0\" y1=\"186.0\" x2=\"86.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−2</text><line x1=\"112.0\" y1=\"186.0\" x2=\"112.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"112.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"138.0\" y1=\"186.0\" x2=\"138.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"186.0\" x2=\"164.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"190.0\" y1=\"186.0\" x2=\"190.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"134.0\" y1=\"216.0\" x2=\"142.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"131.0\" y=\"221.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"134.0\" y1=\"190.0\" x2=\"142.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"164.0\" x2=\"142.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"131.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"134.0\" y1=\"138.0\" x2=\"142.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"131.0\" y=\"143.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"134.0\" y1=\"112.0\" x2=\"142.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"131.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"134.0\" y1=\"86.0\" x2=\"142.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"131.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"134.0\" y1=\"60.0\" x2=\"142.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"131.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"134.0\" y1=\"34.0\" x2=\"142.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"131.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">6</text><path d=\"M34.0,189.5 L34.9,189.5 L35.9,189.5 L36.8,189.5 L37.8,189.4 L38.7,189.4 L39.6,189.4 L40.6,189.4 L41.5,189.4 L42.5,189.3 L43.4,189.3 L44.4,189.3 L45.3,189.3 L46.2,189.2 L47.2,189.2 L48.1,189.2 L49.1,189.2 L50.0,189.1 L50.9,189.1 L51.9,189.1 L52.8,189.0 L53.8,189.0 L54.7,188.9 L55.6,188.9 L56.6,188.9 L57.5,188.8 L58.5,188.8 L59.4,188.7 L60.4,188.7 L61.3,188.6 L62.2,188.6 L62.9,188.6 L63.2,188.5 L64.1,188.5 L65.1,188.4 L66.0,188.4 L66.9,188.3 L67.9,188.2 L68.8,188.2 L69.8,188.1 L70.7,188.0 L71.6,188.0 L72.6,187.9 L73.5,187.8 L74.5,187.7 L75.4,187.7 L76.3,187.6 L76.4,187.6 L77.3,187.5 L78.2,187.4 L79.2,187.3 L80.1,187.2 L81.1,187.1 L82.0,187.0 L82.9,186.9 L83.9,186.8 L84.8,186.6 L85.0,186.6 L85.8,186.5 L86.7,186.4 L87.6,186.3 L88.6,186.1 L89.5,186.0 L90.5,185.8 L91.4,185.7 L91.6,185.6 L92.4,185.5 L93.3,185.3 L94.2,185.2 L95.2,185.0 L96.1,184.8 L96.8,184.7 L97.1,184.6 L98.0,184.4 L98.9,184.2 L99.9,184.0 L100.8,183.8 L101.2,183.7 L101.8,183.5 L102.7,183.3 L103.6,183.1 L104.6,182.8 L104.9,182.7 L105.5,182.5 L106.5,182.3 L107.4,182.0 L108.2,181.7 L108.4,181.7 L109.3,181.4 L110.2,181.1 L111.1,180.8 L111.2,180.7 L112.1,180.4 L113.1,180.0 L113.7,179.8 L114.0,179.7 L114.9,179.3 L115.9,178.9 L116.0,178.8 L116.8,178.5 L117.8,178.1 L118.2,177.9 L118.7,177.6 L119.6,177.2 L120.2,176.9 L120.6,176.7 L121.5,176.2 L122.1,175.9 L122.5,175.7 L123.4,175.2 L123.8,174.9 L124.4,174.6 L125.3,174.1 L125.4,174.0 L126.2,173.5 L127.0,173.0 L127.2,172.9 L128.1,172.2 L128.4,172.0 L129.1,171.6 L129.8,171.1 L130.0,170.9 L130.9,170.2 L131.1,170.1 L131.9,169.5 L132.3,169.1 L132.8,168.7 L133.5,168.1 L133.8,167.9 L134.6,167.2 L134.7,167.1 L135.6,166.3 L135.7,166.2 L136.6,165.4 L136.7,165.2 L137.5,164.5 L137.7,164.3 L138.5,163.5 L138.7,163.3 L139.4,162.6 L139.6,162.3 L140.4,161.5 L140.5,161.3 L141.3,160.5 L141.4,160.4 L142.2,159.4 L142.2,159.4 L143.1,158.4 L143.2,158.3 L143.8,157.4 L144.1,157.1 L144.6,156.5 L145.1,155.9 L145.4,155.5 L146.0,154.6 L146.1,154.5 L146.8,153.6 L146.9,153.3 L147.5,152.6 L147.9,152.0 L148.1,151.6 L148.8,150.6 L148.8,150.6 L149.4,149.7 L149.8,149.1 L150.0,148.7 L150.6,147.7 L150.7,147.6 L151.2,146.8 L151.6,146.1 L151.8,145.8 L152.4,144.8 L152.6,144.4 L152.9,143.8 L153.5,142.9 L153.5,142.8 L154.0,141.9 L154.5,141.0 L154.5,140.9 L155.0,140.0 L155.4,139.2 L155.5,139.0 L156.0,138.0 L156.4,137.3 L156.5,137.0 L157.0,136.1 L157.3,135.4 L157.4,135.1 L157.9,134.1 L158.2,133.4 L158.3,133.1 L158.8,132.2 L159.2,131.3 L159.2,131.2 L159.6,130.2 L160.1,129.3 L160.1,129.1 L160.5,128.3 L160.9,127.3 L161.1,126.9 L161.3,126.3 L161.7,125.4 L162.0,124.6 L162.1,124.4 L162.4,123.4 L162.8,122.5 L162.9,122.2 L163.2,121.5 L163.6,120.5 L163.9,119.6 L163.9,119.5 L164.3,118.6 L164.6,117.6 L164.8,117.1 L165.0,116.6 L165.3,115.6 L165.7,114.7 L165.8,114.4 L166.0,113.7 L166.3,112.7 L166.6,111.8 L166.7,111.6 L167.0,110.8 L167.3,109.8 L167.6,108.8 L167.6,108.7 L167.9,107.9 L168.2,106.9 L168.5,105.9 L168.6,105.7 L168.8,105.0 L169.1,104.0 L169.4,103.0 L169.5,102.6 L169.7,102.0 L170.0,101.1 L170.3,100.1 L170.5,99.4 L170.5,99.1 L170.8,98.2 L171.1,97.2 L171.4,96.2 L171.4,96.0 L171.6,95.2 L171.9,94.3 L172.2,93.3 L172.4,92.6 L172.4,92.3 L172.7,91.3 L172.9,90.4 L173.2,89.4 L173.3,89.0 L173.4,88.4 L173.7,87.5 L173.9,86.5 L174.2,85.5 L174.2,85.2 L174.4,84.5 L174.6,83.6 L174.9,82.6 L175.1,81.6 L175.2,81.4 L175.3,80.7 L175.6,79.7 L175.8,78.7 L176.0,77.7 L176.1,77.4 L176.3,76.8 L176.5,75.8 L176.7,74.8 L176.9,73.9 L177.1,73.2 L177.1,72.9 L177.3,71.9 L177.6,70.9 L177.8,70.0 L178.0,69.0 L178.0,68.9 L178.2,68.0 L178.4,67.0 L178.6,66.1 L178.8,65.1 L178.9,64.5 L179.0,64.1 L179.2,63.2 L179.4,62.2 L179.6,61.2 L179.8,60.2 L179.9,59.8 L180.0,59.3 L180.2,58.3 L180.4,57.3 L180.6,56.4 L180.8,55.4 L180.8,55.0 L180.9,54.4 L181.1,53.4 L181.3,52.5 L181.5,51.5 L181.7,50.5 L181.8,50.1 L181.9,49.6 L182.0,48.6 L182.2,47.6 L182.4,46.6 L182.6,45.7 L182.7,44.9 L182.7,44.7 L182.9,43.7 L183.1,42.7 L183.3,41.8 L183.4,40.8 L183.6,39.8 L183.6,39.5 L183.8,38.9 L183.9,37.9 L184.1,36.9 L184.3,35.9 L184.4,35.0 L184.6,34.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"197.1\" y=\"48.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">𝒞1</text><path d=\"M34.0,163.5 L34.9,163.5 L35.8,163.5 L36.7,163.5 L37.6,163.5 L38.6,163.4 L39.5,163.4 L40.4,163.4 L41.3,163.4 L42.2,163.3 L43.1,163.3 L44.0,163.3 L44.9,163.3 L45.8,163.2 L46.8,163.2 L47.7,163.2 L48.6,163.2 L49.5,163.1 L50.4,163.1 L51.3,163.1 L52.2,163.0 L53.1,163.0 L54.1,163.0 L55.0,162.9 L55.9,162.9 L56.8,162.9 L57.7,162.8 L58.6,162.8 L59.5,162.7 L59.8,162.7 L60.4,162.7 L61.3,162.6 L62.3,162.6 L63.2,162.5 L64.1,162.5 L65.0,162.4 L65.9,162.4 L66.8,162.3 L67.7,162.3 L68.6,162.2 L69.5,162.1 L70.5,162.1 L71.4,162.0 L72.3,161.9 L72.5,161.9 L73.2,161.8 L74.1,161.8 L75.0,161.7 L75.9,161.6 L76.8,161.5 L77.8,161.4 L78.7,161.3 L79.6,161.3 L80.5,161.2 L81.0,161.1 L81.4,161.1 L82.3,160.9 L83.2,160.8 L84.1,160.7 L85.0,160.6 L86.0,160.5 L86.9,160.4 L87.4,160.3 L87.8,160.2 L88.7,160.1 L89.6,160.0 L90.5,159.8 L91.4,159.7 L92.3,159.5 L92.5,159.5 L93.2,159.3 L94.2,159.2 L95.1,159.0 L96.0,158.8 L96.8,158.7 L96.9,158.6 L97.8,158.5 L98.7,158.3 L99.6,158.1 L100.5,157.9 L100.5,157.8 L101.5,157.6 L102.4,157.4 L103.3,157.2 L103.7,157.0 L104.2,156.9 L105.1,156.7 L106.0,156.4 L106.6,156.2 L106.9,156.1 L107.8,155.9 L108.7,155.6 L109.1,155.4 L109.7,155.3 L110.6,154.9 L111.5,154.6 L111.5,154.6 L112.4,154.3 L113.3,153.9 L113.6,153.8 L114.2,153.6 L115.1,153.2 L115.6,153.0 L116.0,152.8 L116.9,152.4 L117.5,152.2 L117.9,152.0 L118.8,151.6 L119.2,151.4 L119.7,151.1 L120.6,150.7 L120.8,150.6 L121.5,150.2 L122.3,149.8 L122.4,149.7 L123.3,149.2 L123.8,149.0 L124.2,148.7 L125.1,148.1 L125.2,148.1 L126.1,147.6 L126.4,147.3 L127.0,147.0 L127.7,146.5 L127.9,146.4 L128.8,145.7 L128.8,145.7 L129.7,145.1 L130.0,144.9 L130.6,144.4 L131.1,144.1 L131.5,143.7 L132.1,143.3 L132.4,143.0 L133.1,142.5 L133.4,142.3 L134.0,141.7 L134.3,141.5 L135.0,140.9 L135.2,140.7 L135.9,140.0 L136.1,139.8 L136.7,139.2 L137.0,139.0 L137.6,138.4 L137.9,138.1 L138.4,137.6 L138.8,137.2 L139.2,136.8 L139.7,136.2 L139.9,136.0 L140.6,135.2 L140.7,135.2 L141.4,134.4 L141.6,134.2 L142.1,133.6 L142.5,133.1 L142.8,132.8 L143.4,132.0 L143.4,132.0 L144.1,131.1 L144.3,130.9 L144.7,130.3 L145.2,129.7 L145.3,129.5 L145.9,128.7 L146.1,128.5 L146.5,127.9 L147.0,127.2 L147.1,127.1 L147.7,126.3 L147.9,125.9 L148.2,125.5 L148.8,124.7 L148.9,124.5 L149.3,123.9 L149.8,123.1 L149.8,123.0 L150.3,122.2 L150.7,121.7 L150.8,121.4 L151.3,120.6 L151.6,120.2 L151.8,119.8 L152.3,119.0 L152.5,118.6 L152.7,118.2 L153.2,117.4 L153.4,117.0 L153.6,116.6 L154.1,115.8 L154.3,115.3 L154.5,115.0 L154.9,114.1 L155.2,113.6 L155.3,113.3 L155.8,112.5 L156.1,111.8 L156.2,111.7 L156.6,110.9 L157.0,110.1 L157.1,109.9 L157.3,109.3 L157.7,108.5 L158.0,108.0 L158.1,107.7 L158.5,106.9 L158.8,106.0 L158.9,106.0 L159.2,105.2 L159.6,104.4 L159.8,103.9 L159.9,103.6 L160.3,102.8 L160.6,102.0 L160.7,101.7 L160.9,101.2 L161.3,100.4 L161.6,99.6 L161.6,99.5 L161.9,98.8 L162.2,98.0 L162.5,97.2 L162.6,97.1 L162.9,96.3 L163.2,95.5 L163.4,94.8 L163.5,94.7 L163.8,93.9 L164.1,93.1 L164.3,92.4 L164.4,92.3 L164.7,91.5 L165.0,90.7 L165.2,89.9 L165.3,89.8 L165.5,89.0 L165.8,88.2 L166.1,87.4 L166.2,87.2 L166.4,86.6 L166.6,85.8 L166.9,85.0 L167.1,84.4 L167.2,84.2 L167.4,83.4 L167.7,82.6 L167.9,81.8 L168.0,81.6 L168.2,81.0 L168.4,80.1 L168.7,79.3 L168.9,78.6 L168.9,78.5 L169.2,77.7 L169.4,76.9 L169.7,76.1 L169.8,75.6 L169.9,75.3 L170.1,74.5 L170.4,73.7 L170.6,72.9 L170.7,72.4 L170.8,72.0 L171.1,71.2 L171.3,70.4 L171.5,69.6 L171.6,69.2 L171.7,68.8 L172.0,68.0 L172.2,67.2 L172.4,66.4 L172.6,65.8 L172.6,65.6 L172.8,64.8 L173.0,64.0 L173.2,63.1 L173.5,62.3 L173.5,62.3 L173.7,61.5 L173.9,60.7 L174.1,59.9 L174.3,59.1 L174.4,58.7 L174.5,58.3 L174.7,57.5 L174.9,56.7 L175.1,55.9 L175.3,55.0 L175.3,54.9 L175.4,54.2 L175.6,53.4 L175.8,52.6 L176.0,51.8 L176.2,51.0 L176.2,51.0 L176.4,50.2 L176.6,49.4 L176.8,48.6 L176.9,47.8 L177.1,47.0 L177.1,47.0 L177.3,46.1 L177.5,45.3 L177.7,44.5 L177.8,43.7 L178.0,42.9 L178.0,42.8 L178.2,42.1 L178.3,41.3 L178.5,40.5 L178.7,39.7 L178.9,38.9 L178.9,38.5 L179.0,38.0 L179.2,37.2 L179.4,36.4 L179.5,35.6 L179.7,34.8 L179.8,34.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"77.2\" y=\"152.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#c2410c\" font-weight=\"600\">𝒞2</text><path d=\"M34.0,189.0 L34.8,189.0 L35.7,189.0 L36.5,189.0 L37.3,188.9 L38.1,188.9 L39.0,188.8 L39.8,188.8 L40.6,188.8 L41.5,188.7 L42.3,188.7 L43.1,188.6 L43.9,188.6 L44.8,188.6 L45.6,188.5 L46.4,188.5 L47.3,188.4 L48.1,188.4 L48.9,188.3 L49.7,188.3 L50.6,188.2 L51.4,188.1 L52.2,188.1 L52.2,188.1 L53.1,188.0 L53.9,188.0 L54.7,187.9 L55.5,187.8 L56.4,187.7 L57.2,187.7 L58.0,187.6 L58.9,187.5 L59.7,187.4 L60.5,187.4 L61.3,187.3 L62.2,187.2 L62.9,187.1 L63.0,187.1 L63.8,187.0 L64.7,186.9 L65.5,186.8 L66.3,186.7 L67.1,186.6 L68.0,186.5 L68.8,186.4 L69.6,186.3 L70.4,186.1 L70.5,186.1 L71.3,186.0 L72.1,185.9 L72.9,185.7 L73.8,185.6 L74.6,185.5 L75.4,185.3 L76.2,185.2 L76.3,185.2 L77.1,185.0 L77.9,184.8 L78.7,184.7 L79.6,184.5 L80.4,184.3 L81.0,184.2 L81.2,184.1 L82.1,184.0 L82.9,183.8 L83.7,183.6 L84.5,183.3 L85.0,183.2 L85.4,183.1 L86.2,182.9 L87.0,182.7 L87.9,182.4 L88.5,182.3 L88.7,182.2 L89.5,181.9 L90.3,181.7 L91.2,181.4 L91.5,181.3 L92.0,181.1 L92.8,180.9 L93.7,180.6 L94.3,180.3 L94.5,180.2 L95.3,179.9 L96.1,179.6 L96.8,179.4 L97.0,179.3 L97.8,178.9 L98.6,178.6 L99.0,178.4 L99.5,178.2 L100.3,177.8 L101.1,177.4 L101.1,177.4 L101.9,177.0 L102.8,176.6 L103.0,176.4 L103.6,176.2 L104.4,175.7 L104.8,175.5 L105.3,175.2 L106.1,174.8 L106.5,174.5 L106.9,174.3 L107.7,173.8 L108.1,173.5 L108.6,173.2 L109.4,172.7 L109.6,172.6 L110.2,172.1 L111.0,171.6 L111.1,171.6 L111.9,171.0 L112.3,170.6 L112.7,170.3 L113.5,169.7 L113.6,169.7 L114.4,169.0 L114.8,168.7 L115.2,168.4 L116.0,167.7 L116.0,167.7 L116.9,166.9 L117.1,166.8 L117.7,166.2 L118.1,165.8 L118.5,165.4 L119.1,164.8 L119.3,164.6 L120.1,163.9 L120.2,163.8 L121.0,163.0 L121.1,162.9 L121.8,162.1 L122.0,161.9 L122.7,161.2 L122.9,160.9 L123.5,160.3 L123.7,160.0 L124.3,159.3 L124.5,159.0 L125.1,158.3 L125.3,158.0 L126.0,157.3 L126.1,157.1 L126.8,156.2 L126.9,156.1 L127.6,155.1 L127.6,155.1 L128.3,154.2 L128.5,154.0 L129.0,153.2 L129.3,152.8 L129.7,152.2 L130.1,151.6 L130.3,151.3 L130.9,150.4 L131.0,150.3 L131.6,149.3 L131.8,149.1 L132.2,148.3 L132.6,147.8 L132.8,147.4 L133.4,146.4 L133.4,146.4 L134.0,145.4 L134.3,145.0 L134.5,144.5 L135.1,143.5 L135.1,143.5 L135.6,142.5 L135.9,142.0 L136.2,141.6 L136.7,140.6 L136.7,140.5 L137.2,139.6 L137.6,138.9 L137.7,138.7 L138.2,137.7 L138.4,137.2 L138.6,136.7 L139.1,135.7 L139.2,135.5 L139.6,134.8 L140.0,133.8 L140.1,133.7 L140.5,132.8 L140.9,131.9 L140.9,131.9 L141.3,130.9 L141.7,130.0 L141.7,129.9 L142.2,129.0 L142.5,128.1 L142.6,128.0 L143.0,127.0 L143.4,126.1 L143.4,126.1 L143.8,125.1 L144.2,124.1 L144.2,124.0 L144.5,123.2 L144.9,122.2 L145.0,121.9 L145.3,121.2 L145.6,120.2 L145.9,119.7 L146.0,119.3 L146.3,118.3 L146.7,117.4 L146.7,117.3 L147.0,116.4 L147.4,115.4 L147.5,115.0 L147.7,114.4 L148.1,113.5 L148.3,112.6 L148.4,112.5 L148.7,111.5 L149.0,110.6 L149.2,110.1 L149.3,109.6 L149.6,108.6 L150.0,107.6 L150.0,107.5 L150.3,106.7 L150.6,105.7 L150.8,104.9 L150.9,104.7 L151.1,103.8 L151.4,102.8 L151.7,102.1 L151.7,101.8 L152.0,100.9 L152.3,99.9 L152.5,99.2 L152.6,98.9 L152.8,98.0 L153.1,97.0 L153.3,96.3 L153.4,96.0 L153.7,95.0 L153.9,94.1 L154.1,93.3 L154.2,93.1 L154.4,92.1 L154.7,91.2 L154.9,90.2 L155.0,90.1 L155.2,89.2 L155.4,88.3 L155.7,87.3 L155.8,86.9 L155.9,86.3 L156.2,85.4 L156.4,84.4 L156.6,83.6 L156.7,83.4 L156.9,82.5 L157.1,81.5 L157.4,80.5 L157.5,80.1 L157.6,79.5 L157.8,78.6 L158.0,77.6 L158.3,76.6 L158.3,76.6 L158.5,75.7 L158.7,74.7 L158.9,73.7 L159.1,72.9 L159.1,72.8 L159.4,71.8 L159.6,70.8 L159.8,69.9 L159.9,69.1 L160.0,68.9 L160.2,67.9 L160.4,66.9 L160.6,66.0 L160.8,65.2 L160.8,65.0 L161.0,64.0 L161.2,63.1 L161.4,62.1 L161.6,61.1 L161.6,61.1 L161.8,60.2 L162.0,59.2 L162.2,58.2 L162.4,57.3 L162.4,57.0 L162.6,56.3 L162.7,55.3 L162.9,54.3 L163.1,53.4 L163.2,52.7 L163.3,52.4 L163.5,51.4 L163.7,50.5 L163.8,49.5 L164.0,48.5 L164.1,48.2 L164.2,47.6 L164.4,46.6 L164.5,45.6 L164.7,44.7 L164.9,43.7 L164.9,43.6 L165.1,42.7 L165.2,41.8 L165.4,40.8 L165.6,39.8 L165.7,38.9 L165.7,38.8 L165.9,37.9 L166.1,36.9 L166.2,35.9 L166.4,35.0 L166.6,34.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"148.7\" y=\"59.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">𝒞3</text><text x=\"144.0\" y=\"184.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\mathcal{C}_1$",
+          "misconception": "L'élève oublie le $+ 1$ : cette courbe passe par $(0 ; 1)$."
+        },
+        {
+          "key": "b",
+          "text": "$\\mathcal{C}_2$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$\\mathcal{C}_3$",
+          "misconception": "L'élève s'arrête au point $(0 ; 2)$ : cette courbe passe sous la droite d'équation $y = 1$, alors que $e^{x} + 1 > 1$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "En 0, $e^{0} + 1 = 2$ : la courbe cherchée passe par le point $(0 ; 2)$, comme $\\mathcal{C}_2$ et $\\mathcal{C}_3$.",
+        "Comme $e^{x} > 0$, $e^{x} + 1 > 1$ pour tout réel $x$ : la courbe reste au-dessus de la droite d'équation $y = 1$.",
+        "C'est $\\mathcal{C}_2$. $\\mathcal{C}_3$ passe sous la droite d'équation $y = 1$ : c'est $2e^{x}$. $\\mathcal{C}_1$ passe par $(0 ; 1)$ : c'est $e^{x}$."
+      ],
+      "hint": "Quelles courbes passent par le point $(0 ; 2)$ ? Laquelle reste au-dessus de la droite d'équation $y = 1$ ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-N040-D-02",
+      "skill_id": "N040",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Résous dans $\\mathbb{R}$ l'équation $e^{5x - 1} = e^{2x + 11}$. Donne sa solution.",
+      "image": null,
+      "answer": {
+        "value": 4
+      },
+      "solution_steps": [
+        "$e^{a} = e^{b}$ si et seulement si $a = b$ : l'équation équivaut à $5x - 1 = 2x + 11$.",
+        "$3x = 12$, donc $x = 4$."
+      ],
+      "hint": "Deux puissances de $e$ sont égales quand leurs exposants le sont.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques. »"
+    },
+    {
+      "id": "EX-N040-E-01",
+      "skill_id": "N040",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Résous dans $\\mathbb{R}$ l'équation $(3x^2 - 7x)e^{x} = 0$.",
+      "image": null,
+      "answer": {
+        "value": "0 ; 7/3",
+        "forme": "solutions"
+      },
+      "solution_steps": [
+        "Un produit est nul si et seulement si l'un de ses facteurs est nul.",
+        "Or $e^{x} > 0$ pour tout réel $x$ : le facteur $e^{x}$ ne s'annule jamais.",
+        "L'équation équivaut donc à $3x^2 - 7x = 0$, soit $x(3x - 7) = 0$ : $x = 0$ ou $x = \\frac{7}{3}$."
+      ],
+      "hint": "Le facteur $e^{x}$ peut-il être nul ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques. »"
+    },
+    {
+      "id": "EX-N040-E-02",
+      "skill_id": "N040",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "$(u_n)$ est la suite géométrique de premier terme $u_0 = 9$ et de raison $e^{0{,}4}$. Que vaut $u_5$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$9e^{2{,}4}$",
+          "misconception": "L'élève multiplie six fois par la raison au lieu de cinq : il décale le rang, $9 \\times (e^{0{,}4})^{6} = 9e^{2{,}4}$."
+        },
+        {
+          "key": "b",
+          "text": "$45e^{0{,}4}$",
+          "misconception": "L'élève écrit $u_0 \\times q \\times n$ au lieu de $u_0 \\times q^{n}$ : $9 \\times e^{0{,}4} \\times 5 = 45e^{0{,}4}$."
+        },
+        {
+          "key": "c",
+          "text": "$9^{5}e^{2}$",
+          "misconception": "L'élève élève aussi le premier terme à la puissance 5 : il calcule $(9e^{0{,}4})^{5}$."
+        },
+        {
+          "key": "d",
+          "text": "$9e^{2}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Une suite géométrique de premier terme $u_0$ et de raison $q$ vérifie $u_n = u_0 \\times q^{n}$ : ici $u_5 = 9 \\times (e^{0{,}4})^{5}$.",
+        "Or $(e^{0{,}4})^{5} = e^{5 \\times 0{,}4} = e^{2}$, car $(e^{a})^{n} = e^{na}$ : $u_5 = 9e^{2}$."
+      ],
+      "hint": "Écris $u_5 = u_0 \\times q^{5}$, puis simplifie $(e^{0{,}4})^{5}$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques. »"
+    },
+    {
+      "id": "EX-N040-M-01",
+      "skill_id": "N040",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour tout réel $x$, $f(x) = e^{x - 4} - x$. Quel est le minimum de $f$ sur $\\mathbb{R}$ ?",
+      "image": null,
+      "answer": {
+        "value": -3
+      },
+      "solution_steps": [
+        "$e^{x - 4} = e^{-4} \\times e^{x}$, donc $f'(x) = e^{-4}e^{x} - 1 = e^{x - 4} - 1$.",
+        "$f'(x) \\geqslant 0$ équivaut à $e^{x - 4} \\geqslant e^{0}$, soit $x - 4 \\geqslant 0$ : la fonction exponentielle est strictement croissante.",
+        "$f$ est décroissante sur $]-\\infty ; 4]$ et croissante sur $[4 ; +\\infty[$ : son minimum est $f(4) = e^{0} - 4 = -3$."
+      ],
+      "hint": "Écris $e^{x - 4}$ comme un nombre fois $e^{x}$ pour dériver, puis compare $e^{x - 4}$ à $e^{0} = 1$.",
+      "estimated_duration_s": 130,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques. »"
+    },
+    {
+      "id": "EX-N040-M-02",
+      "skill_id": "N040",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : l'équation $e^{x^2 + 7} = e^{4x}$ a au moins une solution réelle.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "$e^{a} = e^{b}$ si et seulement si $a = b$ : l'équation équivaut à $x^2 + 7 = 4x$, soit $x^2 - 4x + 7 = 0$.",
+        "On pose $g(x) = x^2 - 4x + 7$. Alors $g'(x) = 2x - 4$, négative sur $]-\\infty ; 2]$ et positive sur $[2 ; +\\infty[$ : $g$ décroît, puis croît.",
+        "Le minimum de $g$ sur $\\mathbb{R}$ est donc $g(2) = 4 - 8 + 7 = 3$ : $g(x) \\geqslant 3 > 0$ pour tout réel $x$, et $g$ ne s'annule pas.",
+        "L'équation n'a aucune solution réelle : c'est faux."
+      ],
+      "hint": "Ramène-toi à une équation du second degré, puis étudie les variations de $x \\mapsto x^2 - 4x + 7$.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Contenus : « Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques. »"
     },
     {
       "id": "EX-N044-D-01",

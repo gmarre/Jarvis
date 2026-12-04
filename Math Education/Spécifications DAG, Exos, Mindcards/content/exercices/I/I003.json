@@ -1,0 +1,168 @@
+[
+  {
+    "id": "EX-I003-D-01",
+    "skill_id": "I003",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sur le cercle trigonométrique ci-dessous, les petits traits marquent les multiples de $\\frac{\\pi}{6}$. Quel point est l'image du réel $\\frac{19\\pi}{6}$ ?",
+    "image": "figures/EX-I003-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$Q$",
+        "misconception": "L'élève tourne dans le sens des aiguilles d'une montre pour un réel positif : $Q$ est l'image de $-\\frac{19\\pi}{6}$."
+      },
+      {
+        "key": "b",
+        "text": "$P$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$R$",
+        "misconception": "L'élève retire $\\pi$ au lieu d'un tour complet : $R$ est l'image de $\\frac{19\\pi}{6} - \\pi$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$\\frac{19\\pi}{6} = \\frac{12\\pi}{6} + \\frac{7\\pi}{6} = 2\\pi + \\frac{7\\pi}{6}$ : on fait un tour complet, qui ramène en $I$, puis $\\frac{7\\pi}{6}$ de plus.",
+      "$\\frac{19\\pi}{6}$ est positif : on tourne dans le sens direct, contraire des aiguilles d'une montre. $\\frac{7\\pi}{6}$, c'est 7 graduations de $\\frac{\\pi}{6}$ : on dépasse d'une graduation le point d'abscisse $-1$, sous l'axe des abscisses.",
+      "C'est $P$."
+    ],
+    "hint": "Retire un tour complet, $2\\pi$, à $\\frac{19\\pi}{6}$ : que reste-t-il ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Placer un point sur le cercle trigonométrique. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-I003-D-02",
+    "skill_id": "I003",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Sur le cercle trigonométrique, $J$ est le point de coordonnées $(0 ; 1)$. Vrai ou faux : $J$ est l'image du réel $-\\frac{\\pi}{2}$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Pour un réel négatif, on tourne à partir de $I$ dans le sens des aiguilles d'une montre.",
+      "Un quart de tour dans ce sens mène au point de coordonnées $(0 ; -1)$ : c'est l'image de $-\\frac{\\pi}{2}$.",
+      "$J$ est l'image de $\\frac{\\pi}{2}$, pas de $-\\frac{\\pi}{2}$ : c'est faux."
+    ],
+    "hint": "Dans quel sens tourne-t-on pour un réel négatif ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Enroulement de la droite sur le cercle trigonométrique. Image d’un nombre réel. »"
+  },
+  {
+    "id": "EX-I003-E-01",
+    "skill_id": "I003",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "$M$ est un point du cercle trigonométrique ci-dessous, gradué de $\\frac{\\pi}{6}$ en $\\frac{\\pi}{6}$. Donne le réel de l'intervalle $[2\\pi ; 4\\pi[$ dont $M$ est l'image.",
+    "image": "figures/EX-I003-E-01",
+    "answer": {
+      "value": "23pi/6",
+      "forme": "expression",
+      "variables": []
+    },
+    "solution_steps": [
+      "Depuis $I$, dans le sens des aiguilles d'une montre, on atteint $M$ après une graduation : $M$ est l'image de $-\\frac{\\pi}{6}$.",
+      "Les réels qui ont $M$ pour image sont les $-\\frac{\\pi}{6} + 2k\\pi$, avec $k$ entier. Avec $k = 2$ : $-\\frac{\\pi}{6} + 4\\pi = \\frac{23\\pi}{6}$.",
+      "$2\\pi = \\frac{12\\pi}{6} \\leqslant \\frac{23\\pi}{6} < \\frac{24\\pi}{6} = 4\\pi$ : c'est le réel cherché. Avec $k = 1$, $\\frac{11\\pi}{6}$ est trop petit."
+    ],
+    "hint": "Trouve d'abord un réel dont $M$ est l'image, puis ajoute des tours complets de $2\\pi$.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Enroulement de la droite sur le cercle trigonométrique. Image d’un nombre réel. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-I003-E-02",
+    "skill_id": "I003",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "$M$ est l'image du réel $\\frac{\\pi}{3}$ sur le cercle trigonométrique. Combien de réels de l'intervalle $[-2\\pi ; 5\\pi]$ ont $M$ pour image ?",
+    "image": null,
+    "answer": {
+      "value": 4
+    },
+    "solution_steps": [
+      "Les réels qui ont $M$ pour image sont les $\\frac{\\pi}{3} + 2k\\pi$, avec $k$ entier.",
+      "Dans $[-2\\pi ; 5\\pi]$ : $-\\frac{5\\pi}{3}$, $\\frac{\\pi}{3}$, $\\frac{7\\pi}{3}$ et $\\frac{13\\pi}{3}$ ($k = -1, 0, 1, 2$).",
+      "$\\frac{19\\pi}{3}$ dépasse $5\\pi = \\frac{15\\pi}{3}$, et $-\\frac{11\\pi}{3}$ est plus petit que $-2\\pi = -\\frac{6\\pi}{3}$ : il y en a 4."
+    ],
+    "hint": "Ajoute ou retire des tours complets de $2\\pi$ à $\\frac{\\pi}{3}$.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Enroulement de la droite sur le cercle trigonométrique. Image d’un nombre réel. »"
+  },
+  {
+    "id": "EX-I003-M-01",
+    "skill_id": "I003",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Un point part de $I$ et parcourt le cercle trigonométrique dans le sens direct, à la vitesse d'une unité de longueur par seconde. Au bout de combien de secondes passe-t-il pour la deuxième fois en $J(0 ; 1)$ ? Donne la valeur exacte.",
+    "image": null,
+    "answer": {
+      "value": "5pi/2",
+      "forme": "expression",
+      "variables": [],
+      "unit": "s"
+    },
+    "solution_steps": [
+      "Le cercle trigonométrique a pour rayon 1 : la longueur parcourue depuis $I$ dans le sens direct est le réel dont le point atteint est l'image.",
+      "$J$ est l'image de $\\frac{\\pi}{2}$ et de $\\frac{\\pi}{2} + 2\\pi$, $\\frac{\\pi}{2} + 4\\pi$, … : le point y passe aux instants $\\frac{\\pi}{2}$, $\\frac{\\pi}{2} + 2\\pi$, …",
+      "La deuxième fois, c'est au bout de $\\frac{\\pi}{2} + 2\\pi = \\frac{5\\pi}{2}$ secondes."
+    ],
+    "hint": "Un tour complet du cercle trigonométrique mesure $2\\pi$.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Contenus : « Enroulement de la droite sur le cercle trigonométrique. Image d’un nombre réel. »"
+  },
+  {
+    "id": "EX-I003-M-02",
+    "skill_id": "I003",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "$M$ est l'image d'un réel $x$ sur le cercle trigonométrique ci-dessous, gradué de $\\frac{\\pi}{6}$ en $\\frac{\\pi}{6}$. Quel point est l'image de $x + \\frac{\\pi}{2}$ ?",
+    "image": "figures/EX-I003-M-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$B$",
+        "misconception": "L'élève tourne d'un quart de tour dans le sens des aiguilles d'une montre : $B$ est l'image de $x - \\frac{\\pi}{2}$."
+      },
+      {
+        "key": "b",
+        "text": "$C$",
+        "misconception": "L'élève avance d'une seule graduation au lieu de trois : $C$ est l'image de $x + \\frac{\\pi}{6}$."
+      },
+      {
+        "key": "c",
+        "text": "$D$",
+        "misconception": "L'élève fait un demi-tour au lieu d'un quart de tour : $D$ est l'image de $x + \\pi$."
+      },
+      {
+        "key": "d",
+        "text": "$A$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Ajouter $\\frac{\\pi}{2}$ à $x$, c'est tourner d'un quart de tour à partir de $M$, dans le sens direct (contraire des aiguilles d'une montre).",
+      "Un quart de tour, c'est trois graduations de $\\frac{\\pi}{6}$ : on arrive en $A$."
+    ],
+    "hint": "Ajouter $\\frac{\\pi}{2}$ revient à tourner d'un quart de tour : dans quel sens ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Trigonométrie, Capacités attendues : « Placer un point sur le cercle trigonométrique. »",
+    "methode": "image"
+  }
+]
