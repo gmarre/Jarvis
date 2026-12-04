@@ -803,25 +803,34 @@ NOTATIONS_LYCEE = {
     # 1re : « Notations : u(n), u_n, (u(n)), (u_n). » (u(n) seul est deja
     # employe en 2nde : « La notation u(n) est alors utilisée. »)
     "suite": (re.compile(r"(?<![A-Za-z\\])[uvw](?:_\s*\{?\s*(?:[nkp]|\d)|[ₙₖₚ₀₁₂₃₄₅₆₇₈₉])"),
-              "la notation indicielle u_n d'une suite", "1ere", ()),
+              "la notation indicielle u_n d'une suite", "1ere", ('M001',)),
     # 1re : « Nombre dérivé d'une fonction en un point, comme limite du taux de
     # variation. Notation ƒ '(a). » Une lettre isolee suivie d'une apostrophe
     # droite ou d'un prime : l'elision du francais (l', d', qu') ne touche
     # jamais f, g, h, u, v seuls. En majuscule, seul F'(x) compte (primitive,
     # Tle) : A', G' sont des images de points au college (MM-G-07).
     "derivee": (re.compile(r"(?<![A-Za-z\\])(?:[fghuv](?:'|′|\^\s*\{?\s*\\prime)|[FG](?:'|′)\s*\()"),
-                "la notation f' de la dérivée", "1ere", ()),
+                "la notation f' de la dérivée", "1ere", ('N007',)),
     # 1re : « Sur des exemples, introduction intuitive de la notion de limite,
     # finie ou infinie, ou l'absence de limite d'une suite » ; nombre dérivé
     # « comme limite du taux de variation ». Le mot « limite » reste libre.
-    "limite": (re.compile(r"\\lim(?![a-zA-Z])|(?<![A-Za-z\\])lim(?![A-Za-z])"), "la notation lim", "1ere", ()),
+    "limite": (re.compile(r"\\lim(?![a-zA-Z])|(?<![A-Za-z\\])lim(?![A-Za-z])"), "la notation lim", "1ere", ('N007', 'M014')),
     # 1re : « Fonction exponentielle » ; « Définition de la fonction
     # exponentielle comme unique fonction dérivable sur ℝ vérifiant ƒ ' = ƒ et
     # ƒ (0) = 1 ». e^x avec une lettre dans l'exposant : e² ou e^{2}, avec un
     # nombre seul, reste le carre d'une lettre (A029).
     "exponentielle": (re.compile(r"\\exp(?![a-zA-Z])|(?<![A-Za-z\\])exp\s*\(|\\mathrm\s*\{\s*e\s*\}"
                                  r"|(?<![A-Za-z\\])e\^(?:\{[^}]*[a-z\\][^}]*\}|[a-z(\\−-])"),
-                      "la fonction exponentielle (e^x, exp)", "1ere", ()),
+                      "la fonction exponentielle (e^x, exp)", "1ere", ('N039',)),
+    # Etape 15 (1re, 4 decembre 2026) : notations nouvelles, motifs du cartographe
+    # (`_travail/L4/rapport_cartographe.md` §10), sondes sur le contenu existant.
+    'produit_scalaire': (re.compile('[a-zA-Z]⃗\\s*[·⋅]|\\\\cdot'), 'le produit scalaire u⃗ · v⃗', "1ere", ('H013',)),
+    'esperance': (re.compile('(?<![A-Za-z\\\\_])E\\s*\\(\\s*[XYZG]\\s*[)²+−-]'), "l'espérance E(X)", "1ere", ('L019',)),
+    'variance': (re.compile('(?<![A-Za-z\\\\_])V\\s*\\(\\s*[XYZG]\\s*\\)|σ\\s*\\(\\s*[XYZG]'), "la variance V(X) et l'écart type σ(X)", "1ere", ('L020',)),
+    'variable_aleatoire': (re.compile('(?:P\\s*\\(|\\{)\\s*[XYZG]\\s*(?:=|⩽|⩾|<|>)\\s*[a-z0-9−-]'), "la notation P(X = a) d'une variable aléatoire", "1ere", ('L017',)),
+    'exposant_reel': (re.compile('\\^\\s*\\{\\s*[−-]?\\s*\\d+,\\d|\\^\\s*\\{\\s*\\d+/\\d|\\^\\s*\\{\\s*1/n'), 'un exposant décimal ou fractionnaire', "1ere", ('N041', 'N039')),
+    'liste_python': (re.compile('\\.append\\s*\\(|\\.remove\\s*\\(|(?<![A-Za-z_])del\\s+[A-Za-z_]\\w*\\['), 'les méthodes de liste de Python (append, remove, del)', "1ere", ('Q021',)),
+    'comprehension': (re.compile('\\[[^\\]\\n]{0,40}\\bfor\\s+\\w+\\s+in\\b[^\\]\\n]{0,40}\\bif\\b[^\\]\\n]{0,40}\\]|\\[[^\\]\\n;]{1,20}\\bfor\\s+\\w+\\s+in\\s+range\\b[^\\]\\n]{0,20}\\]'), 'une liste en compréhension de Python', "1ere", ('Q022',)),
     # 1re, exemples d'algorithme des suites : « Calcul de factorielle. »
     # Tle : « Définition de n! ». Sans espace avant « ! » : la ponctuation
     # francaise en met une ; « != » est l'operateur de Python.

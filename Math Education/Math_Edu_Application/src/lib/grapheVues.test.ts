@@ -69,10 +69,10 @@ describe('competencesVisibles', () => {
   })
 
   it('une classe sans contenu (lycee) se dessine comme la plus haute classe ecrite', () => {
-    // Depuis le pilote L1 (26 novembre 2026), la 2nde a ses competences :
+    // Depuis l'etape 15 (4 decembre 2026), la 1re a ses competences :
     // la terminale, encore vide, se dessine comme elle.
-    expect(rangDeLaClasse('2nde')).toBeGreaterThan(rangDeLaClasse('3e'))
-    expect(rangDeLaClasse('Terminale')).toBe(rangDeLaClasse('2nde'))
+    expect(rangDeLaClasse('1ere')).toBeGreaterThan(rangDeLaClasse('2nde'))
+    expect(rangDeLaClasse('Terminale')).toBe(rangDeLaClasse('1ere'))
   })
 })
 

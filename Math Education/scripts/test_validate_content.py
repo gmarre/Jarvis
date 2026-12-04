@@ -131,6 +131,15 @@ class MotifsLycee(unittest.TestCase):
         "integrale": ([r"$\int_0^1 f$", "∫", r"$\iint$"], [r"$\infty$", r"$\in$", "intégrer"]),
         "somme": ([r"$\sum_{k=1}^n$", "∑", "Σ"], ["σ", "la somme"]),
         "binomial": ([r"$\binom{5}{2}$", r"$\dbinom{n}{k}$"], ["binomiale", "loi binomiale"]),
+        # Etape 15 (1re) : produit scalaire, variables aleatoires, exposants reels, listes Python.
+        "produit_scalaire": (["u⃗ · v⃗", "AB⃗ ⋅ AC⃗", r"$\vec u \cdot \vec v$"], ["3 · 4", "A · B", "le produit"]),
+        "esperance": (["E(X)", "E(Y)²", "E(X) = 2"], ["E(A)", "P_E(B)", "E est un point"]),
+        "variance": (["V(X)", "σ(X)", "V (Y)"], ["V(A)", "σ", "le volume V"]),
+        "variable_aleatoire": (["P(X = 3)", "P(X ⩽ 2)", "{X = k}"], ["P(A)", "P(A ∩ B)", "X = 3"]),
+        "exposant_reel": (["1,03^{0,5}", "a^{1/n}", "2^{1/3}"], ["x^{2}", "e^{x}", "10^{-3}"]),
+        "liste_python": (["L.append(3)", "L.remove(2)", "del L[0]"], ["len(L)", "L[0]", "ajouter"]),
+        "comprehension": (["[x for x in L if x > 0]", "[k ** 2 for k in range(5)]"],
+                          ["for x in L:", "[1, 2, 3]", "pour chaque x"]),
     }
 
     def test_motifs(self):

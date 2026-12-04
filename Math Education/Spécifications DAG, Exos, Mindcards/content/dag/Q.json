@@ -905,5 +905,261 @@
         "quote": "lire et écrire des propositions contenant les connecteurs « et », « ou » ;"
       }
     ]
+  },
+  {
+    "id": "Q021",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : listes en extension, indices, append, parcours",
+    "description": "Lire et prévoir l'effet d'un programme Python qui manipule une liste : création en extension (L = [4, 7, 1]), par ajouts successifs (L.append(x) dans une boucle), accès par l'indice L[i] (le premier élément est L[0], le dernier L[len(L) - 1] ou L[-1]), modification L[i] = …, suppression (L.remove(x), del L[i]), longueur len(L), parcours par les indices (for i in range(len(L))) ou par les éléments (for x in L) ; calculer ce que vaut une liste ou une somme à la fin du programme. Exemple : L = [] puis « for k in range(4) : L.append(3 * k) » donne [0, 3, 6, 9], et L[2] vaut 6. L'erreur type est de commencer les indices à 1, d'oublier que range(4) s'arrête à 3, ou de confondre un élément et son indice. Réponse : un nombre, une liste (QCM de préférence), « remettre les lignes dans l'ordre ». Figure : aucune (bloc de code).",
+    "prerequisites": [
+      "Q020"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Après « M = [5, 2, 8, 2] », puis « M.append(6) » et « M[1] = 9 », que vaut M ? Que vaut len(M) ? Que vaut s après « s = 0 » puis « for x in M : s = s + x » ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de liste",
+        "quote": "Générer une liste (en extension, par ajouts successifs ou en compréhension)."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de liste",
+        "quote": "Manipuler des éléments d’une liste (ajouter, supprimer, etc.) et leurs indices."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de liste",
+        "quote": "Parcourir une liste."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de liste",
+        "quote": "Itérer sur les éléments d’une liste."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation",
+        "quote": "Manipuler des éléments d’une liste (ajouter, supprimer, etc.) et leurs indices."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation",
+        "quote": "Itérer sur les éléments d’une liste."
+      }
+    ]
+  },
+  {
+    "id": "Q022",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : listes en compréhension, filtre par une condition",
+    "description": "Lire une liste définie en compréhension, [expression for x in … if condition], et la relier à un ensemble défini par une propriété : [k ** 2 for k in range(5)] donne [0, 1, 4, 9, 16] ; [x for x in L if x > 3] garde, dans l'ordre, les éléments de L supérieurs à 3 ; combiner une condition avec and, or, not ; compter ou sommer les éléments qui vérifient une condition (len, sum) ; extraire des données ou dresser un tableau croisé à partir de listes de données brutes. L'erreur type est de garder les éléments qui ne vérifient pas la condition, de changer l'ordre, ou de confondre la valeur et l'indice. Réponse : une liste (QCM), un nombre, vrai ou faux. Figure : aucune (bloc de code).",
+    "prerequisites": [
+      "Q021"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Que vaut [3 * n + 1 for n in range(4)] ? Avec N = [52, 5, 62, 7, 68], que vaut [x for x in N if x % 2 == 0 and x > 9] ? Que vaut len([x for x in N if x < 9]) ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de liste",
+        "quote": "La génération des listes en compréhension et en extension est mise en lien avec la notion d’ensemble. Les conditions apparaissant dans les listes définies en compréhension permettent de travailler la logique."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation",
+        "quote": "Générer une liste (en extension, par ajouts successifs, en compréhension)."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation",
+        "quote": "Réaliser un tableau croisé de données sur deux critères à partir de données brutes."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique",
+        "quote": "La construction de conditions logiques en algorithmique à l’aide des opérateurs ET, OU, NON et la création de filtres en analyse de données sont l’occasion de travailler la logique."
+      }
+    ]
+  },
+  {
+    "id": "Q023",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : termes, somme, seuil et liste des termes d'une suite",
+    "description": "Lire et compléter un programme Python qui calcule un terme d'une suite définie par récurrence (une boucle for qui applique u = f(u) n fois), une somme de termes (accumulateur), un produit 1 × 2 × … × n (accumulateur initialisé à 1), la liste des premiers termes (append), ou le premier rang à partir duquel les termes dépassent un seuil (boucle while qui compte les tours) ; prévoir la valeur renvoyée sur un petit cas ; lire des suites ni arithmétiques ni géométriques (Fibonacci, Syracuse). Exemple : « u = 5 » puis « for k in range(3) : u = 2 * u - 1 » donne u = 33 ; « n = 0 », « u = 1 », puis « while u < 50 : u = 3 * u ; n = n + 1 » donne n = 4. L'erreur type est de faire un tour de trop, de renvoyer le terme au lieu du rang (ou l'inverse), ou d'initialiser l'accumulateur d'un produit à 0. Réponse : un nombre, QCM (la ligne qui complète), « remettre les lignes dans l'ordre ». Figure : aucune (bloc de code).",
+    "prerequisites": [
+      "Q021",
+      "Q017",
+      "M003"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "Que renvoie f(4) si f est définie par « def f(n) : », « u = 2 », « for k in range(n) : u = u + 3 * k », « return u » ? Que vaut n à la fin de « n = 0 », « u = 104 », « while u > 9 : u = u / 2 ; n = n + 1 » ? Que vaut p après « p = 1 » puis « for k in range(1, 6) : p = p * k » ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Exemples d'algorithme",
+        "quote": "Calcul de termes d’une suite, de sommes de termes, de seuil."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Exemples d'algorithme",
+        "quote": "Calcul de factorielle."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Exemples d'algorithme",
+        "quote": "Liste des premiers termes d’une suite : suites de Syracuse, suite de Fibonacci."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Situations algorithmiques",
+        "quote": "Calculer un terme de rang donné d’une suite, une somme finie de termes."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Situations algorithmiques",
+        "quote": "Déterminer le rang à partir duquel les termes d'une suite sont supérieurs ou inférieurs à un seuil donné, ou aux termes de même rang d'une autre suite."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation",
+        "quote": "Utiliser le principe d’accumulateur pour calculer une somme, un produit."
+      }
+    ]
+  },
+  {
+    "id": "Q024",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : simuler une variable aléatoire ; fréquence ou moyenne d'un échantillon",
+    "description": "Lire une fonction Python qui simule une variable aléatoire : une épreuve de Bernoulli de paramètre p par « 1 if random() < p else 0 », un gain par des tests sur randint ; une fonction qui répète n fois l'expérience et renvoie la fréquence des succès ou la moyenne de l'échantillon (compteur, accumulateur, division par n) ; une méthode de Monte-Carlo (proportion de points tirés au hasard sous une courbe) ; savoir que la valeur renvoyée change d'un appel à l'autre et se rapproche de p, ou de l'espérance, quand n grandit. Exemple : « def echantillon(n) : » avec « s = 0 », « for k in range(n) : s = s + bernoulli(0.3) » et « return s / n » renvoie une fréquence proche de 0,3 pour n grand. L'erreur type est de diviser par le nombre de succès au lieu de n, de lire random() < p comme un échec, ou d'attendre une valeur exacte. Réponse : QCM, vrai ou faux, un nombre (une probabilité du modèle, l'espérance), « remettre les lignes dans l'ordre ». Figure : aucune (bloc de code).",
+    "prerequisites": [
+      "Q021",
+      "Q019",
+      "L019",
+      "L045"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "Une fonction renvoie « 1 if random() < 0.62 else 0 » : avec quelle probabilité renvoie-t-elle 0 ? Une fonction lance deux dés par randint(1, 6) et renvoie 9 si la somme vaut 2, et −1 sinon : quelle est l'espérance de la valeur renvoyée ? Une fonction renvoie s / n, où s compte les succès sur n répétitions : renvoie-t-elle toujours la même valeur ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Expérimentations",
+        "quote": "Simuler une variable aléatoire avec Python ou un tableur."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Expérimentations",
+        "quote": "Lire, comprendre et écrire une fonction Python renvoyant la moyenne d’un échantillon de taille n d’une variable aléatoire."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Probabilités conditionnelles et indépendance, Exemple d'algorithme",
+        "quote": "Méthode de Monte-Carlo : estimation de l’aire sous la parabole, estimation du nombre π."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation",
+        "quote": "Utiliser un générateur de nombres aléatoires entre 0 et 1 pour simuler une loi de Bernoulli de paramètre p."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation",
+        "quote": "Utiliser la notion de compteur."
+      }
+    ]
+  },
+  {
+    "id": "Q025",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : espérance, variance, écart type d'une loi en deux listes",
+    "description": "Lire une fonction Python qui renvoie l'espérance, la variance ou l'écart type d'une variable aléatoire dont la loi est donnée par deux listes de même longueur, les valeurs X et les probabilités P : somme des X[i] * P[i] pour l'espérance, somme des P[i] * (X[i] - e) ** 2 pour la variance, sqrt de la variance pour l'écart type ; compléter une ligne, prévoir la valeur renvoyée sur une petite loi, repérer une erreur (indice décalé, carré oublié). Exemple : X = [0, 10] et P = [0.6, 0.4] donnent une espérance de 4 et une variance de 24. L'erreur type est d'oublier de multiplier par la probabilité, ou de diviser par len(X). Réponse : un nombre, QCM (la ligne qui complète, la ligne fausse), « remettre les lignes dans l'ordre ». Figure : aucune (bloc de code).",
+    "prerequisites": [
+      "Q021",
+      "L020"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "Avec X = [-1, 3, 5] et P = [0.2, 0.5, 0.3], que renvoie une fonction qui calcule la somme des X[i] * P[i] pour i dans range(3) ? Et celle qui calcule la somme des P[i] * (X[i] - e) ** 2, où e est la valeur précédente ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Variables aléatoires réelles, Exemples d'algorithmes",
+        "quote": "Algorithme renvoyant l’espérance, la variance ou l‘écart type d’une variable aléatoire."
+      }
+    ]
+  },
+  {
+    "id": "Q026",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Python : pentes des sécantes, méthode de Newton, méthode d'Euler",
+    "description": "Lire et compléter des programmes Python d'analyse : la liste des pentes des sécantes (f(a + h) − f(a))/h pour des pas h de plus en plus petits (h = 10 ** -k), qui approchent f'(a) ; la méthode de Newton, qui remplace x par x − f(x)/f'(x) à chaque tour pour approcher une solution de f(x) = 0 ; la méthode d'Euler, qui construit des valeurs approchées de exp par y ← y + h × y avec un pas h ; une valeur approchée de e par (1 + 1/n) ** n. Prévoir un ou deux tours à la main. Exemple : Newton pour f(x) = x² − 2 depuis x = 1 donne 1,5 puis 17/12 ≈ 1,4167, valeurs approchées de √2. L'erreur type est d'écrire x + f(x)/f'(x), d'oublier de mettre x à jour, ou de confondre le pas h et la valeur approchée. Réponse : un nombre (un tour à la main), QCM (la ligne qui complète, ce que la suite approche), « remettre les lignes dans l'ordre ». Figure : aucune (bloc de code).",
+    "prerequisites": [
+      "Q023",
+      "N037",
+      "N039"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "Méthode d'Euler pour la fonction exponentielle avec un pas h = 0.1, à partir de y = 1 : que vaut y après deux tours de « y = y + h * y » ? Méthode de Newton pour f(x) = x² − 5 depuis x = 2 : quelle valeur obtient-on après un tour, en fraction ? Que vaut (1 + 1/n) ** n pour n = 2 ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Exemple d'algorithme",
+        "quote": "Écrire la liste des coefficients directeurs des sécantes pour un pas donné."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Variations et courbes représentatives des fonctions, Exemple d'algorithme",
+        "quote": "Méthode de Newton, en se limitant à des cas favorables."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Fonction exponentielle, Exemple d'algorithme",
+        "quote": "Construction de l’exponentielle par la méthode d’Euler."
+      }
+    ]
   }
 ]

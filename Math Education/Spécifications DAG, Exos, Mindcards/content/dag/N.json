@@ -1,0 +1,681 @@
+[
+  {
+    "id": "N006",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Taux de variation entre deux réels : pente de la sécante, vitesse moyenne",
+    "description": "Calculer le taux de variation d'une fonction f entre deux réels a et b distincts, (f(b) − f(a))/(b − a), et l'interpréter comme la pente (coefficient directeur) de la sécante à la courbe passant par les points d'abscisses a et b, comme une vitesse moyenne quand f donne une position en fonction du temps, ou comme un accroissement moyen ; savoir qu'une fonction croissante sur un intervalle a des taux de variation positifs ou nuls entre deux réels de cet intervalle. Exemple : pour f(x) = x², entre 1 et 4, le taux vaut (16 − 1)/3 = 5 ; une voiture au kilomètre 30 à 9 h et au kilomètre 102 à 10 h 30 a roulé à 48 km/h de moyenne. L'erreur type est de diviser par f(b) − f(a), d'inverser l'ordre au numérateur seulement, ou de confondre le taux de variation et la variation f(b) − f(a). Réponse : un nombre, QCM (la sécante), vrai ou faux. Figure : repere (courbe et sécante), existante.",
+    "prerequisites": [
+      "J050",
+      "J047"
+    ],
+    "difficulty": 7,
+    "school_level": "1ere",
+    "validation_test": "g(x) = x³ − 2x. Calcule le taux de variation de g entre −1 et 3. Une balle est à 3 m du sol à l'instant t = 1 s et à 9 m à t = 4 s : quelle est sa vitesse moyenne verticale sur cet intervalle ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Contenus",
+        "quote": "Taux de variation. Sécantes à la courbe représentative d’une fonction en un point donné."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Capacités attendues",
+        "quote": "Calculer un taux de variation, la pente d’une sécante."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Objectifs",
+        "quote": "en cinématique, on peut interpréter un taux de variation comme une vitesse moyenne et un nombre dérivé comme une vitesse instantanée ;"
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Fonctions de la variable réelle, Contenus",
+        "quote": "Fonctions monotones sur un intervalle, lien avec le signe du taux de variation."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Fonctions de la variable réelle, Capacités attendues",
+        "quote": "Interpréter le taux de variation comme pente de la sécante à la courbe passant par deux points distincts."
+      }
+    ]
+  },
+  {
+    "id": "N007",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Nombre dérivé f'(a) : limite du taux de variation, pente de la tangente",
+    "description": "Savoir que le nombre dérivé de f en a, noté f'(a), est la limite du taux de variation (f(a + h) − f(a))/h quand h tend vers 0, quand elle existe (approche intuitive, sans définition formelle) ; que la tangente à la courbe au point d'abscisse a est la position limite des sécantes passant par ce point, et a pour pente f'(a) ; déterminer graphiquement un nombre dérivé par la pente d'une tangente tracée ; construire la tangente connaissant f'(a) ; interpréter f'(a) en contexte : vitesse instantanée, coût marginal. Exemple : si la tangente au point A(2 ; 3) passe par B(4 ; 7), f'(2) = (7 − 3)/(4 − 2) = 2. L'erreur type est de lire f(a) au lieu de f'(a), de calculer la pente à l'envers (écart des abscisses sur écart des ordonnées), ou de prendre la pente d'une sécante pour celle de la tangente. Réponse : un nombre, QCM à figures (la tangente de pente donnée), vrai ou faux. Figure : repere (courbe et tangente), existante.",
+    "prerequisites": [
+      "N006",
+      "H009"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Sur la courbe d'une fonction f, la tangente au point d'abscisse −1 passe par les points (−1 ; 4) et (2 ; −5) : que vaut f'(−1) ? Pour une fonction g, g(3) = 7 et g'(3) = −2 : près du point d'abscisse 3, la courbe monte-t-elle ou descend-elle ? La position d'un mobile est d(t), avec d'(2) = 9 : que représente ce nombre ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Contenus",
+        "quote": "Nombre dérivé d’une fonction en un point, comme limite du taux de variation."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Capacités attendues",
+        "quote": "Interpréter le nombre dérivé en contexte : pente d’une tangente, vitesse instantanée, cout marginal, etc."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Capacités attendues",
+        "quote": "Déterminer graphiquement un nombre dérivé par la pente de la tangente. Construire la tangente en un point à une courbe représentative connaissant le nombre dérivé."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Contenus",
+        "quote": "Tangente à une courbe en un point, définie comme position limite des sécantes passant par ce point."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Contenus",
+        "quote": "Nombre dérivé en un point défini comme limite du taux de variation en ce point."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Capacités attendues",
+        "quote": "Interpréter géométriquement le nombre dérivé comme coefficient directeur de la tangente."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Commentaires",
+        "quote": "Le vocabulaire et la notation correspondants sont introduits à l’occasion du travail sur la notion de nombre dérivé."
+      }
+    ]
+  },
+  {
+    "id": "N008",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Tangente au point d'abscisse a : y = f(a) + f'(a)(x − a)",
+    "description": "Déterminer l'équation réduite de la tangente à la courbe de f au point d'abscisse a, y = f(a) + f'(a)(x − a), connaissant f(a) et f'(a) (démonstration : droite de pente f'(a) passant par le point (a ; f(a))) ; la tracer ; lire sur l'équation d'une tangente les valeurs de f(a) et de f'(a). Exemple : f(1) = 4 et f'(1) = −3 donnent y = 4 − 3(x − 1), soit y = −3x + 7. L'erreur type est d'écrire y = f'(a)(x − a) sans f(a), de remplacer x − a par x + a, ou de prendre f(a) pour l'ordonnée à l'origine. Réponse : l'équation réduite (expression après « y = », forme `expression`), un nombre, QCM, « remettre les étapes dans l'ordre » (démonstration). Figure : repere (courbe et tangente), existante.",
+    "prerequisites": [
+      "N007",
+      "H029"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "On sait que g(−2) = 5 et g'(−2) = 3 : donne l'équation réduite de la tangente à la courbe de g au point d'abscisse −2. La tangente à la courbe de h au point d'abscisse 4 a pour équation y = −2x + 9 : que valent h(4) et h'(4) ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Capacités attendues",
+        "quote": "Déterminer l’équation de la tangente en un point à la courbe représentative d’une fonction."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Démonstrations",
+        "quote": "Équation de la tangente en un point à une courbe représentative."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Contenus",
+        "quote": "Équation réduite de la tangente en un point."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Capacités attendues",
+        "quote": "Déterminer l’équation réduite de la tangente à une courbe en un point."
+      }
+    ]
+  },
+  {
+    "id": "N009",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Fonction dérivée : x², x³, kf, somme ; polynôme de degré 3 au plus",
+    "description": "Savoir qu'une fonction est dérivable sur un intervalle quand elle a un nombre dérivé en chaque point, et que sa fonction dérivée f' associe à x le nombre f'(x) ; connaître les dérivées des fonctions x ↦ k (0), x ↦ x (1), x ↦ x² (2x), x ↦ x³ (3x²) et les règles (f + g)' = f' + g' et (kf)' = kf' ; calculer la dérivée d'une fonction polynôme de degré au plus 3 ; en déduire un nombre dérivé f'(a). Exemple : f(x) = 4x³ − 5x² + 2x − 7 donne f'(x) = 12x² − 10x + 2 et f'(1) = 4. L'erreur type est d'oublier de multiplier par l'exposant, de dériver une constante en elle-même, ou de garder l'exposant (x³ deviendrait 3x³). Réponse : une expression (forme `expression`, « f'(x) = … » accepté), un nombre, QCM. Figure : aucune.",
+    "prerequisites": [
+      "N007"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Dérive f(x) = 2x³ − 9x² + 6x + 1, puis calcule f'(−1). Une entreprise a un coût de production C(q) = q³ − 6q² + 9q + 4 : calcule C'(q).",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Contenus",
+        "quote": "Fonction dérivable sur un intervalle. Fonction dérivée."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Capacités attendues",
+        "quote": "Dans des cas simples, calculer une fonction dérivée en utilisant les propriétés des opérations sur les fonctions dérivables."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Contenus",
+        "quote": "dérivée d’un polynôme de degré inférieur ou égal à 3."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Capacités attendues",
+        "quote": "Calculer la dérivée d’une fonction polynôme de degré inférieur ou égal à trois."
+      }
+    ]
+  },
+  {
+    "id": "N010",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Dérivées de 1/x, de √x et de xⁿ pour n entier relatif",
+    "description": "Connaître et utiliser les dérivées de x ↦ 1/x (−1/x², sur ]−∞ ; 0[ et sur ]0 ; +∞[), de x ↦ √x (1/(2√x), sur ]0 ; +∞[ seulement) et de x ↦ xⁿ pour n entier relatif (n × x^{n−1}, sur ℝ si n ⩾ 1, sur ]−∞ ; 0[ et ]0 ; +∞[ si n ⩽ −1) ; écrire 1/x³ = x^{−3} pour le dériver ; démontrer les dérivées de x ↦ x² et de x ↦ 1/x à partir du taux de variation. Exemple : f(x) = 3/x + x⁴ donne f'(x) = −3/x² + 4x³ ; la dérivée de x^{−2} est −2x^{−3} = −2/x³. L'erreur type est d'écrire que la dérivée de 1/x est 1/x², celle de √x est 1/√x, ou de ne pas baisser l'exposant négatif (x^{−3} au lieu de x^{−4} pour la dérivée de x^{−3}). Réponse : une expression (forme `expression`), un nombre, QCM, « remettre les étapes dans l'ordre ». Figure : aucune.",
+    "prerequisites": [
+      "N009",
+      "N036",
+      "J054",
+      "J011",
+      "F076"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "Dérive f(x) = 5√x − 2/x. Dérive g(x) = x⁵ + 1/x², puis calcule g'(1).",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Contenus",
+        "quote": "Fonction dérivée des fonctions carré, cube, inverse, racine carrée."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Démonstrations",
+        "quote": "Fonction dérivée de la fonction carrée, de la fonction inverse."
+      }
+    ]
+  },
+  {
+    "id": "N011",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Dérivée de t ↦ e^{at} ; modéliser une croissance ou décroissance exponentielle",
+    "description": "Savoir que, pour a réel, la fonction t ↦ e^{at} a pour dérivée t ↦ a × e^{at} (admis) ; en déduire ses variations (croissante si a > 0, décroissante si a < 0) et représenter t ↦ e^{kt} et t ↦ e^{−kt} pour k > 0 ; modéliser une croissance ou une décroissance exponentielle (capital à taux fixe en temps continu, décroissance radioactive, refroidissement) par une fonction t ↦ C × e^{kt} ; dériver une fonction comme 4e^{−0,2t} + 3t. Exemple : N(t) = 800e^{−0,1t} donne N'(t) = −80e^{−0,1t} < 0, N est décroissante et N(0) = 800. L'erreur type est d'oublier le facteur a en dérivant, ou de lire une croissance quand k est négatif. Réponse : une expression (forme `expression`, variable t), QCM à figures (courbes de e^{kt} et e^{−kt}), un nombre (calculatrice permise et dite). Figure : repere (courbes exponentielles), à créer (sorte « exponentielle »).",
+    "prerequisites": [
+      "N040"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "Dérive f(t) = 6e^{−3t} et g(t) = e^{3t} − 2t. Un capital vaut C(t) = 4e^{0,13t} (en milliers d'euros) au bout de t années : est-il croissant ? Que vaut-il à t = 0 ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Fonction exponentielle, Capacités attendues",
+        "quote": "Pour a réel, dérivée de la fonction t ↦ eat."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Fonction exponentielle, Capacités attendues",
+        "quote": "Modéliser une situation par une croissance, une décroissance exponentielle (par exemple évolution d’un capital à taux fixe, décroissance radioactive)."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Fonction exponentielle, Capacités attendues",
+        "quote": "Pour une valeur numérique strictement positive de k, représenter graphiquement les fonctions t ↦ e–kt et t ↦ ekt."
+      }
+    ]
+  },
+  {
+    "id": "N016",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Dérivée d'un produit, de l'inverse, d'un quotient",
+    "description": "Calculer la dérivée d'un produit (uv)' = u'v + uv', de l'inverse (1/v)' = −v'/v² et d'un quotient (u/v)' = (u'v − uv')/v² là où v ne s'annule pas ; choisir entre développer et appliquer la règle du produit ; démontrer la règle du produit (« remettre les étapes dans l'ordre »). Exemple : f(x) = (2x + 1)√x donne f'(x) = 2√x + (2x + 1)/(2√x) ; g(x) = (x − 1)/(x + 2) donne g'(x) = 3/(x + 2)². L'erreur type est d'écrire (uv)' = u'v', d'inverser l'ordre au numérateur du quotient, ou d'oublier le carré du dénominateur. Réponse : une expression (forme `expression`), un nombre, QCM. Figure : aucune.",
+    "prerequisites": [
+      "N010"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "Dérive h(x) = (3x − 4)(x² + 1). Dérive k(x) = (5x + 2)/(x − 3) pour x différent de 3, puis calcule k'(4).",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Contenus",
+        "quote": "Opérations sur les fonctions dérivables : somme, produit, inverse, quotient."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Démonstrations",
+        "quote": "Fonction dérivée d’un produit."
+      }
+    ]
+  },
+  {
+    "id": "N019",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Signe de la dérivée et sens de variation ; tableau de variations",
+    "description": "Savoir qu'une fonction dérivable sur un intervalle y est croissante si et seulement si sa dérivée y est positive ou nulle, décroissante si et seulement si elle y est négative ou nulle, constante si et seulement si elle y est nulle, et strictement monotone quand la dérivée est strictement positive (ou strictement négative) sauf en des points isolés ; étudier le signe de f'(x) (premier degré, ou second degré sous forme factorisée) et dresser le tableau de variations de f, valeurs aux bornes comprises. En voie technologique, les fonctions sont des polynômes de degré au plus 3. Exemple : f(x) = x³ − 3x² donne f'(x) = 3x(x − 2), positive sur ]−∞ ; 0] et [2 ; +∞[, négative sur [0 ; 2] : f croît, décroît puis croît, avec f(0) = 0 et f(2) = −4. L'erreur type est de lire les variations de f' au lieu de son signe, d'oublier un changement de signe, ou de dresser le tableau de signes de f. Réponse : QCM à figures (tableau de variations), un intervalle (forme `intervalle`), vrai ou faux. Figure : tableau_signes et tableau_variations, existantes.",
+    "prerequisites": [
+      "N009",
+      "F086",
+      "J018"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "g(x) = −x³ + 3x² + 9x. Calcule g'(x), vérifie que g'(x) = −3(x − 3)(x + 1), et donne l'intervalle sur lequel g est croissante. La fonction h(x) = x² − 7x + 1 est-elle croissante sur [4 ; +∞[ ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Variations et courbes représentatives des fonctions, Contenus",
+        "quote": "Lien entre le sens de variation d’une fonction dérivable sur un intervalle et signe de sa fonction dérivée ; caractérisation des fonctions constantes."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Variations et courbes représentatives des fonctions, Capacités attendues",
+        "quote": "Étudier les variations d’une fonction. Déterminer les extrémums."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Contenus",
+        "quote": "Sens de variation d’une fonction, lien avec le signe de la dérivée."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Capacités attendues",
+        "quote": "Déterminer le sens de variation et les extrémums d’une fonction polynôme de degré inférieur ou égal à 3."
+      }
+    ]
+  },
+  {
+    "id": "N020",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Extremum : f'(a) = 0 avec changement de signe ; optimisation",
+    "description": "Savoir que si une fonction dérivable admet un extremum local en un réel a intérieur à l'intervalle, alors f'(a) = 0 et la tangente y est horizontale, mais que f'(a) = 0 ne suffit pas (x³ en 0) : il faut que f' s'annule en changeant de signe ; déterminer les extremums d'une fonction à partir du signe de sa dérivée ; résoudre un problème d'optimisation (modéliser, dériver, étudier le signe, conclure dans le contexte). Exemple : un enclos rectangulaire fermé par 60 m de grillage le long d'un mur a pour aire A(x) = x(60 − 2x) ; A'(x) = 60 − 4x s'annule en 15 en changeant de signe : aire maximale 450 m². L'erreur type est de donner la valeur de x au lieu de l'extremum (ou l'inverse), de conclure à un extremum dès que f'(a) = 0, ou d'oublier les bornes de l'intervalle. Réponse : un nombre (abscisse ou valeur de l'extremum, avec l'unité), QCM, vrai ou faux. Figure : repere (tangente horizontale), tableau_variations, existantes.",
+    "prerequisites": [
+      "N019",
+      "J057"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "f(x) = x³ − 3x + 1 sur [−2 ; 2] : donne l'abscisse et la valeur de son maximum local, en justifiant par le signe de f'. Une boîte a pour volume V(x) = x(6 − 2x)² pour x dans ]0 ; 3[ : développe V(x) ; pour quelle valeur de x le volume est-il maximal, et que vaut-il ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Variations et courbes représentatives des fonctions, Contenus",
+        "quote": "Nombre dérivé en un extrémum, tangente à la courbe représentative."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Variations et courbes représentatives des fonctions, Capacités attendues",
+        "quote": "Résoudre un problème d’optimisation."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Contenus",
+        "quote": "Tableau de variations, extrémums."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Fonctions de la variable réelle, Commentaires",
+        "quote": "problèmes d’optimisation dans un cadre géométrique"
+      }
+    ]
+  },
+  {
+    "id": "N036",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Nombre dérivé par le calcul : limite de (f(a + h) − f(a))/h",
+    "description": "Calculer un nombre dérivé par la limite du taux de variation : simplifier (f(a + h) − f(a))/h pour h non nul, puis faire tendre h vers 0 ; pour x ↦ x², ((a + h)² − a²)/h = 2a + h tend vers 2a ; pour x ↦ 1/x, (1/(a + h) − 1/a)/h = −1/(a(a + h)) tend vers −1/a² ; savoir que x ↦ √x n'a pas de nombre dérivé en 0 (√h/h = 1/√h devient aussi grand qu'on veut), pas plus que la valeur absolue (taux égal à 1 à droite et à −1 à gauche) ; calculer f(a + h) − f(a) pour des valeurs de h proches de 0. Exemple : f(x) = x² − 3x en a = 2 : (f(2 + h) − f(2))/h = 1 + h, donc f'(2) = 1. L'erreur type est de développer (a + h)² en a² + h², de remplacer h par 0 avant de simplifier, ou de croire qu'une fonction dont la courbe est sans saut a toujours un nombre dérivé. Réponse : une expression en h (forme `expression`, variable h), un nombre, vrai ou faux, « remettre les étapes dans l'ordre » (démonstrations). Figure : aucune.",
+    "prerequisites": [
+      "N007",
+      "F078",
+      "F020"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "Pour f(x) = 2x² + x, simplifie (f(3 + h) − f(3))/h pour h non nul et déduis-en f'(3). Pour g(x) = 1/x, vers quel nombre tend (g(5 + h) − g(5))/h quand h tend vers 0 ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Objectifs",
+        "quote": "le calcul algébrique du taux de variation dans des cas qui s’y prêtent : fonctions du second degré, fonction inverse ;"
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Démonstrations",
+        "quote": "La fonction racine carrée n’est pas dérivable en 0."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Contenus",
+        "quote": "Fonction valeur absolue : étude de la dérivabilité en 0."
+      }
+    ]
+  },
+  {
+    "id": "N037",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Approximation affine : f(a + h) ≈ f(a) + f'(a)h",
+    "description": "Savoir que, près de a, la courbe de f est proche de sa tangente : la fonction affine tangente x ↦ f(a) + f'(a)(x − a) approche f, et f(a + h) ≈ f(a) + f'(a)h pour h proche de 0 ; calculer une valeur approchée de f(a + h) et la comparer à la valeur exacte. Exemple : f(x) = √x, f(4) = 2 et f'(4) = 1/4 : √4,1 ≈ 2 + 0,1/4 = 2,025 (√4,1 = 2,0248…). L'erreur type est d'ajouter f'(a) au lieu de f'(a) × h, ou de prendre a + h pour h. Réponse : un nombre (valeur approchée), QCM. Figure : repere (courbe et tangente), existante.",
+    "prerequisites": [
+      "N008"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "On sait que g(5) = 3 et g'(5) = −2 : donne une valeur approchée de g(5,03). Avec f(x) = x², on a f(3) = 9 et f'(3) = 6 : donne une valeur approchée de 3,02² par l'approximation affine.",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Contenus",
+        "quote": "Approximation linéaire : fonction affine tangente"
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Capacités attendues",
+        "quote": "Calculer une valeur approchée de ƒ (a + h)."
+      }
+    ]
+  },
+  {
+    "id": "N038",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Variations pour établir une inégalité ; position de deux courbes",
+    "description": "Exploiter les variations d'une fonction pour établir une inégalité : pour montrer f(x) ⩾ g(x) sur un intervalle, étudier d = f − g, sa dérivée et ses variations, et lire que son minimum est positif ou nul ; en déduire la position relative de deux courbes (au-dessus, au-dessous, point de contact). Exemple : pour x ⩾ 0, d(x) = x³ − 3x + 2 a pour dérivée 3(x − 1)(x + 1) et pour minimum d(1) = 0 sur [0 ; +∞[ : x³ + 2 ⩾ 3x, et les courbes de x ↦ x³ + 2 et x ↦ 3x se touchent au point d'abscisse 1. L'erreur type est de conclure sur quelques valeurs, de prendre le maximum au lieu du minimum, ou d'étudier f et g séparément. Réponse : QCM, vrai ou faux, un nombre (le minimum, l'abscisse du point de contact), « remettre les étapes dans l'ordre ». Figure : repere (deux courbes), existante.",
+    "prerequisites": [
+      "N019",
+      "J030"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "On veut montrer que x³ + 4 ⩾ 3x² pour tout x ⩾ 0. On pose d(x) = x³ − 3x² + 4 : donne d'(x), le minimum de d sur [0 ; +∞[ et l'abscisse où il est atteint. La courbe de x ↦ x³ + 4 est-elle au-dessus de celle de x ↦ 3x² sur [0 ; +∞[ ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Variations et courbes représentatives des fonctions, Capacités attendues",
+        "quote": "Exploiter les variations d’une fonction pour établir une inégalité. Étudier la position relative de deux courbes représentatives."
+      }
+    ]
+  },
+  {
+    "id": "N039",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Fonction exponentielle : exp' = exp, exp(0) = 1, propriétés, notation eˣ",
+    "description": "Savoir qu'il existe une unique fonction f dérivable sur ℝ telle que f' = f et f(0) = 1 (admis), la fonction exponentielle, notée exp ; que exp(x + y) = exp(x) × exp(y), exp(−x) = 1/exp(x), exp(x − y) = exp(x)/exp(y) et exp(nx) = (exp(x))ⁿ pour n entier ; que e = exp(1) ≈ 2,718 et qu'on note exp(x) = eˣ, les règles de calcul étant celles des puissances ; transformer une expression avec ces propriétés. Exemple : e³ × e^{−5} = e^{−2} ; (e²)⁴/e⁷ = e ; e^{2x} × e^{1−x} = e^{x+1}. L'erreur type est d'écrire eᵃ + eᵇ = e^{a+b}, ou eᵃ × eᵇ = e^{ab}. Réponse : une expression (forme `expression`, e^x et exp lus), un nombre, QCM, vrai ou faux. Figure : aucune.",
+    "prerequisites": [
+      "N009",
+      "F076"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Simplifie e⁴ × e^{−7}, puis (e³)² ÷ e⁵. Écris e^{3x+1} × e^{−x} sous la forme e^{ax+b}. Vrai ou faux : e² + e³ = e⁵.",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Fonction exponentielle, Contenus",
+        "quote": "L’existence et l’unicité sont admises."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Fonction exponentielle, Contenus",
+        "quote": "Nombre e."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Fonction exponentielle, Capacités attendues",
+        "quote": "Transformer une expression en utilisant les propriétés algébriques de la fonction exponentielle."
+      }
+    ]
+  },
+  {
+    "id": "N040",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Exponentielle : signe, variations, courbe ; lien avec les suites géométriques",
+    "description": "Savoir que exp(x) > 0 pour tout réel x, que exp est strictement croissante sur ℝ (sa dérivée est elle-même, strictement positive), d'où eᵃ < eᵇ si et seulement si a < b, et eᵃ = eᵇ si et seulement si a = b ; connaître l'allure de sa courbe (passe par (0 ; 1), au-dessus de l'axe des abscisses, tangente d'équation y = x + 1 en 0) ; savoir que, pour a réel, la suite (e^{na}) est géométrique de raison eᵃ ; étudier le signe d'une expression comme (x − 2)eˣ. Exemple : e^{3x−1} > e⁵ équivaut à 3x − 1 > 5, soit x > 2 ; la suite u_n = e^{0,5n} est géométrique de raison e^{0,5}. L'erreur type est de croire que eˣ peut être négatif ou nul, ou de changer le sens de l'inégalité. Réponse : un intervalle (forme `intervalle`), QCM à figures (la courbe), vrai ou faux, une expression. Figure : repere (courbe de exp), à créer (sorte « exponentielle »).",
+    "prerequisites": [
+      "N039",
+      "N019",
+      "M017"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "Résous e^{2x+3} ⩽ e^{x−1}. Donne le signe de (4 − x)eˣ selon les valeurs de x. La suite définie par v_n = e^{−3n} est-elle géométrique ? Est-elle croissante ou décroissante ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Fonction exponentielle, Contenus",
+        "quote": "Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Objectifs",
+        "quote": "En liaison avec les suites géométriques, c’est aussi l’occasion de proposer des modélisations discrètes ou continues de phénomènes d’évolution."
+      }
+    ]
+  },
+  {
+    "id": "N041",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Fonction x ↦ aˣ : prolonger une suite géométrique, propriétés algébriques",
+    "description": "Savoir que, pour a > 0, la fonction x ↦ aˣ (x ⩾ 0) prolonge aux exposants non entiers la suite géométrique (aⁿ) : on obtient aˣ à la calculatrice, et ses propriétés algébriques sont admises comme celles des puissances entières : a^{x+y} = aˣ × aʸ, (aˣ)ʸ = a^{xy}, aˣ × bˣ = (ab)ˣ ; calculer une valeur au bout d'une fraction d'année ou de demi-vie (un capital placé à 3 % par an est multiplié par 1,03^{0,5} en six mois). Exemple : 2^{1,5} × 2^{2,5} = 2⁴ = 16 ; une substance dont la quantité est divisée par 2 toutes les 8 heures est multipliée par 0,5^{3/8} en 3 heures. L'erreur type est d'additionner les exposants d'un produit de bases différentes, ou d'écrire a^{xy} = aˣ × aʸ. Réponse : un nombre (valeur exacte ou arrondie, calculatrice permise et dite), QCM, vrai ou faux. Figure : aucune.",
+    "prerequisites": [
+      "M017"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Simplifie 5^{1,74} × 5^{0,26}. Un placement rapporte 4 % par an à intérêts composés : par quel nombre le capital est-il multiplié en 3 mois ? Donne-le arrondi au millième.",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "integree"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, présentation",
+        "quote": "Les fonctions exponentielles sont présentées comme un prolongement des suites géométriques de raison positive à des valeurs non entières positives."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, présentation",
+        "quote": "Les propriétés algébriques des fonctions exponentielles sont admises, par extension des propriétés des puissances entières."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, Situations et contenus",
+        "quote": "Valeur au bout d'une fraction d'annuité d'un capital placé à intérêts composés à taux annuel constant."
+      }
+    ]
+  },
+  {
+    "id": "N042",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Fonction x ↦ aˣ : variations, courbe, seuil, ordre de grandeur",
+    "description": "Savoir que x ↦ aˣ est strictement croissante sur [0 ; +∞[ si a > 1, strictement décroissante si 0 < a < 1, constante si a = 1, comme la suite géométrique (aⁿ) ; tracer et lire sa courbe, qui complète le nuage de points de la suite ; résoudre un problème de seuil à l'aide du graphique, de la calculatrice ou d'un tableur ; estimer des ordres de grandeur (après dix doublements, environ mille fois plus). Exemple : C(x) = 2 000 × 1,05ˣ est croissante ; elle dépasse 3 000 entre x = 8 et x = 9 (C(8) ≈ 2 955, C(9) ≈ 3 103). L'erreur type est de croire que la courbe est une droite, ou de lire un seuil sur l'axe des ordonnées au lieu des abscisses. Réponse : QCM à figures (la courbe de aˣ), un nombre (seuil, arrondi), vrai ou faux. Calculatrice permise et dite. Figure : repere (courbe de aˣ), à créer (sorte « exponentielle »).",
+    "prerequisites": [
+      "N041"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "La fonction x ↦ 0,93ˣ est-elle croissante ou décroissante sur [0 ; +∞[ ? Une colonie de 104 bactéries double chaque jour ; on modélise par N(x) = 104 × 2ˣ. Au bout de combien de jours entiers dépasse-t-elle pour la première fois 6 000 bactéries ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "integree"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, présentation",
+        "quote": "Les professeurs peuvent mettre en parallèle le sens de variation des fonctions exponentielles et celui des suites géométriques."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, présentation",
+        "quote": "de « compléter » le nuage de points représentant une suite géométrique pour obtenir la courbe d'une fonction continue ;"
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, Capacités attendues",
+        "quote": "Réaliser et exploiter la représentation graphique des termes d'une suite géométrique ou d'une fonction exponentielle."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, Capacités attendues",
+        "quote": "Résoudre un problème de seuil dans le cas d'une croissance ou décroissance exponentielle par le calcul, à l'aide d'une représentation graphique ou en utilisant un outil numérique."
+      }
+    ]
+  },
+  {
+    "id": "N043",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Exposant 1/n, racine n-ième ; taux d'évolution moyen",
+    "description": "Savoir que a^{1/n} (a > 0) est le nombre positif dont la puissance n-ième vaut a, la racine n-ième de a (a^{1/2} = √a) ; calculer le taux d'évolution moyen correspondant à n évolutions successives : si le coefficient multiplicateur global est C, le coefficient moyen est C^{1/n} et le taux moyen C^{1/n} − 1 ; savoir que ce n'est pas la moyenne des taux. Exemple : 8^{1/3} = 2 ; une hausse globale de 21 % en deux ans correspond à un taux annuel moyen de 1,21^{1/2} − 1 = 0,1, soit 10 % ; une baisse globale de 27,1 % en trois ans à 0,729^{1/3} − 1 = −0,1 par an. L'erreur type est de diviser le taux global par n, ou d'oublier de retrancher 1. Réponse : un nombre (taux en pourcentage arrondi, unité « % » ; coefficient), QCM, vrai ou faux. Calculatrice permise et dite. Figure : aucune.",
+    "prerequisites": [
+      "N041"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Calcule 128^{1/7}. Le prix d'un article a augmenté de 65 % en 4 ans : quel est le taux d'évolution annuel moyen, arrondi au dixième de pourcentage ? Une population a baissé de 48,8 % en trois ans : quel est le taux annuel moyen ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "integree"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, Situations et contenus",
+        "quote": "Cas particulier de l'exposant"
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, Capacités attendues",
+        "quote": "Calculer un taux d'évolution moyen."
+      }
+    ]
+  },
+  {
+    "id": "N044",
+    "domain": "N",
+    "domain_name": "Analyse",
+    "label": "Fonctions paires, impaires : f(−x), symétries de la courbe",
+    "description": "Savoir qu'une fonction f définie sur un ensemble symétrique par rapport à 0 est paire si f(−x) = f(x) pour tout x (courbe symétrique par rapport à l'axe des ordonnées) et impaire si f(−x) = −f(x) pour tout x (courbe symétrique par rapport à l'origine) ; le démontrer par le calcul de f(−x), ou le réfuter par un contre-exemple ; compléter une courbe par symétrie. Exemple : f(x) = x⁴ − 3x² est paire, g(x) = x³ + 2x est impaire, h(x) = x² + x n'est ni paire ni impaire (h(1) = 2 et h(−1) = 0). L'erreur type est de conclure « impaire » parce que la fonction n'est pas paire, ou de vérifier l'égalité pour une seule valeur. Réponse : QCM (paire, impaire, ni l'une ni l'autre), vrai ou faux, QCM à figures (la courbe complétée), « remettre les étapes dans l'ordre ». Figure : repere (courbe), existante.",
+    "prerequisites": [
+      "J047",
+      "G057"
+    ],
+    "difficulty": 7,
+    "school_level": "1ere",
+    "validation_test": "Dis si chaque fonction est paire, impaire, ou ni l'une ni l'autre : f(x) = 5x² − 1 ; g(x) = x³ − 4x ; h(x) = x³ + 1. Une fonction impaire k vérifie k(2) = −7 : que vaut k(−2) ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Variations et courbes représentatives des fonctions, Contenus",
+        "quote": "Représentation algébrique et graphique de fonctions paires, impaires. Traduction géométrique."
+      }
+    ]
+  }
+]

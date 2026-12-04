@@ -1,0 +1,472 @@
+[
+  {
+    "id": "M001",
+    "domain": "M",
+    "domain_name": "Suites",
+    "label": "Suite : terme de rang n d'une formule explicite ; notations u(n), u_n",
+    "description": "Savoir qu'une suite numérique associe à chaque entier naturel n un nombre, son terme de rang n, noté u(n) ou u_n, la suite elle-même étant notée (u(n)) ou (u_n) ; calculer un terme d'une suite définie par une formule explicite u_n = f(n), en partant du rang 0 ou du rang 1 selon l'énoncé ; distinguer le rang n et la valeur u_n ; représenter les premiers termes par le nuage des points (n ; u_n), sans relier les points. Sans spécialité et en voie technologique, la notation u(n) précède la notation u_n. Exemple : pour u_n = n² − 4n, u_0 = 0, u_3 = −3 et u_5 = 5 ; le point de rang 3 du nuage est (3 ; −3). L'erreur type est de calculer u_n + 1 au lieu du terme suivant, de décaler le rang (prendre u_1 pour le premier terme quand la suite commence à u_0), ou de relier les points du nuage. Réponse : un nombre (« u(4) = … » accepté), QCM (le nuage qui représente la suite). Figure : repere (points), existante.",
+    "prerequisites": [
+      "J047",
+      "A042"
+    ],
+    "difficulty": 7,
+    "school_level": "1ere",
+    "validation_test": "Une suite est définie pour tout entier naturel n par u(n) = 3n² − 7. Calcule u(0), u(4) et u(7). Quel est le rang n du terme égal à 101 ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "integree",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Capacités attendues",
+        "quote": "Calculer des termes d’une suite définie explicitement, par récurrence ou par un algorithme."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Contenus",
+        "quote": "Notations : 𝑢(𝑛), 𝑢𝑛, (𝑢(𝑛)), (𝑢𝑛)."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Phénomènes d'évolution, présentation",
+        "quote": "Lors des premières modélisations d'une grandeur discrète par une suite, on veille à utiliser la notation fonctionnelle 𝑢(𝑛), préalablement à la notation indicielle 𝑢𝑛 ."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Contenus",
+        "quote": "Représentation graphique : nuage de points (𝑛, 𝑢(𝑛))."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Capacités attendues",
+        "quote": "Calculer un terme de rang donné d’une suite définie par une relation fonctionnelle ou une relation de récurrence."
+      }
+    ]
+  },
+  {
+    "id": "M002",
+    "domain": "M",
+    "domain_name": "Suites",
+    "label": "Modéliser par une suite : relation explicite ou de récurrence d'un motif",
+    "description": "Modéliser une situation par une suite : trouver une relation de récurrence (ce qui change d'une étape à la suivante) et, quand c'est possible, une formule explicite, pour une suite définie par un motif géométrique (allumettes, carrés bordés, nombres figurés) ou par une question de dénombrement ; vérifier la formule sur les premiers termes. Exemple : une frise de carrés accolés faite d'allumettes demande 4 allumettes pour un carré, puis 3 de plus par carré ajouté : a(1) = 4, a(n + 1) = a(n) + 3 et a(n) = 3n + 1. L'erreur type est de compter deux fois les éléments partagés, ou de proposer une formule vérifiée sur un seul terme. Réponse : un nombre, QCM (la relation ou la formule), expression en n (forme `expression`, variable n). Figure : geometrie (motifs), existante.",
+    "prerequisites": [
+      "M003"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Des triangles accolés en bande sont formés avec des allumettes : un triangle en demande 3, deux triangles 5, trois triangles 7. On note t(n) le nombre d'allumettes pour n triangles. Exprime t(n + 1) en fonction de t(n), puis t(n) en fonction de n. Combien d'allumettes faut-il pour 39 triangles ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Capacités attendues",
+        "quote": "Proposer, modéliser une situation permettant de générer une suite de nombres. Déterminer une relation explicite ou une relation de récurrence pour une suite définie par un motif géométrique, par une question de dénombrement."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Capacités attendues",
+        "quote": "Modéliser une situation à l’aide d’une suite."
+      }
+    ]
+  },
+  {
+    "id": "M003",
+    "domain": "M",
+    "domain_name": "Suites",
+    "label": "Suite définie par récurrence : calculer les termes de proche en proche",
+    "description": "Calculer les termes d'une suite définie par son premier terme et une relation de récurrence u_{n+1} = f(u_n) (chaque terme se calcule à partir du précédent), de proche en proche, en tenant un tableau des rangs et des termes ; distinguer cette définition d'une formule explicite (pour obtenir un terme lointain, il faut tous les précédents, sauf si l'on trouve une formule) ; traduire une relation dite en mots (« chaque année, on retire le dixième puis on ajoute 3 ») par u_{n+1} = 0,9 × u_n + 3. Exemple : u_0 = 2 et u_{n+1} = 3u_n − 1 donnent u_1 = 5, u_2 = 14, u_3 = 41. L'erreur type est de remplacer n par le rang dans la relation (calculer 3 × 1 − 1 pour u_1), de calculer u_n + 1 au lieu de u_{n+1}, ou de décaler les rangs. Réponse : un nombre, QCM (la relation qui traduit un énoncé), une expression en c_n (forme `expression`). Figure : aucune (tableau KaTeX).",
+    "prerequisites": [
+      "M001"
+    ],
+    "difficulty": 7,
+    "school_level": "1ere",
+    "validation_test": "Une suite est définie par v_0 = −3 et, pour tout entier naturel n, v_{n+1} = 2v_n + 7. Calcule v_1, v_2 et v_3. Un capital de 520 € perd chaque année le quart de sa valeur puis reçoit un versement de 74 € : exprime c_{n+1} en fonction de c_n, puis calcule c_1 si c_0 = 520.",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "integree",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Contenus",
+        "quote": "Exemples de modes de génération d’une suite : explicite 𝑢𝑛 = ƒ (𝑛), par une relation de récurrence 𝑢𝑛 + 1 = ƒ (𝑢𝑛), par un algorithme, par des motifs géométriques."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Objectifs",
+        "quote": "C’est aussi l’occasion d’aborder le concept de définition par récurrence."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Phénomènes d'évolution, présentation",
+        "quote": "Les deux modes de génération d'une suite, par récurrence et explicite, peuvent être introduits lors de la résolution de problèmes."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Contenus",
+        "quote": "Différents modes de génération d’une suite numérique."
+      }
+    ]
+  },
+  {
+    "id": "M006",
+    "domain": "M",
+    "domain_name": "Suites",
+    "label": "Suite arithmétique : raison, terme général u_n = u_0 + nr",
+    "description": "Reconnaître une suite arithmétique : on passe d'un terme au suivant en ajoutant toujours le même nombre r, la raison (u_{n+1} = u_n + r) ; démontrer qu'une suite est arithmétique en calculant u_{n+1} − u_n et en trouvant une constante, ou montrer qu'elle ne l'est pas par trois termes consécutifs ; calculer le terme général u_n = u_0 + nr (ou u_n = u_1 + (n − 1)r, et u_n = u_p + (n − p)r), la raison à partir de deux termes, le rang d'un terme donné. Exemple : u_0 = 4 et r = −3 donnent u_n = 4 − 3n et u_20 = −56 ; u_n = 7n + 2 est arithmétique car u_{n+1} − u_n = 7. L'erreur type est d'écrire u_n = u_0 + (n − 1)r quand la suite commence au rang 0, de prendre le premier terme pour la raison, ou de conclure « arithmétique » sur deux différences égales seulement. Réponse : un nombre (terme, raison, rang), expression en n (forme `expression`, variable n, « u_n = … » accepté), QCM, vrai ou faux, « remettre les étapes dans l'ordre » (démonstration du terme général). Figure : aucune.",
+    "prerequisites": [
+      "M003"
+    ],
+    "difficulty": 7,
+    "school_level": "1ere",
+    "validation_test": "Une suite arithmétique (u_n) vérifie u_4 = 44 et u_9 = 79. Donne sa raison, u_0 et l'expression de u_n en fonction de n. La suite définie par v_n = 2n² + 1 est-elle arithmétique ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "integree",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Contenus",
+        "quote": "Suites arithmétiques : exemples, définition, calcul du terme général. Lien avec l’étude d’évolutions successives à accroissements constants. Lien avec les fonctions affines."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Démonstrations",
+        "quote": "Calcul du terme général d’une suite arithmétique, d’une suite géométrique."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation linéaire, Situations et contenus",
+        "quote": "Suites arithmétiques Définition par la relation de récurrence. Explicitation du terme de rang 𝑛."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation linéaire, Capacités attendues",
+        "quote": "Calculer un terme de rang donné d'une suite arithmétique définie par une relation fonctionnelle ou une relation de récurrence."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Capacités attendues",
+        "quote": "Démontrer qu’une suite est arithmétique ou géométrique."
+      }
+    ]
+  },
+  {
+    "id": "M007",
+    "domain": "M",
+    "domain_name": "Suites",
+    "label": "Sommes : 1 + 2 + … + n, termes consécutifs d'une suite arithmétique",
+    "description": "Calculer 1 + 2 + … + n = n(n + 1)/2 (démonstration : écrire la somme deux fois, à l'endroit et à l'envers) et la somme de termes consécutifs d'une suite arithmétique : nombre de termes × (premier terme + dernier terme)/2 ; compter les termes de u_p à u_n (il y en a n − p + 1). Exemple : 1 + 2 + … + 40 = 820 ; pour u_n = 3 + 2n, u_0 + u_1 + … + u_10 = 11 × (3 + 23)/2 = 143. L'erreur type est de compter n − p termes au lieu de n − p + 1, ou de multiplier le nombre de termes par le dernier terme. Réponse : un nombre, « remettre les étapes dans l'ordre » (démonstration). Figure : aucune.",
+    "prerequisites": [
+      "M006"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Calcule 1 + 2 + 3 + … + 68. Une suite arithmétique a pour premier terme u_1 = 6 et pour raison 4 : calcule u_1 + u_2 + … + u_39.",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Contenus",
+        "quote": "Calcul de 1 + 2 + … + 𝑛."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Démonstrations",
+        "quote": "Calcul de 1 + 2 + … + 𝑛."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Capacités attendues",
+        "quote": "Pour une suite arithmétique ou géométrique, calculer le terme général, la somme de termes consécutifs, déterminer le sens de variation."
+      }
+    ]
+  },
+  {
+    "id": "M010",
+    "domain": "M",
+    "domain_name": "Suites",
+    "label": "Suite géométrique : raison q = 1 + t, terme général u_n = u_0 × qⁿ",
+    "description": "Reconnaître une suite géométrique : on passe d'un terme au suivant en multipliant toujours par le même nombre q, la raison (u_{n+1} = q × u_n) ; savoir qu'une évolution à taux constant t se modélise par une suite géométrique de raison q = 1 + t ; montrer qu'une suite à termes non nuls est géométrique par le quotient u_{n+1}/u_n constant, ou qu'elle ne l'est pas par trois termes ; calculer le terme général u_n = u_0 × qⁿ (ou u_1 × q^{n−1}) et la raison à partir de deux termes. Sans spécialité et en voie technologique, les termes sont strictement positifs. Exemple : un loyer de 600 € augmenté de 2 % par an donne L_{n+1} = 1,02 × L_n et L_n = 600 × 1,02ⁿ ; u_0 = 5 et q = 3 donnent u_4 = 405. L'erreur type est de prendre q = t (0,02 au lieu de 1,02), d'écrire u_0 × q × n, ou de conclure « géométrique » sur un seul quotient. Réponse : un nombre (raison, terme, arrondi demandé), expression en n (forme `expression`, variable n), QCM, vrai ou faux, « remettre les étapes dans l'ordre ». Figure : aucune.",
+    "prerequisites": [
+      "M003",
+      "E014"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "La masse d'un médicament dans le sang diminue de 39 % par heure ; il y en a 52 mg à l'instant 0. On note m_n la masse (en mg) après n heures : donne la raison de la suite (m_n) et l'expression de m_n en fonction de n. Une suite géométrique à termes positifs vérifie u_1 = 6 et u_4 = 162 : donne sa raison et u_0.",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "integree",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Contenus",
+        "quote": "Suites géométriques : exemples, définition, calcul du terme général. Lien avec l’étude d’évolutions successives à taux constant."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Objectifs",
+        "quote": "L’élève doit automatiser le fait qu’une évolution à taux fixe est modélisée par une suite géométrique et percevoir l’intérêt de considérer le rapport de deux termes consécutifs."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, Situations et contenus",
+        "quote": "Suites géométriques à termes strictement positifs Définition par relation de récurrence. Explicitation du terme de rang 𝑛."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, Capacités attendues",
+        "quote": "Calculer un terme de rang donné d'une suite géométrique définie par une relation fonctionnelle ou une relation de récurrence."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Contenus",
+        "quote": "géométriques (à termes strictement positifs) comme modèles discrets d’évolutions relatives constantes (croissance exponentielle)"
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Capacités attendues",
+        "quote": "Démontrer qu’une suite est arithmétique ou géométrique."
+      }
+    ]
+  },
+  {
+    "id": "M011",
+    "domain": "M",
+    "domain_name": "Suites",
+    "label": "Somme 1 + q + … + qⁿ ; termes consécutifs d'une suite géométrique",
+    "description": "Calculer 1 + q + q² + … + qⁿ = (1 − q^{n+1})/(1 − q) pour q ≠ 1 (démonstration : multiplier la somme par q et soustraire) et une somme de termes consécutifs d'une suite géométrique : premier terme × (1 − q^N)/(1 − q), où N est le nombre de termes. Exemple : 1 + 3 + 9 + … + 3⁵ = (1 − 3⁶)/(1 − 3) = 364 ; 5 + 10 + 20 + … + 5 × 2⁷ = 5 × (2⁸ − 1) = 1 275. L'erreur type est de mettre qⁿ au lieu de q^{n+1} (un terme oublié), ou d'additionner les raisons. Réponse : un nombre (valeur exacte ou arrondie), « remettre les étapes dans l'ordre » (démonstration). Figure : aucune.",
+    "prerequisites": [
+      "M010"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "Calcule 1 + 2 + 4 + … + 2¹⁰. Une suite géométrique vérifie u_0 = 2 et u_{n+1} = 3u_n : calcule u_0 + u_1 + … + u_4.",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Contenus",
+        "quote": "Calcul de 1 + 𝑞 + … + 𝑞𝑛."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Démonstrations",
+        "quote": "Calcul de 1 + 𝑞 + … + 𝑞𝑛."
+      }
+    ]
+  },
+  {
+    "id": "M012",
+    "domain": "M",
+    "domain_name": "Suites",
+    "label": "Sens de variation d'une suite : signe de u_{n+1} − u_n",
+    "description": "Étudier le sens de variation d'une suite : (u_n) est croissante si u_{n+1} ⩾ u_n pour tout n, décroissante si u_{n+1} ⩽ u_n pour tout n, strictement quand l'inégalité est stricte ; étudier le signe de u_{n+1} − u_n (calcul, factorisation, tableau de signes) ou, pour une suite explicite u_n = f(n), utiliser le sens de variation de f sur [0 ; +∞[ ; savoir qu'une suite peut n'être ni croissante ni décroissante. Exemple : u_n = n² − 6n donne u_{n+1} − u_n = 2n − 5, négatif pour n ⩽ 2 et positif pour n ⩾ 3 : la suite décroît puis croît. L'erreur type est de conclure sur les premiers termes seulement, de confondre le sens de variation de la suite et le signe de ses termes, ou de comparer u_{n+1} et u_n pour un seul n. Réponse : QCM (croissante, décroissante, ni l'une ni l'autre), vrai ou faux, expression de u_{n+1} − u_n (forme `expression`, variable n), « remettre les étapes dans l'ordre ». Figure : aucune.",
+    "prerequisites": [
+      "M003",
+      "F073",
+      "J051"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Pour tout entier naturel n, on pose u_n = n² + 3n. Calcule u_{n+1} − u_n et donne le sens de variation de (u_n). Une suite vérifie v_{n+1} = v_n + n² + 1 : est-elle croissante ? La suite définie par w_n = (n − 4)² est-elle croissante ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Contenus",
+        "quote": "Sens de variation d’une suite."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Contenus",
+        "quote": "Différents modes de génération d’une suite numérique. − Sens de variation."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Commentaires",
+        "quote": "On s’attache à présenter des suites qui ne sont ni arithmétiques ni géométriques."
+      }
+    ]
+  },
+  {
+    "id": "M014",
+    "domain": "M",
+    "domain_name": "Suites",
+    "label": "Limite d'une suite : conjecturer une limite finie, infinie ou absente",
+    "description": "Conjecturer, sur des exemples et à l'aide de termes calculés, d'un tableau de valeurs ou d'un nuage de points, le comportement de u_n quand n devient grand : limite finie (les termes s'approchent d'un nombre), limite infinie (les termes finissent par dépasser tout seuil), ou absence de limite (les termes oscillent) ; reconnaître les cas de référence qⁿ (q > 1 : +∞ ; 0 < q < 1 : 0 ; q = −1 : pas de limite), 1/n, n² ; aucune définition formelle. Exemple : u_n = 3 + 1/(n + 1) semble tendre vers 3 ; v_n = 50 × 0,9ⁿ vers 0 ; (−1)ⁿ n'a pas de limite. L'erreur type est de croire qu'une suite croissante tend forcément vers +∞, ou qu'une limite est toujours atteinte. Réponse : QCM (limite finie, infinie, pas de limite), un nombre (la limite conjecturée), vrai ou faux. Figure : repere (points), existante.",
+    "prerequisites": [
+      "M017",
+      "M012"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "Conjecture la limite de chaque suite : u_n = 7 − 4/(n + 2) ; v_n = 2ⁿ − n ; w_n = 68 × 0,13ⁿ ; t_n = 5 × (−1)ⁿ. Vrai ou faux : une suite croissante tend toujours vers +∞.",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Contenus",
+        "quote": "Sur des exemples, introduction intuitive de la notion de limite, finie ou infinie, ou l’absence de limite d’une suite."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Capacités attendues",
+        "quote": "Conjecturer, dans des cas simples, la limite éventuelle d’une suite."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Objectifs",
+        "quote": "L’étude des suites est l’occasion d’une sensibilisation à l’idée de limite."
+      }
+    ]
+  },
+  {
+    "id": "M016",
+    "domain": "M",
+    "domain_name": "Suites",
+    "label": "Croissance linéaire : suite arithmétique ou fonction affine, variations, seuil",
+    "description": "Reconnaître un phénomène de croissance linéaire, discret ou continu (une même quantité ajoutée à chaque étape, ou une variation proportionnelle à la durée écoulée), et le modéliser par une suite arithmétique ou une fonction affine ; savoir qu'une suite arithmétique est strictement croissante si r > 0, strictement décroissante si r < 0, constante si r = 0, comme la fonction affine de coefficient r, et que ses points (n ; u_n) sont alignés ; résoudre un problème de seuil (premier rang où u_n dépasse une valeur) par une inéquation du premier degré. Exemple : un placement à intérêts simples de 2 000 € qui rapporte 60 € par an vaut C_n = 2 000 + 60n ; il dépasse 2 500 € pour la première fois quand 60n > 500, soit n ⩾ 9 (2 540 €). L'erreur type est de garder le rang décimal (8,33…) au lieu du premier entier qui convient, de confondre intérêts simples et composés, ou de lire le sens de variation sur le premier terme. Réponse : un nombre (rang, valeur, année), QCM (modèle linéaire ou non, sens de variation, nuage de points), vrai ou faux. Figure : repere (points alignés, droite), existante.",
+    "prerequisites": [
+      "M006",
+      "J050",
+      "F074"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Une ville compte 18 400 habitants en 2026 et en gagne 380 par an. On note p_n sa population en l'année 2026 + n. Exprime p_n en fonction de n. En quelle année la population dépasse-t-elle pour la première fois 21 000 habitants ? La suite définie par u_n = 5 − 2n est-elle croissante ou décroissante ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "integree",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Capacités attendues",
+        "quote": "Pour une suite arithmétique ou géométrique, calculer le terme général, la somme de termes consécutifs, déterminer le sens de variation."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Capacités attendues",
+        "quote": "Modéliser un phénomène discret à croissance linéaire par une suite arithmétique, un phénomène discret à croissance exponentielle par une suite géométrique."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation linéaire, Capacités attendues",
+        "quote": "Reconnaitre un phénomène discret ou continu de croissance linéaire et savoir le modéliser."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation linéaire, Capacités attendues",
+        "quote": "Réaliser et exploiter la représentation graphique des termes d'une suite arithmétique ou d'une fonction affine."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation linéaire, Capacités attendues",
+        "quote": "Résoudre un problème de seuil dans le cas d'une croissance linéaire."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation linéaire, présentation",
+        "quote": "Les professeurs peuvent mettre en parallèle le sens de variation des fonctions affines et celui des suites arithmétiques."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Capacités attendues",
+        "quote": "Déterminer le sens de variation d’une suite arithmétique ou géométrique à l’aide de la raison."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Capacités attendues",
+        "quote": "Reconnaitre si une situation relève d’un modèle discret de variation linéaire ou exponentielle."
+      }
+    ]
+  },
+  {
+    "id": "M017",
+    "domain": "M",
+    "domain_name": "Suites",
+    "label": "Croissance exponentielle discrète : variations selon q, seuil, comparaison",
+    "description": "Reconnaître un phénomène discret de croissance ou de décroissance exponentielle (le même pourcentage d'évolution à chaque étape) et le modéliser par une suite géométrique à termes strictement positifs ; savoir qu'une telle suite est strictement croissante si q > 1, strictement décroissante si 0 < q < 1, constante si q = 1 ; représenter ses termes (nuage de points non alignés) et la comparer à une croissance linéaire (au bout d'un certain rang, la croissance exponentielle l'emporte) ; résoudre un problème de seuil par des calculs successifs (calculatrice, tableur) ou sur un graphique ; estimer un ordre de grandeur (doublement, division par deux). Exemple : une colonie de 500 bactéries qui double chaque heure compte 500 × 2ⁿ bactéries et dépasse 100 000 pour n = 8 (128 000), alors qu'un ajout de 500 bactéries par heure n'atteindrait 100 000 qu'au rang 199. L'erreur type est de résoudre le seuil comme pour une suite arithmétique, de donner un rang trop petit d'une unité, ou de juger le sens de variation sur u_0 au lieu de q. Réponse : un nombre (rang, terme), QCM (linéaire ou exponentiel, nuage), vrai ou faux. Calculatrice permise et dite. Figure : repere (points), existante.",
+    "prerequisites": [
+      "M010",
+      "M016"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Une forêt de 2 400 arbres perd 6 % de ses arbres chaque année ; a_n est le nombre d'arbres après n années. La suite (a_n) est-elle croissante ou décroissante ? Au bout de combien d'années restera-t-il pour la première fois moins de 1 600 arbres ? Au bout de 43 ans, laquelle est la plus grande : b_n = 103 + 67n ou c_n = 103 × 1,09ⁿ ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "integree",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Capacités attendues",
+        "quote": "Modéliser un phénomène discret à croissance linéaire par une suite arithmétique, un phénomène discret à croissance exponentielle par une suite géométrique."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, Capacités attendues",
+        "quote": "Reconnaitre un phénomène discret ou continu de croissance ou décroissance exponentielle et savoir le modéliser."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, Capacités attendues",
+        "quote": "Estimer les ordres de grandeur d’une quantité en croissance ou décroissance exponentielle."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Commentaires",
+        "quote": "L’étude des suites arithmétiques et géométriques permet de comparer différents types de croissance."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Capacités attendues",
+        "quote": "Conjecturer, à partir de sa représentation graphique, la nature arithmétique ou géométrique d’une suite."
+      }
+    ]
+  }
+]

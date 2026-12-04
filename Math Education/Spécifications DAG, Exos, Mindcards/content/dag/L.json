@@ -375,6 +375,60 @@
     ]
   },
   {
+    "id": "L015",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Évènements indépendants : P_A(B) = P(B), P(A ∩ B) = P(A) × P(B)",
+    "description": "Savoir que deux évènements A et B, avec P(A) non nulle, sont indépendants si P_A(B) = P(B), ce qui équivaut à P(A ∩ B) = P(A) × P(B), propriété symétrique en A et B ; vérifier ou réfuter l'indépendance par le calcul (y compris sur un tableau croisé d'effectifs, par tirage au hasard d'un individu) ; utiliser une indépendance posée par l'énoncé, hypothèse du modèle, pour calculer P(A ∩ B) ; savoir que si A et B sont indépendants, A et B̄ le sont aussi ; ne pas confondre indépendants et incompatibles. Exemple : P(A) = 0,4, P(B) = 0,25 et P(A ∩ B) = 0,1 = 0,4 × 0,25 : A et B sont indépendants. L'erreur type est de conclure à l'indépendance parce que A ∩ B est vide, ou de multiplier P(A) et P(B) sans que l'indépendance soit établie. Réponse : vrai ou faux, QCM, un nombre. Figure : arbre, existante ; tableau KaTeX.",
+    "prerequisites": [
+      "L042"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "On sait que P(R) = 0,24, P(S) = 0,9 et P(R ∩ S) = 0,22 : R et S sont-ils indépendants ? Deux évènements indépendants vérifient P(C) = 0,26 et P(D) = 0,9 : calcule P(C ∩ D). Dans un groupe de 8 élèves, 4 font du latin, 2 sont des filles et 1 fille fait du latin : pour un élève tiré au hasard, « faire du latin » et « être une fille » sont-ils indépendants ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "integree",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus",
+        "quote": "Indépendance de deux évènements."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues",
+        "quote": "Savoir utiliser ou justifier l’indépendance de deux évènements."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Objectifs",
+        "quote": "deux évènements A et B sont dits indépendants si la probabilité conditionnelle de A sachant B est égale à la probabilité de A (sous réserve de la non-nullité de celle de B)."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Phénomènes aléatoires, Situations et contenus",
+        "quote": "Indépendance de deux évènements."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Phénomènes aléatoires, Capacités attendues",
+        "quote": "Savoir utiliser ou justifier l’indépendance de deux évènements."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités conditionnelles : indépendance, Contenus",
+        "quote": "Indépendance de deux évènements."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités conditionnelles : indépendance, Capacités attendues",
+        "quote": "Savoir utiliser ou justifier l’indépendance de deux évènements."
+      }
+    ]
+  },
+  {
     "id": "L016",
     "domain": "L",
     "domain_name": "Probabilités",
@@ -418,6 +472,165 @@
       {
         "source": "Cycle 3, Cours moyen deuxième année, Les probabilités",
         "quote": "les élèves apprennent à utiliser un tableau à double entrée ou un arbre pour recenser, d'une part, toutes les issues possibles et, d'autre part, celles qui réalisent l'évènement dont on recherche la probabilité."
+      }
+    ]
+  },
+  {
+    "id": "L017",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Variable aléatoire : modéliser un gain ; évènements {X = a}, {X ⩽ a}",
+    "description": "Modéliser le résultat numérique d'une expérience aléatoire par une variable aléatoire X, qui associe un nombre réel à chaque issue (gain, nombre de succès, somme de deux dés) ; donner l'ensemble des valeurs prises ; interpréter et écrire, en langage naturel ou symbolique, les évènements {X = a}, {X ⩽ a}, {X > a}, et passer de l'un à l'autre (« gagner au moins 2 € » s'écrit {X ⩾ 2}) ; lister les issues qui réalisent un évènement {X = a}. En voie technologique, sans formalisme. Exemple : on lance deux pièces, X est le nombre de piles : X prend les valeurs 0, 1 et 2, et {X = 1} est réalisé par PF et FP. L'erreur type est de confondre la valeur a et l'évènement {X = a}, de traduire « au plus » par ⩾, ou d'oublier une valeur (le gain négatif quand on perd la mise). Réponse : QCM (l'évènement qui traduit une phrase), un nombre, les valeurs prises (forme `solutions`). Figure : arbre, existante.",
+    "prerequisites": [
+      "L042",
+      "J001",
+      "F031"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Un jeu coûte 3 € : on lance un dé équilibré ; on reçoit 9 € si le dé donne 6, 4 € s'il donne 4 ou 5, rien sinon. G est le gain algébrique (somme reçue moins la mise). Quelles valeurs prend G ? Quelles faces du dé réalisent l'évènement {G ⩾ 0} ? Écris avec G l'évènement « le joueur perd de l'argent ».",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Variables aléatoires réelles, Contenus",
+        "quote": "Variable aléatoire réelle : modélisation du résultat numérique d’une expérience aléatoire ; formalisation comme fonction définie sur l’univers et à valeurs réelles."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues",
+        "quote": "Interpréter en situation et utiliser les notations {X = a}, {X ⩽ a}, P(X = a), P(X ⩽ a). Passer du registre de la langue naturelle au registre symbolique et inversement."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues",
+        "quote": "Modéliser une situation à l’aide d’une variable aléatoire."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, présentation",
+        "quote": "introduire la notion de variable aléatoire."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Variables aléatoires, Commentaires",
+        "quote": "On s’abstient de tout formalisme sur les variables aléatoires. Elles sont essentiellement manipulées en contexte pour modéliser des situations dans lesquelles les issues sont des nombres aléatoires."
+      }
+    ]
+  },
+  {
+    "id": "L018",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Loi d'une variable aléatoire : tableau, P(X = a), P(X ⩽ a)",
+    "description": "Déterminer la loi de probabilité d'une variable aléatoire X : le tableau des valeurs prises et des probabilités P(X = a) correspondantes, dont la somme vaut 1 ; calculer P(X ⩽ a) ou P(X > a) par une somme ou par l'évènement contraire ; compléter une loi où manque une probabilité. Exemple : X prend les valeurs −2, 1 et 5 avec les probabilités 0,5, 0,3 et 0,2 : P(X ⩾ 1) = 0,5 et P(X ⩽ 1) = 0,8. L'erreur type est d'oublier une valeur, d'obtenir une somme différente de 1 sans le voir, ou d'inclure ou d'exclure une borne à tort (⩽ et <). Réponse : un nombre, QCM (le tableau de la loi). Figure : tableau KaTeX ; arbre, existante.",
+    "prerequisites": [
+      "L017"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Une variable aléatoire Y prend les valeurs −4, 0, 3 et 8, avec P(Y = −4) = 0,16, P(Y = 0) = 0,27 et P(Y = 3) = 0,29. Calcule P(Y = 8), puis P(Y ⩽ 0) et P(Y > 0). Une urne contient six jetons : trois marqués 1, deux marqués 5 et un marqué 9 ; X est le nombre lu sur un jeton tiré au hasard : donne la loi de X.",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Variables aléatoires réelles, Contenus",
+        "quote": "Loi d’une variable aléatoire."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues",
+        "quote": "Déterminer la loi de probabilité d’une variable aléatoire."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Variables aléatoires, Contenus",
+        "quote": "Variable aléatoire discrète : loi de probabilité, espérance."
+      }
+    ]
+  },
+  {
+    "id": "L019",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Espérance d'une variable aléatoire : calculer, interpréter, jeu équitable",
+    "description": "Calculer l'espérance E(X), somme des produits de chaque valeur prise par sa probabilité, et l'interpréter comme la valeur moyenne de X sur un grand nombre de répétitions (lien avec la moyenne pondérée d'une série) ; utiliser l'espérance d'un gain pour dire si un jeu est favorable, défavorable ou équitable (espérance nulle), et trouver la mise ou le gain qui rend un jeu équitable. Exemple : X prend les valeurs −3, 2 et 6 avec les probabilités 0,5, 0,3 et 0,2 : E(X) = −1,5 + 0,6 + 1,2 = 0,3 ; le jeu est favorable au joueur. L'erreur type est de faire la moyenne des valeurs sans les probabilités, de diviser par le nombre de valeurs, ou d'oublier la mise dans le gain. Réponse : un nombre (fraction ou décimal, « E(X) = … » accepté), QCM (favorable, défavorable, équitable). Figure : tableau KaTeX.",
+    "prerequisites": [
+      "L018",
+      "K044"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Un jeu : on paie 2 €, puis on lance un dé équilibré ; on reçoit 9 € si on obtient 6, rien sinon. Calcule l'espérance du gain algébrique G. Le jeu est-il équitable ? Quelle somme reçue pour un 6 rendrait le jeu équitable ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues",
+        "quote": "Utiliser la notion d’espérance dans une résolution de problème (mise pour un jeu équitable, etc.)."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Objectifs",
+        "quote": "Un lien est ainsi fait entre des notions statistiques (sous-population, proportion, moyenne, écart type, fréquences conditionnelles) et les notions probabilistes analogues (évènement, probabilité, espérance, écart type, probabilités conditionnelles)."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Variables aléatoires, Capacités attendues",
+        "quote": "Calculer et interpréter en contexte l'espérance d'une variable aléatoire discrète."
+      }
+    ]
+  },
+  {
+    "id": "L020",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Variance et écart type d'une variable aléatoire ; König-Huygens",
+    "description": "Calculer la variance V(X), espérance des carrés des écarts à l'espérance (somme des P(X = a) × (a − E(X))²), et l'écart type σ(X) = √V(X), mesure de la dispersion des valeurs de X autour de l'espérance ; utiliser la formule de König-Huygens V(X) = E(X²) − (E(X))² ; comparer deux jeux de même espérance par l'écart type du gain (le risque). Exemple : X prend les valeurs 0 et 6 avec les probabilités 2/3 et 1/3 : E(X) = 2, E(X²) = 12, V(X) = 8, σ(X) = 2√2. L'erreur type est d'oublier les carrés, de diviser par le nombre de valeurs, ou d'écrire V(X) = E(X²) − E(X). Réponse : un nombre (valeur exacte ou arrondie), une expression sans lettre (forme `expression`, pour √), QCM. Figure : tableau KaTeX.",
+    "prerequisites": [
+      "L019",
+      "K011"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "Une variable aléatoire X prend les valeurs 0, 4 et 8 avec les probabilités 0,24, 0,52 et 0,24. Calcule E(X), V(X), puis σ(X) arrondi au centième. Deux jeux ont la même espérance de gain ; l'écart type du gain vaut 2 pour le premier et 9 pour le second : lequel est le plus risqué ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Variables aléatoires réelles, Contenus",
+        "quote": "Espérance, variance, écart type d’une variable aléatoire."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Variables aléatoires réelles, Contenus",
+        "quote": "Formule de König-Huygens."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues",
+        "quote": "Calculer une espérance, une variance, un écart type."
       }
     ]
   },
@@ -823,6 +1036,231 @@
       {
         "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités, Capacités attendues",
         "quote": "Distinguer en situation PA(B) et PB(A), par exemple dans des situations de type « faux positifs."
+      }
+    ]
+  },
+  {
+    "id": "L044",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Partition de l'univers et formule des probabilités totales",
+    "description": "Savoir que des évènements A1, …, An forment une partition de l'univers s'ils sont deux à deux incompatibles et que leur réunion est l'univers (A et Ā en forment une) ; utiliser la formule des probabilités totales P(B) = P(A1 ∩ B) + … + P(An ∩ B), lue sur un arbre pondéré comme la somme des probabilités des chemins qui mènent à B ; en déduire une probabilité conditionnelle inversée P_B(A) = P(A ∩ B)/P(B). Exemple : P(A) = 0,3, P_A(B) = 0,9 et P_Ā(B) = 0,2 donnent P(B) = 0,27 + 0,14 = 0,41. L'erreur type est d'additionner les probabilités conditionnelles P_A(B) + P_Ā(B), ou d'oublier un chemin. Réponse : un nombre (décimal ou fraction, arrondi dit), QCM. Figure : arbre, existante.",
+    "prerequisites": [
+      "L042"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Un magasin reçoit 62 % de ses téléphones d'un fournisseur F et les autres d'un fournisseur G ; 4 % des téléphones de F et 6 % de ceux de G sont défectueux. Quelle est la probabilité qu'un téléphone pris au hasard soit défectueux ? Sachant qu'il est défectueux, quelle est la probabilité qu'il vienne de F, arrondie au centième ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus",
+        "quote": "Partition de l’univers (systèmes complets d’évènements). Formule des probabilités totales."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues",
+        "quote": "Dans des cas simples, calculer une probabilité à l’aide de la formule des probabilités totales."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités conditionnelles : indépendance, Contenus",
+        "quote": "Formule des probabilités totales."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités conditionnelles : indépendance, Capacités attendues",
+        "quote": "Dans les cas simples, calculer une probabilité à l’aide de la formule des probabilités totales."
+      }
+    ]
+  },
+  {
+    "id": "L045",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Répétition de 2 à 4 épreuves de Bernoulli indépendantes : arbre",
+    "description": "Savoir qu'une épreuve de Bernoulli a deux issues, succès (probabilité p) et échec (probabilité 1 − p) ; représenter la répétition de n épreuves de Bernoulli identiques et indépendantes (n de 2 à 4) par un arbre pondéré ; calculer la probabilité d'une issue (produit le long du chemin) et celle d'obtenir k succès (nombre de chemins × p^k × (1 − p)^{n−k}, les chemins étant comptés sur l'arbre) ; passer par l'évènement contraire pour « au moins un succès ». Exemple : trois tirs de probabilité de réussite 0,7 : P(trois réussites) = 0,343 ; P(au moins une réussite) = 1 − 0,3³ = 0,973 ; P(exactement deux) = 3 × 0,7² × 0,3 = 0,441. L'erreur type est d'oublier de compter les chemins, d'additionner le long d'un chemin, ou d'additionner pour « au moins un ». Réponse : un nombre (décimal ou fraction, arrondi dit), QCM. Figure : arbre (trois épreuves au plus ; quatre, à créer, confortable).",
+    "prerequisites": [
+      "L015"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Un questionnaire a 3 questions ; pour chacune, un élève qui répond au hasard a une probabilité 0,2 de bonne réponse, indépendamment des autres. Quelle est la probabilité qu'il réponde juste aux trois questions ? Qu'il ait au moins une bonne réponse ? Qu'il ait exactement une bonne réponse ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "integree",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus",
+        "quote": "Pour 𝑛 ⩽ 4, répétition de 𝑛 épreuves de Bernoulli indépendantes et identiques."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Phénomènes aléatoires, Situations et contenus",
+        "quote": "Probabilité associée à la répétition d’épreuves aléatoires identiques et indépendantes de Bernoulli."
+      },
+      {
+        "source": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Phénomènes aléatoires, Capacités attendues",
+        "quote": "Représenter par un arbre de probabilités la répétition de n épreuves aléatoires identiques et indépendantes de Bernoulli avec n ⩽ 4 afin de calculer des probabilités."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Modèle associé à une expérience aléatoire à plusieurs épreuves indépendantes",
+        "quote": "Probabilité associée à la répétition d’épreuves aléatoires identiques et indépendantes de Bernoulli."
+      }
+    ]
+  },
+  {
+    "id": "L046",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Deux épreuves indépendantes successives : arbre ou tableau",
+    "description": "Modéliser la succession de deux épreuves indépendantes (lancer un dé puis une pièce, deux tirages avec remise) : les probabilités de la seconde ne dépendent pas du résultat de la première ; représenter l'expérience par un arbre (mêmes probabilités sur chaque groupe de branches de la seconde épreuve) ou par un tableau à double entrée des issues ; calculer la probabilité d'un couple d'issues par un produit, et celle d'un évènement par une somme de produits. Exemple : un dé équilibré puis une pièce : P(« 6 et pile ») = 1/6 × 1/2 = 1/12 ; deux tirages avec remise dans une urne de 3 boules rouges et 2 vertes : P(deux boules de même couleur) = 9/25 + 4/25 = 13/25. L'erreur type est de modifier les probabilités au second tirage alors qu'il y a remise, ou d'oublier un des deux ordres. Réponse : un nombre (fraction ou décimal), QCM. Figure : arbre, existante ; tableau KaTeX.",
+    "prerequisites": [
+      "L015"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "On lance deux fois un dé équilibré à six faces. Quelle est la probabilité d'obtenir deux nombres pairs ? D'obtenir une somme égale à 9 ? Une urne contient 5 boules bleues et 3 jaunes ; on tire deux boules avec remise : quelle est la probabilité de tirer une bleue et une jaune, dans un ordre quelconque ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus",
+        "quote": "Succession de deux épreuves indépendantes. Représentation par un arbre ou un tableau."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues",
+        "quote": "Représenter la succession de deux épreuves indépendantes par un arbre ou un tableau."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, présentation",
+        "quote": "modéliser des cas simples d’expériences aléatoires à plusieurs épreuves indépendantes ;"
+      }
+    ]
+  },
+  {
+    "id": "L047",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Loi de Bernoulli de paramètre p : reconnaître, espérance p",
+    "description": "Reconnaître une situation modélisée par une loi de Bernoulli de paramètre p : une variable aléatoire X qui vaut 1 en cas de succès (probabilité p) et 0 en cas d'échec (probabilité 1 − p) ; savoir que son espérance vaut p ; associer une épreuve de Bernoulli et une variable de Bernoulli. Exemple : on tire une carte d'un jeu de 32 cartes, X vaut 1 si c'est un cœur et 0 sinon : X suit la loi de Bernoulli de paramètre 1/4 et E(X) = 1/4. L'erreur type est de prendre 1 − p pour paramètre, ou de croire qu'une variable qui prend deux valeurs quelconques (3 et 7, par exemple) suit une loi de Bernoulli. Réponse : un nombre (le paramètre, l'espérance), QCM, vrai ou faux. Figure : aucune.",
+    "prerequisites": [
+      "L019",
+      "L045"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "Un tireur atteint la cible avec la probabilité 0,82 ; X vaut 1 s'il l'atteint et 0 sinon : quelle loi suit X, et quelle est son espérance ? Une variable aléatoire Y prend la valeur 0 avec la probabilité 0,13 et la valeur 1 sinon : de quel paramètre est sa loi de Bernoulli ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Variables aléatoires, Capacités attendues",
+        "quote": "Reconnaitre une situation aléatoire modélisée par une loi de Bernoulli."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Variables aléatoires, Contenus",
+        "quote": "Loi de Bernoulli (0,1) de paramètre"
+      }
+    ]
+  },
+  {
+    "id": "L048",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Linéarité de l'espérance : E(aX + b) = aE(X) + b",
+    "description": "Savoir que E(aX + b) = aE(X) + b pour des réels a et b, et que l'espérance d'une somme de variables aléatoires est la somme de leurs espérances ; s'en servir pour calculer l'espérance d'un gain transformé (changement d'unité, prime fixe, mise retranchée) sans refaire la loi. Exemple : si E(X) = 12, alors E(3X − 5) = 31 ; un gain converti par Y = 1,1X a pour espérance 1,1 × E(X). L'erreur type est d'écrire E(aX + b) = aE(X) en oubliant b, ou de multiplier aussi b par a. Réponse : un nombre, QCM, vrai ou faux. Figure : aucune.",
+    "prerequisites": [
+      "L019"
+    ],
+    "difficulty": 8,
+    "school_level": "1ere",
+    "validation_test": "On sait que E(X) = −4 : calcule E(2X + 7) et E(5 − X). Un commerçant vend X objets par jour, avec E(X) = 52 ; il gagne 3 € par objet et paie 74 € de frais fixes par jour : quelle est l'espérance de son bénéfice quotidien ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Variables aléatoires réelles, Contenus",
+        "quote": "Linéarité de l’espérance."
+      }
+    ]
+  },
+  {
+    "id": "L049",
+    "domain": "L",
+    "domain_name": "Probabilités",
+    "label": "Échantillons simulés : distance de la fréquence à p, de la moyenne à l'espérance",
+    "description": "Lire les résultats d'une simulation de N échantillons de taille n (tableau, diagramme ou nuage des fréquences ou des moyennes observées) : la fréquence observée des succès, ou la moyenne d'un échantillon, fluctue d'un échantillon à l'autre autour de p, ou de l'espérance ; plus n est grand, plus la dispersion est petite (écart type des fréquences de l'ordre de 1/√n : pour diviser la dispersion par k, multiplier la taille par k²) ; calculer la proportion des échantillons dont la fréquence (ou la moyenne) est à une distance donnée de p (ou de l'espérance), par exemple dans un intervalle centré en p donné par l'énoncé ; dire si une observation est fréquente ou rare dans le modèle, sans conclure à une certitude. Exemple : sur 400 échantillons de taille 100 d'une épreuve de probabilité de succès 0,5, 383 fréquences sont dans [0,4 ; 0,6], soit 95,75 %. L'erreur type est de croire que la fréquence observée est égale à p, ou qu'un grand échantillon donne toujours la même fréquence. Réponse : un nombre (proportion), QCM, vrai ou faux. Figure : diagramme_barres ou repere (nuage des fréquences), existants.",
+    "prerequisites": [
+      "L019",
+      "K011",
+      "L024",
+      "F034"
+    ],
+    "difficulty": 9,
+    "school_level": "1ere",
+    "validation_test": "On a simulé 280 échantillons de taille 73 d'une épreuve de probabilité de succès 0,26 ; 266 fréquences observées sont dans l'intervalle [0,13 ; 0,39]. Quel pourcentage des échantillons cela représente-t-il ? Pour diviser par 3 la dispersion des fréquences observées, par combien faut-il multiplier la taille des échantillons ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [],
+    "mindmap_id": null,
+    "parcours": [
+      "specialite",
+      "techno"
+    ],
+    "programme_ref": [
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Expérimentations",
+        "quote": "Étudier sur des exemples la distance entre la moyenne d’un échantillon simulé de taille n d’une variable aléatoire et l’espérance de cette variable aléatoire."
+      },
+      {
+        "source": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Expérimentations",
+        "quote": "L’objectif est de faire percevoir le principe de l’estimation de l’espérance d’une variable aléatoire, ou de la moyenne d’une variable statistique dans une population, par une moyenne observée sur un échantillon."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Variables aléatoires, Commentaires",
+        "quote": "permet d’observer la fluctuation d’échantillonnage."
+      },
+      {
+        "source": "1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, présentation",
+        "quote": "La simulation est une composante importante de l’apprentissage des probabilités au cycle terminal."
       }
     ]
   }
