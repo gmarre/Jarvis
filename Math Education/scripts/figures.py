@@ -7269,7 +7269,207 @@ def _scratch_tous_pile(blocs: list):
             yield from _scratch_tous_pile(b.get("sinon", []))
 
 
+# ---------------------------------------------------------------------------
+#  Cercle trigonometrique (1re, etape 15 : I003, I004, I007, I021)
+# ---------------------------------------------------------------------------
+# Programme de 1re : « Cercle trigonométrique. Longueur d'arc. Radian. Enroulement
+# de la droite sur le cercle trigonométrique. Image d'un réel. » Le cartographe
+# (rapport §8, figure 1) : points images des multiples de π/6 et π/4, pointillés
+# vers les axes en decouverte et corrige seulement, jamais de coordonnee ni de
+# valeur demandee ecrite, texte alternatif compris.
+
+CT_DENOMINATEURS = (1, 2, 3, 4, 6)
+CT_NOM = re.compile(r"^[A-HK-NP-Z][A-Za-z0-9'′]{0,2}$")
+CT_TAILLE = 15
+
+
+def _angle_pi(v, quoi: str) -> Fraction:
+    """Angle en multiple de π : 1/3 pour π/3, "-5/6" pour −5π/6."""
+    if isinstance(v, bool) or not isinstance(v, (int, str)):
+        raise FigureInvalide(f"{quoi} : angle en fraction de π (\"1/3\" pour π/3, \"-5/6\", 2)")
+    try:
+        f = Fraction(str(v).replace(chr(0x2212), "-").replace(" ", ""))
+    except (ValueError, ZeroDivisionError):
+        raise FigureInvalide(f"{quoi} : angle « {v} » illisible (\"1/3\" pour π/3)")
+    if f.denominator not in CT_DENOMINATEURS:
+        raise FigureInvalide(f"{quoi} : multiple de π/6 ou de π/4 seulement (dénominateur 1, 2, 3, 4 ou 6)")
+    if abs(f) > 4:
+        raise FigureInvalide(f"{quoi} : angle entre −4π et 4π")
+    return f
+
+
+def _angle_texte(f: Fraction) -> str:
+    if f == 0:
+        return "0"
+    n, d = abs(f.numerator), f.denominator
+    t = ("π" if n == 1 else f"{n}π") + ("" if d == 1 else f"/{d}")
+    return (chr(0x2212) if f < 0 else "") + t
+
+
+def _cercle_trigo(p: dict) -> tuple[str, str]:
+    """Cercle trigonometrique dans un repere orthonorme.
+
+    params :
+      points        [{"nom": "M", "angle": "1/3", "angle_ecrit": false}, ...]
+                    (8 au plus ; angle en fraction de π, multiple de π/6 ou
+                    π/4 ; "angle_ecrit" ecrit l'angle pres du point, seulement
+                    quand c'est une donnee)
+      projections   noms des points dont on trace les pointilles vers les axes
+                    (decouverte et corrige ; aucune valeur ecrite)
+      rayons        noms des points relies a O
+      arcs          noms des points : arc oriente de I vers le point (un tour
+                    au plus), sans valeur
+      graduations   "aucune" (defaut), "pi_sur_4", "pi_sur_6" ou "toutes" :
+                    petits traits sur le cercle, sans texte
+    """
+    c_x, c_y, R = 164.0, 150.0, 110.0
+    W, H = LARGEUR_UTILE, 300
+
+    def pos(theta: float, r: float = R) -> tuple[float, float]:
+        return c_x + r * math.cos(theta), c_y - r * math.sin(theta)
+
+    brutes = p.get("points", [])
+    if not isinstance(brutes, list) or not 1 <= len(brutes) <= 8:
+        raise FigureInvalide("points : liste de 1 à 8 points")
+    pts, vus, positions = {}, set(), {}
+    for k, q in enumerate(brutes):
+        if not isinstance(q, dict):
+            raise FigureInvalide("points : {\"nom\": \"M\", \"angle\": \"1/3\"}")
+        nom = str(q.get("nom", ""))
+        if not CT_NOM.match(nom):
+            raise FigureInvalide(f"point {k + 1} : nom « {nom} » (une capitale, sauf O, I et J, puis 2 caractères au plus)")
+        if nom in vus:
+            raise FigureInvalide(f"point {nom} : nom en double")
+        vus.add(nom)
+        f = _angle_pi(q.get("angle"), f"point {nom}")
+        reduit = f % 2
+        if reduit == 0:
+            raise FigureInvalide(f"point {nom} : c'est le point I, déjà nommé")
+        if reduit == Fraction(1, 2):
+            raise FigureInvalide(f"point {nom} : c'est le point J, déjà nommé")
+        if reduit in positions:
+            raise FigureInvalide(f"points {positions[reduit]} et {nom} : même point du cercle")
+        positions[reduit] = nom
+        pts[nom] = {"angle": f, "theta": float(f) * math.pi, "ecrit": bool(q.get("angle_ecrit"))}
+
+    def noms_de(cle: str) -> list[str]:
+        v = p.get(cle, [])
+        if not isinstance(v, list) or any(n not in pts for n in v):
+            raise FigureInvalide(f"{cle} : liste de noms de points de la figure")
+        return v
+    projections, rayons, arcs = noms_de("projections"), noms_de("rayons"), noms_de("arcs")
+    if len(arcs) > 3:
+        raise FigureInvalide("arcs : 3 au plus")
+    for n in arcs:
+        if abs(pts[n]["angle"]) > 2:
+            raise FigureInvalide(f"arc vers {n} : un tour au plus (angle entre −2π et 2π)")
+    grad = p.get("graduations", "aucune")
+    pas_grad = {"aucune": [], "pi_sur_4": [4], "pi_sur_6": [6], "toutes": [4, 6]}
+    if grad not in pas_grad:
+        raise FigureInvalide("graduations : \"aucune\", \"pi_sur_4\", \"pi_sur_6\" ou \"toutes\"")
+
+    corps = []
+    # Axes, fleches, cercle.
+    m = R + 26
+    corps.append(_ligne(c_x - m, c_y, c_x + m, c_y, epaisseur=1.3))
+    corps.append(_ligne(c_x, c_y + m, c_x, c_y - m, epaisseur=1.3))
+    corps.append(f'<path d="M{c_x + m + 6:.1f},{c_y:.1f} l-9,-4.5 v9 z" fill="{TRAIT}"/>')
+    corps.append(f'<path d="M{c_x:.1f},{c_y - m - 6:.1f} l-4.5,9 h9 z" fill="{TRAIT}"/>')
+    corps.append(f'<circle cx="{c_x}" cy="{c_y}" r="{R}" fill="none" stroke="{TRAIT}" stroke-width="2"/>')
+    graduees = set()
+    for d in pas_grad[grad]:
+        for i in range(2 * d):
+            graduees.add(Fraction(i, d))
+    for g in sorted(graduees):
+        th = float(g) * math.pi
+        (xa, ya), (xb, yb) = pos(th, R - 5), pos(th, R + 5)
+        corps.append(_ligne(xa, ya, xb, yb, epaisseur=1.3))
+    # Pointilles vers les axes, rayons, arcs.
+    for n in projections:
+        x, y = pos(pts[n]["theta"])
+        for xb, yb in ((x, c_y), (c_x, y)):
+            if abs(xb - x) + abs(yb - y) > 1:
+                corps.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{xb:.1f}" y2="{yb:.1f}" stroke="{ACCENT}" '
+                             f'stroke-width="1.4" stroke-dasharray="4 3"/>')
+    for n in rayons:
+        x, y = pos(pts[n]["theta"])
+        corps.append(_ligne(c_x, c_y, x, y, couleur=ACCENT, epaisseur=1.6))
+    for i, n in enumerate(arcs):
+        th = pts[n]["theta"]
+        ra = 42 + 12 * i          # au-dela du nom de O (a 31 px du centre au plus)
+        pas = 48
+        chemin = " ".join(f"{'M' if k == 0 else 'L'}{pos(th * k / pas, ra)[0]:.1f},{pos(th * k / pas, ra)[1]:.1f}"
+                          for k in range(pas + 1))
+        corps.append(f'<path d="{chemin}" fill="none" stroke="#c2410c" stroke-width="1.6"/>')
+        # Pointe tangente a l'arc, dans le sens de parcours.
+        xe, ye = pos(th, ra)
+        sens = 1 if th > 0 else -1
+        tx, ty = -math.sin(th) * sens, -math.cos(th) * sens
+        nx, ny = -ty, tx
+        corps.append(f'<path d="M{xe + 2 * tx:.1f},{ye + 2 * ty:.1f} L{xe - 7 * tx + 3.5 * nx:.1f},'
+                     f'{ye - 7 * ty + 3.5 * ny:.1f} L{xe - 7 * tx - 3.5 * nx:.1f},{ye - 7 * ty - 3.5 * ny:.1f} z" '
+                     f'fill="#c2410c"/>')
+    # O, I, J puis les points et leurs noms, places hors du cercle.
+    # Le nom de O va dans le premier quart qu'aucun rayon ne traverse.
+    quarts = [(-3, c_x - 9, c_y + 19, "end"), (-1, c_x + 9, c_y + 19, "start"),
+              (3, c_x - 9, c_y - 7, "end"), (1, c_x + 9, c_y - 7, "start")]
+    libres = [q for q in quarts
+              if all(abs((pts[n]["theta"] - q[0] * math.pi / 4 + math.pi) % (2 * math.pi) - math.pi) >= math.pi / 6
+                     for n in rayons)]
+    if not libres:
+        raise FigureInvalide("rayons : chaque quart est traversé par un rayon, le nom de O ne se place plus")
+    _, ox, oy, oa = libres[0]
+    etiquettes = [("O", ox, oy, oa), ("I", c_x + R + 5, c_y + 19, "start"),
+                  ("J", c_x - 9, c_y - R - 5, "end")]
+    for t, x, y, a in etiquettes:
+        corps.append(_texte_detoure(x, y, t, CT_TAILLE, a))
+    for xp, yp in (pos(0), pos(math.pi / 2)):
+        corps.append(f'<circle cx="{xp:.1f}" cy="{yp:.1f}" r="3.5" fill="{TRAIT}"/>')
+    boites = [(x - (12 if a == "end" else 0), y - 15, 12, 18) for _, x, y, a in etiquettes]
+
+    def placer(t: str, x: float, y: float, quoi: str):
+        w = _largeur_texte(t, CT_TAILLE)
+        b = (x - w / 2, y - 15, w, 18)
+        if b[0] < 2 or b[0] + w > W - 2 or b[1] < 2 or b[1] + 18 > H - 2:
+            raise FigureInvalide(f"{quoi} : sort de la figure")
+        for o in boites:
+            if b[0] < o[0] + o[2] + 2 and o[0] < b[0] + w + 2 and b[1] < o[1] + o[3] and o[1] < b[1] + 18:
+                raise FigureInvalide(f"{quoi} : texte trop proche d'un autre ; écarter les points")
+        boites.append(b)
+        corps.append(_texte_detoure(x, y, t, CT_TAILLE))
+    for n, q in pts.items():
+        x, y = pos(q["theta"])
+        corps.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{ACCENT}"/>')
+        reduit = q["angle"] % 2
+        w = _largeur_texte(n, CT_TAILLE)
+        # Sur un axe, le nom se met a cote, comme I et J, pour que l'axe ne le
+        # traverse pas.
+        if reduit == 1:
+            xn, yn = c_x - R - 5 - w / 2, c_y + 19
+        elif reduit == Fraction(3, 2):
+            xn, yn = c_x - 9 - w / 2, c_y + R + 19
+        else:
+            xn, yn = pos(q["theta"], R + 17)
+            yn += 5
+        placer(n, xn, yn, f"nom de {n}")
+    for n, q in pts.items():
+        if q["ecrit"]:
+            xa, ya = pos(q["theta"], R - 30)
+            placer(_angle_texte(q["angle"]), xa, ya + 5, f"angle de {n}")
+    alt = "Cercle trigonométrique de centre O, avec les points I et J sur les axes ; "
+    alt += ("point " if len(pts) == 1 else "points ") + ", ".join(pts) + " sur le cercle"
+    ecrits = [f"{n} ({_angle_texte(q['angle'])})" for n, q in pts.items() if q["ecrit"]]
+    if ecrits:
+        alt += " ; angle écrit pour " + ", ".join(ecrits)
+    if projections:
+        alt += " ; pointillés de " + ", ".join(projections) + " vers les deux axes"
+    if arcs:
+        alt += " ; arc orienté de I vers " + ", ".join(arcs)
+    return _svg(W, H, corps, alt), alt
+
+
 GENERATEURS = {
+    "cercle_trigo": _cercle_trigo,
     "demi_droite": _demi_droite,
     "droite_graduee": _droite_graduee,
     "repere": _repere,

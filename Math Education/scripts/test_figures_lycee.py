@@ -221,6 +221,50 @@ class Exponentielle(unittest.TestCase, LisibleAuTelephone):
         repere([{"sorte": "exponentielle", "base": 2}, {"sorte": "affine", "a": 0, "b": 4}], ymin=-1, ymax=6)
 
 
+def cercle(points, **autres):
+    return figures.rendre({"type": "cercle_trigo", "params": {"points": points, **autres}})
+
+
+class CercleTrigo(unittest.TestCase, LisibleAuTelephone):
+    """Etape 15 (1re) : cercle trigonometrique, figure 1 du cartographe."""
+
+    def test_figure_complete_lisible(self):
+        svg = cercle([{"nom": "A", "angle": "1/3"}, {"nom": "B", "angle": "5/6"}, {"nom": "C", "angle": "-3/4"},
+                      {"nom": "E", "angle": 1}, {"nom": "F", "angle": "-1/2"}],
+                     projections=["A"], rayons=["A", "C"], arcs=["A", "C"], graduations="toutes")
+        self.assertLisible(svg)
+
+    def test_aucune_valeur_ecrite_sans_demande(self):
+        # Ni coordonnee ni angle, dans le dessin comme dans le texte alternatif.
+        svg = cercle([{"nom": "M", "angle": "1/3"}, {"nom": "N", "angle": "-5/6"}], projections=["M", "N"])
+        for interdit in ("π", "√", "1/2", "0,5", "°"):
+            self.assertNotIn(interdit, svg, interdit)
+        svg = cercle([{"nom": "M", "angle": "-5/6", "angle_ecrit": True}])
+        self.assertIn(chr(0x2212) + "5π/6", svg)
+
+    def test_refus(self):
+        for points, autres in (
+            ([{"nom": "M", "angle": "1/5"}], {}),                      # pas un multiple de π/6 ou π/4
+            ([{"nom": "M", "angle": 2}], {}),                          # c'est I
+            ([{"nom": "M", "angle": "-3/2"}], {}),                     # c'est J
+            ([{"nom": "M", "angle": "1/3"}, {"nom": "N", "angle": "7/3"}], {}),   # meme point
+            ([{"nom": "M", "angle": "1/3"}, {"nom": "M", "angle": "2/3"}], {}),   # nom en double
+            ([{"nom": "O", "angle": "1/3"}], {}),                      # O, I, J reserves
+            ([{"nom": "M", "angle": "1/3"}], {"projections": ["N"]}),
+            ([{"nom": "M", "angle": "7/3"}], {"arcs": ["M"]}),         # plus d'un tour
+            ([{"nom": "M", "angle": "1/3"}], {"graduations": "pi_sur_3"}),
+            ([{"nom": "M", "angle": "1/6", "angle_ecrit": True}, {"nom": "N", "angle": "1/4", "angle_ecrit": True}], {}),
+        ):
+            with self.assertRaises(FigureInvalide, msg=str(points) + str(autres)):
+                cercle(points, **autres)
+
+    def test_nom_de_o_hors_des_rayons(self):
+        import re
+        svg = cercle([{"nom": "C", "angle": "-3/4"}], rayons=["C"])
+        o = re.search(r'x="([\d.]+)" y="([\d.]+)"[^>]*>O</text>', svg)
+        self.assertGreater(float(o.group(1)), 164)     # passe du quart inferieur gauche a droite
+
+
 class GrandTexte(unittest.TestCase, LisibleAuTelephone):
     def test_par_defaut_avec_une_courbe_du_lycee(self):
         self.assertLisible(repere([{"sorte": "cube", "a": 1}, {"sorte": "affine", "a": 1, "b": 0}]))
