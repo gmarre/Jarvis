@@ -130,9 +130,21 @@ const ENVIRON = car(0x2248)
 // « P(Ā) = » (barre combinante). Seuls des noms d'evenements entre les
 // parentheses : « P(0,3) = » n'est pas une ecriture de probabilite.
 const EVENEMENTS = `[\\p{L}\\s|${car(0x2229, 0x222a, 0x304, 0x305)}]{1,15}`
+// Etape 15 (1re, arbitrage 17 du cartographe, 4 decembre 2026) : le terme d'une
+// suite « u_4 = », « u_{10} = », « u₄ = » ; le nombre derive « f'(-1) = »,
+// « f′(2) = » ; la loi d'une variable aleatoire « P(X = 8) = », « P(X ⩽ 0) = » ;
+// le produit scalaire « u⃗ · v⃗ = », « AB⃗·AC⃗ = ».
+const INDICES = car(0x2080, 0x2081, 0x2082, 0x2083, 0x2084, 0x2085, 0x2086, 0x2087, 0x2088, 0x2089)
+const PRIMES = `'${car(0x2019, 0x2032)}`
+const COMPARAISONS = `=<>${car(0x2264, 0x2265, 0x2a7d, 0x2a7e)}`
+const FLECHE_VECTEUR = car(0x20d7)
 const PREFIXE_NOMME = new RegExp(
-  `^\\s*(?:[\\p{L}\\[\\]()'${car(0x2019)}]{1,10}\\s*[=${ENVIRON}]` +
-    `|\\p{L}\\s*\\(\\s*[-+${car(0x2212)}]?[\\d,.]+\\s*\\)\\s*=` +
+  // La loi d'une variable aleatoire passe avant le nom generique, qui avalerait « P(X = ».
+  `^\\s*(?:P\\s*\\(\\s*[XYZG]\\s*[${COMPARAISONS}]{1,2}\\s*[-+${car(0x2212)}]?[\\d,.]+\\s*\\)\\s*=` +
+    `|[\\p{L}\\[\\]()'${car(0x2019)}]{1,10}\\s*[=${ENVIRON}]` +
+    `|\\p{L}[${PRIMES}]*\\s*\\(\\s*[-+${car(0x2212)}]?[\\d,.]+\\s*\\)\\s*=` +
+    `|\\p{L}\\s*(?:_\\s*\\{?\\s*\\d+\\s*\\}?|[${INDICES}]+)\\s*=` +
+    `|\\p{L}{1,2}\\s*${FLECHE_VECTEUR}?\\s*[${car(0xb7, 0x22c5)}.]\\s*\\p{L}{1,2}\\s*${FLECHE_VECTEUR}?\\s*=` +
     // L'indice peut etre barre : « P_S̄(G) = » (lettre + barre combinante, lot R2).
     // « Card(A ∩ R) = 92 » : le cardinal s'ecrit comme une probabilite (lot R2).
     `|(?:P|Card)\\s*(?:_\\s*)?(?:\\p{L}[${car(0x304, 0x305)}]?)?\\s*\\(${EVENEMENTS}\\)\\s*=` +
@@ -913,7 +925,24 @@ function lireInegalite(texte: string, variables: string[]): { lettre: string; op
   return null
 }
 
-/** « 3 ; -5/2 », « x = 3 ou x = -2,5 », « ±7 », « aucune solution » : les valeurs, triees. */
+/**
+ * « a ± b » et « (a ± b)/c » (texte deja normalise, sans espaces) : les deux
+ * valeurs, ou null si le morceau n'a pas cette forme. « ±7 » seul reste lu
+ * par lireSolutions.
+ */
+function deuxValeurs(morceau: string): number[] | null {
+  const i = morceau.indexOf(PLUS_OU_MOINS)
+  if (i <= 0) return null
+  const quotient = morceau.match(new RegExp(`^\\((.+)${PLUS_OU_MOINS}(.+)\\)/(.+)$`))
+  const [a, b, c] = quotient ? [quotient[1], quotient[2], quotient[3]] : [morceau.slice(0, i), morceau.slice(i + 1), '1']
+  const [na, nb, nc] = [a, b, c].map((x) => lireExpression(x, []))
+  if (!na || !nb || !nc) return null
+  const [va, vb, vc] = [na, nb, nc].map((n) => evaluer(n, {}))
+  if (![va, vb, vc].every(Number.isFinite) || vc === 0) return null
+  return [(va - vb) / vc, (va + vb) / vc]
+}
+
+/** « 3 ; -5/2 », « x = 3 ou x = -2,5 », « ±7 », « 1 ± √5 », « aucune solution » : les valeurs, triees. */
 function lireSolutions(texte: string): number[] | null {
   texte = texte.replace(LETTRE_BARREE, ENSEMBLE_VIDE)
   if (/^(aucunesolution|pasdesolution|aucune|s=)?$/.test(texte.replace(ENSEMBLE_VIDE, '').replace(/[{}]/g, ''))) {
@@ -927,6 +956,13 @@ function lireSolutions(texte: string): number[] | null {
     // « x = 3 », et en geometrie « hp = √29 » ou « hp ≈ 5,4 » (etape 8).
     morceau = morceau.replace(new RegExp(`^[a-z]{1,2}[=${ENVIRON}]`), '')
     if (morceau === '') return null
+    // Etape 15 (1re, arbitrage 18) : « 1 ± √5 » et « (1 ± √5)/2 », les deux
+    // racines d'un trinome ecrites d'un coup.
+    const pm = deuxValeurs(morceau)
+    if (pm) {
+      valeurs.push(...pm)
+      continue
+    }
     let double = false
     if (morceau.startsWith(PLUS_OU_MOINS)) {
       double = true
