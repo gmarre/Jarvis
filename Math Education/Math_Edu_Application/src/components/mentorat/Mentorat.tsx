@@ -13,6 +13,7 @@ import {
 import { cn } from '@/lib/cn'
 import { Button } from '@/components/ui/Button'
 import { FicheSynthese } from '@/components/mentorat/FicheSynthese'
+import { ObjectifsDuMentor } from '@/components/mentorat/ObjectifsDuMentor'
 import { TravailDuMentorat } from '@/components/mentorat/TravailDuMentorat'
 import type { Mentorat } from '@/types/domain'
 
@@ -68,6 +69,7 @@ export function CarteMentorat({
   peutAccepter,
   onChange,
   partie = 'tout',
+  classeEleve,
 }: {
   m: Mentorat
   vue: Vue
@@ -83,6 +85,8 @@ export function CarteMentorat({
    * pour le mentor, le parent et un mentorat propose.
    */
   partie?: 'tout' | 'semaine' | 'objectifs'
+  /** La classe de l'eleve, pour le mentor qui fixe un objectif (sa classe ou celle d'avant). */
+  classeEleve?: string | null
 }) {
   const montre = (p: 'semaine' | 'objectifs') =>
     partie === 'tout' || partie === p
@@ -141,7 +145,12 @@ export function CarteMentorat({
         <TravailDuMentorat m={m} vue={vue} />
       )}
 
-      {montre('objectifs') && (
+      {/* Mentorat v2 (0056) : le mentor fixe des objectifs concrets, rattaches au graphe. */}
+      {montre('objectifs') && vue === 'mentor' && (m.etat === 'actif' || m.etat === 'propose') && (
+        <ObjectifsDuMentor m={m} classe={classeEleve ?? null} onChange={onChange} />
+      )}
+
+      {montre('objectifs') && !(vue === 'mentor' && (m.etat === 'actif' || m.etat === 'propose')) && (
         <div className="flex flex-col gap-1.5">
           <h3 className="text-corps font-semibold text-ink">Les objectifs</h3>
           <ol className="flex list-decimal flex-col gap-1 pl-5 text-corps text-ink">
