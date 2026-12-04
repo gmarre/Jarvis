@@ -1,0 +1,177 @@
+[
+  {
+    "id": "EX-M017-D-01",
+    "skill_id": "M017",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Laquelle de ces suites, définies pour tout entier naturel $n$, est strictement croissante ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$a_n = 900 \\times 0{,}97^n$",
+        "misconception": "L'élève juge sur le premier terme, 900, qui est grand ; la raison 0,97 est inférieure à 1."
+      },
+      {
+        "key": "b",
+        "text": "$b_n = 6 \\times 1^n$",
+        "misconception": "L'élève croit que toute suite géométrique de premier terme positif croît ; avec la raison 1, la suite est constante."
+      },
+      {
+        "key": "c",
+        "text": "$c_n = 1{,}04 \\times 0{,}8^n$",
+        "misconception": "L'élève prend le coefficient 1,04 pour la raison ; la raison est 0,8."
+      },
+      {
+        "key": "d",
+        "text": "$d_n = 0{,}3 \\times 1{,}07^n$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Pour une suite géométrique $u_n = u_0 \\times q^n$ à termes strictement positifs, c'est la raison $q$ qui décide : croissante si $q > 1$, décroissante si $0 < q < 1$, constante si $q = 1$.",
+      "$0{,}3 \\times 1{,}07^n$ a pour raison 1,07 > 1 : elle est strictement croissante, même si son premier terme est petit.",
+      "$900 \\times 0{,}97^n$ et $1{,}04 \\times 0{,}8^n$ ont une raison inférieure à 1 : elles décroissent. $6 \\times 1^n$ est constante."
+    ],
+    "hint": "Repère la raison de chaque suite : c'est le nombre élevé à la puissance $n$.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Modéliser un phénomène discret à croissance linéaire par une suite arithmétique, un phénomène discret à croissance exponentielle par une suite géométrique. »"
+  },
+  {
+    "id": "EX-M017-D-02",
+    "skill_id": "M017",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le nuage représente les termes $u_0$ à $u_3$ d'une suite géométrique décroissante. Quel est le premier rang $n$ pour lequel $u_n < 30$ ?",
+    "image": "figures/EX-M017-D-02",
+    "answer": {
+      "value": 2
+    },
+    "solution_steps": [
+      "On lit $u_0 = 80$, $u_1 = 40$, $u_2 = 20$, $u_3 = 10$ : chaque terme est la moitié du précédent.",
+      "$u_1 = 40$ reste au-dessus de 30, $u_2 = 20$ passe en dessous.",
+      "Le premier rang est $n = 2$. Erreur à éviter : donner le terme 20 au lieu du rang."
+    ],
+    "hint": "Repère la hauteur 30 sur l'axe vertical, puis le premier point qui passe en dessous.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Capacités attendues : « Conjecturer, à partir de sa représentation graphique, la nature arithmétique ou géométrique d’une suite. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-M017-E-01",
+    "skill_id": "M017",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Le nombre d'abonnés d'une chaîne vidéo augmente chaque mois du même pourcentage, qui est un nombre entier. Quel pourcentage mensuel minimal faut-il pour qu'il ait au moins doublé au bout de 6 mois ?",
+    "image": null,
+    "answer": {
+      "value": 13,
+      "unit": "%",
+      "accepted": [
+        "0,13"
+      ]
+    },
+    "solution_steps": [
+      "Une hausse de $t$ % par mois multiplie le nombre d'abonnés par $q = 1 + \\dfrac{t}{100}$ chaque mois, donc par $q^6$ en 6 mois, quel que soit le nombre de départ.",
+      "On essaie des taux entiers : $1{,}12^6 \\approx 1{,}97$, moins que 2 ; $1{,}13^6 \\approx 2{,}08$, au moins 2.",
+      "Le pourcentage minimal est 13 %. Erreur à éviter : $100 \\div 6 \\approx 16{,}7$, soit 17 %, qui raisonne comme si l'on ajoutait chaque mois le même nombre d'abonnés."
+    ],
+    "hint": "Choisis un taux, puis calcule par quel nombre les abonnés sont multipliés en 6 mois.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Modéliser un phénomène discret à croissance linéaire par une suite arithmétique, un phénomène discret à croissance exponentielle par une suite géométrique. »"
+  },
+  {
+    "id": "EX-M017-E-02",
+    "skill_id": "M017",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le tableau donne une grandeur mesurée chaque année. Quel modèle convient ?\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline n & 0 & 1 & 2 & 3 \\\\ \\hline u_n & 256 & 320 & 400 & 500 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Linéaire, avec 64 de plus chaque année.",
+        "misconception": "L'élève conclut sur le premier écart seulement ; les écarts suivants sont 80 et 100."
+      },
+      {
+        "key": "b",
+        "text": "Exponentiel, avec une hausse de 25 % par an.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Ni linéaire ni exponentiel.",
+        "misconception": "L'élève voit que les écarts ne sont pas constants et s'arrête là, sans regarder les quotients."
+      },
+      {
+        "key": "d",
+        "text": "Exponentiel, avec une raison de 0,8.",
+        "misconception": "L'élève divise chaque terme par le suivant ($\\frac{256}{320} = 0{,}8$) au lieu du suivant par le précédent."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Différences : $320 - 256 = 64$, $400 - 320 = 80$, $500 - 400 = 100$. Elles ne sont pas constantes : le modèle n'est pas linéaire.",
+      "Quotients : $\\dfrac{320}{256} = 1{,}25$, $\\dfrac{400}{320} = 1{,}25$, $\\dfrac{500}{400} = 1{,}25$. Ils sont constants.",
+      "Le modèle est exponentiel de raison 1,25 : une hausse de 25 % par an."
+    ],
+    "hint": "Calcule les écarts entre termes consécutifs, puis leurs quotients.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, Capacités attendues : « Reconnaitre un phénomène discret ou continu de croissance ou décroissance exponentielle et savoir le modéliser. »"
+  },
+  {
+    "id": "EX-M017-M-01",
+    "skill_id": "M017",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Pour tout entier naturel $n$, $u_n = 400 + 50n$ et $v_n = 20 \\times 1{,}3^n$. À partir de quel rang $n$ a-t-on $v_n > u_n$ ?",
+    "image": null,
+    "answer": {
+      "value": 16,
+      "accepted": [
+        "n ⩾ 16",
+        "n >= 16",
+        "n ≥ 16"
+      ]
+    },
+    "solution_steps": [
+      "$(u_n)$ a une croissance linéaire, $(v_n)$ une croissance exponentielle de raison 1,3 : au bout d'un certain rang, $(v_n)$ dépasse $(u_n)$.",
+      "On calcule les deux suites rang par rang (tableau de la calculatrice) : $v_{15} \\approx 1\\,024$ et $u_{15} = 1\\,150$, donc $v_{15} < u_{15}$.",
+      "$v_{16} \\approx 1\\,331$ et $u_{16} = 1\\,200$ : $v_{16} > u_{16}$, et l'écart ne fait que grandir ensuite.",
+      "Réponse : à partir du rang 16. Erreur à éviter : s'arrêter aux premiers rangs, où $v_n$ est bien plus petit que $u_n$ ($v_0 = 20$, $u_0 = 400$)."
+    ],
+    "hint": "Fais afficher les deux suites dans un tableau de valeurs, et repère le premier rang où l'ordre s'inverse.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Commentaires : « L’étude des suites arithmétiques et géométriques permet de comparer différents types de croissance. »"
+  },
+  {
+    "id": "EX-M017-M-02",
+    "skill_id": "M017",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "$(u_n)$ est une suite géométrique à termes strictement positifs. Vrai ou faux : si $u_1 < u_0$, alors la suite $(u_n)$ est strictement décroissante.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La raison est $q = \\dfrac{u_1}{u_0}$. Comme $u_1 < u_0$ et $u_0 > 0$, on a $0 < q < 1$.",
+      "Pour tout $n$, $u_{n+1} = q\\,u_n$ avec $u_n > 0$, donc $u_{n+1} < u_n$.",
+      "Vrai. Pour une suite géométrique à termes positifs, une seule comparaison suffit, car la raison est la même à chaque rang ; pour une suite quelconque, ce serait faux."
+    ],
+    "hint": "Que vaut la raison en fonction de $u_0$ et $u_1$ ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Modéliser un phénomène discret à croissance linéaire par une suite arithmétique, un phénomène discret à croissance exponentielle par une suite géométrique. »"
+  }
+]

@@ -1,0 +1,197 @@
+[
+  {
+    "id": "EX-M012-D-01",
+    "skill_id": "M012",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Pour tout entier naturel $n$, $u_{n+1} - u_n = a - 2n$, où $a$ est un nombre fixé. Pour laquelle de ces valeurs de $a$ la suite $(u_n)$ est-elle strictement décroissante ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$a = -1$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$a = 1$",
+        "misconception": "L'élève voit $-2n$ et conclut que la différence est négative ; pour $n = 0$, elle vaut 1, donc $u_1 > u_0$."
+      },
+      {
+        "key": "c",
+        "text": "$a = 2$",
+        "misconception": "L'élève croit qu'il suffit que $a$ ne dépasse pas 2, le coefficient de $n$ ; pour $n = 0$, la différence vaut 2, donc $u_1 > u_0$."
+      },
+      {
+        "key": "d",
+        "text": "$a = 5$",
+        "misconception": "L'élève vérifie seulement les grands rangs : la différence vaut 5, 3, 1, puis devient négative ; la suite ne décroît qu'à partir du rang 3, alors qu'elle doit décroître dès le début."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La suite est strictement décroissante si $u_{n+1} - u_n < 0$ pour tout entier naturel $n$, $n = 0$ compris.",
+      "$a - 2n$ diminue quand $n$ augmente : sa plus grande valeur est $a$, pour $n = 0$. Il faut et il suffit donc que $a < 0$.",
+      "Seule la valeur $a = -1$ convient : $-1 - 2n < 0$ pour tout $n$. Avec $a = 1$, $a = 2$ ou $a = 5$, on a $u_1 > u_0$."
+    ],
+    "hint": "Pour quelle valeur de $n$ la différence $a - 2n$ est-elle la plus grande ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Sens de variation d’une suite. »"
+  },
+  {
+    "id": "EX-M012-D-02",
+    "skill_id": "M012",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Les quatre premiers termes d'une suite $(u_n)$ sont 2, 5, 9 et 14. Vrai ou faux : ces quatre termes suffisent pour affirmer que la suite est croissante.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Ces termes montrent seulement $u_0 < u_1 < u_2 < u_3$.",
+      "Le sens de variation porte sur tous les rangs : il faut $u_{n+1} \\geqslant u_n$ pour tout entier naturel $n$, que l'on étudie par le signe de $u_{n+1} - u_n$ en général.",
+      "Les termes suivants peuvent diminuer. Faux."
+    ],
+    "hint": "Rappelle la définition d'une suite croissante.",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Contenus : « Différents modes de génération d’une suite numérique. − Sens de variation. »"
+  },
+  {
+    "id": "EX-M012-E-01",
+    "skill_id": "M012",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Pour tout entier naturel $n$, $u_n = n^2 - 14n + 50$. À partir de quel rang $n$ a-t-on $u_{n+1} > u_n$ ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "n ⩾ 7",
+        "n >= 7",
+        "n ≥ 7"
+      ]
+    },
+    "solution_steps": [
+      "$u_{n+1} - u_n = (n + 1)^2 - 14(n + 1) + 50 - (n^2 - 14n + 50)$.",
+      "On développe : $n^2 + 2n + 1 - 14n - 14 + 50 - n^2 + 14n - 50 = 2n - 13$.",
+      "$2n - 13 > 0$ équivaut à $n > 6{,}5$ : le premier entier qui convient est 7.",
+      "Pour $n$ de 0 à 6, $u_{n+1} < u_n$ ; à partir de $n = 7$, $u_{n+1} > u_n$. Erreur à éviter : garder 6,5, qui n'est pas un rang."
+    ],
+    "hint": "Calcule $u_{n+1} - u_n$, puis étudie son signe.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Sens de variation d’une suite. »"
+  },
+  {
+    "id": "EX-M012-E-02",
+    "skill_id": "M012",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Laquelle de ces suites, définies pour tout entier naturel $n$, est strictement croissante ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$t_n = 60 - n$",
+        "misconception": "L'élève confond le signe des termes (positifs au début) et le sens de variation : la suite perd 1 à chaque rang."
+      },
+      {
+        "key": "b",
+        "text": "$s_n = n^2 - 7n$",
+        "misconception": "L'élève juge sur les grands rangs seulement ; au début, la suite diminue ($s_0 = 0$, $s_1 = -6$)."
+      },
+      {
+        "key": "c",
+        "text": "$w_n = 3n - 40$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$r_n = \\dfrac{1}{n + 1}$",
+        "misconception": "L'élève croit qu'un dénominateur qui augmente fait augmenter le quotient ; le quotient diminue."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "$w_{n+1} - w_n = 3(n + 1) - 40 - (3n - 40) = 3 > 0$ : $(w_n)$ est strictement croissante, même si ses premiers termes sont négatifs.",
+      "$t_{n+1} - t_n = -1$ : $(t_n)$ est strictement décroissante, bien que ses termes soient positifs au début.",
+      "$s_0 = 0$, $s_1 = -6$, $s_8 = 8$ : $(s_n)$ diminue puis augmente. $r_0 = 1$, $r_1 = \\frac{1}{2}$ : $(r_n)$ diminue.",
+      "Le sens de variation compare deux termes consécutifs ; il ne dépend pas du signe des termes."
+    ],
+    "hint": "Compare chaque terme au suivant ; le signe des termes eux-mêmes ne compte pas.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Sens de variation d’une suite. »"
+  },
+  {
+    "id": "EX-M012-M-01",
+    "skill_id": "M012",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "On veut démontrer que la suite définie pour tout entier naturel $n$ par $u_n = 2n^2 + 3n - 1$ est strictement croissante. Remets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Pour tout entier naturel $n$, $n \\geqslant 0$, donc cette expression est strictement positive.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$u_{n+1} - u_n = 2(n + 1)^2 + 3(n + 1) - 1 - (2n^2 + 3n - 1)$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Donc $u_{n+1} > u_n$ pour tout entier naturel $n$ : la suite est strictement croissante.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Après développement et réduction, cette différence vaut $4n + 5$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "b,d,a,c"
+    },
+    "solution_steps": [
+      "On calcule la différence de deux termes consécutifs (étape b).",
+      "On la simplifie : $2(n^2 + 2n + 1) + 3n + 3 - 1 - 2n^2 - 3n + 1 = 4n + 5$ (étape d).",
+      "On étudie le signe de cette expression : $n \\geqslant 0$, donc $4n + 5 > 0$ (étape a).",
+      "On conclut : $u_{n+1} > u_n$ pour tout $n$, la suite est strictement croissante (étape c). L'ordre est b, d, a, c."
+    ],
+    "hint": "Une étude de sens de variation commence par la différence de deux termes consécutifs.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Sens de variation d’une suite. »"
+  },
+  {
+    "id": "EX-M012-M-02",
+    "skill_id": "M012",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le score d'un joueur vérifie $s_0 = 40$ et, pour tout entier naturel $n$, $s_{n+1} = s_n + 2n - 9$. Quel est le plus petit score atteint ?",
+    "image": null,
+    "answer": {
+      "value": 15
+    },
+    "solution_steps": [
+      "$s_{n+1} - s_n = 2n - 9$ : c'est négatif pour $n \\leqslant 4$ et positif pour $n \\geqslant 5$.",
+      "La suite décroît de $s_0$ à $s_5$, puis croît : le plus petit terme est $s_5$.",
+      "$s_1 = 40 - 9 = 31$ ; $s_2 = 31 - 7 = 24$ ; $s_3 = 24 - 5 = 19$ ; $s_4 = 19 - 3 = 16$ ; $s_5 = 16 - 1 = 15$.",
+      "Vérification : $s_6 = 15 + 1 = 16$. Le plus petit score est 15. Erreur à éviter : donner le rang 5 au lieu du score."
+    ],
+    "hint": "Étudie le signe de $s_{n+1} - s_n$ pour savoir jusqu'où la suite descend.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Commentaires : « On s’attache à présenter des suites qui ne sont ni arithmétiques ni géométriques. »"
+  }
+]

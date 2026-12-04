@@ -1,0 +1,149 @@
+[
+  {
+    "id": "EX-M007-D-01",
+    "skill_id": "M007",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Combien de termes compte la somme $u_5 + u_6 + \\ldots + u_{31}$ ?",
+    "image": null,
+    "answer": {
+      "value": 27,
+      "unit": "termes"
+    },
+    "solution_steps": [
+      "De $u_5$ à $u_{31}$, on compte les rangs de 5 à 31.",
+      "Il y a $31 - 5 + 1 = 27$ termes.",
+      "Erreur à éviter : $31 - 5 = 26$, qui oublie un des deux bouts. Vérification sur un petit cas : de $u_5$ à $u_7$, il y a 3 termes, et $7 - 5 + 1 = 3$."
+    ],
+    "hint": "Vérifie ta méthode sur une petite somme, comme $u_5 + u_6 + u_7$.",
+    "estimated_duration_s": 30,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Pour une suite arithmétique ou géométrique, calculer le terme général, la somme de termes consécutifs, déterminer le sens de variation. »"
+  },
+  {
+    "id": "EX-M007-D-02",
+    "skill_id": "M007",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Pour calculer $1 + 2 + 3 + \\ldots + 30$, Inès écrit : $\\dfrac{30 \\times 30}{2} = 450$. A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On sait que $1 + 2 + \\ldots + n = \\dfrac{n(n + 1)}{2}$.",
+      "Ici $n = 30$ : $\\dfrac{30 \\times 31}{2} = 465$.",
+      "Inès a multiplié 30 par 30 au lieu de 31 : elle trouve 450. Faux."
+    ],
+    "hint": "Rappelle-toi l'astuce : ajouter le premier et le dernier terme, puis compter les paires.",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Calcul de 1 + 2 + … + 𝑛. »",
+    "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-M007-E-01",
+    "skill_id": "M007",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calcule $7 + 14 + 21 + \\ldots + 175$.",
+    "image": null,
+    "answer": {
+      "value": 2275
+    },
+    "solution_steps": [
+      "Ce sont les termes d'une suite arithmétique de raison 7 : $7 \\times 1$, $7 \\times 2$, …, $7 \\times 25$.",
+      "Il y a 25 termes. Somme = nombre de termes × (premier + dernier) ÷ 2.",
+      "$25 \\times \\dfrac{7 + 175}{2} = 25 \\times 91 = 2\\,275$.",
+      "Autre chemin : $7 \\times (1 + 2 + \\ldots + 25) = 7 \\times 325 = 2\\,275$."
+    ],
+    "hint": "Commence par compter les termes : 175 est 7 fois quel nombre ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Pour une suite arithmétique ou géométrique, calculer le terme général, la somme de termes consécutifs, déterminer le sens de variation. »"
+  },
+  {
+    "id": "EX-M007-E-02",
+    "skill_id": "M007",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Pour tout entier naturel $n$, $u_n = 50 - 3n$. Calcule $u_4 + u_5 + \\ldots + u_{16}$.",
+    "image": null,
+    "answer": {
+      "value": 260
+    },
+    "solution_steps": [
+      "$(u_n)$ est arithmétique de raison $-3$ : on peut utiliser nombre de termes × (premier + dernier) ÷ 2.",
+      "De $u_4$ à $u_{16}$ : $16 - 4 + 1 = 13$ termes. $u_4 = 38$ et $u_{16} = 2$.",
+      "Somme $= 13 \\times \\dfrac{38 + 2}{2} = 13 \\times 20 = 260$.",
+      "Erreur à éviter : compter $16 - 4 = 12$ termes, ce qui donne $12 \\times 20 = 240$."
+    ],
+    "hint": "Compte les termes, puis calcule le premier et le dernier.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Pour une suite arithmétique ou géométrique, calculer le terme général, la somme de termes consécutifs, déterminer le sens de variation. »"
+  },
+  {
+    "id": "EX-M007-M-01",
+    "skill_id": "M007",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour quel entier $n$ a-t-on $1 + 2 + 3 + \\ldots + n = 435$ ?",
+    "image": null,
+    "answer": {
+      "value": 29
+    },
+    "solution_steps": [
+      "$1 + 2 + \\ldots + n = \\dfrac{n(n + 1)}{2}$, donc on cherche $n$ tel que $n(n + 1) = 870$.",
+      "$n(n + 1)$ est proche de $n^2$ : $29^2 = 841$ et $30^2 = 900$. On essaie $29 \\times 30 = 870$.",
+      "Donc $n = 29$. Vérification : $\\dfrac{29 \\times 30}{2} = 435$."
+    ],
+    "hint": "Écris la somme avec la formule, puis cherche deux entiers consécutifs.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Calcul de 1 + 2 + … + 𝑛. »"
+  },
+  {
+    "id": "EX-M007-M-02",
+    "skill_id": "M007",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "On veut démontrer que, pour tout entier $n$ non nul, $1 + 3 + 5 + \\ldots + (2n - 1) = n^2$. On note $S$ cette somme. Remets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "On additionne ces deux écritures terme à terme : dans chaque colonne, la somme vaut $2n$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Donc $S = n^2$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$S = 1 + 3 + \\ldots + (2n - 1)$ et, dans l'ordre inverse, $S = (2n - 1) + \\ldots + 3 + 1$.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Ces colonnes sont au nombre de $n$, donc $2S = n \\times 2n$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c,a,d,b"
+    },
+    "solution_steps": [
+      "On écrit la somme dans les deux sens (étape c).",
+      "On additionne ces deux écritures terme à terme : chaque colonne vaut $1 + (2n - 1) = 2n$ (étape a).",
+      "La somme compte $n$ termes, donc $n$ colonnes : $2S = n \\times 2n$ (étape d).",
+      "On divise par 2 : $S = n^2$ (étape b). L'ordre est c, a, d, b."
+    ],
+    "hint": "On utilise la même astuce que pour $1 + 2 + \\ldots + n$.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Démonstrations : « Calcul de 1 + 2 + … + 𝑛. »"
+  }
+]

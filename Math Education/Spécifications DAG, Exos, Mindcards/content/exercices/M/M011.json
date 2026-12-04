@@ -1,0 +1,171 @@
+[
+  {
+    "id": "EX-M011-D-01",
+    "skill_id": "M011",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Combien de termes compte la somme $7^2 + 7^3 + 7^4 + \\ldots + 7^{11}$ ?",
+    "image": null,
+    "answer": {
+      "value": 10,
+      "unit": "termes"
+    },
+    "solution_steps": [
+      "Chaque terme est une puissance de 7 : les exposants vont de 2 à 11.",
+      "Il y a $11 - 2 + 1 = 10$ termes.",
+      "Erreur à éviter : répondre 11, le dernier exposant, comme si la somme commençait à $7^1$ ; ou 9, en oubliant un des deux bouts."
+    ],
+    "hint": "Compte les exposants de 2 à 11 ; vérifie ta méthode sur $7^2 + 7^3$.",
+    "estimated_duration_s": 30,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Calcul de 1 + 𝑞 + … + 𝑞𝑛. »"
+  },
+  {
+    "id": "EX-M011-D-02",
+    "skill_id": "M011",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quelle écriture est égale à $1 + 6 + 6^2 + \\ldots + 6^5$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\dfrac{1 - 6^6}{1 - 6}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$\\dfrac{1 - 6^5}{1 - 6}$",
+        "misconception": "L'élève met $q^n$ au lieu de $q^{n+1}$ : il oublie un terme, la somme compte 6 termes."
+      },
+      {
+        "key": "c",
+        "text": "$\\dfrac{6^6 - 1}{1 - 6}$",
+        "misconception": "L'élève change l'ordre des termes au numérateur seulement : ce quotient est négatif, alors que la somme est positive."
+      },
+      {
+        "key": "d",
+        "text": "$6 \\times 6^5$",
+        "misconception": "L'élève multiplie le nombre de termes par le dernier terme, comme si tous les termes valaient $6^5$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Pour $q \\neq 1$, $1 + q + \\ldots + q^n = \\dfrac{1 - q^{n+1}}{1 - q}$.",
+      "Ici $q = 6$ et $n = 5$ : la somme compte 6 termes, donc $\\dfrac{1 - 6^6}{1 - 6}$.",
+      "Vérification sur un petit cas : $1 + 6 = 7$ et $\\dfrac{1 - 6^2}{1 - 6} = \\dfrac{-35}{-5} = 7$."
+    ],
+    "hint": "Combien de termes compte la somme ? L'exposant du numérateur en dépend.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Calcul de 1 + 𝑞 + … + 𝑞𝑛. »"
+  },
+  {
+    "id": "EX-M011-E-01",
+    "skill_id": "M011",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : pour tout entier naturel $n$, $1 + 0{,}5 + 0{,}5^2 + \\ldots + 0{,}5^n < 2$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "C'est $1 + q + \\ldots + q^n$ avec $q = 0{,}5$ : $\\dfrac{1 - 0{,}5^{n+1}}{1 - 0{,}5} = 2(1 - 0{,}5^{n+1}) = 2 - 0{,}5^n$.",
+      "Pour tout $n$, $0{,}5^n > 0$, donc la somme vaut $2 - 0{,}5^n < 2$. Vrai.",
+      "Erreur à éviter : croire qu'à force d'ajouter des termes positifs, la somme finit par dépasser n'importe quel nombre ; ici, chaque terme ajouté est de plus en plus petit."
+    ],
+    "hint": "Écris la somme avec la formule de $1 + q + \\ldots + q^n$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Calcul de 1 + 𝑞 + … + 𝑞𝑛. »"
+  },
+  {
+    "id": "EX-M011-E-02",
+    "skill_id": "M011",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Pour tout entier naturel $n$, $u_n = 3 \\times 2^n$. Calcule $u_3 + u_4 + \\ldots + u_8$.",
+    "image": null,
+    "answer": {
+      "value": 1512
+    },
+    "solution_steps": [
+      "$(u_n)$ est géométrique de raison 2. La somme compte $8 - 3 + 1 = 6$ termes et commence à $u_3 = 24$.",
+      "Somme $= u_3 \\times (1 + 2 + \\ldots + 2^5) = 24 \\times \\dfrac{1 - 2^6}{1 - 2} = 24 \\times 63$.",
+      "$24 \\times 63 = 1\\,512$.",
+      "Erreur à éviter : partir de $u_0 = 3$, ce qui ajoute $u_0 + u_1 + u_2$ en trop."
+    ],
+    "hint": "Mets le premier terme de la somme en facteur.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Calcul de 1 + 𝑞 + … + 𝑞𝑛. »"
+  },
+  {
+    "id": "EX-M011-M-01",
+    "skill_id": "M011",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "On pose 1 grain sur la case 1 d'un plateau, 4 sur la case 2, 16 sur la case 3, et ainsi de suite en multipliant par 4. À partir de combien de cases le total des grains dépasse-t-il 10 000 ?",
+    "image": null,
+    "answer": {
+      "value": 8,
+      "unit": "cases"
+    },
+    "solution_steps": [
+      "Sur $n$ cases, le total est $1 + 4 + \\ldots + 4^{n-1} = \\dfrac{1 - 4^n}{1 - 4} = \\dfrac{4^n - 1}{3}$.",
+      "On veut $\\dfrac{4^n - 1}{3} > 10\\,000$, soit $4^n > 30\\,001$.",
+      "$4^7 = 16\\,384$ et $4^8 = 65\\,536$ : le premier entier qui convient est $n = 8$.",
+      "Vérification : avec 7 cases, 5 461 grains ; avec 8 cases, 21 845 grains."
+    ],
+    "hint": "Écris le total des $n$ premières cases avec la formule des sommes de puissances.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Calcul de 1 + 𝑞 + … + 𝑞𝑛. »"
+  },
+  {
+    "id": "EX-M011-M-02",
+    "skill_id": "M011",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "On veut démontrer que, pour tout entier naturel $n$, $1 + 5 + 5^2 + \\ldots + 5^n = \\dfrac{5^{n+1} - 1}{4}$. Remets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "En soustrayant membre à membre ces deux égalités, il reste $5S - S = 5^{n+1} - 1$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "En multipliant par 5 : $5S = 5 + 5^2 + \\ldots + 5^n + 5^{n+1}$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Donc $4S = 5^{n+1} - 1$, et $S = \\dfrac{5^{n+1} - 1}{4}$.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "On pose $S = 1 + 5 + 5^2 + \\ldots + 5^n$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d,b,a,c"
+    },
+    "solution_steps": [
+      "On nomme la somme (étape d).",
+      "On la multiplie par 5 (étape b).",
+      "On soustrait les deux égalités : les termes communs s'éliminent (étape a).",
+      "On divise par 4 (étape c). L'ordre est d, b, a, c."
+    ],
+    "hint": "Multiplier la somme par la raison décale tous les termes d'un cran.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Démonstrations : « Calcul de 1 + 𝑞 + … + 𝑞𝑛. »"
+  }
+]

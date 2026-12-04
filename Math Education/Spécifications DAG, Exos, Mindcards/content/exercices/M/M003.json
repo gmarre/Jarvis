@@ -1,0 +1,169 @@
+[
+  {
+    "id": "EX-M003-D-01",
+    "skill_id": "M003",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Une suite vérifie, pour tout entier naturel $n$, $u_{n+1} = u_n - 6$. Quelle phrase traduit cette relation ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Chaque terme vaut 6 de moins que son rang.",
+        "misconception": "L'élève confond le terme précédent $u_n$ et le rang $n$ ; « 6 de moins que son rang » serait $u_n = n - 6$."
+      },
+      {
+        "key": "b",
+        "text": "Chaque terme s'obtient en retirant 6 au terme suivant.",
+        "misconception": "L'élève lit la relation à l'envers : cette phrase donne $u_n = u_{n+1} - 6$, une suite où l'on ajoute 6 d'un terme au suivant."
+      },
+      {
+        "key": "c",
+        "text": "Chaque terme s'obtient en retirant 6 au terme précédent.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Chaque terme est le terme précédent divisé par 6.",
+        "misconception": "L'élève confond « retirer 6 » et « diviser par 6 »."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "$u_{n+1}$ est le terme qui suit $u_n$.",
+      "La relation dit : le terme suivant s'obtient en retirant 6 au terme précédent.",
+      "Elle ne donne pas $u_n$ à partir de son rang $n$ : c'est une relation entre deux termes consécutifs."
+    ],
+    "hint": "Que désignent $u_n$ et $u_{n+1}$ l'un par rapport à l'autre ?",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Exemples de modes de génération d’une suite : explicite 𝑢𝑛 = ƒ (𝑛), par une relation de récurrence 𝑢𝑛 + 1 = ƒ (𝑢𝑛), par un algorithme, par des motifs géométriques. »"
+  },
+  {
+    "id": "EX-M003-D-02",
+    "skill_id": "M003",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Une suite est définie par $u_0 = 4$ et, pour tout entier naturel $n$, $u_{n+1} = u_n + 3n$. Calcule $u_3$.",
+    "image": null,
+    "answer": {
+      "value": 13
+    },
+    "solution_steps": [
+      "Pour $n = 0$ : $u_1 = u_0 + 3 \\times 0 = 4$.",
+      "Pour $n = 1$ : $u_2 = u_1 + 3 \\times 1 = 7$.",
+      "Pour $n = 2$ : $u_3 = u_2 + 3 \\times 2 = 13$.",
+      "Erreur à éviter : remplacer $n$ par le rang du terme cherché ($u_1 = 4 + 3 \\times 1$) ; on trouverait 22."
+    ],
+    "hint": "Pour calculer $u_1$, quelle valeur de $n$ faut-il prendre dans la relation ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Exemples de modes de génération d’une suite : explicite 𝑢𝑛 = ƒ (𝑛), par une relation de récurrence 𝑢𝑛 + 1 = ƒ (𝑢𝑛), par un algorithme, par des motifs géométriques. »"
+  },
+  {
+    "id": "EX-M003-E-01",
+    "skill_id": "M003",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une suite vérifie, pour tout entier naturel $n$, $u_{n+1} = 2u_n + 6$. On sait que $u_2 = 46$. Que vaut $u_0$ ?",
+    "image": null,
+    "answer": {
+      "value": 7
+    },
+    "solution_steps": [
+      "Avec $n = 1$ : $u_2 = 2u_1 + 6$, donc $2u_1 + 6 = 46$, $2u_1 = 40$ et $u_1 = 20$.",
+      "Avec $n = 0$ : $u_1 = 2u_0 + 6$, donc $2u_0 + 6 = 20$, $2u_0 = 14$ et $u_0 = 7$.",
+      "Vérification : $u_1 = 2 \\times 7 + 6 = 20$, puis $u_2 = 2 \\times 20 + 6 = 46$."
+    ],
+    "hint": "Remonte d'un rang à la fois : écris d'abord une équation dont $u_1$ est l'inconnue.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Exemples de modes de génération d’une suite : explicite 𝑢𝑛 = ƒ (𝑛), par une relation de récurrence 𝑢𝑛 + 1 = ƒ (𝑢𝑛), par un algorithme, par des motifs géométriques. »"
+  },
+  {
+    "id": "EX-M003-E-02",
+    "skill_id": "M003",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Une suite vérifie, pour tout entier naturel $n$, $u_{n+1} = 12 - 2u_n$. Lina affirme : « Pour que tous les termes soient égaux, il faut prendre $u_0 = 4$. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Si tous les termes sont égaux à un nombre $c$, alors $u_1 = u_0$ donne $c = 12 - 2c$, soit $3c = 12$ et $c = 4$.",
+      "Réciproquement, avec $u_0 = 4$ : $u_1 = 12 - 8 = 4$, puis $u_2 = 4$, et ainsi de suite : tous les termes valent 4.",
+      "Une autre valeur ne convient pas : avec $u_0 = 5$, $u_1 = 2$. Lina a raison."
+    ],
+    "hint": "Que faut-il pour que $u_1$ soit égal à $u_0$ ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Exemples de modes de génération d’une suite : explicite 𝑢𝑛 = ƒ (𝑛), par une relation de récurrence 𝑢𝑛 + 1 = ƒ (𝑢𝑛), par un algorithme, par des motifs géométriques. »"
+  },
+  {
+    "id": "EX-M003-M-01",
+    "skill_id": "M003",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une réserve contient 360 L d'eau au jour 0. Chaque jour, on en utilise la moitié, puis on ajoute 100 L. Au bout de combien de jours le volume est-il pour la première fois inférieur à 215 L ?",
+    "image": null,
+    "answer": {
+      "value": 4,
+      "unit": "jours"
+    },
+    "solution_steps": [
+      "On note $r_n$ le volume, en litres, au jour $n$ : $r_0 = 360$ et $r_{n+1} = \\dfrac{r_n}{2} + 100$.",
+      "$r_1 = 180 + 100 = 280$ ; $r_2 = 140 + 100 = 240$ ; $r_3 = 120 + 100 = 220$.",
+      "$r_4 = 110 + 100 = 210$ : c'est le premier volume inférieur à 215 L.",
+      "Réponse : au bout de 4 jours. Erreur à éviter : retirer 100 L puis prendre la moitié ; l'ordre des opérations compte."
+    ],
+    "hint": "Écris la relation entre le volume d'un jour et celui du jour suivant, puis calcule de proche en proche.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Phénomènes d'évolution, présentation : « Les deux modes de génération d'une suite, par récurrence et explicite, peuvent être introduits lors de la résolution de problèmes. »"
+  },
+  {
+    "id": "EX-M003-M-02",
+    "skill_id": "M003",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Les premiers termes d'une suite sont $u_0 = 3$, $u_1 = 7$, $u_2 = 15$ et $u_3 = 31$. Quelle relation, vraie pour tout entier naturel $n$, peut définir cette suite avec $u_0 = 3$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$u_{n+1} = 2u_n + 1$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$u_{n+1} = u_n + 4$",
+        "misconception": "L'élève conclut sur le premier passage seulement (de 3 à 7, on ajoute 4) ; de 7 à 15, on ajoute 8."
+      },
+      {
+        "key": "c",
+        "text": "$u_{n+1} = 3u_n - 2$",
+        "misconception": "L'élève vérifie la relation sur le premier passage seulement : elle donne $u_2 = 19$, pas 15."
+      },
+      {
+        "key": "d",
+        "text": "$u_n = 4n + 3$",
+        "misconception": "L'élève propose une formule explicite vérifiée sur $u_0$ et $u_1$ seulement : elle donne $u_2 = 11$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On teste chaque relation sur les quatre termes donnés, pas sur les deux premiers seulement.",
+      "$u_{n+1} = 2u_n + 1$ : $2 \\times 3 + 1 = 7$, $2 \\times 7 + 1 = 15$, $2 \\times 15 + 1 = 31$. Elle convient.",
+      "$u_{n+1} = u_n + 4$ donne $u_2 = 11$ ; $u_{n+1} = 3u_n - 2$ donne $u_2 = 19$ ; $u_n = 4n + 3$ donne $u_2 = 11$."
+    ],
+    "hint": "Une relation qui marche pour passer de $u_0$ à $u_1$ doit marcher pour chaque passage.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Exemples de modes de génération d’une suite : explicite 𝑢𝑛 = ƒ (𝑛), par une relation de récurrence 𝑢𝑛 + 1 = ƒ (𝑢𝑛), par un algorithme, par des motifs géométriques. »"
+  }
+]

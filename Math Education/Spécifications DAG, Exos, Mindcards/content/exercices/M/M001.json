@@ -1,0 +1,169 @@
+[
+  {
+    "id": "EX-M001-D-01",
+    "skill_id": "M001",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le tableau donne les premiers termes d'une suite $(u_n)$. Que vaut $u_3$ ?\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline n & 0 & 1 & 2 & 3 \\\\ \\hline u_n & 7 & 10 & 15 & 22 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "15",
+        "misconception": "L'élève prend le troisième terme de la ligne ; la suite commence au rang 0, ce troisième terme est $u_2$."
+      },
+      {
+        "key": "b",
+        "text": "22",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "3",
+        "misconception": "L'élève confond le rang et le terme : 3 est le rang, pas la valeur de $u_3$."
+      },
+      {
+        "key": "d",
+        "text": "30",
+        "misconception": "L'élève croit que $u_3$ vaut trois fois $u_1$, soit $3 \\times 10 = 30$, comme si le terme était proportionnel au rang."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$u_3$ est le terme de rang 3 : on lit la colonne où $n = 3$.",
+      "Dans cette colonne, on lit $u_3 = 22$.",
+      "Erreur à éviter : prendre le troisième nombre de la ligne, 15. La suite commence au rang 0, donc 15 est $u_2$."
+    ],
+    "hint": "L'indice 3 est un rang : cherche la colonne du rang 3.",
+    "estimated_duration_s": 30,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Notations : 𝑢(𝑛), 𝑢𝑛, (𝑢(𝑛)), (𝑢𝑛). »"
+  },
+  {
+    "id": "EX-M001-D-02",
+    "skill_id": "M001",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Une suite est définie pour tout entier naturel $n$ par $u(n) = 6n - 5$. Son premier terme est $u(0)$. Calcule son cinquième terme.",
+    "image": null,
+    "answer": {
+      "value": 19
+    },
+    "solution_steps": [
+      "Le premier terme est $u(0)$, le deuxième $u(1)$, et ainsi de suite : le cinquième terme est $u(4)$.",
+      "$u(4) = 6 \\times 4 - 5 = 24 - 5 = 19$.",
+      "Erreur à éviter : calculer $u(5) = 25$, qui est le sixième terme."
+    ],
+    "hint": "Écris les rangs des premiers termes en partant de 0 : quel rang porte le cinquième ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Capacités attendues : « Calculer un terme de rang donné d’une suite définie par une relation fonctionnelle ou une relation de récurrence. »"
+  },
+  {
+    "id": "EX-M001-E-01",
+    "skill_id": "M001",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Pour tout entier naturel $n$, $v_n = 10 - n^2$. Donne les coordonnées du point de rang 4 du nuage qui représente la suite $(v_n)$, sous la forme $(a ; b)$.",
+    "image": null,
+    "answer": {
+      "value": "(4 ; -6)",
+      "forme": "coordonnees"
+    },
+    "solution_steps": [
+      "Le point de rang $n$ du nuage a pour coordonnées $(n ; v_n)$ : l'abscisse est le rang, l'ordonnée est le terme.",
+      "$v_4 = 10 - 4^2 = 10 - 16 = -6$.",
+      "Le point de rang 4 est $(4 ; -6)$. Erreur à éviter : échanger les deux coordonnées, $(-6 ; 4)$."
+    ],
+    "hint": "Sur le nuage d'une suite, que porte l'axe des abscisses : le rang ou le terme ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Contenus : « Représentation graphique : nuage de points (𝑛, 𝑢(𝑛)). »"
+  },
+  {
+    "id": "EX-M001-E-02",
+    "skill_id": "M001",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Pour tout entier naturel $n$, $u_n = n^2 + 1$. Léo affirme : « $u_{n+1} = (n + 1)^2 + 1$. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$u_{n+1}$ est le terme de rang $n + 1$ : on remplace $n$ par $n + 1$ dans la formule, partout où $n$ apparaît.",
+      "On obtient $u_{n+1} = (n + 1)^2 + 1$ : Léo a raison.",
+      "Erreur à éviter : écrire $u_n + 1 = n^2 + 2$. C'est le terme $u_n$ augmenté de 1, pas le terme suivant."
+    ],
+    "hint": "Pour obtenir $u_{n+1}$, que remplace-t-on dans la formule de $u_n$ ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Notations : 𝑢(𝑛), 𝑢𝑛, (𝑢(𝑛)), (𝑢𝑛). »",
+    "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-M001-M-01",
+    "skill_id": "M001",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une suite est définie pour tout entier naturel $n$ par $u_n = an + 7$, où $a$ est un nombre fixé. On sait que $u_6 = 37$. Que vaut $a$ ?",
+    "image": null,
+    "answer": {
+      "value": 5
+    },
+    "solution_steps": [
+      "$u_6$ s'obtient en remplaçant $n$ par 6 : $u_6 = 6a + 7$.",
+      "On résout $6a + 7 = 37$ : $6a = 30$, donc $a = 5$.",
+      "Vérification : $u_6 = 5 \\times 6 + 7 = 37$."
+    ],
+    "hint": "Écris $u_6$ avec la lettre $a$, puis résous une équation.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Calculer des termes d’une suite définie explicitement, par récurrence ou par un algorithme. »"
+  },
+  {
+    "id": "EX-M001-M-02",
+    "skill_id": "M001",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Le nuage représente les termes $u_0$ à $u_5$ d'une suite. Quelle formule peut définir cette suite pour tout entier naturel $n$ ?",
+    "image": "figures/EX-M001-M-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$u_n = 8 - 4n$",
+        "misconception": "L'élève vérifie la formule sur les rangs 0 et 1 seulement : au rang 2, elle donne 0 au lieu de 2."
+      },
+      {
+        "key": "b",
+        "text": "$u_n = n^2 - 4n + 8$",
+        "misconception": "L'élève ne vérifie que le premier point : au rang 1, cette formule donne 5 au lieu de 4."
+      },
+      {
+        "key": "c",
+        "text": "$u_n = 2n^2 - 6n + 8$",
+        "misconception": "L'élève vérifie la formule sur les rangs 0 et 1 seulement : au rang 2, elle donne 4 au lieu de 2."
+      },
+      {
+        "key": "d",
+        "text": "$u_n = n^2 - 5n + 8$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On lit les points du nuage : $u_0 = 8$, $u_1 = 4$, $u_2 = 2$, $u_3 = 2$, $u_4 = 4$, $u_5 = 8$.",
+      "Avec $u_n = n^2 - 5n + 8$ : $u_0 = 8$, $u_1 = 4$, $u_2 = 2$, $u_3 = 2$, $u_4 = 4$, $u_5 = 8$. Les six points conviennent.",
+      "$8 - 4n$ et $2n^2 - 6n + 8$ conviennent aux rangs 0 et 1 seulement : pour $n = 2$, elles donnent 0 et 4. $n^2 - 4n + 8$ donne 5 au rang 1.",
+      "Une formule se vérifie sur tous les points du nuage, pas sur les deux premiers."
+    ],
+    "hint": "Lis les six termes sur le nuage, puis teste chaque formule sur chacun d'eux.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Contenus : « Représentation graphique : nuage de points (𝑛, 𝑢(𝑛)). »"
+  }
+]

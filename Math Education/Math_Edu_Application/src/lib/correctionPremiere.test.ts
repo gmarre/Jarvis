@@ -21,6 +21,13 @@ describe('correction de 1re : préfixes et racines', () => {
     expect(checkAnswer(numerique(48), 'u_4 = 47').isCorrect).toBe(false)
   })
 
+  it('retire u3 = (indice tapé sans tiret bas, relecture R1)', () => {
+    for (const s of ['u3 = 13', 'u3=13', 'v12 = 13']) {
+      expect(checkAnswer(numerique(13), s).isCorrect, s).toBe(true)
+    }
+    expect(checkAnswer(numerique(13), 'u3 = 12').isCorrect).toBe(false)
+  })
+
   it('retire le nombre dérivé : f\'(-1) =, f′(2) =, avec ou sans prime', () => {
     for (const s of ["f'(-1) = -3", `f${c(0x2032)}(-1) = -3`, `g${c(0x2019)}(2) = -3`, 'f(2) = -3', '-3']) {
       expect(checkAnswer(numerique(-3), s).isCorrect, s).toBe(true)

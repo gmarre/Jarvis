@@ -1,0 +1,194 @@
+[
+  {
+    "id": "EX-M002-D-01",
+    "skill_id": "M002",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Voici les étapes 1, 2 et 3 d'une pyramide de carreaux. Combien de carreaux compte la pyramide de l'étape 4 ?",
+    "image": "figures/EX-M002-D-01",
+    "answer": {
+      "value": 16,
+      "unit": "carreaux"
+    },
+    "solution_steps": [
+      "On compte : 1 carreau à l'étape 1, 4 à l'étape 2, 9 à l'étape 3.",
+      "Chaque nouvelle rangée a 2 carreaux de plus que la rangée du dessus : 1, puis 3, puis 5. À l'étape 4, la rangée ajoutée a 7 carreaux.",
+      "Étape 4 : $9 + 7 = 16$ carreaux."
+    ],
+    "hint": "Combien de carreaux compte la rangée du bas à chaque étape ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Proposer, modéliser une situation permettant de générer une suite de nombres. Déterminer une relation explicite ou une relation de récurrence pour une suite définie par un motif géométrique, par une question de dénombrement. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-M002-D-02",
+    "skill_id": "M002",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On note $g(n)$ le nombre de sièges du rang $n$ d'une salle. Pour tout entier $n$ non nul, $g(n + 1) = g(n) + 6$. Que représente le nombre 6 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le nombre de sièges du tout premier rang de la salle.",
+        "misconception": "L'élève confond le nombre ajouté à chaque rang et le premier terme $g(1)$, que la relation ne donne pas."
+      },
+      {
+        "key": "b",
+        "text": "Les sièges qu'un rang a de plus que le précédent.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Le nombre total de rangs que compte la salle.",
+        "misconception": "L'élève confond le nombre ajouté et le nombre de termes de la suite."
+      },
+      {
+        "key": "d",
+        "text": "Le nombre de sièges installés au rang 6.",
+        "misconception": "L'élève lit 6 comme un rang, alors que c'est ce qu'on ajoute d'un rang au suivant."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$g(n + 1)$ est le nombre de sièges du rang qui suit le rang $n$.",
+      "La relation dit : un rang a 6 sièges de plus que le rang précédent.",
+      "Elle ne donne ni le nombre de rangs, ni le nombre de sièges du premier rang."
+    ],
+    "hint": "Compare le rang $n$ et le rang $n + 1$ : que dit la relation sur leurs sièges ?",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Capacités attendues : « Modéliser une situation à l’aide d’une suite. »"
+  },
+  {
+    "id": "EX-M002-E-01",
+    "skill_id": "M002",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Une frise aligne $n$ hexagones ; deux voisins ont un côté commun, tracé une seule fois. Quel calcul donne le nombre de segments tracés ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$6n$",
+        "misconception": "L'élève compte deux fois chaque côté commun à deux hexagones voisins."
+      },
+      {
+        "key": "b",
+        "text": "$6 + 5n$",
+        "misconception": "L'élève compte 6 segments pour le premier hexagone, puis 5 pour chacun des $n$ hexagones : le premier est compté deux fois."
+      },
+      {
+        "key": "c",
+        "text": "$6n - (n - 1)$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$5n$",
+        "misconception": "L'élève compte 5 segments par hexagone, y compris le premier, qui en a 6 : il en oublie un."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Les $n$ hexagones ont en tout $6n$ côtés.",
+      "Entre deux hexagones voisins, un côté est commun : il est compté deux fois dans $6n$. Il y a $n - 1$ côtés communs.",
+      "On retire ces doublons : $6n - (n - 1)$ segments, soit $5n + 1$.",
+      "Vérification avec 2 hexagones : 11 segments, et $6 \\times 2 - 1 = 11$."
+    ],
+    "hint": "Compte tous les côtés, puis repère ceux qui ont été comptés deux fois.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Proposer, modéliser une situation permettant de générer une suite de nombres. Déterminer une relation explicite ou une relation de récurrence pour une suite définie par un motif géométrique, par une question de dénombrement. »"
+  },
+  {
+    "id": "EX-M002-E-02",
+    "skill_id": "M002",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Voici les étapes 1, 2 et 3 d'un motif. Nina compte 2 carreaux, puis 6, et propose : « à l'étape $n$, il y a $4n - 2$ carreaux ». Sa formule est-elle juste ?",
+    "image": "figures/EX-M002-E-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La formule de Nina donne 2 pour $n = 1$ et 6 pour $n = 2$ : elle convient aux deux premières étapes.",
+      "Pour $n = 3$, elle donne $4 \\times 3 - 2 = 10$. Or on compte 12 carreaux à l'étape 3 (3 rangées de 4).",
+      "La formule est fausse. L'étape $n$ est un rectangle de $n$ rangées de $n + 1$ carreaux : $n(n + 1)$ carreaux.",
+      "Une formule vérifiée sur deux étapes n'est pas prouvée : il faut l'expliquer par la structure du motif."
+    ],
+    "hint": "Teste la formule de Nina sur l'étape 3.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Proposer, modéliser une situation permettant de générer une suite de nombres. Déterminer une relation explicite ou une relation de récurrence pour une suite définie par un motif géométrique, par une question de dénombrement. »",
+    "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-M002-M-01",
+    "skill_id": "M002",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une grille de $n$ cases sur $n$ est faite de baguettes de la longueur d'un côté de case : 4 baguettes pour $n = 1$, 12 pour $n = 2$. Pour quel $n$ en faut-il 180 ?",
+    "image": null,
+    "answer": {
+      "value": 9
+    },
+    "solution_steps": [
+      "Les lignes horizontales : il y en a $n + 1$, de $n$ baguettes chacune, soit $n(n + 1)$ baguettes. Les lignes verticales en donnent autant.",
+      "Il faut donc $b(n) = 2n(n + 1)$ baguettes. Vérification : $b(1) = 4$ et $b(2) = 12$.",
+      "On cherche $n$ tel que $2n(n + 1) = 180$, soit $n(n + 1) = 90$. Deux entiers consécutifs de produit 90 : $9 \\times 10$.",
+      "Réponse : $n = 9$. Erreur à éviter : diviser 180 par 4, comme si chaque case demandait 4 baguettes à elle seule."
+    ],
+    "hint": "Compte séparément les baguettes horizontales et les baguettes verticales.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Proposer, modéliser une situation permettant de générer une suite de nombres. Déterminer une relation explicite ou une relation de récurrence pour une suite définie par un motif géométrique, par une question de dénombrement. »"
+  },
+  {
+    "id": "EX-M002-M-02",
+    "skill_id": "M002",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Dans un tournoi, chaque équipe affronte une fois chacune des autres ; $m(n)$ est le nombre de matchs pour $n$ équipes. Quand une équipe de plus s'inscrit, combien de matchs s'ajoutent ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$n + 1$",
+        "misconception": "L'élève fait jouer la nouvelle équipe contre les $n + 1$ équipes inscrites, elle-même comprise."
+      },
+      {
+        "key": "b",
+        "text": "$m(n) + n$",
+        "misconception": "L'élève donne le nouveau nombre total de matchs, $m(n + 1)$, au lieu du nombre de matchs ajoutés."
+      },
+      {
+        "key": "c",
+        "text": "$2n$",
+        "misconception": "L'élève compte deux fois chaque nouveau match, une fois pour chacune des deux équipes."
+      },
+      {
+        "key": "d",
+        "text": "$n$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "La nouvelle équipe joue une fois contre chacune des $n$ équipes déjà inscrites : cela fait $n$ matchs nouveaux.",
+      "Les matchs entre les anciennes équipes ne changent pas. Donc $m(n + 1) = m(n) + n$.",
+      "Vérification : 2 équipes jouent 1 match ; avec une troisième, elle rencontre les 2 autres : $1 + 2 = 3$ matchs."
+    ],
+    "hint": "Contre quelles équipes la nouvelle équipe doit-elle jouer ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Proposer, modéliser une situation permettant de générer une suite de nombres. Déterminer une relation explicite ou une relation de récurrence pour une suite définie par un motif géométrique, par une question de dénombrement. »"
+  }
+]

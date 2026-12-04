@@ -1,0 +1,167 @@
+[
+  {
+    "id": "EX-M014-D-01",
+    "skill_id": "M014",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le tableau donne des termes d'une suite $(u_n)$, arrondis au dix-millième. Vers quel nombre les termes semblent-ils se rapprocher quand $n$ devient grand ?\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline n & 10 & 100 & 1\\,000 & 10\\,000 \\\\ \\hline u_n & 3{,}4286 & 4{,}7885 & 4{,}9781 & 4{,}9978 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 5
+    },
+    "solution_steps": [
+      "Quand $n$ augmente, les termes augmentent et s'approchent de 5 sans le dépasser : 4,79, puis 4,978, puis 4,9978.",
+      "L'écart avec 5 devient de plus en plus petit : environ 0,2, puis 0,02, puis 0,002.",
+      "On conjecture que la suite tend vers 5."
+    ],
+    "hint": "Regarde l'écart entre chaque terme et le nombre entier le plus proche.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Conjecturer, dans des cas simples, la limite éventuelle d’une suite. »"
+  },
+  {
+    "id": "EX-M014-D-02",
+    "skill_id": "M014",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le nuage représente les termes $u_1$ à $u_5$ d'une suite croissante. L'écart entre deux termes consécutifs est divisé par 2 à chaque rang. Quelle conjecture sur la limite est la plus plausible ?",
+    "image": "figures/EX-M014-D-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle tend vers $+\\infty$.",
+        "misconception": "L'élève conclut à $+\\infty$ parce que les termes augmentent ; ici, l'écart entre deux termes consécutifs est divisé par 2 à chaque rang et les termes restent sous 6."
+      },
+      {
+        "key": "b",
+        "text": "Elle tend vers 5,75, le dernier terme dessiné.",
+        "misconception": "L'élève croit que la limite est atteinte au dernier point dessiné ; les termes suivants continuent d'augmenter."
+      },
+      {
+        "key": "c",
+        "text": "Elle tend vers 6.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Elle n'a pas de limite.",
+        "misconception": "L'élève confond « ne jamais atteindre une valeur » et « ne pas avoir de limite »."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On lit $u_1 = 2$, $u_2 = 4$, $u_3 = 5$, $u_4 = 5{,}5$, $u_5 = 5{,}75$.",
+      "Les écarts entre termes consécutifs sont 2, 1, 0,5, 0,25 : les termes suivants gagnent 0,125, puis 0,0625, et ainsi de suite. Les écarts au nombre 6 sont 4, 2, 1, 0,5, 0,25.",
+      "Les termes croissent mais s'approchent de 6 sans l'atteindre : on conjecture que la limite est 6."
+    ],
+    "hint": "Regarde comment évolue l'écart entre deux points consécutifs.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Sur des exemples, introduction intuitive de la notion de limite, finie ou infinie, ou l’absence de limite d’une suite. »"
+  },
+  {
+    "id": "EX-M014-E-01",
+    "skill_id": "M014",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Pour tout entier naturel $n$, $u_n = 4 - \\dfrac{1}{(n + 1)^2}$. Les termes se rapprochent de 4. Vrai ou faux : l'un d'eux finit donc par être égal à 4.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Quand $n$ devient grand, $\\dfrac{1}{(n + 1)^2}$ se rapproche de 0 : on conjecture que la limite est 4.",
+      "Mais pour tout $n$, $\\dfrac{1}{(n + 1)^2} > 0$, donc $u_n < 4$ : aucun terme n'est égal à 4.",
+      "Une limite n'est pas forcément atteinte. Faux."
+    ],
+    "hint": "Se rapprocher d'un nombre, est-ce forcément l'atteindre ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Sur des exemples, introduction intuitive de la notion de limite, finie ou infinie, ou l’absence de limite d’une suite. »"
+  },
+  {
+    "id": "EX-M014-E-02",
+    "skill_id": "M014",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Une suite est définie par $u_0 = 40$ et, pour tout entier naturel $n$, $u_{n+1} = 0{,}8\\,u_n + 30$. Calcule des termes : vers quel nombre semblent-ils se rapprocher ?",
+    "image": null,
+    "answer": {
+      "value": 150
+    },
+    "solution_steps": [
+      "$u_1 = 62$, $u_2 = 79{,}6$, $u_3 = 93{,}68$ ; puis $u_{10} \\approx 138{,}2$, $u_{20} \\approx 148{,}7$, $u_{30} \\approx 149{,}9$.",
+      "Les termes augmentent de moins en moins et s'approchent de 150.",
+      "On conjecture que la suite tend vers 150. Contrôle : si un terme valait 150, le suivant vaudrait $0{,}8 \\times 150 + 30 = 150$."
+    ],
+    "hint": "Calcule des termes de rang éloigné, par exemple $u_{20}$ et $u_{30}$.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Conjecturer, dans des cas simples, la limite éventuelle d’une suite. »"
+  },
+  {
+    "id": "EX-M014-M-01",
+    "skill_id": "M014",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Laquelle de ces suites, définies pour tout entier naturel $n$, semble tendre vers 0 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$a_n = 0{,}7^n - 1$",
+        "misconception": "L'élève voit $0{,}7^n$ tendre vers 0 et oublie le $-1$ : la suite tend vers $-1$."
+      },
+      {
+        "key": "b",
+        "text": "$b_n = 40 \\times 0{,}95^n$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$c_n = 3 \\times 1{,}2^n$",
+        "misconception": "L'élève croit qu'un petit coefficient, 3, fait tendre la suite vers 0 ; la raison 1,2 est supérieure à 1."
+      },
+      {
+        "key": "d",
+        "text": "$d_n = 6 - 0{,}95^n$",
+        "misconception": "L'élève voit $0{,}95^n$ tendre vers 0 et oublie le 6 : la suite tend vers 6."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$0{,}95^n$ se rapproche de 0 car $0 < 0{,}95 < 1$, donc $40 \\times 0{,}95^n$ tend vers $40 \\times 0 = 0$.",
+      "$3 \\times 1{,}2^n$ tend vers $+\\infty$ ($1{,}2 > 1$).",
+      "$0{,}7^n - 1$ tend vers $0 - 1 = -1$ ; $6 - 0{,}95^n$ tend vers 6."
+    ],
+    "hint": "Que devient $q^n$ quand $0 < q < 1$, puis quand $q > 1$ ?",
+    "estimated_duration_s": 55,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Conjecturer, dans des cas simples, la limite éventuelle d’une suite. »"
+  },
+  {
+    "id": "EX-M014-M-02",
+    "skill_id": "M014",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Pour tout entier naturel $n$, $u_n = n^2 - 12n$. Ses premiers termes diminuent : 0, $-11$, $-20$, $-27$… Vrai ou faux : la suite $(u_n)$ semble tendre vers $+\\infty$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Les premiers termes diminuent, mais une conjecture se fait sur les grands rangs.",
+      "$u_{20} = 400 - 240 = 160$, $u_{100} = 10\\,000 - 1\\,200 = 8\\,800$, $u_{1\\,000} = 988\\,000$ : les termes finissent par dépasser tout nombre fixé.",
+      "La suite semble tendre vers $+\\infty$. Vrai.",
+      "Erreur à éviter : conclure sur les premiers termes."
+    ],
+    "hint": "Calcule des termes de rang éloigné, comme $u_{100}$.",
+    "estimated_duration_s": 55,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Conjecturer, dans des cas simples, la limite éventuelle d’une suite. »"
+  }
+]

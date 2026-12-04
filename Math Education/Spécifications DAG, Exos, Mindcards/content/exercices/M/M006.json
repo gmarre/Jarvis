@@ -1,0 +1,153 @@
+[
+  {
+    "id": "EX-M006-D-01",
+    "skill_id": "M006",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Laquelle de ces relations, vraies pour tout entier naturel $n$, définit une suite arithmétique, quel que soit son premier terme ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$u_{n+1} = 9u_n$",
+        "misconception": "L'élève confond « multiplier par le même nombre » et « ajouter le même nombre »."
+      },
+      {
+        "key": "b",
+        "text": "$u_{n+1} = u_n + 9n$",
+        "misconception": "L'élève voit un ajout, sans remarquer que le nombre ajouté, $9n$, change d'un rang à l'autre."
+      },
+      {
+        "key": "c",
+        "text": "$u_{n+1} = 9 - u_n$",
+        "misconception": "L'élève voit le nombre 9 et un signe moins ; ici, on retire le terme à 9, ce n'est pas un ajout fixe."
+      },
+      {
+        "key": "d",
+        "text": "$u_{n+1} = u_n - 9$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Une suite est arithmétique quand on passe d'un terme au suivant en ajoutant toujours le même nombre : $u_{n+1} = u_n + r$.",
+      "$u_{n+1} = u_n - 9$ s'écrit $u_{n+1} = u_n + (-9)$ : la suite est arithmétique de raison $-9$.",
+      "Dans $u_{n+1} = u_n + 9n$, le nombre ajouté change avec $n$ ; $9u_n$ et $9 - u_n$ ne sont pas des ajouts d'un nombre fixe."
+    ],
+    "hint": "Dans chaque relation, cherche si l'on ajoute toujours le même nombre au terme précédent.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation linéaire, Situations et contenus : « Suites arithmétiques Définition par la relation de récurrence. Explicitation du terme de rang 𝑛. »"
+  },
+  {
+    "id": "EX-M006-D-02",
+    "skill_id": "M006",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "$(u_n)$ est la suite arithmétique de premier terme $u_0 = 15$ et de raison 6. Calcule $u_{40}$.",
+    "image": null,
+    "answer": {
+      "value": 255
+    },
+    "solution_steps": [
+      "Pour une suite arithmétique, $u_n = u_0 + nr$.",
+      "$u_{40} = 15 + 40 \\times 6 = 15 + 240 = 255$.",
+      "Erreur à éviter : $15 + 39 \\times 6 = 249$ ; la suite commence au rang 0, on ajoute la raison 40 fois pour aller de $u_0$ à $u_{40}$."
+    ],
+    "hint": "Combien de fois ajoute-t-on la raison pour passer de $u_0$ à $u_{40}$ ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation linéaire, Capacités attendues : « Calculer un terme de rang donné d'une suite arithmétique définie par une relation fonctionnelle ou une relation de récurrence. »"
+  },
+  {
+    "id": "EX-M006-E-01",
+    "skill_id": "M006",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "$(u_n)$ est la suite arithmétique de premier terme $u_1 = 21$ et de raison 5. Calcule $u_{32}$.",
+    "image": null,
+    "answer": {
+      "value": 176
+    },
+    "solution_steps": [
+      "De $u_1$ à $u_{32}$, on ajoute la raison $32 - 1 = 31$ fois : $u_{32} = u_1 + 31 \\times 5$.",
+      "$u_{32} = 21 + 155 = 176$.",
+      "Erreur à éviter : $21 + 32 \\times 5 = 181$, comme si la suite commençait au rang 0."
+    ],
+    "hint": "La suite commence au rang 1 : combien de pas y a-t-il de $u_1$ à $u_{32}$ ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation linéaire, Capacités attendues : « Calculer un terme de rang donné d'une suite arithmétique définie par une relation fonctionnelle ou une relation de récurrence. »"
+  },
+  {
+    "id": "EX-M006-E-02",
+    "skill_id": "M006",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Pour une suite $(u_n)$, on a calculé $u_1 - u_0 = 6$ et $u_2 - u_1 = 6$. Vrai ou faux : on peut en déduire que la suite $(u_n)$ est arithmétique.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Une suite est arithmétique si $u_{n+1} - u_n$ est la même pour tous les rangs $n$, pas seulement pour les deux premiers.",
+      "Exemple : la suite définie par $u_n = 6n + n(n - 1)(n - 2)$ vérifie $u_1 - u_0 = 6$ et $u_2 - u_1 = 6$, mais $u_3 - u_2 = 24 - 12 = 12$.",
+      "Deux différences égales ne suffisent pas. Faux."
+    ],
+    "hint": "Relis la définition d'une suite arithmétique.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Capacités attendues : « Démontrer qu’une suite est arithmétique ou géométrique. »"
+  },
+  {
+    "id": "EX-M006-M-01",
+    "skill_id": "M006",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "$(u_n)$ est la suite arithmétique de premier terme $u_0 = 11$ et de raison 3. Pour tout entier naturel $n$, on pose $v_n = u_{2n}$. Exprime $v_n$ en fonction de $n$.",
+    "image": null,
+    "answer": {
+      "value": "11 + 6n",
+      "forme": "expression",
+      "variables": [
+        "n"
+      ]
+    },
+    "solution_steps": [
+      "Pour une suite arithmétique, $u_n = u_0 + nr$ : ici $u_n = 11 + 3n$.",
+      "$v_n = u_{2n}$ est le terme de rang $2n$ : on remplace $n$ par $2n$, donc $v_n = 11 + 3 \\times 2n = 11 + 6n$.",
+      "Vérification : $v_1 = u_2 = 11 + 3 \\times 2 = 17$, et $11 + 6 \\times 1 = 17$. La suite $(v_n)$ est arithmétique de raison 6 : un pas de $v$ fait deux pas de $u$.",
+      "Erreur à éviter : $v_n = 2u_n = 22 + 6n$, qui double le terme au lieu de doubler le rang."
+    ],
+    "hint": "Que vaut $u_n$ en fonction de $n$ ? Quel est le rang du terme $u_{2n}$ ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Suites arithmétiques : exemples, définition, calcul du terme général. Lien avec l’étude d’évolutions successives à accroissements constants. Lien avec les fonctions affines. »"
+  },
+  {
+    "id": "EX-M006-M-02",
+    "skill_id": "M006",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour tout entier naturel $n$, $u_n = \\dfrac{2n + 7}{4}$. Cette suite est arithmétique : quelle est sa raison ?",
+    "image": null,
+    "answer": {
+      "value": 0.5,
+      "accepted": [
+        "1/2"
+      ]
+    },
+    "solution_steps": [
+      "On calcule la différence de deux termes consécutifs : $u_{n+1} - u_n = \\dfrac{2(n + 1) + 7}{4} - \\dfrac{2n + 7}{4}$.",
+      "$u_{n+1} - u_n = \\dfrac{2n + 9 - 2n - 7}{4} = \\dfrac{2}{4} = 0{,}5$.",
+      "La différence ne dépend pas de $n$ : la suite est arithmétique de raison 0,5.",
+      "Erreur à éviter : lire 2 (le coefficient de $n$ au numérateur) ou $\\frac{7}{4}$ (le premier terme)."
+    ],
+    "hint": "Calcule $u_{n+1} - u_n$ et vérifie que le résultat ne dépend pas de $n$.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Capacités attendues : « Démontrer qu’une suite est arithmétique ou géométrique. »"
+  }
+]

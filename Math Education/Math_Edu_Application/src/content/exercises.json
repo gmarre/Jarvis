@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 4626,
+    "total_exercises": 4692,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -118553,6 +118553,1850 @@
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, présentation : « introduire la notion de probabilité conditionnelle, sous-jacente dans toute modélisation probabiliste, et mettre en évidence la problématique de l’inversion des conditionnements ; »"
+    },
+    {
+      "id": "EX-M001-D-01",
+      "skill_id": "M001",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Le tableau donne les premiers termes d'une suite $(u_n)$. Que vaut $u_3$ ?\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline n & 0 & 1 & 2 & 3 \\\\ \\hline u_n & 7 & 10 & 15 & 22 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "15",
+          "misconception": "L'élève prend le troisième terme de la ligne ; la suite commence au rang 0, ce troisième terme est $u_2$."
+        },
+        {
+          "key": "b",
+          "text": "22",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "3",
+          "misconception": "L'élève confond le rang et le terme : 3 est le rang, pas la valeur de $u_3$."
+        },
+        {
+          "key": "d",
+          "text": "30",
+          "misconception": "L'élève croit que $u_3$ vaut trois fois $u_1$, soit $3 \\times 10 = 30$, comme si le terme était proportionnel au rang."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "$u_3$ est le terme de rang 3 : on lit la colonne où $n = 3$.",
+        "Dans cette colonne, on lit $u_3 = 22$.",
+        "Erreur à éviter : prendre le troisième nombre de la ligne, 15. La suite commence au rang 0, donc 15 est $u_2$."
+      ],
+      "hint": "L'indice 3 est un rang : cherche la colonne du rang 3.",
+      "estimated_duration_s": 30,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Notations : 𝑢(𝑛), 𝑢𝑛, (𝑢(𝑛)), (𝑢𝑛). »"
+    },
+    {
+      "id": "EX-M001-D-02",
+      "skill_id": "M001",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Une suite est définie pour tout entier naturel $n$ par $u(n) = 6n - 5$. Son premier terme est $u(0)$. Calcule son cinquième terme.",
+      "image": null,
+      "answer": {
+        "value": 19
+      },
+      "solution_steps": [
+        "Le premier terme est $u(0)$, le deuxième $u(1)$, et ainsi de suite : le cinquième terme est $u(4)$.",
+        "$u(4) = 6 \\times 4 - 5 = 24 - 5 = 19$.",
+        "Erreur à éviter : calculer $u(5) = 25$, qui est le sixième terme."
+      ],
+      "hint": "Écris les rangs des premiers termes en partant de 0 : quel rang porte le cinquième ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Capacités attendues : « Calculer un terme de rang donné d’une suite définie par une relation fonctionnelle ou une relation de récurrence. »"
+    },
+    {
+      "id": "EX-M001-E-01",
+      "skill_id": "M001",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Pour tout entier naturel $n$, $v_n = 10 - n^2$. Donne les coordonnées du point de rang 4 du nuage qui représente la suite $(v_n)$, sous la forme $(a ; b)$.",
+      "image": null,
+      "answer": {
+        "value": "(4 ; -6)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "Le point de rang $n$ du nuage a pour coordonnées $(n ; v_n)$ : l'abscisse est le rang, l'ordonnée est le terme.",
+        "$v_4 = 10 - 4^2 = 10 - 16 = -6$.",
+        "Le point de rang 4 est $(4 ; -6)$. Erreur à éviter : échanger les deux coordonnées, $(-6 ; 4)$."
+      ],
+      "hint": "Sur le nuage d'une suite, que porte l'axe des abscisses : le rang ou le terme ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Contenus : « Représentation graphique : nuage de points (𝑛, 𝑢(𝑛)). »"
+    },
+    {
+      "id": "EX-M001-E-02",
+      "skill_id": "M001",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Pour tout entier naturel $n$, $u_n = n^2 + 1$. Léo affirme : « $u_{n+1} = (n + 1)^2 + 1$. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "$u_{n+1}$ est le terme de rang $n + 1$ : on remplace $n$ par $n + 1$ dans la formule, partout où $n$ apparaît.",
+        "On obtient $u_{n+1} = (n + 1)^2 + 1$ : Léo a raison.",
+        "Erreur à éviter : écrire $u_n + 1 = n^2 + 2$. C'est le terme $u_n$ augmenté de 1, pas le terme suivant."
+      ],
+      "hint": "Pour obtenir $u_{n+1}$, que remplace-t-on dans la formule de $u_n$ ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Notations : 𝑢(𝑛), 𝑢𝑛, (𝑢(𝑛)), (𝑢𝑛). »",
+      "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-M001-M-01",
+      "skill_id": "M001",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une suite est définie pour tout entier naturel $n$ par $u_n = an + 7$, où $a$ est un nombre fixé. On sait que $u_6 = 37$. Que vaut $a$ ?",
+      "image": null,
+      "answer": {
+        "value": 5
+      },
+      "solution_steps": [
+        "$u_6$ s'obtient en remplaçant $n$ par 6 : $u_6 = 6a + 7$.",
+        "On résout $6a + 7 = 37$ : $6a = 30$, donc $a = 5$.",
+        "Vérification : $u_6 = 5 \\times 6 + 7 = 37$."
+      ],
+      "hint": "Écris $u_6$ avec la lettre $a$, puis résous une équation.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Calculer des termes d’une suite définie explicitement, par récurrence ou par un algorithme. »"
+    },
+    {
+      "id": "EX-M001-M-02",
+      "skill_id": "M001",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Le nuage représente les termes $u_0$ à $u_5$ d'une suite. Quelle formule peut définir cette suite pour tout entier naturel $n$ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 334\" width=\"250\" height=\"334\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère avec six points isolés, de rang 0 à 5, non reliés</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"294.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"294.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"294.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"294.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"294.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"294.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"294.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"216.0\" y2=\"294.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"216.0\" y2=\"268.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"216.0\" y2=\"242.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"216.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"216.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"216.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"216.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"216.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"216.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"216.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"268.0\" x2=\"229.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M235.0,268.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"60.0\" y1=\"307.0\" x2=\"60.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M60.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"264.0\" x2=\"34.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"60.0\" y1=\"264.0\" x2=\"60.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"264.0\" x2=\"86.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"112.0\" y1=\"264.0\" x2=\"112.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"112.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"138.0\" y1=\"264.0\" x2=\"138.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"164.0\" y1=\"264.0\" x2=\"164.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"190.0\" y1=\"264.0\" x2=\"190.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"216.0\" y1=\"264.0\" x2=\"216.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"216.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"56.0\" y1=\"294.0\" x2=\"64.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"299.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"56.0\" y1=\"268.0\" x2=\"64.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"242.0\" x2=\"64.0\" y2=\"242.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"247.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"56.0\" y1=\"216.0\" x2=\"64.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"221.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"56.0\" y1=\"190.0\" x2=\"64.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"195.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"56.0\" y1=\"164.0\" x2=\"64.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"56.0\" y1=\"138.0\" x2=\"64.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"143.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"56.0\" y1=\"112.0\" x2=\"64.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"56.0\" y1=\"86.0\" x2=\"64.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"56.0\" y1=\"60.0\" x2=\"64.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"56.0\" y1=\"34.0\" x2=\"64.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">9</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"235.0\" y=\"304.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">rang n</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"69.0\" y=\"19.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#334155\">terme</text><text x=\"54.0\" y=\"262.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"55.0\" y1=\"55.0\" x2=\"65.0\" y2=\"65.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"55.0\" y1=\"65.0\" x2=\"65.0\" y2=\"55.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"68.0\" y=\"52.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"81.0\" y1=\"159.0\" x2=\"91.0\" y2=\"169.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"81.0\" y1=\"169.0\" x2=\"91.0\" y2=\"159.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"94.0\" y=\"156.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"107.0\" y1=\"211.0\" x2=\"117.0\" y2=\"221.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"107.0\" y1=\"221.0\" x2=\"117.0\" y2=\"211.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"120.0\" y=\"208.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"133.0\" y1=\"211.0\" x2=\"143.0\" y2=\"221.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"133.0\" y1=\"221.0\" x2=\"143.0\" y2=\"211.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"146.0\" y=\"208.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"159.0\" y1=\"159.0\" x2=\"169.0\" y2=\"169.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"159.0\" y1=\"169.0\" x2=\"169.0\" y2=\"159.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"172.0\" y=\"156.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"185.0\" y1=\"55.0\" x2=\"195.0\" y2=\"65.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"185.0\" y1=\"65.0\" x2=\"195.0\" y2=\"55.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"198.0\" y=\"52.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$u_n = 8 - 4n$",
+          "misconception": "L'élève vérifie la formule sur les rangs 0 et 1 seulement : au rang 2, elle donne 0 au lieu de 2."
+        },
+        {
+          "key": "b",
+          "text": "$u_n = n^2 - 4n + 8$",
+          "misconception": "L'élève ne vérifie que le premier point : au rang 1, cette formule donne 5 au lieu de 4."
+        },
+        {
+          "key": "c",
+          "text": "$u_n = 2n^2 - 6n + 8$",
+          "misconception": "L'élève vérifie la formule sur les rangs 0 et 1 seulement : au rang 2, elle donne 4 au lieu de 2."
+        },
+        {
+          "key": "d",
+          "text": "$u_n = n^2 - 5n + 8$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "On lit les points du nuage : $u_0 = 8$, $u_1 = 4$, $u_2 = 2$, $u_3 = 2$, $u_4 = 4$, $u_5 = 8$.",
+        "Avec $u_n = n^2 - 5n + 8$ : $u_0 = 8$, $u_1 = 4$, $u_2 = 2$, $u_3 = 2$, $u_4 = 4$, $u_5 = 8$. Les six points conviennent.",
+        "$8 - 4n$ et $2n^2 - 6n + 8$ conviennent aux rangs 0 et 1 seulement : pour $n = 2$, elles donnent 0 et 4. $n^2 - 4n + 8$ donne 5 au rang 1.",
+        "Une formule se vérifie sur tous les points du nuage, pas sur les deux premiers."
+      ],
+      "hint": "Lis les six termes sur le nuage, puis teste chaque formule sur chacun d'eux.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Contenus : « Représentation graphique : nuage de points (𝑛, 𝑢(𝑛)). »"
+    },
+    {
+      "id": "EX-M002-D-01",
+      "skill_id": "M002",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Voici les étapes 1, 2 et 3 d'une pyramide de carreaux. Combien de carreaux compte la pyramide de l'étape 4 ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 314 162\" width=\"314\" height=\"162\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Quadrillage : trois pyramides de carreaux coloriés, numérotées 1, 2 et 3</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"36\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"58\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"80\" y=\"80\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"102\" y=\"80\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"124\" y=\"80\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"212\" y=\"36\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"190\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"212\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"234\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"168\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"190\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"212\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"234\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"256\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"14.0\" x2=\"146.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"14.0\" x2=\"168.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"14.0\" x2=\"190.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"212.0\" y1=\"14.0\" x2=\"212.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"14.0\" x2=\"234.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"256.0\" y1=\"14.0\" x2=\"256.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"278.0\" y1=\"14.0\" x2=\"278.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"300.0\" y1=\"14.0\" x2=\"300.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"300.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"300.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"300.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"80.0\" x2=\"300.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"102.0\" x2=\"300.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"124.0\" x2=\"300.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"47.0\" y=\"118.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><text x=\"113.0\" y=\"118.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><text x=\"223.0\" y=\"118.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><text x=\"157.0\" y=\"152.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">Sous chaque motif, le numéro de son étape</text></svg>",
+      "answer": {
+        "value": 16,
+        "unit": "carreaux"
+      },
+      "solution_steps": [
+        "On compte : 1 carreau à l'étape 1, 4 à l'étape 2, 9 à l'étape 3.",
+        "Chaque nouvelle rangée a 2 carreaux de plus que la rangée du dessus : 1, puis 3, puis 5. À l'étape 4, la rangée ajoutée a 7 carreaux.",
+        "Étape 4 : $9 + 7 = 16$ carreaux."
+      ],
+      "hint": "Combien de carreaux compte la rangée du bas à chaque étape ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Proposer, modéliser une situation permettant de générer une suite de nombres. Déterminer une relation explicite ou une relation de récurrence pour une suite définie par un motif géométrique, par une question de dénombrement. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-M002-D-02",
+      "skill_id": "M002",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "On note $g(n)$ le nombre de sièges du rang $n$ d'une salle. Pour tout entier $n$ non nul, $g(n + 1) = g(n) + 6$. Que représente le nombre 6 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le nombre de sièges du tout premier rang de la salle.",
+          "misconception": "L'élève confond le nombre ajouté à chaque rang et le premier terme $g(1)$, que la relation ne donne pas."
+        },
+        {
+          "key": "b",
+          "text": "Les sièges qu'un rang a de plus que le précédent.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Le nombre total de rangs que compte la salle.",
+          "misconception": "L'élève confond le nombre ajouté et le nombre de termes de la suite."
+        },
+        {
+          "key": "d",
+          "text": "Le nombre de sièges installés au rang 6.",
+          "misconception": "L'élève lit 6 comme un rang, alors que c'est ce qu'on ajoute d'un rang au suivant."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "$g(n + 1)$ est le nombre de sièges du rang qui suit le rang $n$.",
+        "La relation dit : un rang a 6 sièges de plus que le rang précédent.",
+        "Elle ne donne ni le nombre de rangs, ni le nombre de sièges du premier rang."
+      ],
+      "hint": "Compare le rang $n$ et le rang $n + 1$ : que dit la relation sur leurs sièges ?",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Capacités attendues : « Modéliser une situation à l’aide d’une suite. »"
+    },
+    {
+      "id": "EX-M002-E-01",
+      "skill_id": "M002",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Une frise aligne $n$ hexagones ; deux voisins ont un côté commun, tracé une seule fois. Quel calcul donne le nombre de segments tracés ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$6n$",
+          "misconception": "L'élève compte deux fois chaque côté commun à deux hexagones voisins."
+        },
+        {
+          "key": "b",
+          "text": "$6 + 5n$",
+          "misconception": "L'élève compte 6 segments pour le premier hexagone, puis 5 pour chacun des $n$ hexagones : le premier est compté deux fois."
+        },
+        {
+          "key": "c",
+          "text": "$6n - (n - 1)$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$5n$",
+          "misconception": "L'élève compte 5 segments par hexagone, y compris le premier, qui en a 6 : il en oublie un."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Les $n$ hexagones ont en tout $6n$ côtés.",
+        "Entre deux hexagones voisins, un côté est commun : il est compté deux fois dans $6n$. Il y a $n - 1$ côtés communs.",
+        "On retire ces doublons : $6n - (n - 1)$ segments, soit $5n + 1$.",
+        "Vérification avec 2 hexagones : 11 segments, et $6 \\times 2 - 1 = 11$."
+      ],
+      "hint": "Compte tous les côtés, puis repère ceux qui ont été comptés deux fois.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Proposer, modéliser une situation permettant de générer une suite de nombres. Déterminer une relation explicite ou une relation de récurrence pour une suite définie par un motif géométrique, par une question de dénombrement. »"
+    },
+    {
+      "id": "EX-M002-E-02",
+      "skill_id": "M002",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Voici les étapes 1, 2 et 3 d'un motif. Nina compte 2 carreaux, puis 6, et propose : « à l'étape $n$, il y a $4n - 2$ carreaux ». Sa formule est-elle juste ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 314 162\" width=\"314\" height=\"162\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Quadrillage : trois rectangles de carreaux coloriés, numérotés 1, 2 et 3</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"36\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"58\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"124\" y=\"58\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"146\" y=\"58\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"102\" y=\"80\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"124\" y=\"80\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"146\" y=\"80\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"190\" y=\"36\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"212\" y=\"36\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"234\" y=\"36\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"256\" y=\"36\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"190\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"212\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"234\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"256\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"190\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"212\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"234\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"256\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"14.0\" x2=\"146.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"14.0\" x2=\"168.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"14.0\" x2=\"190.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"212.0\" y1=\"14.0\" x2=\"212.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"14.0\" x2=\"234.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"256.0\" y1=\"14.0\" x2=\"256.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"278.0\" y1=\"14.0\" x2=\"278.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"300.0\" y1=\"14.0\" x2=\"300.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"300.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"300.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"300.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"80.0\" x2=\"300.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"102.0\" x2=\"300.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"124.0\" x2=\"300.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"47.0\" y=\"118.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><text x=\"135.0\" y=\"118.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><text x=\"223.0\" y=\"118.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><text x=\"157.0\" y=\"152.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">Sous chaque motif, le numéro de son étape</text></svg>",
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "La formule de Nina donne 2 pour $n = 1$ et 6 pour $n = 2$ : elle convient aux deux premières étapes.",
+        "Pour $n = 3$, elle donne $4 \\times 3 - 2 = 10$. Or on compte 12 carreaux à l'étape 3 (3 rangées de 4).",
+        "La formule est fausse. L'étape $n$ est un rectangle de $n$ rangées de $n + 1$ carreaux : $n(n + 1)$ carreaux.",
+        "Une formule vérifiée sur deux étapes n'est pas prouvée : il faut l'expliquer par la structure du motif."
+      ],
+      "hint": "Teste la formule de Nina sur l'étape 3.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Proposer, modéliser une situation permettant de générer une suite de nombres. Déterminer une relation explicite ou une relation de récurrence pour une suite définie par un motif géométrique, par une question de dénombrement. »",
+      "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-M002-M-01",
+      "skill_id": "M002",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une grille de $n$ cases sur $n$ est faite de baguettes de la longueur d'un côté de case : 4 baguettes pour $n = 1$, 12 pour $n = 2$. Pour quel $n$ en faut-il 180 ?",
+      "image": null,
+      "answer": {
+        "value": 9
+      },
+      "solution_steps": [
+        "Les lignes horizontales : il y en a $n + 1$, de $n$ baguettes chacune, soit $n(n + 1)$ baguettes. Les lignes verticales en donnent autant.",
+        "Il faut donc $b(n) = 2n(n + 1)$ baguettes. Vérification : $b(1) = 4$ et $b(2) = 12$.",
+        "On cherche $n$ tel que $2n(n + 1) = 180$, soit $n(n + 1) = 90$. Deux entiers consécutifs de produit 90 : $9 \\times 10$.",
+        "Réponse : $n = 9$. Erreur à éviter : diviser 180 par 4, comme si chaque case demandait 4 baguettes à elle seule."
+      ],
+      "hint": "Compte séparément les baguettes horizontales et les baguettes verticales.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Proposer, modéliser une situation permettant de générer une suite de nombres. Déterminer une relation explicite ou une relation de récurrence pour une suite définie par un motif géométrique, par une question de dénombrement. »"
+    },
+    {
+      "id": "EX-M002-M-02",
+      "skill_id": "M002",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Dans un tournoi, chaque équipe affronte une fois chacune des autres ; $m(n)$ est le nombre de matchs pour $n$ équipes. Quand une équipe de plus s'inscrit, combien de matchs s'ajoutent ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$n + 1$",
+          "misconception": "L'élève fait jouer la nouvelle équipe contre les $n + 1$ équipes inscrites, elle-même comprise."
+        },
+        {
+          "key": "b",
+          "text": "$m(n) + n$",
+          "misconception": "L'élève donne le nouveau nombre total de matchs, $m(n + 1)$, au lieu du nombre de matchs ajoutés."
+        },
+        {
+          "key": "c",
+          "text": "$2n$",
+          "misconception": "L'élève compte deux fois chaque nouveau match, une fois pour chacune des deux équipes."
+        },
+        {
+          "key": "d",
+          "text": "$n$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "La nouvelle équipe joue une fois contre chacune des $n$ équipes déjà inscrites : cela fait $n$ matchs nouveaux.",
+        "Les matchs entre les anciennes équipes ne changent pas. Donc $m(n + 1) = m(n) + n$.",
+        "Vérification : 2 équipes jouent 1 match ; avec une troisième, elle rencontre les 2 autres : $1 + 2 = 3$ matchs."
+      ],
+      "hint": "Contre quelles équipes la nouvelle équipe doit-elle jouer ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Proposer, modéliser une situation permettant de générer une suite de nombres. Déterminer une relation explicite ou une relation de récurrence pour une suite définie par un motif géométrique, par une question de dénombrement. »"
+    },
+    {
+      "id": "EX-M003-D-01",
+      "skill_id": "M003",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Une suite vérifie, pour tout entier naturel $n$, $u_{n+1} = u_n - 6$. Quelle phrase traduit cette relation ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Chaque terme vaut 6 de moins que son rang.",
+          "misconception": "L'élève confond le terme précédent $u_n$ et le rang $n$ ; « 6 de moins que son rang » serait $u_n = n - 6$."
+        },
+        {
+          "key": "b",
+          "text": "Chaque terme s'obtient en retirant 6 au terme suivant.",
+          "misconception": "L'élève lit la relation à l'envers : cette phrase donne $u_n = u_{n+1} - 6$, une suite où l'on ajoute 6 d'un terme au suivant."
+        },
+        {
+          "key": "c",
+          "text": "Chaque terme s'obtient en retirant 6 au terme précédent.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Chaque terme est le terme précédent divisé par 6.",
+          "misconception": "L'élève confond « retirer 6 » et « diviser par 6 »."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "$u_{n+1}$ est le terme qui suit $u_n$.",
+        "La relation dit : le terme suivant s'obtient en retirant 6 au terme précédent.",
+        "Elle ne donne pas $u_n$ à partir de son rang $n$ : c'est une relation entre deux termes consécutifs."
+      ],
+      "hint": "Que désignent $u_n$ et $u_{n+1}$ l'un par rapport à l'autre ?",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Exemples de modes de génération d’une suite : explicite 𝑢𝑛 = ƒ (𝑛), par une relation de récurrence 𝑢𝑛 + 1 = ƒ (𝑢𝑛), par un algorithme, par des motifs géométriques. »"
+    },
+    {
+      "id": "EX-M003-D-02",
+      "skill_id": "M003",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Une suite est définie par $u_0 = 4$ et, pour tout entier naturel $n$, $u_{n+1} = u_n + 3n$. Calcule $u_3$.",
+      "image": null,
+      "answer": {
+        "value": 13
+      },
+      "solution_steps": [
+        "Pour $n = 0$ : $u_1 = u_0 + 3 \\times 0 = 4$.",
+        "Pour $n = 1$ : $u_2 = u_1 + 3 \\times 1 = 7$.",
+        "Pour $n = 2$ : $u_3 = u_2 + 3 \\times 2 = 13$.",
+        "Erreur à éviter : remplacer $n$ par le rang du terme cherché ($u_1 = 4 + 3 \\times 1$) ; on trouverait 22."
+      ],
+      "hint": "Pour calculer $u_1$, quelle valeur de $n$ faut-il prendre dans la relation ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Exemples de modes de génération d’une suite : explicite 𝑢𝑛 = ƒ (𝑛), par une relation de récurrence 𝑢𝑛 + 1 = ƒ (𝑢𝑛), par un algorithme, par des motifs géométriques. »"
+    },
+    {
+      "id": "EX-M003-E-01",
+      "skill_id": "M003",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une suite vérifie, pour tout entier naturel $n$, $u_{n+1} = 2u_n + 6$. On sait que $u_2 = 46$. Que vaut $u_0$ ?",
+      "image": null,
+      "answer": {
+        "value": 7
+      },
+      "solution_steps": [
+        "Avec $n = 1$ : $u_2 = 2u_1 + 6$, donc $2u_1 + 6 = 46$, $2u_1 = 40$ et $u_1 = 20$.",
+        "Avec $n = 0$ : $u_1 = 2u_0 + 6$, donc $2u_0 + 6 = 20$, $2u_0 = 14$ et $u_0 = 7$.",
+        "Vérification : $u_1 = 2 \\times 7 + 6 = 20$, puis $u_2 = 2 \\times 20 + 6 = 46$."
+      ],
+      "hint": "Remonte d'un rang à la fois : écris d'abord une équation dont $u_1$ est l'inconnue.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Exemples de modes de génération d’une suite : explicite 𝑢𝑛 = ƒ (𝑛), par une relation de récurrence 𝑢𝑛 + 1 = ƒ (𝑢𝑛), par un algorithme, par des motifs géométriques. »"
+    },
+    {
+      "id": "EX-M003-E-02",
+      "skill_id": "M003",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Une suite vérifie, pour tout entier naturel $n$, $u_{n+1} = 12 - 2u_n$. Lina affirme : « Pour que tous les termes soient égaux, il faut prendre $u_0 = 4$. » A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Si tous les termes sont égaux à un nombre $c$, alors $u_1 = u_0$ donne $c = 12 - 2c$, soit $3c = 12$ et $c = 4$.",
+        "Réciproquement, avec $u_0 = 4$ : $u_1 = 12 - 8 = 4$, puis $u_2 = 4$, et ainsi de suite : tous les termes valent 4.",
+        "Une autre valeur ne convient pas : avec $u_0 = 5$, $u_1 = 2$. Lina a raison."
+      ],
+      "hint": "Que faut-il pour que $u_1$ soit égal à $u_0$ ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Exemples de modes de génération d’une suite : explicite 𝑢𝑛 = ƒ (𝑛), par une relation de récurrence 𝑢𝑛 + 1 = ƒ (𝑢𝑛), par un algorithme, par des motifs géométriques. »"
+    },
+    {
+      "id": "EX-M003-M-01",
+      "skill_id": "M003",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une réserve contient 360 L d'eau au jour 0. Chaque jour, on en utilise la moitié, puis on ajoute 100 L. Au bout de combien de jours le volume est-il pour la première fois inférieur à 215 L ?",
+      "image": null,
+      "answer": {
+        "value": 4,
+        "unit": "jours"
+      },
+      "solution_steps": [
+        "On note $r_n$ le volume, en litres, au jour $n$ : $r_0 = 360$ et $r_{n+1} = \\dfrac{r_n}{2} + 100$.",
+        "$r_1 = 180 + 100 = 280$ ; $r_2 = 140 + 100 = 240$ ; $r_3 = 120 + 100 = 220$.",
+        "$r_4 = 110 + 100 = 210$ : c'est le premier volume inférieur à 215 L.",
+        "Réponse : au bout de 4 jours. Erreur à éviter : retirer 100 L puis prendre la moitié ; l'ordre des opérations compte."
+      ],
+      "hint": "Écris la relation entre le volume d'un jour et celui du jour suivant, puis calcule de proche en proche.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Phénomènes d'évolution, présentation : « Les deux modes de génération d'une suite, par récurrence et explicite, peuvent être introduits lors de la résolution de problèmes. »"
+    },
+    {
+      "id": "EX-M003-M-02",
+      "skill_id": "M003",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Les premiers termes d'une suite sont $u_0 = 3$, $u_1 = 7$, $u_2 = 15$ et $u_3 = 31$. Quelle relation, vraie pour tout entier naturel $n$, peut définir cette suite avec $u_0 = 3$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$u_{n+1} = 2u_n + 1$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$u_{n+1} = u_n + 4$",
+          "misconception": "L'élève conclut sur le premier passage seulement (de 3 à 7, on ajoute 4) ; de 7 à 15, on ajoute 8."
+        },
+        {
+          "key": "c",
+          "text": "$u_{n+1} = 3u_n - 2$",
+          "misconception": "L'élève vérifie la relation sur le premier passage seulement : elle donne $u_2 = 19$, pas 15."
+        },
+        {
+          "key": "d",
+          "text": "$u_n = 4n + 3$",
+          "misconception": "L'élève propose une formule explicite vérifiée sur $u_0$ et $u_1$ seulement : elle donne $u_2 = 11$."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On teste chaque relation sur les quatre termes donnés, pas sur les deux premiers seulement.",
+        "$u_{n+1} = 2u_n + 1$ : $2 \\times 3 + 1 = 7$, $2 \\times 7 + 1 = 15$, $2 \\times 15 + 1 = 31$. Elle convient.",
+        "$u_{n+1} = u_n + 4$ donne $u_2 = 11$ ; $u_{n+1} = 3u_n - 2$ donne $u_2 = 19$ ; $u_n = 4n + 3$ donne $u_2 = 11$."
+      ],
+      "hint": "Une relation qui marche pour passer de $u_0$ à $u_1$ doit marcher pour chaque passage.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Exemples de modes de génération d’une suite : explicite 𝑢𝑛 = ƒ (𝑛), par une relation de récurrence 𝑢𝑛 + 1 = ƒ (𝑢𝑛), par un algorithme, par des motifs géométriques. »"
+    },
+    {
+      "id": "EX-M006-D-01",
+      "skill_id": "M006",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Laquelle de ces relations, vraies pour tout entier naturel $n$, définit une suite arithmétique, quel que soit son premier terme ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$u_{n+1} = 9u_n$",
+          "misconception": "L'élève confond « multiplier par le même nombre » et « ajouter le même nombre »."
+        },
+        {
+          "key": "b",
+          "text": "$u_{n+1} = u_n + 9n$",
+          "misconception": "L'élève voit un ajout, sans remarquer que le nombre ajouté, $9n$, change d'un rang à l'autre."
+        },
+        {
+          "key": "c",
+          "text": "$u_{n+1} = 9 - u_n$",
+          "misconception": "L'élève voit le nombre 9 et un signe moins ; ici, on retire le terme à 9, ce n'est pas un ajout fixe."
+        },
+        {
+          "key": "d",
+          "text": "$u_{n+1} = u_n - 9$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Une suite est arithmétique quand on passe d'un terme au suivant en ajoutant toujours le même nombre : $u_{n+1} = u_n + r$.",
+        "$u_{n+1} = u_n - 9$ s'écrit $u_{n+1} = u_n + (-9)$ : la suite est arithmétique de raison $-9$.",
+        "Dans $u_{n+1} = u_n + 9n$, le nombre ajouté change avec $n$ ; $9u_n$ et $9 - u_n$ ne sont pas des ajouts d'un nombre fixe."
+      ],
+      "hint": "Dans chaque relation, cherche si l'on ajoute toujours le même nombre au terme précédent.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation linéaire, Situations et contenus : « Suites arithmétiques Définition par la relation de récurrence. Explicitation du terme de rang 𝑛. »"
+    },
+    {
+      "id": "EX-M006-D-02",
+      "skill_id": "M006",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "$(u_n)$ est la suite arithmétique de premier terme $u_0 = 15$ et de raison 6. Calcule $u_{40}$.",
+      "image": null,
+      "answer": {
+        "value": 255
+      },
+      "solution_steps": [
+        "Pour une suite arithmétique, $u_n = u_0 + nr$.",
+        "$u_{40} = 15 + 40 \\times 6 = 15 + 240 = 255$.",
+        "Erreur à éviter : $15 + 39 \\times 6 = 249$ ; la suite commence au rang 0, on ajoute la raison 40 fois pour aller de $u_0$ à $u_{40}$."
+      ],
+      "hint": "Combien de fois ajoute-t-on la raison pour passer de $u_0$ à $u_{40}$ ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation linéaire, Capacités attendues : « Calculer un terme de rang donné d'une suite arithmétique définie par une relation fonctionnelle ou une relation de récurrence. »"
+    },
+    {
+      "id": "EX-M006-E-01",
+      "skill_id": "M006",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "$(u_n)$ est la suite arithmétique de premier terme $u_1 = 21$ et de raison 5. Calcule $u_{32}$.",
+      "image": null,
+      "answer": {
+        "value": 176
+      },
+      "solution_steps": [
+        "De $u_1$ à $u_{32}$, on ajoute la raison $32 - 1 = 31$ fois : $u_{32} = u_1 + 31 \\times 5$.",
+        "$u_{32} = 21 + 155 = 176$.",
+        "Erreur à éviter : $21 + 32 \\times 5 = 181$, comme si la suite commençait au rang 0."
+      ],
+      "hint": "La suite commence au rang 1 : combien de pas y a-t-il de $u_1$ à $u_{32}$ ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation linéaire, Capacités attendues : « Calculer un terme de rang donné d'une suite arithmétique définie par une relation fonctionnelle ou une relation de récurrence. »"
+    },
+    {
+      "id": "EX-M006-E-02",
+      "skill_id": "M006",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Pour une suite $(u_n)$, on a calculé $u_1 - u_0 = 6$ et $u_2 - u_1 = 6$. Vrai ou faux : on peut en déduire que la suite $(u_n)$ est arithmétique.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Une suite est arithmétique si $u_{n+1} - u_n$ est la même pour tous les rangs $n$, pas seulement pour les deux premiers.",
+        "Exemple : la suite définie par $u_n = 6n + n(n - 1)(n - 2)$ vérifie $u_1 - u_0 = 6$ et $u_2 - u_1 = 6$, mais $u_3 - u_2 = 24 - 12 = 12$.",
+        "Deux différences égales ne suffisent pas. Faux."
+      ],
+      "hint": "Relis la définition d'une suite arithmétique.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Capacités attendues : « Démontrer qu’une suite est arithmétique ou géométrique. »"
+    },
+    {
+      "id": "EX-M006-M-01",
+      "skill_id": "M006",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "$(u_n)$ est la suite arithmétique de premier terme $u_0 = 11$ et de raison 3. Pour tout entier naturel $n$, on pose $v_n = u_{2n}$. Exprime $v_n$ en fonction de $n$.",
+      "image": null,
+      "answer": {
+        "value": "11 + 6n",
+        "forme": "expression",
+        "variables": [
+          "n"
+        ]
+      },
+      "solution_steps": [
+        "Pour une suite arithmétique, $u_n = u_0 + nr$ : ici $u_n = 11 + 3n$.",
+        "$v_n = u_{2n}$ est le terme de rang $2n$ : on remplace $n$ par $2n$, donc $v_n = 11 + 3 \\times 2n = 11 + 6n$.",
+        "Vérification : $v_1 = u_2 = 11 + 3 \\times 2 = 17$, et $11 + 6 \\times 1 = 17$. La suite $(v_n)$ est arithmétique de raison 6 : un pas de $v$ fait deux pas de $u$.",
+        "Erreur à éviter : $v_n = 2u_n = 22 + 6n$, qui double le terme au lieu de doubler le rang."
+      ],
+      "hint": "Que vaut $u_n$ en fonction de $n$ ? Quel est le rang du terme $u_{2n}$ ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Suites arithmétiques : exemples, définition, calcul du terme général. Lien avec l’étude d’évolutions successives à accroissements constants. Lien avec les fonctions affines. »"
+    },
+    {
+      "id": "EX-M006-M-02",
+      "skill_id": "M006",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour tout entier naturel $n$, $u_n = \\dfrac{2n + 7}{4}$. Cette suite est arithmétique : quelle est sa raison ?",
+      "image": null,
+      "answer": {
+        "value": 0.5,
+        "accepted": [
+          "1/2"
+        ]
+      },
+      "solution_steps": [
+        "On calcule la différence de deux termes consécutifs : $u_{n+1} - u_n = \\dfrac{2(n + 1) + 7}{4} - \\dfrac{2n + 7}{4}$.",
+        "$u_{n+1} - u_n = \\dfrac{2n + 9 - 2n - 7}{4} = \\dfrac{2}{4} = 0{,}5$.",
+        "La différence ne dépend pas de $n$ : la suite est arithmétique de raison 0,5.",
+        "Erreur à éviter : lire 2 (le coefficient de $n$ au numérateur) ou $\\frac{7}{4}$ (le premier terme)."
+      ],
+      "hint": "Calcule $u_{n+1} - u_n$ et vérifie que le résultat ne dépend pas de $n$.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Capacités attendues : « Démontrer qu’une suite est arithmétique ou géométrique. »"
+    },
+    {
+      "id": "EX-M007-D-01",
+      "skill_id": "M007",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Combien de termes compte la somme $u_5 + u_6 + \\ldots + u_{31}$ ?",
+      "image": null,
+      "answer": {
+        "value": 27,
+        "unit": "termes"
+      },
+      "solution_steps": [
+        "De $u_5$ à $u_{31}$, on compte les rangs de 5 à 31.",
+        "Il y a $31 - 5 + 1 = 27$ termes.",
+        "Erreur à éviter : $31 - 5 = 26$, qui oublie un des deux bouts. Vérification sur un petit cas : de $u_5$ à $u_7$, il y a 3 termes, et $7 - 5 + 1 = 3$."
+      ],
+      "hint": "Vérifie ta méthode sur une petite somme, comme $u_5 + u_6 + u_7$.",
+      "estimated_duration_s": 30,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Pour une suite arithmétique ou géométrique, calculer le terme général, la somme de termes consécutifs, déterminer le sens de variation. »"
+    },
+    {
+      "id": "EX-M007-D-02",
+      "skill_id": "M007",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Pour calculer $1 + 2 + 3 + \\ldots + 30$, Inès écrit : $\\dfrac{30 \\times 30}{2} = 450$. A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "On sait que $1 + 2 + \\ldots + n = \\dfrac{n(n + 1)}{2}$.",
+        "Ici $n = 30$ : $\\dfrac{30 \\times 31}{2} = 465$.",
+        "Inès a multiplié 30 par 30 au lieu de 31 : elle trouve 450. Faux."
+      ],
+      "hint": "Rappelle-toi l'astuce : ajouter le premier et le dernier terme, puis compter les paires.",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Calcul de 1 + 2 + … + 𝑛. »",
+      "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-M007-E-01",
+      "skill_id": "M007",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Calcule $7 + 14 + 21 + \\ldots + 175$.",
+      "image": null,
+      "answer": {
+        "value": 2275
+      },
+      "solution_steps": [
+        "Ce sont les termes d'une suite arithmétique de raison 7 : $7 \\times 1$, $7 \\times 2$, …, $7 \\times 25$.",
+        "Il y a 25 termes. Somme = nombre de termes × (premier + dernier) ÷ 2.",
+        "$25 \\times \\dfrac{7 + 175}{2} = 25 \\times 91 = 2\\,275$.",
+        "Autre chemin : $7 \\times (1 + 2 + \\ldots + 25) = 7 \\times 325 = 2\\,275$."
+      ],
+      "hint": "Commence par compter les termes : 175 est 7 fois quel nombre ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Pour une suite arithmétique ou géométrique, calculer le terme général, la somme de termes consécutifs, déterminer le sens de variation. »"
+    },
+    {
+      "id": "EX-M007-E-02",
+      "skill_id": "M007",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Pour tout entier naturel $n$, $u_n = 50 - 3n$. Calcule $u_4 + u_5 + \\ldots + u_{16}$.",
+      "image": null,
+      "answer": {
+        "value": 260
+      },
+      "solution_steps": [
+        "$(u_n)$ est arithmétique de raison $-3$ : on peut utiliser nombre de termes × (premier + dernier) ÷ 2.",
+        "De $u_4$ à $u_{16}$ : $16 - 4 + 1 = 13$ termes. $u_4 = 38$ et $u_{16} = 2$.",
+        "Somme $= 13 \\times \\dfrac{38 + 2}{2} = 13 \\times 20 = 260$.",
+        "Erreur à éviter : compter $16 - 4 = 12$ termes, ce qui donne $12 \\times 20 = 240$."
+      ],
+      "hint": "Compte les termes, puis calcule le premier et le dernier.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Pour une suite arithmétique ou géométrique, calculer le terme général, la somme de termes consécutifs, déterminer le sens de variation. »"
+    },
+    {
+      "id": "EX-M007-M-01",
+      "skill_id": "M007",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour quel entier $n$ a-t-on $1 + 2 + 3 + \\ldots + n = 435$ ?",
+      "image": null,
+      "answer": {
+        "value": 29
+      },
+      "solution_steps": [
+        "$1 + 2 + \\ldots + n = \\dfrac{n(n + 1)}{2}$, donc on cherche $n$ tel que $n(n + 1) = 870$.",
+        "$n(n + 1)$ est proche de $n^2$ : $29^2 = 841$ et $30^2 = 900$. On essaie $29 \\times 30 = 870$.",
+        "Donc $n = 29$. Vérification : $\\dfrac{29 \\times 30}{2} = 435$."
+      ],
+      "hint": "Écris la somme avec la formule, puis cherche deux entiers consécutifs.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Calcul de 1 + 2 + … + 𝑛. »"
+    },
+    {
+      "id": "EX-M007-M-02",
+      "skill_id": "M007",
+      "level": "maitrise",
+      "type": "ordre",
+      "statement": "On veut démontrer que, pour tout entier $n$ non nul, $1 + 3 + 5 + \\ldots + (2n - 1) = n^2$. On note $S$ cette somme. Remets les étapes dans l'ordre.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "On additionne ces deux écritures terme à terme : dans chaque colonne, la somme vaut $2n$.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Donc $S = n^2$.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$S = 1 + 3 + \\ldots + (2n - 1)$ et, dans l'ordre inverse, $S = (2n - 1) + \\ldots + 3 + 1$.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Ces colonnes sont au nombre de $n$, donc $2S = n \\times 2n$.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c,a,d,b"
+      },
+      "solution_steps": [
+        "On écrit la somme dans les deux sens (étape c).",
+        "On additionne ces deux écritures terme à terme : chaque colonne vaut $1 + (2n - 1) = 2n$ (étape a).",
+        "La somme compte $n$ termes, donc $n$ colonnes : $2S = n \\times 2n$ (étape d).",
+        "On divise par 2 : $S = n^2$ (étape b). L'ordre est c, a, d, b."
+      ],
+      "hint": "On utilise la même astuce que pour $1 + 2 + \\ldots + n$.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Démonstrations : « Calcul de 1 + 2 + … + 𝑛. »"
+    },
+    {
+      "id": "EX-M010-D-01",
+      "skill_id": "M010",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Une quantité est modélisée par une suite géométrique de raison 0,93. D'une étape à la suivante, que fait la quantité ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle baisse de 93 %.",
+          "misconception": "L'élève prend la raison pour le taux ($q = t$) ; une baisse de 93 % correspondrait à la raison 0,07."
+        },
+        {
+          "key": "b",
+          "text": "Elle baisse de 7 %.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Elle augmente de 93 %.",
+          "misconception": "L'élève lit 0,93 comme un taux positif ; une hausse de 93 % correspondrait à la raison 1,93."
+        },
+        {
+          "key": "d",
+          "text": "Elle baisse de 0,07 %.",
+          "misconception": "L'élève trouve l'écart $1 - 0{,}93 = 0{,}07$ mais oublie de l'écrire en pourcentage : 0,07 = 7 %."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Multiplier par $q = 0{,}93$, c'est multiplier par $1 + t$ avec $t = -0{,}07$.",
+        "$t = -0{,}07 = -7$ % : la quantité baisse de 7 % à chaque étape."
+      ],
+      "hint": "Écris la raison sous la forme $1 + t$.",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Objectifs : « L’élève doit automatiser le fait qu’une évolution à taux fixe est modélisée par une suite géométrique et percevoir l’intérêt de considérer le rapport de deux termes consécutifs. »"
+    },
+    {
+      "id": "EX-M010-D-02",
+      "skill_id": "M010",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "$(u_n)$ est la suite géométrique de premier terme $u_0 = 3$ et de raison 2. Calcule $u_6$.",
+      "image": null,
+      "answer": {
+        "value": 192
+      },
+      "solution_steps": [
+        "Pour une suite géométrique, $u_n = u_0 \\times q^n$.",
+        "$u_6 = 3 \\times 2^6 = 3 \\times 64 = 192$.",
+        "Erreur à éviter : $3 \\times 2 \\times 6 = 36$, qui multiplie par $n$ au lieu d'élever à la puissance $n$."
+      ],
+      "hint": "Combien de fois multiplie-t-on par la raison pour passer de $u_0$ à $u_6$ ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, Capacités attendues : « Calculer un terme de rang donné d'une suite géométrique définie par une relation fonctionnelle ou une relation de récurrence. »"
+    },
+    {
+      "id": "EX-M010-E-01",
+      "skill_id": "M010",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Pour tout entier naturel $n$, $a_n = 3 \\times 4^n$ et $b_n = 11 \\times 2^n$. On pose $c_n = a_n \\times b_n$. La suite $(c_n)$ est géométrique : quelle est sa raison ?",
+      "image": null,
+      "answer": {
+        "value": 8
+      },
+      "solution_steps": [
+        "$c_n = 3 \\times 4^n \\times 11 \\times 2^n = 33 \\times 4^n \\times 2^n = 33 \\times 8^n$, car $4^n \\times 2^n = (4 \\times 2)^n$.",
+        "Donc $c_{n+1} = 8 \\times c_n$ : on passe d'un terme au suivant en multipliant par 8. La raison est 8, et $c_0 = 33$.",
+        "Erreur à éviter : additionner les raisons, $4 + 2 = 6$ ; quand on multiplie deux suites géométriques terme à terme, leurs raisons se multiplient."
+      ],
+      "hint": "Calcule $\\dfrac{c_{n+1}}{c_n}$, ou regroupe les deux puissances d'exposant $n$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Capacités attendues : « Démontrer qu’une suite est arithmétique ou géométrique. »"
+    },
+    {
+      "id": "EX-M010-E-02",
+      "skill_id": "M010",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Pour tout entier naturel $n$, $w_n = 3^{n+2}$. Vrai ou faux : $(w_n)$ est la suite géométrique de raison 3 et de premier terme $w_0 = 9$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "$w_{n+1} = 3^{n+3} = 3 \\times 3^{n+2} = 3 \\times w_n$ : on passe d'un terme au suivant en multipliant par 3. La suite est géométrique de raison 3.",
+        "$w_0 = 3^{0+2} = 3^2 = 9$.",
+        "Vrai. Erreur à éviter : croire que $w_0 = 3$, en confondant le premier terme et la raison."
+      ],
+      "hint": "Calcule $\\dfrac{w_{n+1}}{w_n}$, puis remplace $n$ par 0.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Capacités attendues : « Démontrer qu’une suite est arithmétique ou géométrique. »"
+    },
+    {
+      "id": "EX-M010-M-01",
+      "skill_id": "M010",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Un abonnement coûte 12 € le premier mois. Chaque mois, son prix augmente de 4,5 %. On note $p_n$ le prix du $n$-ième mois, en euros, de sorte que $p_1 = 12$. Exprime $p_n$ en fonction de $n$.",
+      "image": null,
+      "answer": {
+        "value": "12 × 1,045^(n-1)",
+        "forme": "expression",
+        "variables": [
+          "n"
+        ]
+      },
+      "solution_steps": [
+        "Chaque mois, le prix est multiplié par $1 + 0{,}045 = 1{,}045$ : $p_{n+1} = 1{,}045 \\times p_n$, suite géométrique de raison 1,045.",
+        "Elle commence au rang 1 : de $p_1$ à $p_n$, on multiplie $n - 1$ fois par 1,045, donc $p_n = 12 \\times 1{,}045^{n-1}$.",
+        "Vérification : $p_1 = 12 \\times 1{,}045^0 = 12$ et $p_2 = 12 \\times 1{,}045 = 12{,}54$.",
+        "Erreur à éviter : $12 \\times 1{,}045^n$, qui donnerait $p_1 = 12{,}54$ au lieu de 12."
+      ],
+      "hint": "Combien de fois multiplie-t-on par la raison pour passer de $p_1$ à $p_n$ ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Objectifs : « L’élève doit automatiser le fait qu’une évolution à taux fixe est modélisée par une suite géométrique et percevoir l’intérêt de considérer le rapport de deux termes consécutifs. »"
+    },
+    {
+      "id": "EX-M010-M-02",
+      "skill_id": "M010",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Une suite $(u_n)$ à termes strictement positifs vérifie, pour tout entier naturel $n$, $u_{n+1} - u_n = 0{,}055\\,u_n$. Que peut-on dire de cette suite ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle est géométrique de raison 0,055.",
+          "misconception": "L'élève prend le taux pour la raison ($q = t$) : la raison est $1 + 0{,}055$."
+        },
+        {
+          "key": "b",
+          "text": "Elle n'est pas géométrique, car la différence $u_{n+1} - u_n$ n'est pas constante.",
+          "misconception": "L'élève cherche une différence constante, ce qui caractérise une autre sorte de suite ; ici, c'est le quotient qui est constant."
+        },
+        {
+          "key": "c",
+          "text": "Elle est géométrique de raison 1,055.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Elle est géométrique de raison 0,945.",
+          "misconception": "L'élève se trompe de signe : 0,945 correspondrait à une baisse de 5,5 %."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "$u_{n+1} = u_n + 0{,}055\\,u_n = 1{,}055\\,u_n$.",
+        "On passe d'un terme au suivant en multipliant par 1,055 : la suite est géométrique de raison 1,055 (une hausse de 5,5 % à chaque étape)."
+      ],
+      "hint": "Écris $u_{n+1}$ en fonction de $u_n$ seulement.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Suites géométriques : exemples, définition, calcul du terme général. Lien avec l’étude d’évolutions successives à taux constant. »"
+    },
+    {
+      "id": "EX-M011-D-01",
+      "skill_id": "M011",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Combien de termes compte la somme $7^2 + 7^3 + 7^4 + \\ldots + 7^{11}$ ?",
+      "image": null,
+      "answer": {
+        "value": 10,
+        "unit": "termes"
+      },
+      "solution_steps": [
+        "Chaque terme est une puissance de 7 : les exposants vont de 2 à 11.",
+        "Il y a $11 - 2 + 1 = 10$ termes.",
+        "Erreur à éviter : répondre 11, le dernier exposant, comme si la somme commençait à $7^1$ ; ou 9, en oubliant un des deux bouts."
+      ],
+      "hint": "Compte les exposants de 2 à 11 ; vérifie ta méthode sur $7^2 + 7^3$.",
+      "estimated_duration_s": 30,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Calcul de 1 + 𝑞 + … + 𝑞𝑛. »"
+    },
+    {
+      "id": "EX-M011-D-02",
+      "skill_id": "M011",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Quelle écriture est égale à $1 + 6 + 6^2 + \\ldots + 6^5$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\dfrac{1 - 6^6}{1 - 6}$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$\\dfrac{1 - 6^5}{1 - 6}$",
+          "misconception": "L'élève met $q^n$ au lieu de $q^{n+1}$ : il oublie un terme, la somme compte 6 termes."
+        },
+        {
+          "key": "c",
+          "text": "$\\dfrac{6^6 - 1}{1 - 6}$",
+          "misconception": "L'élève change l'ordre des termes au numérateur seulement : ce quotient est négatif, alors que la somme est positive."
+        },
+        {
+          "key": "d",
+          "text": "$6 \\times 6^5$",
+          "misconception": "L'élève multiplie le nombre de termes par le dernier terme, comme si tous les termes valaient $6^5$."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Pour $q \\neq 1$, $1 + q + \\ldots + q^n = \\dfrac{1 - q^{n+1}}{1 - q}$.",
+        "Ici $q = 6$ et $n = 5$ : la somme compte 6 termes, donc $\\dfrac{1 - 6^6}{1 - 6}$.",
+        "Vérification sur un petit cas : $1 + 6 = 7$ et $\\dfrac{1 - 6^2}{1 - 6} = \\dfrac{-35}{-5} = 7$."
+      ],
+      "hint": "Combien de termes compte la somme ? L'exposant du numérateur en dépend.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Calcul de 1 + 𝑞 + … + 𝑞𝑛. »"
+    },
+    {
+      "id": "EX-M011-E-01",
+      "skill_id": "M011",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : pour tout entier naturel $n$, $1 + 0{,}5 + 0{,}5^2 + \\ldots + 0{,}5^n < 2$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "C'est $1 + q + \\ldots + q^n$ avec $q = 0{,}5$ : $\\dfrac{1 - 0{,}5^{n+1}}{1 - 0{,}5} = 2(1 - 0{,}5^{n+1}) = 2 - 0{,}5^n$.",
+        "Pour tout $n$, $0{,}5^n > 0$, donc la somme vaut $2 - 0{,}5^n < 2$. Vrai.",
+        "Erreur à éviter : croire qu'à force d'ajouter des termes positifs, la somme finit par dépasser n'importe quel nombre ; ici, chaque terme ajouté est de plus en plus petit."
+      ],
+      "hint": "Écris la somme avec la formule de $1 + q + \\ldots + q^n$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Calcul de 1 + 𝑞 + … + 𝑞𝑛. »"
+    },
+    {
+      "id": "EX-M011-E-02",
+      "skill_id": "M011",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Pour tout entier naturel $n$, $u_n = 3 \\times 2^n$. Calcule $u_3 + u_4 + \\ldots + u_8$.",
+      "image": null,
+      "answer": {
+        "value": 1512
+      },
+      "solution_steps": [
+        "$(u_n)$ est géométrique de raison 2. La somme compte $8 - 3 + 1 = 6$ termes et commence à $u_3 = 24$.",
+        "Somme $= u_3 \\times (1 + 2 + \\ldots + 2^5) = 24 \\times \\dfrac{1 - 2^6}{1 - 2} = 24 \\times 63$.",
+        "$24 \\times 63 = 1\\,512$.",
+        "Erreur à éviter : partir de $u_0 = 3$, ce qui ajoute $u_0 + u_1 + u_2$ en trop."
+      ],
+      "hint": "Mets le premier terme de la somme en facteur.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Calcul de 1 + 𝑞 + … + 𝑞𝑛. »"
+    },
+    {
+      "id": "EX-M011-M-01",
+      "skill_id": "M011",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "On pose 1 grain sur la case 1 d'un plateau, 4 sur la case 2, 16 sur la case 3, et ainsi de suite en multipliant par 4. À partir de combien de cases le total des grains dépasse-t-il 10 000 ?",
+      "image": null,
+      "answer": {
+        "value": 8,
+        "unit": "cases"
+      },
+      "solution_steps": [
+        "Sur $n$ cases, le total est $1 + 4 + \\ldots + 4^{n-1} = \\dfrac{1 - 4^n}{1 - 4} = \\dfrac{4^n - 1}{3}$.",
+        "On veut $\\dfrac{4^n - 1}{3} > 10\\,000$, soit $4^n > 30\\,001$.",
+        "$4^7 = 16\\,384$ et $4^8 = 65\\,536$ : le premier entier qui convient est $n = 8$.",
+        "Vérification : avec 7 cases, 5 461 grains ; avec 8 cases, 21 845 grains."
+      ],
+      "hint": "Écris le total des $n$ premières cases avec la formule des sommes de puissances.",
+      "estimated_duration_s": 110,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Calcul de 1 + 𝑞 + … + 𝑞𝑛. »"
+    },
+    {
+      "id": "EX-M011-M-02",
+      "skill_id": "M011",
+      "level": "maitrise",
+      "type": "ordre",
+      "statement": "On veut démontrer que, pour tout entier naturel $n$, $1 + 5 + 5^2 + \\ldots + 5^n = \\dfrac{5^{n+1} - 1}{4}$. Remets les étapes dans l'ordre.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "En soustrayant membre à membre ces deux égalités, il reste $5S - S = 5^{n+1} - 1$.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "En multipliant par 5 : $5S = 5 + 5^2 + \\ldots + 5^n + 5^{n+1}$.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Donc $4S = 5^{n+1} - 1$, et $S = \\dfrac{5^{n+1} - 1}{4}$.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "On pose $S = 1 + 5 + 5^2 + \\ldots + 5^n$.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d,b,a,c"
+      },
+      "solution_steps": [
+        "On nomme la somme (étape d).",
+        "On la multiplie par 5 (étape b).",
+        "On soustrait les deux égalités : les termes communs s'éliminent (étape a).",
+        "On divise par 4 (étape c). L'ordre est d, b, a, c."
+      ],
+      "hint": "Multiplier la somme par la raison décale tous les termes d'un cran.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Démonstrations : « Calcul de 1 + 𝑞 + … + 𝑞𝑛. »"
+    },
+    {
+      "id": "EX-M012-D-01",
+      "skill_id": "M012",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Pour tout entier naturel $n$, $u_{n+1} - u_n = a - 2n$, où $a$ est un nombre fixé. Pour laquelle de ces valeurs de $a$ la suite $(u_n)$ est-elle strictement décroissante ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$a = -1$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$a = 1$",
+          "misconception": "L'élève voit $-2n$ et conclut que la différence est négative ; pour $n = 0$, elle vaut 1, donc $u_1 > u_0$."
+        },
+        {
+          "key": "c",
+          "text": "$a = 2$",
+          "misconception": "L'élève croit qu'il suffit que $a$ ne dépasse pas 2, le coefficient de $n$ ; pour $n = 0$, la différence vaut 2, donc $u_1 > u_0$."
+        },
+        {
+          "key": "d",
+          "text": "$a = 5$",
+          "misconception": "L'élève vérifie seulement les grands rangs : la différence vaut 5, 3, 1, puis devient négative ; la suite ne décroît qu'à partir du rang 3, alors qu'elle doit décroître dès le début."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "La suite est strictement décroissante si $u_{n+1} - u_n < 0$ pour tout entier naturel $n$, $n = 0$ compris.",
+        "$a - 2n$ diminue quand $n$ augmente : sa plus grande valeur est $a$, pour $n = 0$. Il faut et il suffit donc que $a < 0$.",
+        "Seule la valeur $a = -1$ convient : $-1 - 2n < 0$ pour tout $n$. Avec $a = 1$, $a = 2$ ou $a = 5$, on a $u_1 > u_0$."
+      ],
+      "hint": "Pour quelle valeur de $n$ la différence $a - 2n$ est-elle la plus grande ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Sens de variation d’une suite. »"
+    },
+    {
+      "id": "EX-M012-D-02",
+      "skill_id": "M012",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Les quatre premiers termes d'une suite $(u_n)$ sont 2, 5, 9 et 14. Vrai ou faux : ces quatre termes suffisent pour affirmer que la suite est croissante.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Ces termes montrent seulement $u_0 < u_1 < u_2 < u_3$.",
+        "Le sens de variation porte sur tous les rangs : il faut $u_{n+1} \\geqslant u_n$ pour tout entier naturel $n$, que l'on étudie par le signe de $u_{n+1} - u_n$ en général.",
+        "Les termes suivants peuvent diminuer. Faux."
+      ],
+      "hint": "Rappelle la définition d'une suite croissante.",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Contenus : « Différents modes de génération d’une suite numérique. − Sens de variation. »"
+    },
+    {
+      "id": "EX-M012-E-01",
+      "skill_id": "M012",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Pour tout entier naturel $n$, $u_n = n^2 - 14n + 50$. À partir de quel rang $n$ a-t-on $u_{n+1} > u_n$ ?",
+      "image": null,
+      "answer": {
+        "value": 7,
+        "accepted": [
+          "n ⩾ 7",
+          "n >= 7",
+          "n ≥ 7"
+        ]
+      },
+      "solution_steps": [
+        "$u_{n+1} - u_n = (n + 1)^2 - 14(n + 1) + 50 - (n^2 - 14n + 50)$.",
+        "On développe : $n^2 + 2n + 1 - 14n - 14 + 50 - n^2 + 14n - 50 = 2n - 13$.",
+        "$2n - 13 > 0$ équivaut à $n > 6{,}5$ : le premier entier qui convient est 7.",
+        "Pour $n$ de 0 à 6, $u_{n+1} < u_n$ ; à partir de $n = 7$, $u_{n+1} > u_n$. Erreur à éviter : garder 6,5, qui n'est pas un rang."
+      ],
+      "hint": "Calcule $u_{n+1} - u_n$, puis étudie son signe.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Sens de variation d’une suite. »"
+    },
+    {
+      "id": "EX-M012-E-02",
+      "skill_id": "M012",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Laquelle de ces suites, définies pour tout entier naturel $n$, est strictement croissante ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$t_n = 60 - n$",
+          "misconception": "L'élève confond le signe des termes (positifs au début) et le sens de variation : la suite perd 1 à chaque rang."
+        },
+        {
+          "key": "b",
+          "text": "$s_n = n^2 - 7n$",
+          "misconception": "L'élève juge sur les grands rangs seulement ; au début, la suite diminue ($s_0 = 0$, $s_1 = -6$)."
+        },
+        {
+          "key": "c",
+          "text": "$w_n = 3n - 40$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$r_n = \\dfrac{1}{n + 1}$",
+          "misconception": "L'élève croit qu'un dénominateur qui augmente fait augmenter le quotient ; le quotient diminue."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "$w_{n+1} - w_n = 3(n + 1) - 40 - (3n - 40) = 3 > 0$ : $(w_n)$ est strictement croissante, même si ses premiers termes sont négatifs.",
+        "$t_{n+1} - t_n = -1$ : $(t_n)$ est strictement décroissante, bien que ses termes soient positifs au début.",
+        "$s_0 = 0$, $s_1 = -6$, $s_8 = 8$ : $(s_n)$ diminue puis augmente. $r_0 = 1$, $r_1 = \\frac{1}{2}$ : $(r_n)$ diminue.",
+        "Le sens de variation compare deux termes consécutifs ; il ne dépend pas du signe des termes."
+      ],
+      "hint": "Compare chaque terme au suivant ; le signe des termes eux-mêmes ne compte pas.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Sens de variation d’une suite. »"
+    },
+    {
+      "id": "EX-M012-M-01",
+      "skill_id": "M012",
+      "level": "maitrise",
+      "type": "ordre",
+      "statement": "On veut démontrer que la suite définie pour tout entier naturel $n$ par $u_n = 2n^2 + 3n - 1$ est strictement croissante. Remets les étapes dans l'ordre.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Pour tout entier naturel $n$, $n \\geqslant 0$, donc cette expression est strictement positive.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$u_{n+1} - u_n = 2(n + 1)^2 + 3(n + 1) - 1 - (2n^2 + 3n - 1)$.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Donc $u_{n+1} > u_n$ pour tout entier naturel $n$ : la suite est strictement croissante.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Après développement et réduction, cette différence vaut $4n + 5$.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "b,d,a,c"
+      },
+      "solution_steps": [
+        "On calcule la différence de deux termes consécutifs (étape b).",
+        "On la simplifie : $2(n^2 + 2n + 1) + 3n + 3 - 1 - 2n^2 - 3n + 1 = 4n + 5$ (étape d).",
+        "On étudie le signe de cette expression : $n \\geqslant 0$, donc $4n + 5 > 0$ (étape a).",
+        "On conclut : $u_{n+1} > u_n$ pour tout $n$, la suite est strictement croissante (étape c). L'ordre est b, d, a, c."
+      ],
+      "hint": "Une étude de sens de variation commence par la différence de deux termes consécutifs.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Sens de variation d’une suite. »"
+    },
+    {
+      "id": "EX-M012-M-02",
+      "skill_id": "M012",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Le score d'un joueur vérifie $s_0 = 40$ et, pour tout entier naturel $n$, $s_{n+1} = s_n + 2n - 9$. Quel est le plus petit score atteint ?",
+      "image": null,
+      "answer": {
+        "value": 15
+      },
+      "solution_steps": [
+        "$s_{n+1} - s_n = 2n - 9$ : c'est négatif pour $n \\leqslant 4$ et positif pour $n \\geqslant 5$.",
+        "La suite décroît de $s_0$ à $s_5$, puis croît : le plus petit terme est $s_5$.",
+        "$s_1 = 40 - 9 = 31$ ; $s_2 = 31 - 7 = 24$ ; $s_3 = 24 - 5 = 19$ ; $s_4 = 19 - 3 = 16$ ; $s_5 = 16 - 1 = 15$.",
+        "Vérification : $s_6 = 15 + 1 = 16$. Le plus petit score est 15. Erreur à éviter : donner le rang 5 au lieu du score."
+      ],
+      "hint": "Étudie le signe de $s_{n+1} - s_n$ pour savoir jusqu'où la suite descend.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Commentaires : « On s’attache à présenter des suites qui ne sont ni arithmétiques ni géométriques. »"
+    },
+    {
+      "id": "EX-M014-D-01",
+      "skill_id": "M014",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le tableau donne des termes d'une suite $(u_n)$, arrondis au dix-millième. Vers quel nombre les termes semblent-ils se rapprocher quand $n$ devient grand ?\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline n & 10 & 100 & 1\\,000 & 10\\,000 \\\\ \\hline u_n & 3{,}4286 & 4{,}7885 & 4{,}9781 & 4{,}9978 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": 5
+      },
+      "solution_steps": [
+        "Quand $n$ augmente, les termes augmentent et s'approchent de 5 sans le dépasser : 4,79, puis 4,978, puis 4,9978.",
+        "L'écart avec 5 devient de plus en plus petit : environ 0,2, puis 0,02, puis 0,002.",
+        "On conjecture que la suite tend vers 5."
+      ],
+      "hint": "Regarde l'écart entre chaque terme et le nombre entier le plus proche.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Conjecturer, dans des cas simples, la limite éventuelle d’une suite. »"
+    },
+    {
+      "id": "EX-M014-D-02",
+      "skill_id": "M014",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Le nuage représente les termes $u_1$ à $u_5$ d'une suite croissante. L'écart entre deux termes consécutifs est divisé par 2 à chaque rang. Quelle conjecture sur la limite est la plus plausible ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 218 374\" width=\"218\" height=\"374\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère avec cinq points isolés, de rang 1 à 5, non reliés</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"52.8\" y1=\"334.0\" x2=\"52.8\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"71.5\" y1=\"334.0\" x2=\"71.5\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"90.2\" y1=\"334.0\" x2=\"90.2\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"109.0\" y1=\"334.0\" x2=\"109.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"127.8\" y1=\"334.0\" x2=\"127.8\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.5\" y1=\"334.0\" x2=\"146.5\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"165.2\" y1=\"334.0\" x2=\"165.2\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"184.0\" y1=\"334.0\" x2=\"184.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"184.0\" y2=\"334.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"315.2\" x2=\"184.0\" y2=\"315.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"296.5\" x2=\"184.0\" y2=\"296.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"277.8\" x2=\"184.0\" y2=\"277.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"259.0\" x2=\"184.0\" y2=\"259.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"240.2\" x2=\"184.0\" y2=\"240.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"221.5\" x2=\"184.0\" y2=\"221.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"202.8\" x2=\"184.0\" y2=\"202.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"184.0\" x2=\"184.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"165.2\" x2=\"184.0\" y2=\"165.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"146.5\" x2=\"184.0\" y2=\"146.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"127.8\" x2=\"184.0\" y2=\"127.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"109.0\" x2=\"184.0\" y2=\"109.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"90.2\" x2=\"184.0\" y2=\"90.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"71.5\" x2=\"184.0\" y2=\"71.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"52.8\" x2=\"184.0\" y2=\"52.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"184.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.6\" y1=\"334.0\" x2=\"193.4\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M199.4,334.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"52.8\" y1=\"343.4\" x2=\"52.8\" y2=\"24.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M52.8,18.6 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"330.0\" x2=\"34.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"52.8\" y1=\"330.0\" x2=\"52.8\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"71.5\" y1=\"330.0\" x2=\"71.5\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"90.2\" y1=\"330.0\" x2=\"90.2\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"90.2\" y=\"353.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"109.0\" y1=\"330.0\" x2=\"109.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"127.8\" y1=\"330.0\" x2=\"127.8\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"127.8\" y=\"353.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"146.5\" y1=\"330.0\" x2=\"146.5\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"165.2\" y1=\"330.0\" x2=\"165.2\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"165.2\" y=\"353.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"184.0\" y1=\"330.0\" x2=\"184.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"48.8\" y1=\"334.0\" x2=\"56.8\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"48.8\" y1=\"315.2\" x2=\"56.8\" y2=\"315.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"48.8\" y1=\"296.5\" x2=\"56.8\" y2=\"296.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"45.8\" y=\"301.5\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"48.8\" y1=\"277.8\" x2=\"56.8\" y2=\"277.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"48.8\" y1=\"259.0\" x2=\"56.8\" y2=\"259.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"45.8\" y=\"264.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"48.8\" y1=\"240.2\" x2=\"56.8\" y2=\"240.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"48.8\" y1=\"221.5\" x2=\"56.8\" y2=\"221.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"45.8\" y=\"226.5\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"48.8\" y1=\"202.8\" x2=\"56.8\" y2=\"202.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"48.8\" y1=\"184.0\" x2=\"56.8\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"45.8\" y=\"189.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"48.8\" y1=\"165.2\" x2=\"56.8\" y2=\"165.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"48.8\" y1=\"146.5\" x2=\"56.8\" y2=\"146.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"45.8\" y=\"151.5\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"48.8\" y1=\"127.8\" x2=\"56.8\" y2=\"127.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"48.8\" y1=\"109.0\" x2=\"56.8\" y2=\"109.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"45.8\" y=\"114.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"48.8\" y1=\"90.2\" x2=\"56.8\" y2=\"90.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"48.8\" y1=\"71.5\" x2=\"56.8\" y2=\"71.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"45.8\" y=\"76.5\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"48.8\" y1=\"52.8\" x2=\"56.8\" y2=\"52.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"48.8\" y1=\"34.0\" x2=\"56.8\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"45.8\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">8</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"199.4\" y=\"370.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">rang n</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"61.8\" y=\"22.6\" font-size=\"14\" text-anchor=\"start\" fill=\"#334155\">terme</text><text x=\"46.8\" y=\"328.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"66.5\" y1=\"254.0\" x2=\"76.5\" y2=\"264.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"66.5\" y1=\"264.0\" x2=\"76.5\" y2=\"254.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"79.5\" y=\"251.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"85.2\" y1=\"179.0\" x2=\"95.2\" y2=\"189.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"85.2\" y1=\"189.0\" x2=\"95.2\" y2=\"179.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"98.2\" y=\"176.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"104.0\" y1=\"141.5\" x2=\"114.0\" y2=\"151.5\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"104.0\" y1=\"151.5\" x2=\"114.0\" y2=\"141.5\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"117.0\" y=\"138.5\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"122.8\" y1=\"122.8\" x2=\"132.8\" y2=\"132.8\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"122.8\" y1=\"132.8\" x2=\"132.8\" y2=\"122.8\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"135.8\" y=\"119.8\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"141.5\" y1=\"113.4\" x2=\"151.5\" y2=\"123.4\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"141.5\" y1=\"123.4\" x2=\"151.5\" y2=\"113.4\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"154.5\" y=\"110.4\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle tend vers $+\\infty$.",
+          "misconception": "L'élève conclut à $+\\infty$ parce que les termes augmentent ; ici, l'écart entre deux termes consécutifs est divisé par 2 à chaque rang et les termes restent sous 6."
+        },
+        {
+          "key": "b",
+          "text": "Elle tend vers 5,75, le dernier terme dessiné.",
+          "misconception": "L'élève croit que la limite est atteinte au dernier point dessiné ; les termes suivants continuent d'augmenter."
+        },
+        {
+          "key": "c",
+          "text": "Elle tend vers 6.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Elle n'a pas de limite.",
+          "misconception": "L'élève confond « ne jamais atteindre une valeur » et « ne pas avoir de limite »."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "On lit $u_1 = 2$, $u_2 = 4$, $u_3 = 5$, $u_4 = 5{,}5$, $u_5 = 5{,}75$.",
+        "Les écarts entre termes consécutifs sont 2, 1, 0,5, 0,25 : les termes suivants gagnent 0,125, puis 0,0625, et ainsi de suite. Les écarts au nombre 6 sont 4, 2, 1, 0,5, 0,25.",
+        "Les termes croissent mais s'approchent de 6 sans l'atteindre : on conjecture que la limite est 6."
+      ],
+      "hint": "Regarde comment évolue l'écart entre deux points consécutifs.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Sur des exemples, introduction intuitive de la notion de limite, finie ou infinie, ou l’absence de limite d’une suite. »"
+    },
+    {
+      "id": "EX-M014-E-01",
+      "skill_id": "M014",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Pour tout entier naturel $n$, $u_n = 4 - \\dfrac{1}{(n + 1)^2}$. Les termes se rapprochent de 4. Vrai ou faux : l'un d'eux finit donc par être égal à 4.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Quand $n$ devient grand, $\\dfrac{1}{(n + 1)^2}$ se rapproche de 0 : on conjecture que la limite est 4.",
+        "Mais pour tout $n$, $\\dfrac{1}{(n + 1)^2} > 0$, donc $u_n < 4$ : aucun terme n'est égal à 4.",
+        "Une limite n'est pas forcément atteinte. Faux."
+      ],
+      "hint": "Se rapprocher d'un nombre, est-ce forcément l'atteindre ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Contenus : « Sur des exemples, introduction intuitive de la notion de limite, finie ou infinie, ou l’absence de limite d’une suite. »"
+    },
+    {
+      "id": "EX-M014-E-02",
+      "skill_id": "M014",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Calculatrice permise. Une suite est définie par $u_0 = 40$ et, pour tout entier naturel $n$, $u_{n+1} = 0{,}8\\,u_n + 30$. Calcule des termes : vers quel nombre semblent-ils se rapprocher ?",
+      "image": null,
+      "answer": {
+        "value": 150
+      },
+      "solution_steps": [
+        "$u_1 = 62$, $u_2 = 79{,}6$, $u_3 = 93{,}68$ ; puis $u_{10} \\approx 138{,}2$, $u_{20} \\approx 148{,}7$, $u_{30} \\approx 149{,}9$.",
+        "Les termes augmentent de moins en moins et s'approchent de 150.",
+        "On conjecture que la suite tend vers 150. Contrôle : si un terme valait 150, le suivant vaudrait $0{,}8 \\times 150 + 30 = 150$."
+      ],
+      "hint": "Calcule des termes de rang éloigné, par exemple $u_{20}$ et $u_{30}$.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Conjecturer, dans des cas simples, la limite éventuelle d’une suite. »"
+    },
+    {
+      "id": "EX-M014-M-01",
+      "skill_id": "M014",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Laquelle de ces suites, définies pour tout entier naturel $n$, semble tendre vers 0 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$a_n = 0{,}7^n - 1$",
+          "misconception": "L'élève voit $0{,}7^n$ tendre vers 0 et oublie le $-1$ : la suite tend vers $-1$."
+        },
+        {
+          "key": "b",
+          "text": "$b_n = 40 \\times 0{,}95^n$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$c_n = 3 \\times 1{,}2^n$",
+          "misconception": "L'élève croit qu'un petit coefficient, 3, fait tendre la suite vers 0 ; la raison 1,2 est supérieure à 1."
+        },
+        {
+          "key": "d",
+          "text": "$d_n = 6 - 0{,}95^n$",
+          "misconception": "L'élève voit $0{,}95^n$ tendre vers 0 et oublie le 6 : la suite tend vers 6."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "$0{,}95^n$ se rapproche de 0 car $0 < 0{,}95 < 1$, donc $40 \\times 0{,}95^n$ tend vers $40 \\times 0 = 0$.",
+        "$3 \\times 1{,}2^n$ tend vers $+\\infty$ ($1{,}2 > 1$).",
+        "$0{,}7^n - 1$ tend vers $0 - 1 = -1$ ; $6 - 0{,}95^n$ tend vers 6."
+      ],
+      "hint": "Que devient $q^n$ quand $0 < q < 1$, puis quand $q > 1$ ?",
+      "estimated_duration_s": 55,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Conjecturer, dans des cas simples, la limite éventuelle d’une suite. »"
+    },
+    {
+      "id": "EX-M014-M-02",
+      "skill_id": "M014",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Pour tout entier naturel $n$, $u_n = n^2 - 12n$. Ses premiers termes diminuent : 0, $-11$, $-20$, $-27$… Vrai ou faux : la suite $(u_n)$ semble tendre vers $+\\infty$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Les premiers termes diminuent, mais une conjecture se fait sur les grands rangs.",
+        "$u_{20} = 400 - 240 = 160$, $u_{100} = 10\\,000 - 1\\,200 = 8\\,800$, $u_{1\\,000} = 988\\,000$ : les termes finissent par dépasser tout nombre fixé.",
+        "La suite semble tendre vers $+\\infty$. Vrai.",
+        "Erreur à éviter : conclure sur les premiers termes."
+      ],
+      "hint": "Calcule des termes de rang éloigné, comme $u_{100}$.",
+      "estimated_duration_s": 55,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Conjecturer, dans des cas simples, la limite éventuelle d’une suite. »"
+    },
+    {
+      "id": "EX-M016-D-01",
+      "skill_id": "M016",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Laquelle de ces situations relève d'une croissance linéaire ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Une tirelire reçoit 15 € chaque semaine.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Un loyer augmente de 3 % chaque année.",
+          "misconception": "L'élève voit une augmentation régulière ; 3 % d'un loyer qui grandit n'est pas toujours la même somme."
+        },
+        {
+          "key": "c",
+          "text": "Une population double tous les dix ans.",
+          "misconception": "L'élève confond régularité dans le temps et ajout constant : doubler ajoute de plus en plus."
+        },
+        {
+          "key": "d",
+          "text": "Le côté d'un carré gagne 1 cm chaque jour ; on suit son aire.",
+          "misconception": "L'élève voit un ajout fixe sur le côté ; l'aire, elle, gagne de plus en plus chaque jour."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Une croissance linéaire ajoute la même quantité à chaque étape.",
+        "15 € ajoutés chaque semaine : même ajout à chaque étape, c'est une croissance linéaire.",
+        "Un loyer augmenté de 3 % ou une population qui double changent du même pourcentage, pas de la même quantité ; l'aire d'un carré dont le côté gagne 1 cm augmente de plus en plus."
+      ],
+      "hint": "Cherche la situation où l'on ajoute toujours la même quantité.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Capacités attendues : « Reconnaitre si une situation relève d’un modèle discret de variation linéaire ou exponentielle. »"
+    },
+    {
+      "id": "EX-M016-D-02",
+      "skill_id": "M016",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le nuage représente les termes $u_0$ à $u_4$ d'une suite arithmétique. Quelle est sa raison ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 334\" width=\"250\" height=\"334\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère avec cinq points isolés, de rang 0 à 4, non reliés</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"294.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"294.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"294.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"294.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"294.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"294.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"294.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"216.0\" y2=\"294.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"216.0\" y2=\"268.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"216.0\" y2=\"242.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"216.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"216.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"216.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"216.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"216.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"216.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"216.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"268.0\" x2=\"229.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M235.0,268.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"60.0\" y1=\"307.0\" x2=\"60.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M60.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"264.0\" x2=\"34.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"60.0\" y1=\"264.0\" x2=\"60.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"264.0\" x2=\"86.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"112.0\" y1=\"264.0\" x2=\"112.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"112.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"138.0\" y1=\"264.0\" x2=\"138.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"164.0\" y1=\"264.0\" x2=\"164.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"190.0\" y1=\"264.0\" x2=\"190.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"216.0\" y1=\"264.0\" x2=\"216.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"216.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"56.0\" y1=\"294.0\" x2=\"64.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"299.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"56.0\" y1=\"268.0\" x2=\"64.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"242.0\" x2=\"64.0\" y2=\"242.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"247.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"56.0\" y1=\"216.0\" x2=\"64.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"221.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"56.0\" y1=\"190.0\" x2=\"64.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"195.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"56.0\" y1=\"164.0\" x2=\"64.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"56.0\" y1=\"138.0\" x2=\"64.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"143.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"56.0\" y1=\"112.0\" x2=\"64.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"56.0\" y1=\"86.0\" x2=\"64.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"56.0\" y1=\"60.0\" x2=\"64.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"56.0\" y1=\"34.0\" x2=\"64.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">9</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"235.0\" y=\"304.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">rang n</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"69.0\" y=\"19.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#334155\">terme</text><text x=\"54.0\" y=\"262.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"55.0\" y1=\"55.0\" x2=\"65.0\" y2=\"65.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"55.0\" y1=\"65.0\" x2=\"65.0\" y2=\"55.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"68.0\" y=\"52.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"81.0\" y1=\"94.0\" x2=\"91.0\" y2=\"104.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"81.0\" y1=\"104.0\" x2=\"91.0\" y2=\"94.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"94.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"107.0\" y1=\"133.0\" x2=\"117.0\" y2=\"143.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"107.0\" y1=\"143.0\" x2=\"117.0\" y2=\"133.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"120.0\" y=\"130.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"133.0\" y1=\"172.0\" x2=\"143.0\" y2=\"182.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"133.0\" y1=\"182.0\" x2=\"143.0\" y2=\"172.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"146.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"159.0\" y1=\"211.0\" x2=\"169.0\" y2=\"221.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"159.0\" y1=\"221.0\" x2=\"169.0\" y2=\"211.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"172.0\" y=\"208.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text></svg>",
+      "answer": {
+        "value": -1.5
+      },
+      "solution_steps": [
+        "On lit $u_0 = 8$ et $u_1 = 6{,}5$ : $u_1 - u_0 = -1{,}5$.",
+        "Les points sont alignés et descendent de 1,5 à chaque rang : $u_2 = 5$, $u_3 = 3{,}5$, $u_4 = 2$.",
+        "La raison est $-1{,}5$ : elle est négative, la suite est décroissante. Erreur à éviter : donner 1,5 sans le signe."
+      ],
+      "hint": "Lis deux points consécutifs et calcule $u_1 - u_0$.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation linéaire, Capacités attendues : « Réaliser et exploiter la représentation graphique des termes d'une suite arithmétique ou d'une fonction affine. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-M016-E-01",
+      "skill_id": "M016",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "La hauteur d'une bougie, en cm, est $h(t) = 33 - 2{,}2t$ au bout de $t$ heures. Au bout de combien d'heures la bougie est-elle entièrement consumée ?",
+      "image": null,
+      "answer": {
+        "value": 15,
+        "unit": "h"
+      },
+      "solution_steps": [
+        "$h$ est une fonction affine de coefficient $-2{,}2$ : la bougie perd 2,2 cm par heure, une décroissance linéaire.",
+        "Elle est consumée quand $h(t) = 0$ : $33 - 2{,}2t = 0$, soit $t = \\dfrac{33}{2{,}2} = \\dfrac{330}{22} = 15$.",
+        "Réponse : au bout de 15 heures. Erreur à éviter : $33 - 2{,}2 = 30{,}8$, qui ne donne que la hauteur après une heure."
+      ],
+      "hint": "Quelle est la hauteur de la bougie quand elle est entièrement consumée ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation linéaire, Capacités attendues : « Reconnaitre un phénomène discret ou continu de croissance linéaire et savoir le modéliser. »"
+    },
+    {
+      "id": "EX-M016-E-02",
+      "skill_id": "M016",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une citerne contient 4 800 L et perd chaque jour la même quantité, un nombre entier de litres. Quelle perte quotidienne minimale faut-il pour qu'elle contienne moins de 1 000 L au jour 20 ?",
+      "image": null,
+      "answer": {
+        "value": 191,
+        "unit": "L"
+      },
+      "solution_steps": [
+        "Avec une perte de $p$ litres par jour, la citerne contient $4\\,800 - 20p$ litres au jour 20 : une décroissance linéaire.",
+        "On résout $4\\,800 - 20p < 1\\,000$, soit $20p > 3\\,800$ et $p > 190$.",
+        "L'inégalité est stricte : 190 L par jour laisse exactement 1 000 L. La plus petite perte entière qui convient est 191 L.",
+        "Vérification : $4\\,800 - 20 \\times 191 = 980$, moins de 1 000 L."
+      ],
+      "hint": "Écris le volume au jour 20 en fonction de la perte quotidienne, puis résous une inéquation.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation linéaire, Capacités attendues : « Résoudre un problème de seuil dans le cas d'une croissance linéaire. »"
+    },
+    {
+      "id": "EX-M016-M-01",
+      "skill_id": "M016",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Un club propose deux formules : A, 120 € à l'inscription puis 15 € par mois ; B, 45 € à l'inscription puis 23 € par mois. Au bout de combien de mois le total payé avec A devient-il strictement inférieur au total payé avec B ?",
+      "image": null,
+      "answer": {
+        "value": 10,
+        "unit": "mois"
+      },
+      "solution_steps": [
+        "Après $n$ mois : $a_n = 120 + 15n$ et $b_n = 45 + 23n$, deux suites arithmétiques.",
+        "$a_n < b_n$ équivaut à $120 + 15n < 45 + 23n$, soit $75 < 8n$ et $n > 9{,}375$.",
+        "Le premier entier qui convient est 10 : $a_{10} = 270$ € et $b_{10} = 275$ €, alors que $a_9 = 255$ € et $b_9 = 252$ €.",
+        "Réponse : au bout de 10 mois."
+      ],
+      "hint": "Écris le total payé après $n$ mois pour chaque formule, puis compare.",
+      "estimated_duration_s": 110,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation linéaire, Capacités attendues : « Résoudre un problème de seuil dans le cas d'une croissance linéaire. »"
+    },
+    {
+      "id": "EX-M016-M-02",
+      "skill_id": "M016",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Un capital de 3 000 € est placé à intérêts simples : il rapporte chaque année 5 % de 3 000 €. Vrai ou faux : la valeur du capital augmente de 5 % chaque année.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Chaque année, le capital gagne $0{,}05 \\times 3\\,000 = 150$ € : sa valeur est $v_n = 3\\,000 + 150n$, une croissance linéaire.",
+        "De l'année 1 à l'année 2, il passe de 3 150 € à 3 300 € : $\\dfrac{150}{3\\,150} \\approx 0{,}048$, soit environ 4,8 %, pas 5 %.",
+        "L'ajout est constant, mais le pourcentage d'augmentation diminue. Faux.",
+        "Une hausse de 5 % chaque année correspondrait à des intérêts composés."
+      ],
+      "hint": "Compare l'augmentation de la deuxième année à la valeur du capital au début de cette année-là.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Modéliser un phénomène discret à croissance linéaire par une suite arithmétique, un phénomène discret à croissance exponentielle par une suite géométrique. »"
+    },
+    {
+      "id": "EX-M017-D-01",
+      "skill_id": "M017",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Laquelle de ces suites, définies pour tout entier naturel $n$, est strictement croissante ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$a_n = 900 \\times 0{,}97^n$",
+          "misconception": "L'élève juge sur le premier terme, 900, qui est grand ; la raison 0,97 est inférieure à 1."
+        },
+        {
+          "key": "b",
+          "text": "$b_n = 6 \\times 1^n$",
+          "misconception": "L'élève croit que toute suite géométrique de premier terme positif croît ; avec la raison 1, la suite est constante."
+        },
+        {
+          "key": "c",
+          "text": "$c_n = 1{,}04 \\times 0{,}8^n$",
+          "misconception": "L'élève prend le coefficient 1,04 pour la raison ; la raison est 0,8."
+        },
+        {
+          "key": "d",
+          "text": "$d_n = 0{,}3 \\times 1{,}07^n$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Pour une suite géométrique $u_n = u_0 \\times q^n$ à termes strictement positifs, c'est la raison $q$ qui décide : croissante si $q > 1$, décroissante si $0 < q < 1$, constante si $q = 1$.",
+        "$0{,}3 \\times 1{,}07^n$ a pour raison 1,07 > 1 : elle est strictement croissante, même si son premier terme est petit.",
+        "$900 \\times 0{,}97^n$ et $1{,}04 \\times 0{,}8^n$ ont une raison inférieure à 1 : elles décroissent. $6 \\times 1^n$ est constante."
+      ],
+      "hint": "Repère la raison de chaque suite : c'est le nombre élevé à la puissance $n$.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Modéliser un phénomène discret à croissance linéaire par une suite arithmétique, un phénomène discret à croissance exponentielle par une suite géométrique. »"
+    },
+    {
+      "id": "EX-M017-D-02",
+      "skill_id": "M017",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le nuage représente les termes $u_0$ à $u_3$ d'une suite géométrique décroissante. Quel est le premier rang $n$ pour lequel $u_n < 30$ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 224 334\" width=\"224\" height=\"334\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère avec quatre points isolés, de rang 0 à 3, non reliés</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"294.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"294.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"294.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"294.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"294.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"294.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"190.0\" y2=\"294.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"190.0\" y2=\"268.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"190.0\" y2=\"242.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"190.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"190.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"190.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"190.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"190.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"190.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"190.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"268.0\" x2=\"203.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M209.0,268.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"60.0\" y1=\"307.0\" x2=\"60.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M60.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"264.0\" x2=\"34.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"60.0\" y1=\"264.0\" x2=\"60.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"264.0\" x2=\"86.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"112.0\" y1=\"264.0\" x2=\"112.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"112.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"138.0\" y1=\"264.0\" x2=\"138.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"164.0\" y1=\"264.0\" x2=\"164.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"190.0\" y1=\"264.0\" x2=\"190.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"287.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"56.0\" y1=\"294.0\" x2=\"64.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"299.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−10</text><line x1=\"56.0\" y1=\"268.0\" x2=\"64.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"242.0\" x2=\"64.0\" y2=\"242.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"247.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"56.0\" y1=\"216.0\" x2=\"64.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"221.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">20</text><line x1=\"56.0\" y1=\"190.0\" x2=\"64.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"195.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">30</text><line x1=\"56.0\" y1=\"164.0\" x2=\"64.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">40</text><line x1=\"56.0\" y1=\"138.0\" x2=\"64.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"143.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">50</text><line x1=\"56.0\" y1=\"112.0\" x2=\"64.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">60</text><line x1=\"56.0\" y1=\"86.0\" x2=\"64.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">70</text><line x1=\"56.0\" y1=\"60.0\" x2=\"64.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">80</text><line x1=\"56.0\" y1=\"34.0\" x2=\"64.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">90</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"209.0\" y=\"304.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">rang n</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"69.0\" y=\"19.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#334155\">terme</text><text x=\"54.0\" y=\"262.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"55.0\" y1=\"55.0\" x2=\"65.0\" y2=\"65.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"55.0\" y1=\"65.0\" x2=\"65.0\" y2=\"55.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"68.0\" y=\"52.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"81.0\" y1=\"159.0\" x2=\"91.0\" y2=\"169.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"81.0\" y1=\"169.0\" x2=\"91.0\" y2=\"159.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"94.0\" y=\"156.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"107.0\" y1=\"211.0\" x2=\"117.0\" y2=\"221.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"107.0\" y1=\"221.0\" x2=\"117.0\" y2=\"211.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"120.0\" y=\"208.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"133.0\" y1=\"237.0\" x2=\"143.0\" y2=\"247.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"133.0\" y1=\"247.0\" x2=\"143.0\" y2=\"237.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"146.0\" y=\"234.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text></svg>",
+      "answer": {
+        "value": 2
+      },
+      "solution_steps": [
+        "On lit $u_0 = 80$, $u_1 = 40$, $u_2 = 20$, $u_3 = 10$ : chaque terme est la moitié du précédent.",
+        "$u_1 = 40$ reste au-dessus de 30, $u_2 = 20$ passe en dessous.",
+        "Le premier rang est $n = 2$. Erreur à éviter : donner le terme 20 au lieu du rang."
+      ],
+      "hint": "Repère la hauteur 30 sur l'axe vertical, puis le premier point qui passe en dessous.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Capacités attendues : « Conjecturer, à partir de sa représentation graphique, la nature arithmétique ou géométrique d’une suite. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-M017-E-01",
+      "skill_id": "M017",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Calculatrice permise. Le nombre d'abonnés d'une chaîne vidéo augmente chaque mois du même pourcentage, qui est un nombre entier. Quel pourcentage mensuel minimal faut-il pour qu'il ait au moins doublé au bout de 6 mois ?",
+      "image": null,
+      "answer": {
+        "value": 13,
+        "unit": "%",
+        "accepted": [
+          "0,13"
+        ]
+      },
+      "solution_steps": [
+        "Une hausse de $t$ % par mois multiplie le nombre d'abonnés par $q = 1 + \\dfrac{t}{100}$ chaque mois, donc par $q^6$ en 6 mois, quel que soit le nombre de départ.",
+        "On essaie des taux entiers : $1{,}12^6 \\approx 1{,}97$, moins que 2 ; $1{,}13^6 \\approx 2{,}08$, au moins 2.",
+        "Le pourcentage minimal est 13 %. Erreur à éviter : $100 \\div 6 \\approx 16{,}7$, soit 17 %, qui raisonne comme si l'on ajoutait chaque mois le même nombre d'abonnés."
+      ],
+      "hint": "Choisis un taux, puis calcule par quel nombre les abonnés sont multipliés en 6 mois.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Modéliser un phénomène discret à croissance linéaire par une suite arithmétique, un phénomène discret à croissance exponentielle par une suite géométrique. »"
+    },
+    {
+      "id": "EX-M017-E-02",
+      "skill_id": "M017",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Le tableau donne une grandeur mesurée chaque année. Quel modèle convient ?\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline n & 0 & 1 & 2 & 3 \\\\ \\hline u_n & 256 & 320 & 400 & 500 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Linéaire, avec 64 de plus chaque année.",
+          "misconception": "L'élève conclut sur le premier écart seulement ; les écarts suivants sont 80 et 100."
+        },
+        {
+          "key": "b",
+          "text": "Exponentiel, avec une hausse de 25 % par an.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Ni linéaire ni exponentiel.",
+          "misconception": "L'élève voit que les écarts ne sont pas constants et s'arrête là, sans regarder les quotients."
+        },
+        {
+          "key": "d",
+          "text": "Exponentiel, avec une raison de 0,8.",
+          "misconception": "L'élève divise chaque terme par le suivant ($\\frac{256}{320} = 0{,}8$) au lieu du suivant par le précédent."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Différences : $320 - 256 = 64$, $400 - 320 = 80$, $500 - 400 = 100$. Elles ne sont pas constantes : le modèle n'est pas linéaire.",
+        "Quotients : $\\dfrac{320}{256} = 1{,}25$, $\\dfrac{400}{320} = 1{,}25$, $\\dfrac{500}{400} = 1{,}25$. Ils sont constants.",
+        "Le modèle est exponentiel de raison 1,25 : une hausse de 25 % par an."
+      ],
+      "hint": "Calcule les écarts entre termes consécutifs, puis leurs quotients.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, Capacités attendues : « Reconnaitre un phénomène discret ou continu de croissance ou décroissance exponentielle et savoir le modéliser. »"
+    },
+    {
+      "id": "EX-M017-M-01",
+      "skill_id": "M017",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Calculatrice permise. Pour tout entier naturel $n$, $u_n = 400 + 50n$ et $v_n = 20 \\times 1{,}3^n$. À partir de quel rang $n$ a-t-on $v_n > u_n$ ?",
+      "image": null,
+      "answer": {
+        "value": 16,
+        "accepted": [
+          "n ⩾ 16",
+          "n >= 16",
+          "n ≥ 16"
+        ]
+      },
+      "solution_steps": [
+        "$(u_n)$ a une croissance linéaire, $(v_n)$ une croissance exponentielle de raison 1,3 : au bout d'un certain rang, $(v_n)$ dépasse $(u_n)$.",
+        "On calcule les deux suites rang par rang (tableau de la calculatrice) : $v_{15} \\approx 1\\,024$ et $u_{15} = 1\\,150$, donc $v_{15} < u_{15}$.",
+        "$v_{16} \\approx 1\\,331$ et $u_{16} = 1\\,200$ : $v_{16} > u_{16}$, et l'écart ne fait que grandir ensuite.",
+        "Réponse : à partir du rang 16. Erreur à éviter : s'arrêter aux premiers rangs, où $v_n$ est bien plus petit que $u_n$ ($v_0 = 20$, $u_0 = 400$)."
+      ],
+      "hint": "Fais afficher les deux suites dans un tableau de valeurs, et repère le premier rang où l'ordre s'inverse.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Commentaires : « L’étude des suites arithmétiques et géométriques permet de comparer différents types de croissance. »"
+    },
+    {
+      "id": "EX-M017-M-02",
+      "skill_id": "M017",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "$(u_n)$ est une suite géométrique à termes strictement positifs. Vrai ou faux : si $u_1 < u_0$, alors la suite $(u_n)$ est strictement décroissante.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "La raison est $q = \\dfrac{u_1}{u_0}$. Comme $u_1 < u_0$ et $u_0 > 0$, on a $0 < q < 1$.",
+        "Pour tout $n$, $u_{n+1} = q\\,u_n$ avec $u_n > 0$, donc $u_{n+1} < u_n$.",
+        "Vrai. Pour une suite géométrique à termes positifs, une seule comparaison suffit, car la raison est la même à chaque rang ; pour une suite quelconque, ce serait faux."
+      ],
+      "hint": "Que vaut la raison en fonction de $u_0$ et $u_1$ ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Modéliser un phénomène discret à croissance linéaire par une suite arithmétique, un phénomène discret à croissance exponentielle par une suite géométrique. »"
     },
     {
       "id": "EX-P001-D-01",

@@ -1,0 +1,151 @@
+[
+  {
+    "id": "EX-M016-D-01",
+    "skill_id": "M016",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Laquelle de ces situations relève d'une croissance linéaire ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Une tirelire reçoit 15 € chaque semaine.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Un loyer augmente de 3 % chaque année.",
+        "misconception": "L'élève voit une augmentation régulière ; 3 % d'un loyer qui grandit n'est pas toujours la même somme."
+      },
+      {
+        "key": "c",
+        "text": "Une population double tous les dix ans.",
+        "misconception": "L'élève confond régularité dans le temps et ajout constant : doubler ajoute de plus en plus."
+      },
+      {
+        "key": "d",
+        "text": "Le côté d'un carré gagne 1 cm chaque jour ; on suit son aire.",
+        "misconception": "L'élève voit un ajout fixe sur le côté ; l'aire, elle, gagne de plus en plus chaque jour."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Une croissance linéaire ajoute la même quantité à chaque étape.",
+      "15 € ajoutés chaque semaine : même ajout à chaque étape, c'est une croissance linéaire.",
+      "Un loyer augmenté de 3 % ou une population qui double changent du même pourcentage, pas de la même quantité ; l'aire d'un carré dont le côté gagne 1 cm augmente de plus en plus."
+    ],
+    "hint": "Cherche la situation où l'on ajoute toujours la même quantité.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Capacités attendues : « Reconnaitre si une situation relève d’un modèle discret de variation linéaire ou exponentielle. »"
+  },
+  {
+    "id": "EX-M016-D-02",
+    "skill_id": "M016",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le nuage représente les termes $u_0$ à $u_4$ d'une suite arithmétique. Quelle est sa raison ?",
+    "image": "figures/EX-M016-D-02",
+    "answer": {
+      "value": -1.5
+    },
+    "solution_steps": [
+      "On lit $u_0 = 8$ et $u_1 = 6{,}5$ : $u_1 - u_0 = -1{,}5$.",
+      "Les points sont alignés et descendent de 1,5 à chaque rang : $u_2 = 5$, $u_3 = 3{,}5$, $u_4 = 2$.",
+      "La raison est $-1{,}5$ : elle est négative, la suite est décroissante. Erreur à éviter : donner 1,5 sans le signe."
+    ],
+    "hint": "Lis deux points consécutifs et calcule $u_1 - u_0$.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation linéaire, Capacités attendues : « Réaliser et exploiter la représentation graphique des termes d'une suite arithmétique ou d'une fonction affine. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-M016-E-01",
+    "skill_id": "M016",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "La hauteur d'une bougie, en cm, est $h(t) = 33 - 2{,}2t$ au bout de $t$ heures. Au bout de combien d'heures la bougie est-elle entièrement consumée ?",
+    "image": null,
+    "answer": {
+      "value": 15,
+      "unit": "h"
+    },
+    "solution_steps": [
+      "$h$ est une fonction affine de coefficient $-2{,}2$ : la bougie perd 2,2 cm par heure, une décroissance linéaire.",
+      "Elle est consumée quand $h(t) = 0$ : $33 - 2{,}2t = 0$, soit $t = \\dfrac{33}{2{,}2} = \\dfrac{330}{22} = 15$.",
+      "Réponse : au bout de 15 heures. Erreur à éviter : $33 - 2{,}2 = 30{,}8$, qui ne donne que la hauteur après une heure."
+    ],
+    "hint": "Quelle est la hauteur de la bougie quand elle est entièrement consumée ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation linéaire, Capacités attendues : « Reconnaitre un phénomène discret ou continu de croissance linéaire et savoir le modéliser. »"
+  },
+  {
+    "id": "EX-M016-E-02",
+    "skill_id": "M016",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une citerne contient 4 800 L et perd chaque jour la même quantité, un nombre entier de litres. Quelle perte quotidienne minimale faut-il pour qu'elle contienne moins de 1 000 L au jour 20 ?",
+    "image": null,
+    "answer": {
+      "value": 191,
+      "unit": "L"
+    },
+    "solution_steps": [
+      "Avec une perte de $p$ litres par jour, la citerne contient $4\\,800 - 20p$ litres au jour 20 : une décroissance linéaire.",
+      "On résout $4\\,800 - 20p < 1\\,000$, soit $20p > 3\\,800$ et $p > 190$.",
+      "L'inégalité est stricte : 190 L par jour laisse exactement 1 000 L. La plus petite perte entière qui convient est 191 L.",
+      "Vérification : $4\\,800 - 20 \\times 191 = 980$, moins de 1 000 L."
+    ],
+    "hint": "Écris le volume au jour 20 en fonction de la perte quotidienne, puis résous une inéquation.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation linéaire, Capacités attendues : « Résoudre un problème de seuil dans le cas d'une croissance linéaire. »"
+  },
+  {
+    "id": "EX-M016-M-01",
+    "skill_id": "M016",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un club propose deux formules : A, 120 € à l'inscription puis 15 € par mois ; B, 45 € à l'inscription puis 23 € par mois. Au bout de combien de mois le total payé avec A devient-il strictement inférieur au total payé avec B ?",
+    "image": null,
+    "answer": {
+      "value": 10,
+      "unit": "mois"
+    },
+    "solution_steps": [
+      "Après $n$ mois : $a_n = 120 + 15n$ et $b_n = 45 + 23n$, deux suites arithmétiques.",
+      "$a_n < b_n$ équivaut à $120 + 15n < 45 + 23n$, soit $75 < 8n$ et $n > 9{,}375$.",
+      "Le premier entier qui convient est 10 : $a_{10} = 270$ € et $b_{10} = 275$ €, alors que $a_9 = 255$ € et $b_9 = 252$ €.",
+      "Réponse : au bout de 10 mois."
+    ],
+    "hint": "Écris le total payé après $n$ mois pour chaque formule, puis compare.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Variation linéaire, Capacités attendues : « Résoudre un problème de seuil dans le cas d'une croissance linéaire. »"
+  },
+  {
+    "id": "EX-M016-M-02",
+    "skill_id": "M016",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Un capital de 3 000 € est placé à intérêts simples : il rapporte chaque année 5 % de 3 000 €. Vrai ou faux : la valeur du capital augmente de 5 % chaque année.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Chaque année, le capital gagne $0{,}05 \\times 3\\,000 = 150$ € : sa valeur est $v_n = 3\\,000 + 150n$, une croissance linéaire.",
+      "De l'année 1 à l'année 2, il passe de 3 150 € à 3 300 € : $\\dfrac{150}{3\\,150} \\approx 0{,}048$, soit environ 4,8 %, pas 5 %.",
+      "L'ajout est constant, mais le pourcentage d'augmentation diminue. Faux.",
+      "Une hausse de 5 % chaque année correspondrait à des intérêts composés."
+    ],
+    "hint": "Compare l'augmentation de la deuxième année à la valeur du capital au début de cette année-là.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Capacités attendues : « Modéliser un phénomène discret à croissance linéaire par une suite arithmétique, un phénomène discret à croissance exponentielle par une suite géométrique. »"
+  }
+]
