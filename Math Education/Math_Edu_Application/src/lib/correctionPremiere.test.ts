@@ -21,6 +21,14 @@ describe('correction de 1re : préfixes et racines', () => {
     expect(checkAnswer(numerique(48), 'u_4 = 47').isCorrect).toBe(false)
   })
 
+  it("retire g′(x) = devant une expression, prime typographique comprise (relecture R3)", () => {
+    const ex = { id: 'EX-N009-E-01', skill_id: 'N009', level: 'entrainement', type: 'texte', statement: '', answer: { value: '6x^2-3', forme: 'expression' }, solution_steps: [] } as unknown as Exercise
+    for (const s of ["g'(x) = 6x^2 - 3", `g${c(0x2032)}(x) = 6x^2 - 3`, `g${c(0x2019)}(x) = 6x^2 - 3`, '6x^2 - 3']) {
+      expect(checkAnswer(ex, s).isCorrect, s).toBe(true)
+    }
+    expect(checkAnswer(ex, `g${c(0x2032)}(x) = 6x^2 + 3`).isCorrect).toBe(false)
+  })
+
   it('retire u3 = (indice tapé sans tiret bas, relecture R1)', () => {
     for (const s of ['u3 = 13', 'u3=13', 'v12 = 13']) {
       expect(checkAnswer(numerique(13), s).isCorrect, s).toBe(true)

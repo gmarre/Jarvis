@@ -995,11 +995,12 @@ function sansNom(raw: string, forme: FormeAttendue, variables: string[]): string
   if (forme === 'equation' || forme === 'inegalite' || forme === 'solutions') return raw
   if (forme === 'intervalle' || forme === 'coordonnees') return raw
   // Lycee : « f'(x) = », « F(x) = » (primes comprises) et « u_n = », « u_{n+1} »
+  // Prime typographique ′ comprise : copiee depuis un enonce rendu (relecture R3, etape 15).
   // non : seul l'indice simple, lettre de l'expression, est retire.
   const suite = raw.match(/^\s*\p{L}\s*_\s*\{?\s*(\p{L})\s*\}?\s*=\s*([^=]+)$/u)
   if (suite) return variables.includes(suite[1].toLowerCase()) ? suite[2] : raw
   const fonction =
-    raw.match(/^\s*\p{L}['’]*\s*\(\s*(\p{L})\s*\)\s*=\s*([^=]+)$/u) ??
+    raw.match(/^\s*\p{L}['’′″]*\s*\(\s*(\p{L})\s*\)\s*=\s*([^=]+)$/u) ??
     raw.match(/^\s*(\p{L})\s*(?:↦|→|\|->|->)\s*([^=]+)$/u)
   if (fonction) return variables.includes(fonction[1].toLowerCase()) ? fonction[2] : raw
   const m = raw.match(/^\s*(\p{L}+)\s*=\s*([^=]+)$/u)
