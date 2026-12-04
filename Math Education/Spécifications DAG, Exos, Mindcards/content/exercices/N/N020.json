@@ -1,0 +1,165 @@
+[
+  {
+    "id": "EX-N020-D-01",
+    "skill_id": "N020",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le tableau donne le signe de $f'(x)$ pour une fonction $f$ définie sur $\\mathbb{R}$. En quel réel $f$ admet-elle un maximum local ?",
+    "image": "figures/EX-N020-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "En $-1$",
+        "misconception": "L'élève prend le premier zéro de $f'$ sans regarder le changement de signe : en $-1$, c'est un minimum."
+      },
+      {
+        "key": "b",
+        "text": "En 2",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "En $-1$ et en 2",
+        "misconception": "L'élève croit que tout zéro de $f'$ donne un maximum."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Un maximum local en $a$ : $f'$ s'annule en $a$ en passant du signe + au signe −, $f$ croît puis décroît.",
+      "En $-1$, $f'$ passe de − à + : $f$ décroît puis croît, c'est un minimum local.",
+      "En 2, $f'$ passe de + à − : $f$ admet un maximum local en 2."
+    ],
+    "hint": "Où $f$ passe-t-elle de croissante à décroissante ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Dérivation, Contenus : « Tableau de variations, extrémums. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-N020-D-02",
+    "skill_id": "N020",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "$f$ est une fonction polynôme définie sur $[0 ; 9]$, et $f'(x) > 0$ pour tout $x$ de $]0 ; 9[$. Vrai ou faux : $f$ atteint son maximum sur $[0 ; 9]$ en $x = 0$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$f'(x) > 0$ à l'intérieur de l'intervalle : $f$ est strictement croissante sur $[0 ; 9]$.",
+      "Pour tout $x$ de $[0 ; 9]$, $f(x) \\leqslant f(9)$ : le maximum est atteint en 9, à la borne de droite.",
+      "En 0, $f$ atteint son minimum. L'affirmation est fausse."
+    ],
+    "hint": "Quel est le sens de variation de $f$ ? Où est sa plus grande valeur ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Dérivation, Contenus : « Tableau de variations, extrémums. »"
+  },
+  {
+    "id": "EX-N020-E-01",
+    "skill_id": "N020",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Pour tout réel $x$, $f(x) = 2x^3 + 3x^2 + bx$, où $b$ est un réel. On sait que $f$ admet un minimum local en 4. Que vaut $b$ ?",
+    "image": null,
+    "answer": {
+      "value": -120
+    },
+    "solution_steps": [
+      "$f'(x) = 6x^2 + 6x + b$.",
+      "$f$ est une fonction polynôme qui admet un extremum local en 4 : $f'(4) = 0$, soit $96 + 24 + b = 0$, donc $b = -120$.",
+      "Contrôle : $f'(x) = 6x^2 + 6x - 120 = 6(x - 4)(x + 5)$ passe du signe − au signe + en 4 : c'est bien un minimum local."
+    ],
+    "hint": "Que vaut la dérivée en un extremum local ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Dérivation, Contenus : « Tableau de variations, extrémums. »"
+  },
+  {
+    "id": "EX-N020-E-02",
+    "skill_id": "N020",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Pour $x$ dans $]0 ; 5[$, le rectangle $OABC$ a pour sommets $O(0 ; 0)$, $A(x ; 0)$, $B(x ; 27 - x^2)$ et $C(0 ; 27 - x^2)$. Quelle est son aire maximale, en unités d'aire ?",
+    "image": null,
+    "answer": {
+      "value": 54,
+      "accepted": [
+        "54 unités d'aire",
+        "54 u.a.",
+        "54 ua",
+        "54 unités"
+      ]
+    },
+    "solution_steps": [
+      "Sur $]0 ; 5[$, $27 - x^2 > 0$ : le rectangle a pour longueur $x$ et pour largeur $27 - x^2$. Son aire est $S(x) = x(27 - x^2) = 27x - x^3$.",
+      "$S'(x) = 27 - 3x^2 = 3(9 - x^2) = 3(3 - x)(3 + x)$. Sur $]0 ; 5[$, $3 + x > 0$ : $S'(x)$ a le signe de $3 - x$, positif avant 3 et négatif après.",
+      "$S$ croît puis décroît : son maximum est atteint pour $x = 3$, et $S(3) = 3 \\times (27 - 9) = 54$.",
+      "L'aire maximale est 54 unités d'aire."
+    ],
+    "hint": "Exprime l'aire en fonction de $x$, puis étudie le signe de sa dérivée.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Commentaires : « problèmes d’optimisation dans un cadre géométrique »"
+  },
+  {
+    "id": "EX-N020-M-01",
+    "skill_id": "N020",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "$f(x) = 2x^3 - 9x^2 - 108x$ pour $x$ dans $[-4 ; 11]$. Quel est le maximum de $f$ sur $[-4 ; 11]$ ?",
+    "image": null,
+    "answer": {
+      "value": 385
+    },
+    "solution_steps": [
+      "$f'(x) = 6x^2 - 18x - 108 = 6(x^2 - 3x - 18) = 6(x + 3)(x - 6)$ ($-3$ est une racine : $(-3)^2 - 3 \\times (-3) - 18 = 0$) : positive sur $[-4 ; -3]$, négative sur $[-3 ; 6]$, positive sur $[6 ; 11]$.",
+      "$f$ admet un maximum local en $-3$ : $f(-3) = 189$. Mais $f$ croît de nouveau sur $[6 ; 11]$.",
+      "On compare avec la borne : $f(11) = 2\\,662 - 1\\,089 - 1\\,188 = 385$. (Et $f(-4) = 160$, $f(6) = -540$.)",
+      "Le maximum de $f$ sur $[-4 ; 11]$ est 385, atteint en 11 : le maximum local n'est pas le maximum sur l'intervalle."
+    ],
+    "hint": "Dresse le tableau de variations, sans oublier les valeurs aux bornes.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Dérivation, Contenus : « Tableau de variations, extrémums. »"
+  },
+  {
+    "id": "EX-N020-M-02",
+    "skill_id": "N020",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "$f$ est une fonction polynôme telle que $f'(x) = -2(x - 4)^2$ pour tout réel $x$. En 4, que peut-on dire de $f$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle admet un maximum local en 4",
+        "misconception": "L'élève lit le sommet de la parabole de $f'$ (tournée vers le bas, sommet en 4) comme un maximum de $f$."
+      },
+      {
+        "key": "b",
+        "text": "Elle admet un minimum local en 4",
+        "misconception": "L'élève conclut à un extremum dès que $f'(4) = 0$."
+      },
+      {
+        "key": "c",
+        "text": "Elle n'admet pas d'extremum local en 4",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "$f'(4) = 0$ : la tangente au point d'abscisse 4 est horizontale.",
+      "Mais un carré est positif ou nul, donc $f'(x) = -2(x - 4)^2 \\leqslant 0$ pour tout $x$, et $f'$ ne s'annule qu'en 4. $f'$ ne change pas de signe en 4.",
+      "$f'$ est négative et ne s'annule qu'en un point isolé : $f$ est strictement décroissante sur $\\mathbb{R}$. Elle n'a donc ni maximum ni minimum local en 4."
+    ],
+    "hint": "La dérivée change-t-elle de signe en 4 ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Contenus : « Nombre dérivé en un extrémum, tangente à la courbe représentative. »"
+  }
+]

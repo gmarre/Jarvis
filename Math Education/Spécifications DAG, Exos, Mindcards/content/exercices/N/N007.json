@@ -1,0 +1,164 @@
+[
+  {
+    "id": "EX-N007-D-01",
+    "skill_id": "N007",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "La droite $T$ est la tangente à la courbe de $f$ au point $A$ d'abscisse 1. Que vaut $f'(1)$ ?",
+    "image": "figures/EX-N007-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$-2$",
+        "misconception": "L'élève lit $f(1)$, l'ordonnée du point $A$, au lieu de la pente de la tangente."
+      },
+      {
+        "key": "b",
+        "text": "$2$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{1}{2}$",
+        "misconception": "L'élève divise l'écart des abscisses par l'écart des ordonnées."
+      },
+      {
+        "key": "d",
+        "text": "$-4$",
+        "misconception": "L'élève lit l'ordonnée du point où $T$ coupe l'axe des ordonnées, pas sa pente."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$f'(1)$ est la pente de la tangente $T$ en $A$.",
+      "$T$ passe par $A(1 ; -2)$ et par le point $(2 ; 0)$ : quand $x$ augmente de 1, $y$ augmente de 2.",
+      "La pente de $T$ vaut $\\frac{0 - (-2)}{2 - 1} = 2$, donc $f'(1) = 2$."
+    ],
+    "hint": "Le nombre dérivé en 1 est la pente de la tangente : choisis deux points de $T$ sur le quadrillage.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Capacités attendues : « Déterminer graphiquement un nombre dérivé par la pente de la tangente. Construire la tangente en un point à une courbe représentative connaissant le nombre dérivé. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-N007-D-02",
+    "skill_id": "N007",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "La courbe de $f$ est tracée ci-dessous. Vrai ou faux : $f'(3) > 0$.",
+    "image": "figures/EX-N007-D-02",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$f'(3)$ est la pente de la tangente à la courbe au point d'abscisse 3.",
+      "Entre $x = 2$ et $x = 4$, la courbe monte : la tangente au point d'abscisse 3 monte aussi quand $x$ augmente.",
+      "Une droite qui monte a une pente positive : $f'(3) > 0$. L'affirmation est vraie."
+    ],
+    "hint": "Imagine la tangente au point d'abscisse 3 : monte-t-elle ou descend-elle ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Dérivation, Capacités attendues : « Interpréter géométriquement le nombre dérivé comme coefficient directeur de la tangente. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-N007-E-01",
+    "skill_id": "N007",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "$A$ est le point d'abscisse 2 de la courbe de $f$. Le tableau donne les pentes des sécantes $(AM)$ quand $M$ se rapproche de $A$ sur la courbe. Ces pentes se rapprochent toujours plus du même nombre quand $M$ se rapproche encore de $A$. Vrai ou faux : $f'(2) = 4$.\n\n$$\\begin{array}{|c|c|c|c|} \\hline M \\text{ à droite de } A & 4{,}1 & 4{,}01 & 4{,}001 \\\\ \\hline M \\text{ à gauche de } A & 3{,}9 & 3{,}99 & 3{,}999 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La tangente en $A$ est la position limite des sécantes $(AM)$ quand $M$ se rapproche de $A$ ; $f'(2)$ est la limite de leurs pentes.",
+      "À droite comme à gauche, les pentes se rapprochent de 4 : l'écart à 4 vaut 0,1, puis 0,01, puis 0,001.",
+      "On en déduit $f'(2) = 4$, même si aucune des sécantes du tableau n'a exactement la pente 4. L'affirmation est vraie."
+    ],
+    "hint": "Vers quel nombre les pentes des sécantes se rapprochent-elles, des deux côtés ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Dérivation, Contenus : « Tangente à une courbe en un point, définie comme position limite des sécantes passant par ce point. »"
+  },
+  {
+    "id": "EX-N007-E-02",
+    "skill_id": "N007",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "La courbe de $f$ passe par $A(2 ; -1)$ et $f'(2) = 3$. La tangente à la courbe en $A$ passe par le point $B$ d'abscisse 4. Quelle est l'ordonnée de $B$ ?",
+    "image": null,
+    "answer": {
+      "value": 5
+    },
+    "solution_steps": [
+      "La tangente en $A$ a pour pente $f'(2) = 3$ : quand $x$ augmente de 1, $y$ augmente de 3.",
+      "De $A$ à $B$, l'abscisse augmente de $4 - 2 = 2$, donc l'ordonnée augmente de $3 \\times 2 = 6$.",
+      "L'ordonnée de $B$ est $-1 + 6 = 5$."
+    ],
+    "hint": "La pente de la tangente est $f'(2)$ : de combien monte-t-elle quand $x$ passe de 2 à 4 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Capacités attendues : « Déterminer graphiquement un nombre dérivé par la pente de la tangente. Construire la tangente en un point à une courbe représentative connaissant le nombre dérivé. »"
+  },
+  {
+    "id": "EX-N007-M-01",
+    "skill_id": "N007",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "$A$, $B$ et $C$ sont trois points de la courbe de $f$. En lequel de ces points le nombre dérivé de $f$ est-il le plus grand ?",
+    "image": "figures/EX-N007-M-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "En $A$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "En $B$",
+        "misconception": "L'élève compare les ordonnées des points, c'est-à-dire les images $f(a)$, et non les pentes des tangentes."
+      },
+      {
+        "key": "c",
+        "text": "En $C$",
+        "misconception": "L'élève retient la tangente la plus raide sans regarder son sens : en $C$, elle descend, sa pente est négative."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Le nombre dérivé en un point est la pente de la tangente en ce point.",
+      "En $A$, la courbe monte : la tangente a une pente positive. En $B$, sommet de la courbe, la tangente est horizontale : pente nulle. En $C$, la courbe descend : pente négative.",
+      "Le plus grand des trois nombres dérivés est donc celui de $A$, le seul positif, même si $A$ n'est pas le point le plus haut."
+    ],
+    "hint": "Compare les signes des pentes des trois tangentes plutôt que les hauteurs des points.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Capacités attendues : « Interpréter le nombre dérivé en contexte : pente d’une tangente, vitesse instantanée, cout marginal, etc. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-N007-M-02",
+    "skill_id": "N007",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "La courbe de $f$ passe par $A(-2 ; 1)$ et $f'(-2) = \\frac{1}{2}$. La tangente à la courbe en $A$ coupe l'axe des abscisses en un point. Quelle est l'abscisse de ce point ?",
+    "image": null,
+    "answer": {
+      "value": -4
+    },
+    "solution_steps": [
+      "La tangente en $A$ a pour pente $\\frac{1}{2}$ : quand $x$ augmente de 2, $y$ augmente de 1 ; quand $x$ diminue de 2, $y$ diminue de 1.",
+      "Partant de $A(-2 ; 1)$, il faut que $y$ diminue de 1 pour atteindre l'axe des abscisses : $x$ diminue donc de 2.",
+      "Le point cherché a pour abscisse $-2 - 2 = -4$. Contrôle : la pente entre $(-4 ; 0)$ et $A$ vaut $\\frac{1 - 0}{-2 - (-4)} = \\frac{1}{2}$."
+    ],
+    "hint": "Sur l'axe des abscisses, l'ordonnée vaut 0 : de combien l'ordonnée doit-elle baisser depuis $A$ ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Capacités attendues : « Déterminer graphiquement un nombre dérivé par la pente de la tangente. Construire la tangente en un point à une courbe représentative connaissant le nombre dérivé. »"
+  }
+]

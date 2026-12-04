@@ -1,0 +1,145 @@
+[
+  {
+    "id": "EX-N009-D-01",
+    "skill_id": "N009",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Laquelle de ces fonctions a pour fonction dérivée $x \\mapsto 6x^2$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$x \\mapsto 6x^3$",
+        "misconception": "L'élève augmente l'exposant sans toucher au coefficient : la dérivée de $6x^3$ est $18x^2$."
+      },
+      {
+        "key": "b",
+        "text": "$x \\mapsto 12x$",
+        "misconception": "L'élève dérive $6x^2$ au lieu de chercher la fonction dont la dérivée est $6x^2$."
+      },
+      {
+        "key": "c",
+        "text": "$x \\mapsto 2x^3$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$x \\mapsto 3x^2$",
+        "misconception": "L'élève multiplie le coefficient par l'exposant mais garde l'exposant : la dérivée de $3x^2$ est $6x$, pas $6x^2$."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "La dérivée de $x \\mapsto x^3$ est $x \\mapsto 3x^2$, et $(kf)' = kf'$.",
+      "La dérivée de $x \\mapsto 2x^3$ est donc $x \\mapsto 2 \\times 3x^2 = 6x^2$.",
+      "Les autres : $6x^3$ a pour dérivée $18x^2$, $12x$ a pour dérivée $12$, $3x^2$ a pour dérivée $6x$."
+    ],
+    "hint": "Dérive chacune des fonctions proposées et compare à $6x^2$.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Capacités attendues : « Dans des cas simples, calculer une fonction dérivée en utilisant les propriétés des opérations sur les fonctions dérivables. »"
+  },
+  {
+    "id": "EX-N009-D-02",
+    "skill_id": "N009",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "$f(x) = x^2 - 10x + 4$. En quel point de la courbe de $f$ la tangente est-elle horizontale ? Donne son abscisse.",
+    "image": null,
+    "answer": {
+      "value": 5
+    },
+    "solution_steps": [
+      "La tangente au point d'abscisse $a$ a pour pente $f'(a)$ ; elle est horizontale quand $f'(a) = 0$.",
+      "$f'(x) = 2x - 10$.",
+      "$2x - 10 = 0$ donne $x = 5$."
+    ],
+    "hint": "Une tangente horizontale a une pente nulle : calcule $f'(x)$.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Capacités attendues : « Dans des cas simples, calculer une fonction dérivée en utilisant les propriétés des opérations sur les fonctions dérivables. »"
+  },
+  {
+    "id": "EX-N009-E-01",
+    "skill_id": "N009",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "$f$ et $g$ sont deux fonctions polynômes telles que, pour tout réel $x$, $f'(x) = 3x^2 - 4$ et $g(x) = 2f(x) + 5x$. Donne $g'(x)$ sous forme réduite.",
+    "image": null,
+    "answer": {
+      "value": "6x^2 - 3",
+      "forme": "reduite"
+    },
+    "solution_steps": [
+      "Les règles $(f + g)' = f' + g'$ et $(kf)' = kf'$ donnent $g'(x) = 2f'(x) + 5$, car la dérivée de $x \\mapsto 5x$ est 5.",
+      "$g'(x) = 2(3x^2 - 4) + 5 = 6x^2 - 8 + 5$.",
+      "$g'(x) = 6x^2 - 3$."
+    ],
+    "hint": "Dérive $g$ terme à terme : que devient $2f(x)$ ? Et $5x$ ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Dérivation, Capacités attendues : « Calculer la dérivée d’une fonction polynôme de degré inférieur ou égal à trois. »"
+  },
+  {
+    "id": "EX-N009-E-02",
+    "skill_id": "N009",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "$f(x) = x^3$ et $g(x) = 3x^2$. Vrai ou faux : les tangentes aux courbes de $f$ et de $g$ en leurs points d'abscisse 2 sont parallèles.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Deux droites sont parallèles quand elles ont la même pente ; la pente de la tangente au point d'abscisse 2 est le nombre dérivé en 2.",
+      "$f'(x) = 3x^2$, donc $f'(2) = 12$ ; $g'(x) = 6x$, donc $g'(2) = 12$.",
+      "Les deux tangentes ont la même pente 12 : elles sont parallèles. L'affirmation est vraie."
+    ],
+    "hint": "Compare les pentes des deux tangentes en 2.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Capacités attendues : « Dans des cas simples, calculer une fonction dérivée en utilisant les propriétés des opérations sur les fonctions dérivables. »"
+  },
+  {
+    "id": "EX-N009-M-01",
+    "skill_id": "N009",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "$f(x) = ax^3 - 2x^2$, où $a$ est un réel. On sait que $f'(2) = 28$. Que vaut $a$ ?",
+    "image": null,
+    "answer": {
+      "value": 3
+    },
+    "solution_steps": [
+      "$f'(x) = 3ax^2 - 4x$.",
+      "$f'(2) = 3a \\times 4 - 8 = 12a - 8$.",
+      "$12a - 8 = 28$ donne $12a = 36$, soit $a = 3$. Contrôle : avec $f(x) = 3x^3 - 2x^2$, $f'(2) = 36 - 8 = 28$."
+    ],
+    "hint": "Dérive $f$ en gardant la lettre $a$, puis calcule $f'(2)$.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Capacités attendues : « Dans des cas simples, calculer une fonction dérivée en utilisant les propriétés des opérations sur les fonctions dérivables. »"
+  },
+  {
+    "id": "EX-N009-M-02",
+    "skill_id": "N009",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : deux fonctions polynômes qui ont la même fonction dérivée sont égales.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La dérivée d'une constante est nulle : ajouter une constante à une fonction ne change pas sa dérivée.",
+      "Contre-exemple : $f(x) = x^3$ et $g(x) = x^3 + 5$ ont la même fonction dérivée $x \\mapsto 3x^2$.",
+      "Pourtant $f(0) = 0$ et $g(0) = 5$ : $f$ et $g$ ne sont pas égales. L'affirmation est fausse."
+    ],
+    "hint": "Que devient une constante ajoutée quand on dérive ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Fonction dérivable sur un intervalle. Fonction dérivée. »"
+  }
+]

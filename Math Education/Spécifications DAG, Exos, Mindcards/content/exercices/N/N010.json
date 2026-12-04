@@ -1,0 +1,183 @@
+[
+  {
+    "id": "EX-N010-D-01",
+    "skill_id": "N010",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sur $]0 ; +\\infty[$, la fonction $x \\mapsto \\frac{1}{x^n}$, où $n$ est un entier, a pour dérivée $x \\mapsto -\\frac{5}{x^6}$. Que vaut $n$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$6$",
+        "misconception": "L'élève prend l'exposant du dénominateur de la dérivée, sans voir qu'en dérivant $x^{-n}$ cet exposant passe de $n$ à $n + 1$."
+      },
+      {
+        "key": "b",
+        "text": "$-5$",
+        "misconception": "L'élève lit $\\frac{1}{x^n}$ comme $x^n$ : $x^{-5}$ a bien pour dérivée $-5x^{-6}$, mais $\\frac{1}{x^{-5}} = x^5$."
+      },
+      {
+        "key": "c",
+        "text": "$5$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "$\\frac{1}{x^n} = x^{-n}$, dont la dérivée est $-nx^{-n - 1} = -\\frac{n}{x^{n + 1}}$.",
+      "$-\\frac{n}{x^{n + 1}} = -\\frac{5}{x^6}$ donne $n = 5$, et alors $n + 1 = 6$.",
+      "Contrôle : $\\frac{1}{x^5} = x^{-5}$ a pour dérivée $-5x^{-6} = -\\frac{5}{x^6}$."
+    ],
+    "hint": "Écris $\\frac{1}{x^n}$ comme une puissance de $x$, puis dérive-la.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Fonction dérivée des fonctions carré, cube, inverse, racine carrée. »"
+  },
+  {
+    "id": "EX-N010-D-02",
+    "skill_id": "N010",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Que vaut le nombre dérivé de la fonction racine carrée en 100 ?",
+    "image": null,
+    "answer": {
+      "value": 0.05,
+      "accepted": [
+        "1/20"
+      ]
+    },
+    "solution_steps": [
+      "Pour $x > 0$, la dérivée de $x \\mapsto \\sqrt{x}$ est $x \\mapsto \\frac{1}{2\\sqrt{x}}$.",
+      "En 100 : $\\frac{1}{2\\sqrt{100}} = \\frac{1}{2 \\times 10} = \\frac{1}{20}$.",
+      "Le nombre dérivé vaut $\\frac{1}{20} = 0{,}05$."
+    ],
+    "hint": "Écris la dérivée de la racine carrée, puis remplace $x$ par 100.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Fonction dérivée des fonctions carré, cube, inverse, racine carrée. »"
+  },
+  {
+    "id": "EX-N010-E-01",
+    "skill_id": "N010",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "En quel point d'abscisse strictement positive la tangente à la courbe de la fonction inverse a-t-elle pour pente $-\\frac{1}{4}$ ? Donne son abscisse.",
+    "image": null,
+    "answer": {
+      "value": 2
+    },
+    "solution_steps": [
+      "La dérivée de $x \\mapsto \\frac{1}{x}$ est $x \\mapsto -\\frac{1}{x^2}$ : la pente de la tangente au point d'abscisse $a$ est $-\\frac{1}{a^2}$.",
+      "$-\\frac{1}{a^2} = -\\frac{1}{4}$ donne $a^2 = 4$.",
+      "Avec $a > 0$ : $a = 2$."
+    ],
+    "hint": "Écris la pente de la tangente au point d'abscisse $a$, puis résous.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Fonction dérivée des fonctions carré, cube, inverse, racine carrée. »"
+  },
+  {
+    "id": "EX-N010-E-02",
+    "skill_id": "N010",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Laquelle de ces fonctions, définies sur $]0 ; +\\infty[$, a pour dérivée $x \\mapsto \\frac{1}{2\\sqrt{x}} - \\frac{5}{x^2}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$x \\mapsto \\sqrt{x} + \\frac{5}{x}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$x \\mapsto \\sqrt{x} - \\frac{5}{x}$",
+        "misconception": "L'élève croit que la dérivée de $\\frac{1}{x}$ est $\\frac{1}{x^2}$ : la dérivée de $-\\frac{5}{x}$ est en fait $+\\frac{5}{x^2}$."
+      },
+      {
+        "key": "c",
+        "text": "$x \\mapsto \\frac{1}{2}\\sqrt{x} + \\frac{5}{x}$",
+        "misconception": "L'élève croit que la dérivée de $\\sqrt{x}$ est $\\frac{1}{\\sqrt{x}}$ et divise par 2."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La dérivée de $\\sqrt{x}$ est $\\frac{1}{2\\sqrt{x}}$.",
+      "La dérivée de $\\frac{5}{x} = 5 \\times \\frac{1}{x}$ est $5 \\times \\left(-\\frac{1}{x^2}\\right) = -\\frac{5}{x^2}$.",
+      "$x \\mapsto \\sqrt{x} + \\frac{5}{x}$ a donc pour dérivée $x \\mapsto \\frac{1}{2\\sqrt{x}} - \\frac{5}{x^2}$."
+    ],
+    "hint": "Dérive chaque proposition terme à terme.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Fonction dérivée des fonctions carré, cube, inverse, racine carrée. »"
+  },
+  {
+    "id": "EX-N010-M-01",
+    "skill_id": "N010",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "On veut démontrer que la fonction inverse a pour dérivée $x \\mapsto -\\frac{1}{x^2}$ sur $]-\\infty ; 0[$ et sur $]0 ; +\\infty[$. Remets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Quand $h$ tend vers 0, $a(a + h)$ tend vers $a^2$ : ce taux tend vers $-\\frac{1}{a^2}$. La dérivée de la fonction inverse est donc $x \\mapsto -\\frac{1}{x^2}$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Au même dénominateur, le numérateur de ce taux vaut $\\frac{1}{a + h} - \\frac{1}{a} = \\frac{a - (a + h)}{a(a + h)} = \\frac{-h}{a(a + h)}$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Pour $a$ non nul et $h$ non nul tel que $a + h \\neq 0$, le taux de variation de la fonction inverse entre $a$ et $a + h$ est $\\frac{\\frac{1}{a + h} - \\frac{1}{a}}{h}$.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "En divisant ce quotient par $h$, non nul, le taux vaut $\\frac{-1}{a(a + h)}$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c,b,d,a"
+    },
+    "solution_steps": [
+      "c : pour $a$ non nul, on écrit le taux de variation entre $a$ et $a + h$.",
+      "b : on réduit la différence des deux quotients au même dénominateur.",
+      "d : on divise par $h$, non nul.",
+      "a : on fait tendre $h$ vers 0 et on conclut. L'ordre est c, b, d, a."
+    ],
+    "hint": "Par quoi commence le calcul d'un nombre dérivé ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Démonstrations : « Fonction dérivée de la fonction carrée, de la fonction inverse. »"
+  },
+  {
+    "id": "EX-N010-M-02",
+    "skill_id": "N010",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Pour $x$ non nul, $f(x) = \\frac{x^3 + 2}{x}$. Donne $f'(x)$.",
+    "image": null,
+    "answer": {
+      "value": "2x - 2/x^2",
+      "forme": "expression"
+    },
+    "solution_steps": [
+      "Pour $x$ non nul, $f(x) = \\frac{x^3}{x} + \\frac{2}{x} = x^2 + \\frac{2}{x}$.",
+      "La dérivée de $x^2$ est $2x$ ; celle de $\\frac{2}{x} = 2 \\times \\frac{1}{x}$ est $2 \\times \\left(-\\frac{1}{x^2}\\right) = -\\frac{2}{x^2}$.",
+      "$f'(x) = 2x - \\frac{2}{x^2}$."
+    ],
+    "hint": "Sépare la fraction en deux termes que tu sais dériver.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Fonction dérivée des fonctions carré, cube, inverse, racine carrée. »"
+  }
+]

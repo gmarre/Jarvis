@@ -1,0 +1,186 @@
+[
+  {
+    "id": "EX-N019-D-01",
+    "skill_id": "N019",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le tableau donne le signe de $f'(x)$ pour une fonction $f$ définie sur $[-4 ; 5]$. Sur quel intervalle $f$ est-elle décroissante ?",
+    "image": "figures/EX-N019-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$[-2 ; 1]$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$[-4 ; -2]$ et $[1 ; 5]$",
+        "misconception": "L'élève associe le signe + de la dérivée à une fonction décroissante : c'est l'inverse."
+      },
+      {
+        "key": "c",
+        "text": "$[-4 ; 1]$",
+        "misconception": "L'élève prend pour intervalle de décroissance tout ce qui précède le zéro où $f'$ redevient positive, sans voir que $f'$ est positive sur $[-4 ; -2]$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "$f$ est décroissante là où $f'(x)$ est négatif ou nul.",
+      "D'après le tableau, $f'(x) \\leqslant 0$ pour $x$ entre $-2$ et 1.",
+      "$f$ est décroissante sur $[-2 ; 1]$ ; elle est croissante sur $[-4 ; -2]$ et sur $[1 ; 5]$."
+    ],
+    "hint": "Où la dérivée est-elle négative ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Contenus : « Lien entre le sens de variation d’une fonction dérivable sur un intervalle et signe de sa fonction dérivée ; caractérisation des fonctions constantes. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-N019-D-02",
+    "skill_id": "N019",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "$f$ est une fonction polynôme définie sur $[0 ; 8]$, et $f'(x) < 0$ pour tout $x$ de $]0 ; 8[$. Vrai ou faux : $f(2) < f(7)$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La dérivée est strictement négative à l'intérieur de $[0 ; 8]$ : $f$ est strictement décroissante sur $[0 ; 8]$.",
+      "Comme $2 < 7$, on a $f(2) > f(7)$.",
+      "L'affirmation $f(2) < f(7)$ est fausse."
+    ],
+    "hint": "Quel est le sens de variation de $f$ sur $[0 ; 8]$ ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Dérivation, Contenus : « Sens de variation d’une fonction, lien avec le signe de la dérivée. »"
+  },
+  {
+    "id": "EX-N019-E-01",
+    "skill_id": "N019",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "La droite tracée représente la fonction dérivée $f'$ d'une fonction $f$ définie sur $[-3 ; 5]$. Que peut-on dire de $f$ ?",
+    "image": "figures/EX-N019-E-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$f$ est décroissante sur $[-3 ; 5]$",
+        "misconception": "L'élève lit les variations de $f'$ (la droite descend) au lieu de son signe."
+      },
+      {
+        "key": "b",
+        "text": "$f$ est décroissante sur $[-3 ; -1]$ et croissante sur $[-1 ; 5]$",
+        "misconception": "L'élève inverse le lien : une dérivée positive donne une fonction croissante."
+      },
+      {
+        "key": "c",
+        "text": "$f$ est croissante sur $[-3 ; -1]$ et décroissante sur $[-1 ; 5]$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$f$ est positive sur $[-3 ; -1]$ et négative sur $[-1 ; 5]$",
+        "misconception": "L'élève prend le signe de $f'$ pour le signe de $f$."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On lit le signe de $f'(x)$ : la droite est au-dessus de l'axe des abscisses pour $x < -1$ et en dessous pour $x > -1$ ; elle le coupe en $-1$.",
+      "$f'(x) \\geqslant 0$ sur $[-3 ; -1]$ : $f$ y est croissante. $f'(x) \\leqslant 0$ sur $[-1 ; 5]$ : $f$ y est décroissante.",
+      "Que la droite descende ne compte pas : seul le signe de $f'$ donne le sens de variation de $f$."
+    ],
+    "hint": "Lis le signe de $f'(x)$, pas le sens de la droite.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Contenus : « Lien entre le sens de variation d’une fonction dérivable sur un intervalle et signe de sa fonction dérivée ; caractérisation des fonctions constantes. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-N019-E-02",
+    "skill_id": "N019",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "$f(x) = -2x^2 + 12x - 5$ pour $x$ dans $[0 ; 2]$. Quelle est la plus grande valeur prise par $f$ sur $[0 ; 2]$ ?",
+    "image": null,
+    "answer": {
+      "value": 11
+    },
+    "solution_steps": [
+      "$f'(x) = -4x + 12$.",
+      "Pour $x$ dans $[0 ; 2]$, $-4x \\geqslant -8$, donc $f'(x) \\geqslant 4 > 0$ : $f$ est strictement croissante sur $[0 ; 2]$.",
+      "Sa plus grande valeur sur $[0 ; 2]$ est donc $f(2) = -8 + 24 - 5 = 11$."
+    ],
+    "hint": "Étudie le signe de $f'(x)$ pour $x$ entre 0 et 2 : où $f$ prend-elle sa plus grande valeur ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Dérivation, Capacités attendues : « Déterminer le sens de variation et les extrémums d’une fonction polynôme de degré inférieur ou égal à 3. »"
+  },
+  {
+    "id": "EX-N019-M-01",
+    "skill_id": "N019",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "$f(x) = x^3 + 12x - 13$. Quelle affirmation est vraie ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$f$ est croissante, puis décroissante, puis croissante sur $\\mathbb{R}$",
+        "misconception": "L'élève suppose qu'une fonction de degré 3 a toujours un maximum et un minimum, sans étudier $f'$."
+      },
+      {
+        "key": "b",
+        "text": "$f$ est croissante sur $\\mathbb{R}$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$f$ est décroissante sur $[-2 ; 2]$",
+        "misconception": "L'élève confond avec $x^3 - 12x$, dont la dérivée $3x^2 - 12$ est négative sur $[-2 ; 2]$."
+      },
+      {
+        "key": "d",
+        "text": "$f$ est croissante sur $[1 ; +\\infty[$ seulement",
+        "misconception": "L'élève étudie le signe de $f(x)$, positif à partir de 1, au lieu de celui de $f'(x)$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$f'(x) = 3x^2 + 12$.",
+      "Un carré est positif ou nul : $3x^2 \\geqslant 0$, donc $f'(x) \\geqslant 12 > 0$ pour tout réel $x$.",
+      "La dérivée est strictement positive sur $\\mathbb{R}$ : $f$ est strictement croissante sur $\\mathbb{R}$."
+    ],
+    "hint": "Étudie le signe de $f'(x)$ : peut-elle s'annuler ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Capacités attendues : « Étudier les variations d’une fonction. Déterminer les extrémums. »"
+  },
+  {
+    "id": "EX-N019-M-02",
+    "skill_id": "N019",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour tout réel $x$, $f(x) = x^3 - 9x^2 + bx$, où $b$ est un réel. On sait que $f$ est décroissante sur $[-3 ; 9]$ et croissante sur $[9 ; +\\infty[$. Que vaut $b$ ?",
+    "image": null,
+    "answer": {
+      "value": -81
+    },
+    "solution_steps": [
+      "$f'(x) = 3x^2 - 18x + b$.",
+      "$f$ est décroissante sur $[-3 ; 9]$, donc $f'(9) \\leqslant 0$ ; elle est croissante sur $[9 ; +\\infty[$, donc $f'(9) \\geqslant 0$. Ainsi $f'(9) = 0$.",
+      "$f'(9) = 243 - 162 + b = 81 + b$, et $81 + b = 0$ donne $b = -81$.",
+      "Contrôle : $f'(x) = 3x^2 - 18x - 81 = 3(x - 9)(x + 3)$ est négative sur $[-3 ; 9]$ et positive sur $[9 ; +\\infty[$."
+    ],
+    "hint": "Le réel 9 appartient aux deux intervalles : que dit chacun sur le signe de $f'(9)$ ?",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Dérivation, Capacités attendues : « Déterminer le sens de variation et les extrémums d’une fonction polynôme de degré inférieur ou égal à 3. »"
+  }
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "EX-N006-D-01",
+    "skill_id": "N006",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "$A$ et $B$ sont les points de la courbe de $f$ d'abscisses 1 et 5. Que vaut le taux de variation de $f$ entre 1 et 5 ?",
+    "image": "figures/EX-N006-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{7}{4}$",
+        "misconception": "L'élève calcule $6 - (-1)$ au numérateur mais garde $5 - 1$ au dénominateur : il inverse l'ordre en haut seulement."
+      },
+      {
+        "key": "b",
+        "text": "$-7$",
+        "misconception": "L'élève donne la variation $f(5) - f(1)$ sans la diviser par l'écart des abscisses."
+      },
+      {
+        "key": "c",
+        "text": "$-\\frac{7}{4}$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$-\\frac{4}{7}$",
+        "misconception": "L'élève divise l'écart des abscisses par celui des ordonnées."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On lit sur la figure $f(1) = 6$ (point $A$) et $f(5) = -1$ (point $B$).",
+      "Le taux de variation est $\\frac{f(5) - f(1)}{5 - 1} = \\frac{-1 - 6}{4} = -\\frac{7}{4}$.",
+      "C'est la pente de la sécante $(AB)$ : négative, car $B$ est plus bas que $A$."
+    ],
+    "hint": "Lis les ordonnées de $A$ et de $B$, puis divise l'écart des ordonnées par l'écart des abscisses.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Capacités attendues : « Calculer un taux de variation, la pente d’une sécante. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-N006-D-02",
+    "skill_id": "N006",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Une fonction $f$ est décroissante sur $[1 ; 6]$. Vrai ou faux : le taux de variation de $f$ entre 2 et 5 est négatif ou nul.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "2 et 5 sont dans $[1 ; 6]$ et $2 < 5$. Comme $f$ est décroissante sur $[1 ; 6]$, $f(5) \\leqslant f(2)$.",
+      "Donc $f(5) - f(2) \\leqslant 0$, et $5 - 2 = 3$ est positif.",
+      "Le taux $\\frac{f(5) - f(2)}{5 - 2}$ est un quotient d'un nombre négatif ou nul par un nombre positif : il est négatif ou nul. L'affirmation est vraie."
+    ],
+    "hint": "Compare $f(2)$ et $f(5)$ avec la définition d'une fonction décroissante.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Contenus : « Fonctions monotones sur un intervalle, lien avec le signe du taux de variation. »"
+  },
+  {
+    "id": "EX-N006-E-01",
+    "skill_id": "N006",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le tableau donne la masse $m(t)$, en grammes, d'un glaçon $t$ minutes après sa sortie du congélateur. Sur quel intervalle de temps la masse diminue-t-elle le plus vite en moyenne ?\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline t & 0 & 2 & 5 & 9 \\\\ \\hline m(t) & 60 & 52 & 43 & 35 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Entre 0 et 2 minutes",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Entre 2 et 5 minutes",
+        "misconception": "L'élève compare les variations $m(b) - m(a)$ (9 g ici) sans les diviser par les durées."
+      },
+      {
+        "key": "c",
+        "text": "Entre 5 et 9 minutes",
+        "misconception": "L'élève divise la durée par la baisse de masse : $\\frac{4}{8}$ est le plus grand de ces quotients."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On compare les taux de variation de $m$ sur chaque intervalle.",
+      "Entre 0 et 2 : $\\frac{52 - 60}{2} = -4$ g par minute. Entre 2 et 5 : $\\frac{43 - 52}{3} = -3$ g par minute. Entre 5 et 9 : $\\frac{35 - 43}{4} = -2$ g par minute.",
+      "La baisse moyenne par minute est la plus forte entre 0 et 2 minutes (4 g par minute), même si la plus grande baisse totale (9 g) a lieu entre 2 et 5."
+    ],
+    "hint": "Calcule la baisse moyenne par minute sur chaque intervalle.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Taux de variation. Sécantes à la courbe représentative d’une fonction en un point donné. »"
+  },
+  {
+    "id": "EX-N006-E-02",
+    "skill_id": "N006",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un parapente est à 1 200 m d'altitude. Sur les 20 minutes suivantes, le taux de variation de son altitude vaut $-45$ m par minute. Quelle est alors son altitude, en mètres ?",
+    "image": null,
+    "answer": {
+      "value": 300,
+      "unit": "m"
+    },
+    "solution_steps": [
+      "On note $z(t)$ l'altitude en mètres, $t$ minutes après le premier relevé. Le taux de variation entre 0 et 20 est $\\frac{z(20) - z(0)}{20 - 0} = -45$.",
+      "Donc $z(20) - 1\\,200 = -45 \\times 20 = -900$ : le parapente perd 900 m.",
+      "$z(20) = 1\\,200 - 900 = 300$ : 20 minutes plus tard, le parapente est à 300 m d'altitude."
+    ],
+    "hint": "Écris le taux de variation sur ces 20 minutes avec l'altitude inconnue ; un taux négatif indique une descente.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Objectifs : « en cinématique, on peut interpréter un taux de variation comme une vitesse moyenne et un nombre dérivé comme une vitesse instantanée ; »"
+  },
+  {
+    "id": "EX-N006-M-01",
+    "skill_id": "N006",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : si le taux de variation d'une fonction $f$ entre 0 et 4 est positif, alors $f$ est croissante sur $[0 ; 4]$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Un taux positif compare seulement $f(0)$ et $f(4)$ ; il ne dit rien des valeurs entre 0 et 4.",
+      "Contre-exemple : $f(x) = x^2 - 3x + 3$. On a $f(0) = 3$ et $f(4) = 7$ : le taux entre 0 et 4 vaut $\\frac{7 - 3}{4} = 1$, positif.",
+      "Mais $f(1) = 1$ : on a $0 < 1$ et $f(1) < f(0)$, donc $f$ n'est pas croissante sur $[0 ; 4]$. L'affirmation est fausse."
+    ],
+    "hint": "Un seul taux compare deux images. Cherche une fonction qui descend puis remonte entre 0 et 4.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Contenus : « Fonctions monotones sur un intervalle, lien avec le signe du taux de variation. »"
+  },
+  {
+    "id": "EX-N006-M-02",
+    "skill_id": "N006",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une voiture démarre : $t$ secondes après le départ, elle a parcouru $d(t) = 2t^2$ mètres. Au bout de combien de secondes sa vitesse moyenne depuis le départ atteint-elle 14 m/s ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "unit": "s"
+    },
+    "solution_steps": [
+      "La vitesse moyenne entre 0 et $T$ (avec $T > 0$) est le taux de variation de $d$ entre 0 et $T$ : $\\frac{d(T) - d(0)}{T - 0} = \\frac{2T^2 - 0}{T} = 2T$.",
+      "On cherche $T$ tel que $2T = 14$, soit $T = 7$.",
+      "Contrôle : $d(7) = 98$ m parcourus en 7 s, soit $\\frac{98}{7} = 14$ m/s de moyenne."
+    ],
+    "hint": "Exprime la vitesse moyenne entre 0 et un instant $T$ en fonction de $T$, puis simplifie.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Objectifs : « en cinématique, on peut interpréter un taux de variation comme une vitesse moyenne et un nombre dérivé comme une vitesse instantanée ; »"
+  }
+]

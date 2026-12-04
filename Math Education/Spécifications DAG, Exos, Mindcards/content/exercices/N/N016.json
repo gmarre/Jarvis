@@ -1,0 +1,168 @@
+[
+  {
+    "id": "EX-N016-D-01",
+    "skill_id": "N016",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "$u$ et $v$ sont deux fonctions dérivables sur $\\mathbb{R}$, avec $u(1) = 3$, $u'(1) = 2$, $v(1) = -1$ et $v'(1) = 4$. On pose $f = uv$. Que vaut $f'(1)$ ?",
+    "image": null,
+    "answer": {
+      "value": 10
+    },
+    "solution_steps": [
+      "$(uv)' = u'v + uv'$.",
+      "$f'(1) = u'(1)v(1) + u(1)v'(1) = 2 \\times (-1) + 3 \\times 4$.",
+      "$f'(1) = -2 + 12 = 10$."
+    ],
+    "hint": "Écris la formule de la dérivée d'un produit, puis remplace.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Opérations sur les fonctions dérivables : somme, produit, inverse, quotient. »"
+  },
+  {
+    "id": "EX-N016-D-02",
+    "skill_id": "N016",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Pour $x > 0$, $f(x) = x^2\\sqrt{x}$. Vrai ou faux : $f'(1) = 1$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$f = uv$ avec $u(x) = x^2$, $u'(x) = 2x$, $v(x) = \\sqrt{x}$, $v'(x) = \\frac{1}{2\\sqrt{x}}$ ; $(uv)' = u'v + uv'$.",
+      "$f'(x) = 2x\\sqrt{x} + \\frac{x^2}{2\\sqrt{x}}$, donc $f'(1) = 2 + \\frac{1}{2} = \\frac{5}{2}$.",
+      "$f'(1) = \\frac{5}{2}$, pas 1 (1 est ce que donne le produit des dérivées $2x \\times \\frac{1}{2\\sqrt{x}}$ en 1). L'affirmation est fausse."
+    ],
+    "hint": "Écris $f$ comme un produit $uv$ et applique la formule de la dérivée d'un produit.",
+    "estimated_duration_s": 55,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Opérations sur les fonctions dérivables : somme, produit, inverse, quotient. »"
+  },
+  {
+    "id": "EX-N016-E-01",
+    "skill_id": "N016",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Pour tout réel $x$, $f(x) = \\frac{x}{x^2 + 49}$. En quel réel $x$ strictement positif la tangente à la courbe de $f$ est-elle horizontale ?",
+    "image": null,
+    "answer": {
+      "value": 7
+    },
+    "solution_steps": [
+      "$f = \\frac{u}{v}$ avec $u(x) = x$, $u'(x) = 1$, $v(x) = x^2 + 49$, $v'(x) = 2x$ ; $v$ ne s'annule pas.",
+      "$f'(x) = \\frac{1 \\times (x^2 + 49) - x \\times 2x}{(x^2 + 49)^2} = \\frac{49 - x^2}{(x^2 + 49)^2}$.",
+      "La tangente est horizontale quand $f'(x) = 0$, soit $49 - x^2 = 0$, $x^2 = 49$. Avec $x > 0$ : $x = 7$."
+    ],
+    "hint": "Une tangente horizontale a une pente nulle : quand le numérateur de $f'(x)$ s'annule-t-il ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Opérations sur les fonctions dérivables : somme, produit, inverse, quotient. »"
+  },
+  {
+    "id": "EX-N016-E-02",
+    "skill_id": "N016",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Léo dérive $f(x) = \\frac{x^2}{x + 1}$, pour $x \\neq -1$, et écrit $f'(x) = \\frac{2x(x + 1) + x^2}{(x + 1)^2}$. Quelle correction faut-il faire ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le dénominateur doit être $x + 1$, sans carré",
+        "misconception": "L'élève oublie que la formule du quotient divise par $v^2$ : le dénominateur de Léo est juste."
+      },
+      {
+        "key": "b",
+        "text": "Le numérateur doit être $2x$",
+        "misconception": "L'élève ne garde au numérateur que la dérivée $u' = 2x$ et oublie les produits $u'v$ et $uv'$ de la formule."
+      },
+      {
+        "key": "c",
+        "text": "Le numérateur doit être $2x(x + 1) - x^2$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Le numérateur doit être $x^2 - 2x(x + 1)$",
+        "misconception": "L'élève inverse l'ordre au numérateur : c'est $u'v - uv'$, pas $uv' - u'v$."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "$f = \\frac{u}{v}$ avec $u(x) = x^2$, $u'(x) = 2x$, $v(x) = x + 1$, $v'(x) = 1$.",
+      "$\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$ : le numérateur est $2x(x + 1) - x^2 \\times 1$, avec un signe moins.",
+      "Léo a mis un signe plus. Le bon numérateur vaut $2x^2 + 2x - x^2 = x^2 + 2x$ : $f'(x) = \\frac{x^2 + 2x}{(x + 1)^2}$."
+    ],
+    "hint": "Écris la formule de la dérivée d'un quotient et compare avec Léo, terme par terme.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Opérations sur les fonctions dérivables : somme, produit, inverse, quotient. »"
+  },
+  {
+    "id": "EX-N016-M-01",
+    "skill_id": "N016",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "$u$ et $v$ sont dérivables en $a$. On veut démontrer que $(uv)'(a) = u'(a)v(a) + u(a)v'(a)$. Remets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "On divise cette égalité par $h$, non nul : le taux de variation de $uv$ entre $a$ et $a + h$ vaut $\\frac{u(a + h) - u(a)}{h} \\times v(a + h) + u(a) \\times \\frac{v(a + h) - v(a)}{h}$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Donc la limite de ce taux est $u'(a)v(a) + u(a)v'(a)$ : c'est $(uv)'(a)$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Quand $h$ tend vers 0, les deux taux de cette somme tendent vers $u'(a)$ et $v'(a)$, et $v(a + h)$ tend vers $v(a)$.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "En retranchant et en ajoutant $u(a)v(a + h)$ : $u(a + h)v(a + h) - u(a)v(a) = [u(a + h) - u(a)]v(a + h) + u(a)[v(a + h) - v(a)]$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d,a,c,b"
+    },
+    "solution_steps": [
+      "d : on décompose la différence $u(a + h)v(a + h) - u(a)v(a)$.",
+      "a : on divise par $h$ pour faire apparaître deux taux de variation.",
+      "c : on fait tendre $h$ vers 0 dans chaque morceau.",
+      "b : on conclut. L'ordre est d, a, c, b."
+    ],
+    "hint": "Quel calcul fait apparaître les taux de variation de $u$ et de $v$ ?",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Démonstrations : « Fonction dérivée d’un produit. »"
+  },
+  {
+    "id": "EX-N016-M-02",
+    "skill_id": "N016",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Pour tout réel $x$, $f(x) = \\frac{1}{x^2 - 4x + 5}$ ; le dénominateur ne s'annule jamais. Donne $f'(x)$.",
+    "image": null,
+    "answer": {
+      "value": "(4 - 2x)/(x^2 - 4x + 5)^2",
+      "forme": "expression"
+    },
+    "solution_steps": [
+      "$f = \\frac{1}{v}$ avec $v(x) = x^2 - 4x + 5$ et $v'(x) = 2x - 4$.",
+      "$\\left(\\frac{1}{v}\\right)' = -\\frac{v'}{v^2}$.",
+      "$f'(x) = -\\frac{2x - 4}{(x^2 - 4x + 5)^2} = \\frac{4 - 2x}{(x^2 - 4x + 5)^2}$."
+    ],
+    "hint": "Utilise la dérivée de l'inverse d'une fonction.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Opérations sur les fonctions dérivables : somme, produit, inverse, quotient. »"
+  }
+]

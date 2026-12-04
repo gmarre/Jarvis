@@ -1,0 +1,189 @@
+[
+  {
+    "id": "EX-N036-D-01",
+    "skill_id": "N036",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On sait que $f(4) = 42$ et que, pour tout réel $h$, $f(4 + h) = (h + 7)^2 - 7$. Que vaut $f'(4)$ ?",
+    "image": null,
+    "answer": {
+      "value": 14
+    },
+    "solution_steps": [
+      "Pour $h$ non nul : $f(4 + h) - f(4) = h^2 + 14h + 49 - 7 - 42 = h^2 + 14h$.",
+      "Le taux de variation entre 4 et $4 + h$ est $\\frac{h^2 + 14h}{h} = h + 14$.",
+      "Quand $h$ tend vers 0, $h + 14$ tend vers 14 : $f'(4) = 14$."
+    ],
+    "hint": "Calcule $f(4 + h) - f(4)$, divise par $h$, puis fais tendre $h$ vers 0.",
+    "estimated_duration_s": 55,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Objectifs : « le calcul algébrique du taux de variation dans des cas qui s’y prêtent : fonctions du second degré, fonction inverse ; »"
+  },
+  {
+    "id": "EX-N036-D-02",
+    "skill_id": "N036",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "$f(x) = 2x$ si $x \\geqslant 0$ et $f(x) = -x$ si $x < 0$. Pour $h$ non nul, $\\frac{f(h) - f(0)}{h}$ vaut 2 si $h > 0$ et $-1$ si $h < 0$. Que peut-on en conclure ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$f'(0) = 2$, valeur du taux pour $h > 0$",
+        "misconception": "L'élève ne regarde que les valeurs positives de $h$."
+      },
+      {
+        "key": "b",
+        "text": "$f'(0) = -1$, valeur du taux pour $h < 0$",
+        "misconception": "L'élève ne regarde que les valeurs négatives de $h$."
+      },
+      {
+        "key": "c",
+        "text": "$f'(0) = \\frac{1}{2}$, moyenne des deux valeurs du taux",
+        "misconception": "L'élève fait la moyenne des deux valeurs du taux."
+      },
+      {
+        "key": "d",
+        "text": "$f$ n'a pas de nombre dérivé en 0",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le nombre dérivé en 0 serait la limite du taux $\\frac{f(h) - f(0)}{h}$ quand $h$ tend vers 0, par valeurs positives comme négatives.",
+      "Ce taux reste égal à 2 pour $h > 0$ et à $-1$ pour $h < 0$, aussi petit que soit $h$ : il ne se rapproche d'aucun nombre unique.",
+      "$f$ n'a pas de nombre dérivé en 0, bien que sa courbe soit sans saut."
+    ],
+    "hint": "Le taux se rapproche-t-il d'un même nombre des deux côtés de 0 ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Contenus : « Fonction valeur absolue : étude de la dérivabilité en 0. »"
+  },
+  {
+    "id": "EX-N036-E-01",
+    "skill_id": "N036",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Pour tout réel $h$ non nul, le taux de variation de $f$ entre 1 et $1 + h$ vaut $4 + h$. Laquelle de ces fonctions peut être $f$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$x \\mapsto x^2 + 2x - 7$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$x \\mapsto 2x^2 - 3$",
+        "misconception": "L'élève voit que les deux fonctions ont le même nombre dérivé 4 en 1, sans vérifier le terme en $h$ : ici le taux vaut $4 + 2h$."
+      },
+      {
+        "key": "c",
+        "text": "$x \\mapsto x^2 + 4x - 7$",
+        "misconception": "L'élève lit le 4 du taux comme le coefficient de $x$ ; le taux vaut ici $6 + h$."
+      },
+      {
+        "key": "d",
+        "text": "$x \\mapsto 4x + 1$",
+        "misconception": "L'élève ne garde que la limite 4 ; pour une fonction affine, le taux ne dépend pas de $h$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Pour $f(x) = x^2 + 2x - 7$ : $f(1 + h) - f(1) = (1 + 2h + h^2) + (2 + 2h) - 7 - (-4) = 4h + h^2$.",
+      "Divisé par $h$ non nul : $4 + h$. C'est le taux donné.",
+      "Les autres taux : $2x^2 - 3$ donne $4 + 2h$, $x^2 + 4x - 7$ donne $6 + h$, $4x + 1$ donne $4$."
+    ],
+    "hint": "Calcule le taux de variation entre 1 et $1 + h$ pour chaque fonction proposée.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Objectifs : « le calcul algébrique du taux de variation dans des cas qui s’y prêtent : fonctions du second degré, fonction inverse ; »"
+  },
+  {
+    "id": "EX-N036-E-02",
+    "skill_id": "N036",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "$f(x) = x^2 + kx$, où $k$ est un réel. Pour tout réel $h$ non nul, $\\frac{f(-1 + h) - f(-1)}{h} = h + 3$. Que vaut $k$ ?",
+    "image": null,
+    "answer": {
+      "value": 5
+    },
+    "solution_steps": [
+      "$f(-1 + h) - f(-1) = (1 - 2h + h^2 - k + kh) - (1 - k) = -2h + h^2 + kh$.",
+      "Divisé par $h$ non nul : $-2 + k + h$.",
+      "$-2 + k + h = h + 3$ pour tout $h$ non nul donne $-2 + k = 3$, soit $k = 5$."
+    ],
+    "hint": "Calcule $f(-1 + h) - f(-1)$ en gardant la lettre $k$, puis divise par $h$.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Objectifs : « le calcul algébrique du taux de variation dans des cas qui s’y prêtent : fonctions du second degré, fonction inverse ; »"
+  },
+  {
+    "id": "EX-N036-M-01",
+    "skill_id": "N036",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "On veut démontrer que la fonction $f$, définie sur $[0 ; +\\infty[$ par $f(x) = \\sqrt{x}$, n'a pas de nombre dérivé en 0. Remets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Comme $h = \\sqrt{h} \\times \\sqrt{h}$, ce taux vaut $\\frac{1}{\\sqrt{h}}$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Ce taux n'a donc pas de limite finie : $f$ n'a pas de nombre dérivé en 0.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Pour $h > 0$, le taux de variation de $f$ entre 0 et $h$ est $\\frac{\\sqrt{h} - \\sqrt{0}}{h} = \\frac{\\sqrt{h}}{h}$.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Quand $h$ tend vers 0, $\\sqrt{h}$ tend vers 0, donc $\\frac{1}{\\sqrt{h}}$ devient aussi grand qu'on veut.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c,a,d,b"
+    },
+    "solution_steps": [
+      "c : on écrit le taux de variation entre 0 et $h$, pour $h > 0$.",
+      "a : on le simplifie en $\\frac{1}{\\sqrt{h}}$.",
+      "d : on regarde ce qu'il devient quand $h$ tend vers 0.",
+      "b : on conclut. L'ordre est c, a, d, b."
+    ],
+    "hint": "Par quel calcul commence-t-on pour étudier un nombre dérivé en 0 ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Démonstrations : « La fonction racine carrée n’est pas dérivable en 0. »"
+  },
+  {
+    "id": "EX-N036-M-02",
+    "skill_id": "N036",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "$f(x) = 2x^2 - 9x$. En calculant la limite du taux de variation de $f$ entre $a$ et $a + h$, trouve le réel $a$ tel que $f'(a) = 7$.",
+    "image": null,
+    "answer": {
+      "value": 4
+    },
+    "solution_steps": [
+      "$f(a + h) - f(a) = (2a^2 + 4ah + 2h^2 - 9a - 9h) - (2a^2 - 9a) = 4ah + 2h^2 - 9h$.",
+      "Pour $h$ non nul, le taux vaut $4a + 2h - 9$ ; quand $h$ tend vers 0, il tend vers $4a - 9$ : $f'(a) = 4a - 9$.",
+      "$4a - 9 = 7$ donne $4a = 16$, soit $a = 4$."
+    ],
+    "hint": "Développe $(a + h)^2$ sans oublier le double produit, puis simplifie par $h$.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Objectifs : « le calcul algébrique du taux de variation dans des cas qui s’y prêtent : fonctions du second degré, fonction inverse ; »"
+  }
+]

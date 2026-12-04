@@ -1,0 +1,186 @@
+[
+  {
+    "id": "EX-N044-D-01",
+    "skill_id": "N044",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "La courbe d'une fonction $f$, définie pour tout $x$ compris entre $-4$ et 4, est tracée. Que peut-on dire de $f$ ?",
+    "image": "figures/EX-N044-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$f$ est paire",
+        "misconception": "L'élève voit une courbe régulière et conclut sans chercher le symétrique d'un point par rapport à l'axe des ordonnées : $f(-2) = 3$ et $f(2) = -3$."
+      },
+      {
+        "key": "b",
+        "text": "$f$ est impaire",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$f$ n'est ni paire ni impaire",
+        "misconception": "L'élève ne cherche qu'une symétrie par rapport à l'axe des ordonnées et oublie la symétrie par rapport à l'origine."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "La courbe est symétrique par rapport à l'origine du repère : le point $(2 ; -3)$ est le symétrique de $(-2 ; 3)$, et $(4 ; 1)$ celui de $(-4 ; -1)$.",
+      "Une courbe symétrique par rapport à l'origine est celle d'une fonction impaire : $f(-x) = -f(x)$.",
+      "Elle n'est pas paire : $f(2) = -3$ alors que $f(-2) = 3$."
+    ],
+    "hint": "La courbe a-t-elle un axe de symétrie, ou un centre de symétrie ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Contenus : « Représentation algébrique et graphique de fonctions paires, impaires. Traduction géométrique. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-N044-D-02",
+    "skill_id": "N044",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "La fonction $f$ est définie seulement pour les réels $x$ compris entre $-2$ et 3, par $f(x) = x^2$. Vrai ou faux : $f$ est paire.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Une fonction paire est définie sur un ensemble symétrique par rapport à 0 : si $x$ y est, $-x$ aussi.",
+      "Ici, $f$ est définie en 3 mais pas en $-3$ : $f(-3)$ n'existe pas.",
+      "Les réels où $f$ est définie ne forment pas un ensemble symétrique par rapport à 0 : $f$ n'est pas paire, même si $(-x)^2 = x^2$. L'affirmation est fausse."
+    ],
+    "hint": "Les réels où $f$ est définie forment-ils un ensemble symétrique par rapport à 0 ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Contenus : « Représentation algébrique et graphique de fonctions paires, impaires. Traduction géométrique. »"
+  },
+  {
+    "id": "EX-N044-E-01",
+    "skill_id": "N044",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "$f$ est une fonction paire, définie pour $x$ compris entre $-4$ et 4. Sa courbe est tracée pour $x$ compris entre 0 et 4. Combien de nombres ont pour image 1 par $f$ ?",
+    "image": "figures/EX-N044-E-01",
+    "answer": {
+      "value": 3
+    },
+    "solution_steps": [
+      "Pour $x$ entre 0 et 4, la courbe passe à la hauteur 1 en $x = 0$ et une fois entre 1 et 3 : deux nombres.",
+      "$f$ est paire : sa courbe est symétrique par rapport à l'axe des ordonnées. Le nombre entre 1 et 3 a un symétrique entre $-3$ et $-1$, d'image 1 aussi.",
+      "Le nombre 0 est son propre opposé : il ne compte qu'une fois. Il y a $2 + 1 = 3$ nombres d'image 1."
+    ],
+    "hint": "Complète la courbe par symétrie ; attention au point d'abscisse 0.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Contenus : « Représentation algébrique et graphique de fonctions paires, impaires. Traduction géométrique. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-N044-E-02",
+    "skill_id": "N044",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "$f$ est une fonction paire et $g$ une fonction impaire, définies pour tout réel $x$. On pose $h(x) = f(x) \\times g(x)$. Que peut-on dire de $h$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$h$ est impaire",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$h$ est paire",
+        "misconception": "L'élève croit qu'un produit par une fonction paire reste pair, sans calculer $h(-x)$."
+      },
+      {
+        "key": "c",
+        "text": "$h$ n'est ni paire ni impaire",
+        "misconception": "L'élève pense qu'un produit de deux fonctions de natures différentes n'a pas de symétrie."
+      },
+      {
+        "key": "d",
+        "text": "On ne peut pas conclure sans les expressions de $f$ et $g$",
+        "misconception": "L'élève ne voit pas que les définitions de paire et d'impaire suffisent à calculer $h(-x)$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Pour tout réel $x$ : $h(-x) = f(-x) \\times g(-x)$.",
+      "$f$ est paire, $f(-x) = f(x)$ ; $g$ est impaire, $g(-x) = -g(x)$.",
+      "Donc $h(-x) = f(x) \\times (-g(x)) = -h(x)$ : $h$ est impaire."
+    ],
+    "hint": "Calcule $h(-x)$ en utilisant la définition de chaque fonction.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Contenus : « Représentation algébrique et graphique de fonctions paires, impaires. Traduction géométrique. »"
+  },
+  {
+    "id": "EX-N044-M-01",
+    "skill_id": "N044",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "$f(x) = x^5 - 6x^3$ pour tout réel $x$. On veut démontrer que $f$ est impaire. Remets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$f$ est définie pour tout réel $x$ : si $x$ est un réel, $-x$ en est un aussi.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Une puissance impaire change de signe avec le nombre : $(-x)^5 = -x^5$ et $(-x)^3 = -x^3$, donc ce calcul donne $f(-x) = -x^5 + 6x^3$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Or $-x^5 + 6x^3 = -(x^5 - 6x^3) = -f(x)$ : $f$ est impaire.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Pour un tel réel $x$, $f(-x) = (-x)^5 - 6(-x)^3$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "a,d,b,c"
+    },
+    "solution_steps": [
+      "a : on vérifie que $f$ est définie en $-x$ dès qu'elle l'est en $x$.",
+      "d : on calcule $f(-x)$ pour un tel réel $x$.",
+      "b : on simplifie les puissances impaires de $-x$.",
+      "c : on compare à $-f(x)$ et on conclut. L'ordre est a, d, b, c."
+    ],
+    "hint": "Que faut-il vérifier avant de calculer $f(-x)$ ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Contenus : « Représentation algébrique et graphique de fonctions paires, impaires. Traduction géométrique. »"
+  },
+  {
+    "id": "EX-N044-M-02",
+    "skill_id": "N044",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "$f$ est une fonction impaire définie pour tout réel $x$. Vrai ou faux : $f(0) = 0$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$f$ est impaire : pour tout réel $x$, $f(-x) = -f(x)$.",
+      "Avec $x = 0$ : $f(-0) = -f(0)$, soit $f(0) = -f(0)$.",
+      "Donc $2f(0) = 0$ et $f(0) = 0$. L'affirmation est vraie : la courbe passe par l'origine."
+    ],
+    "hint": "Écris la définition d'une fonction impaire avec $x = 0$.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Contenus : « Représentation algébrique et graphique de fonctions paires, impaires. Traduction géométrique. »"
+  }
+]
