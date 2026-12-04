@@ -1,0 +1,168 @@
+[
+  {
+    "id": "EX-H020-D-01",
+    "skill_id": "H020",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Dans un repère orthonormé, une droite $d$ a pour vecteur normal $\\vec{n}(5 ; 8)$. Lequel de ces vecteurs est un vecteur directeur de $d$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(5 ; 8)$",
+        "misconception": "L'élève prend le vecteur normal pour un vecteur directeur."
+      },
+      {
+        "key": "b",
+        "text": "$(8 ; -5)$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$(8 ; 5)$",
+        "misconception": "L'élève échange les coordonnées sans changer de signe : le produit scalaire vaut 80."
+      },
+      {
+        "key": "d",
+        "text": "$(-5 ; 8)$",
+        "misconception": "L'élève change un signe sans échanger les coordonnées : le produit scalaire vaut 39."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Un vecteur directeur de $d$ est un vecteur non nul orthogonal à $\\vec{n}$ : son produit scalaire avec $\\vec{n}$ est nul.",
+      "$(8 ; -5)$ : $5 \\times 8 + 8 \\times (-5) = 40 - 40 = 0$. C'est un vecteur directeur de $d$.",
+      "$(5 ; 8)$ est $\\vec{n}$ lui-même ; $(8 ; 5)$ donne $80$ et $(-5 ; 8)$ donne $39$ : ils ne sont pas orthogonaux à $\\vec{n}$."
+    ],
+    "hint": "Un vecteur directeur est orthogonal au vecteur normal.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Vecteur normal à une droite. »"
+  },
+  {
+    "id": "EX-H020-D-02",
+    "skill_id": "H020",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Dans un repère orthonormé, on donne $A(1 ; -2)$ et $B(2 ; 8)$. Vrai ou faux : le vecteur $\\vec{n}(-10 ; 1)$ est un vecteur normal à la droite $(AB)$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$\\overrightarrow{AB}(1 ; 10)$ est un vecteur directeur de $(AB)$ ; un vecteur normal doit lui être orthogonal.",
+      "$\\vec{n} \\cdot \\overrightarrow{AB} = -10 \\times 1 + 1 \\times 10 = 0$ : $\\vec{n}$ est normal à $(AB)$. C'est vrai.",
+      "Erreur à éviter : échanger les coordonnées sans changer de signe ; $(10 ; 1)$ n'est pas normal à $(AB)$, car $10 + 10 = 20 \\neq 0$."
+    ],
+    "hint": "Un vecteur normal est orthogonal à un vecteur directeur de la droite.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Vecteur normal à une droite. »"
+  },
+  {
+    "id": "EX-H020-E-01",
+    "skill_id": "H020",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Dans un repère orthonormé, on donne $A(8 ; 7)$, $B(-2 ; 0)$ et $C(8 ; -4)$. La droite passant par $C$ et perpendiculaire à $(AB)$ coupe l'axe des abscisses en un point. Donne l'abscisse de ce point.",
+    "image": null,
+    "answer": {
+      "value": 5.2
+    },
+    "solution_steps": [
+      "La droite cherchée est perpendiculaire à $(AB)$ : $\\overrightarrow{AB}(-10 ; -7)$ est un vecteur normal.",
+      "$M(x ; y)$ est sur la droite si et seulement si $\\overrightarrow{CM} \\cdot \\overrightarrow{AB} = 0$ : $-10(x - 8) - 7(y + 4) = 0$, soit $10x + 7y - 52 = 0$.",
+      "Sur l'axe des abscisses, $y = 0$ : $10x = 52$, donc $x = 5{,}2$."
+    ],
+    "hint": "Écris une équation de cette droite avec le vecteur normal $\\overrightarrow{AB}$, puis prends $y = 0$.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer une équation cartésienne d’une droite connaissant un point et un vecteur normal. »"
+  },
+  {
+    "id": "EX-H020-E-02",
+    "skill_id": "H020",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "La droite $d$, non tracée, passe par le point $A$ de la figure et a pour vecteur normal $\\vec{n}$. Quelle est l'ordonnée du point de $d$ d'abscisse 4 ?",
+    "image": "figures/EX-H020-E-02",
+    "answer": {
+      "value": 7
+    },
+    "solution_steps": [
+      "Sur la figure, $A(2 ; 1)$ et $\\vec{n}(3 ; -1)$.",
+      "Le point $M(4 ; y)$ est sur $d$ si et seulement si $\\overrightarrow{AM} \\cdot \\vec{n} = 0$, avec $\\overrightarrow{AM}(2 ; y - 1)$.",
+      "$2 \\times 3 + (y - 1) \\times (-1) = 0$, soit $7 - y = 0$ : $y = 7$."
+    ],
+    "hint": "Lis les coordonnées de $A$ et de $\\vec{n}$, puis traduis $\\overrightarrow{AM} \\cdot \\vec{n} = 0$.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer une équation cartésienne d’une droite connaissant un point et un vecteur normal. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-H020-M-01",
+    "skill_id": "H020",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Dans un repère orthonormé, les droites $d_1 : 4x - 7y + 3 = 0$, $d_2 : 7x + 4y - 2 = 0$, $d_3 : 8x - 14y - 5 = 0$ et $d_4 : 14x + 8y + 1 = 0$ délimitent un quadrilatère. Quelle est sa nature ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "La droite $ax + by + c = 0$ est dirigée par $(-b ; a)$ : $d_1$ par $(7 ; 4)$, $d_3$ par $(14 ; 8)$, $d_2$ par $(-4 ; 7)$ et $d_4$ par $(-8 ; 14)$.",
+      "$(14 ; 8) = 2 \\times (7 ; 4)$ et $(-8 ; 14) = 2 \\times (-4 ; 7)$ : $d_1$ et $d_3$ sont parallèles, $d_2$ et $d_4$ aussi. Les côtés opposés du quadrilatère sont parallèles : c'est un parallélogramme.",
+      "Les vecteurs normaux $\\vec{n_1}(4 ; -7)$ et $\\vec{n_2}(7 ; 4)$ vérifient $4 \\times 7 + (-7) \\times 4 = 0$ : $d_1$ et $d_2$ sont perpendiculaires.",
+      "De même, avec $\\vec{n_3}(8 ; -14)$ et $\\vec{n_4}(14 ; 8)$ : $\\vec{n_1} \\cdot \\vec{n_4} = 56 - 56 = 0$, $\\vec{n_3} \\cdot \\vec{n_2} = 56 - 56 = 0$ et $\\vec{n_3} \\cdot \\vec{n_4} = 112 - 112 = 0$. Les quatre angles du quadrilatère sont droits : c'est un rectangle."
+    ],
+    "hint": "Cherche d'abord les côtés parallèles, puis compare les vecteurs normaux de deux côtés consécutifs.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Vecteur normal à une droite. »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Un parallélogramme qui n'a pas d'angle droit",
+        "misconception": "L'élève trouve les deux paires de côtés parallèles mais ne cherche pas l'angle : $4 \\times 7 + (-7) \\times 4 = 0$, deux côtés consécutifs sont perpendiculaires."
+      },
+      {
+        "key": "b",
+        "text": "Un trapèze qui n'est pas un parallélogramme",
+        "misconception": "L'élève ne voit qu'une paire de côtés parallèles : $(-8 ; 14) = 2 \\times (-4 ; 7)$, $d_2$ et $d_4$ sont parallèles aussi."
+      },
+      {
+        "key": "c",
+        "text": "Un rectangle",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Un quadrilatère sans côtés parallèles",
+        "misconception": "L'élève compare les équations terme à terme : $8x - 14y - 5 = 0$ n'est pas le double de $4x - 7y + 3 = 0$, mais leurs vecteurs directeurs sont colinéaires."
+      }
+    ]
+  },
+  {
+    "id": "EX-H020-M-02",
+    "skill_id": "H020",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Dans un repère orthonormé, on donne $A(3 ; -1)$ et $\\vec{u}(1 ; 6)$. Vrai ou faux : l'ensemble des points $M$ tels que $\\overrightarrow{AM} \\cdot \\vec{u} = 5$ est une droite de vecteur normal $\\vec{u}$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Pour $M(x ; y)$ : $\\overrightarrow{AM}(x - 3 ; y + 1)$ et $\\overrightarrow{AM} \\cdot \\vec{u} = (x - 3) + 6(y + 1) = x + 6y + 3$.",
+      "La condition s'écrit $x + 6y + 3 = 5$, soit $x + 6y - 2 = 0$ : c'est l'équation d'une droite.",
+      "Ses coefficients de $x$ et de $y$ donnent le vecteur normal $(1 ; 6)$, c'est-à-dire $\\vec{u}$. C'est vrai : la droite ne passe pas par $A$, mais elle est perpendiculaire à $\\vec{u}$."
+    ],
+    "hint": "Écris la condition avec les coordonnées de $M(x ; y)$.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer une équation cartésienne d’une droite connaissant un point et un vecteur normal. »"
+  }
+]

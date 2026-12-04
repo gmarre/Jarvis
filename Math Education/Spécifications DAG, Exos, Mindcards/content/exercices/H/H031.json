@@ -1,0 +1,165 @@
+[
+  {
+    "id": "EX-H031-D-01",
+    "skill_id": "H031",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Laquelle de ces égalités est vraie pour tous vecteurs $\\vec{u}$, $\\vec{v}$ et $\\vec{w}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(2\\vec{u}) \\cdot (2\\vec{v}) = 2(\\vec{u} \\cdot \\vec{v})$",
+        "misconception": "L'élève ne sort qu'un des deux coefficients 2 : le produit vaut $4(\\vec{u} \\cdot \\vec{v})$."
+      },
+      {
+        "key": "b",
+        "text": "$(3\\vec{u}) \\cdot (-\\vec{v}) = -3(\\vec{u} \\cdot \\vec{v})$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} + \\vec{v}) = \\vec{u} \\cdot \\vec{u} + \\vec{v} \\cdot \\vec{v}$",
+        "misconception": "L'élève oublie les deux produits croisés, qui font $2\\,\\vec{u} \\cdot \\vec{v}$."
+      },
+      {
+        "key": "d",
+        "text": "$\\vec{u} \\cdot (\\vec{v} + \\vec{w}) = \\vec{u} \\cdot \\vec{v} + \\vec{w}$",
+        "misconception": "L'élève ajoute un nombre et un vecteur : il faut distribuer, $\\vec{u} \\cdot \\vec{v} + \\vec{u} \\cdot \\vec{w}$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Par bilinéarité, un coefficient placé devant un vecteur sort du produit : $(3\\vec{u}) \\cdot (-\\vec{v}) = 3 \\times (-1) \\times (\\vec{u} \\cdot \\vec{v}) = -3(\\vec{u} \\cdot \\vec{v})$.",
+      "Les autres égalités sont fausses : $(2\\vec{u}) \\cdot (2\\vec{v}) = 4(\\vec{u} \\cdot \\vec{v})$ ; $(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} + \\vec{v})$ contient aussi $2\\,\\vec{u} \\cdot \\vec{v}$ ; $\\vec{u} \\cdot (\\vec{v} + \\vec{w}) = \\vec{u} \\cdot \\vec{v} + \\vec{u} \\cdot \\vec{w}$."
+    ],
+    "hint": "Que devient un coefficient placé devant un vecteur dans un produit scalaire ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Bilinéarité, symétrie. »"
+  },
+  {
+    "id": "EX-H031-D-02",
+    "skill_id": "H031",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Deux vecteurs vérifient $\\|\\vec{u}\\| = \\|\\vec{v}\\| = 6{,}5$, et $\\vec{u} + \\vec{v}$, $\\vec{u} - \\vec{v}$ ne sont pas nuls. Vrai ou faux : $\\vec{u} + \\vec{v}$ et $\\vec{u} - \\vec{v}$ sont orthogonaux.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Par bilinéarité : $(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v}) = \\vec{u} \\cdot \\vec{u} - \\vec{u} \\cdot \\vec{v} + \\vec{v} \\cdot \\vec{u} - \\vec{v} \\cdot \\vec{v}$.",
+      "Par symétrie, $\\vec{v} \\cdot \\vec{u} = \\vec{u} \\cdot \\vec{v}$ : les deux termes du milieu s'annulent, et il reste $\\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2 = 6{,}5^2 - 6{,}5^2 = 0$.",
+      "Le produit scalaire est nul : les deux vecteurs sont orthogonaux. C'est vrai."
+    ],
+    "hint": "Développe $(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v})$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Bilinéarité, symétrie. »"
+  },
+  {
+    "id": "EX-H031-E-01",
+    "skill_id": "H031",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Dans un triangle $ABC$, $AB = 4$ et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 7$. Calcule $\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$.",
+    "image": null,
+    "answer": {
+      "value": -9
+    },
+    "solution_steps": [
+      "Relation de Chasles : $\\overrightarrow{BC} = \\overrightarrow{BA} + \\overrightarrow{AC}$.",
+      "Par bilinéarité : $\\overrightarrow{AB} \\cdot \\overrightarrow{BC} = \\overrightarrow{AB} \\cdot \\overrightarrow{BA} + \\overrightarrow{AB} \\cdot \\overrightarrow{AC}$.",
+      "$\\overrightarrow{BA} = -\\overrightarrow{AB}$, donc $\\overrightarrow{AB} \\cdot \\overrightarrow{BA} = -AB^2 = -16$.",
+      "$\\overrightarrow{AB} \\cdot \\overrightarrow{BC} = -16 + 7 = -9$."
+    ],
+    "hint": "Décompose $\\overrightarrow{BC}$ en passant par le point $A$.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Capacités attendues : « (en utilisant la projection orthogonale, à l’aide des coordonnées, à l’aide des normes et d’un angle, à l’aide de normes). »"
+  },
+  {
+    "id": "EX-H031-E-02",
+    "skill_id": "H031",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Dans un triangle $ABC$, $AB = 7$, $AC = 3$ et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -4{,}5$. Donne la longueur $BC$, arrondie au dixième.",
+    "image": null,
+    "answer": {
+      "value": 8.2
+    },
+    "solution_steps": [
+      "$\\overrightarrow{BC} = \\overrightarrow{AC} - \\overrightarrow{AB}$, donc $BC^2 = \\|\\overrightarrow{AC} - \\overrightarrow{AB}\\|^2$.",
+      "$\\|\\overrightarrow{AC} - \\overrightarrow{AB}\\|^2 = AC^2 - 2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AC} + AB^2 = 9 + 9 + 49 = 67$.",
+      "$BC = \\sqrt{67} \\approx 8{,}19$, soit 8,2 au dixième près. Erreur à éviter : oublier le terme $-2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$, qui donne $\\sqrt{58} \\approx 7{,}6$."
+    ],
+    "hint": "Écris $\\overrightarrow{BC}$ à l'aide de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Capacités attendues : « (en utilisant la projection orthogonale, à l’aide des coordonnées, à l’aide des normes et d’un angle, à l’aide de normes). »"
+  },
+  {
+    "id": "EX-H031-M-01",
+    "skill_id": "H031",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "On veut démontrer que, pour tous vecteurs $\\vec{u}$ et $\\vec{v}$, $\\|\\vec{u} + \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 + 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2$. Remets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Par bilinéarité, ce produit vaut $\\vec{u} \\cdot \\vec{u} + \\vec{u} \\cdot \\vec{v} + \\vec{v} \\cdot \\vec{u} + \\vec{v} \\cdot \\vec{v}$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Comme $\\vec{u} \\cdot \\vec{u} = \\|\\vec{u}\\|^2$ et $\\vec{v} \\cdot \\vec{v} = \\|\\vec{v}\\|^2$, on obtient l'égalité voulue.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$\\|\\vec{u} + \\vec{v}\\|^2 = (\\vec{u} + \\vec{v}) \\cdot (\\vec{u} + \\vec{v})$, car le carré de la norme d'un vecteur est son produit scalaire par lui-même.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Par symétrie, $\\vec{v} \\cdot \\vec{u} = \\vec{u} \\cdot \\vec{v}$ : les deux termes du milieu de ce développement font $2\\,\\vec{u} \\cdot \\vec{v}$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c,a,d,b"
+    },
+    "solution_steps": [
+      "On écrit le carré de la norme comme un produit scalaire, on développe, puis on regroupe.",
+      "Ordre : c (carré de la norme), a (bilinéarité), d (symétrie : les deux termes du milieu), b (conclusion)."
+    ],
+    "hint": "Par quoi commence-t-on pour faire apparaître un produit scalaire ?",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Bilinéarité, symétrie. »"
+  },
+  {
+    "id": "EX-H031-M-02",
+    "skill_id": "H031",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "$ABCD$ est un rectangle tel que $AB = 8$ et $AD = 3$. Calcule $\\overrightarrow{AC} \\cdot \\overrightarrow{BD}$.",
+    "image": null,
+    "answer": {
+      "value": -55
+    },
+    "solution_steps": [
+      "Relation de Chasles : $\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AB} + \\overrightarrow{AD}$, car $\\overrightarrow{BC} = \\overrightarrow{AD}$ dans le rectangle ; et $\\overrightarrow{BD} = \\overrightarrow{BA} + \\overrightarrow{AD} = \\overrightarrow{AD} - \\overrightarrow{AB}$.",
+      "Par bilinéarité : $\\overrightarrow{AC} \\cdot \\overrightarrow{BD} = (\\overrightarrow{AD} + \\overrightarrow{AB}) \\cdot (\\overrightarrow{AD} - \\overrightarrow{AB}) = AD^2 - AB^2$, les produits $\\overrightarrow{AB} \\cdot \\overrightarrow{AD}$ s'annulant deux à deux (ils sont d'ailleurs nuls, l'angle en $A$ étant droit).",
+      "$\\overrightarrow{AC} \\cdot \\overrightarrow{BD} = 9 - 64 = -55$."
+    ],
+    "hint": "Écris $\\overrightarrow{AC}$ et $\\overrightarrow{BD}$ à l'aide de $\\overrightarrow{AB}$ et de $\\overrightarrow{AD}$.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Capacités attendues : « (en utilisant la projection orthogonale, à l’aide des coordonnées, à l’aide des normes et d’un angle, à l’aide de normes). »"
+  }
+]

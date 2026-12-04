@@ -1,0 +1,190 @@
+[
+  {
+    "id": "EX-H013-D-01",
+    "skill_id": "H013",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sur la figure, $H$ est le projeté orthogonal du point $C$ sur la droite $(AB)$. Quelle égalité est juste ?",
+    "image": "figures/EX-H013-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AH$",
+        "misconception": "L'élève oublie le signe moins : $H$ n'est pas sur la demi-droite $[AB)$."
+      },
+      {
+        "key": "b",
+        "text": "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -AB \\times AH$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AC$",
+        "misconception": "L'élève multiplie les longueurs sans passer par le projeté ni par le cosinus."
+      },
+      {
+        "key": "d",
+        "text": "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -AC \\times AH$",
+        "misconception": "L'élève garde le signe moins mais multiplie par $AC$ au lieu de $AB$ : on multiplie la longueur $AB$ par celle du projeté $AH$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Le produit scalaire $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ se calcule avec le projeté orthogonal $H$ de $C$ sur $(AB)$ : il vaut $AB \\times AH$ si $H$ est sur la demi-droite $[AB)$, et $-AB \\times AH$ sinon.",
+      "Sur la figure, $H$ et $B$ sont de part et d'autre de $A$ : $H$ n'est pas sur la demi-droite $[AB)$.",
+      "Donc $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -AB \\times AH$ : le produit scalaire est négatif, comme l'angle $\\widehat{BAC}$ est obtus."
+    ],
+    "hint": "Le point $H$ est-il du même côté de $A$ que le point $B$ ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Produit scalaire à partir de la projection orthogonale et de la formule avec le cosinus. Caractérisation de l’orthogonalité. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-H013-D-02",
+    "skill_id": "H013",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Deux vecteurs $\\vec{u}$ et $\\vec{v}$ vérifient $\\vec{u} \\cdot \\vec{v} = 0$, et $\\vec{u}$ n'est pas le vecteur nul. Vrai ou faux : $\\vec{v}$ est forcément le vecteur nul.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "D'après la caractérisation de l'orthogonalité, $\\vec{u} \\cdot \\vec{v} = 0$ signifie que $\\vec{u}$ et $\\vec{v}$ sont orthogonaux.",
+      "Deux vecteurs non nuls peuvent être orthogonaux : si $ABC$ est un triangle rectangle en $A$, le projeté orthogonal de $C$ sur la droite $(AB)$ est $A$ lui-même, donc $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times 0 = 0$, alors que $\\overrightarrow{AC}$ n'est pas nul.",
+      "C'est faux : un produit scalaire peut être nul sans qu'aucun des deux vecteurs soit nul."
+    ],
+    "hint": "Que signifie un produit scalaire nul ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Produit scalaire à partir de la projection orthogonale et de la formule avec le cosinus. Caractérisation de l’orthogonalité. »"
+  },
+  {
+    "id": "EX-H013-E-01",
+    "skill_id": "H013",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "$ABCD$ est un rectangle tel que $AB = 9$ et $AD = 4$. Le point $E$ du segment $[DC]$ vérifie $\\overrightarrow{AB} \\cdot \\overrightarrow{AE} = 22{,}5$. Calcule la longueur $DE$.",
+    "image": null,
+    "answer": {
+      "value": 2.5
+    },
+    "solution_steps": [
+      "On projette $E$ sur la droite $(AB)$ : le projeté orthogonal est le point $F$ de $[AB]$ tel que $AFED$ soit un rectangle, donc $AF = DE$.",
+      "$F$ est sur la demi-droite $[AB)$ : $\\overrightarrow{AB} \\cdot \\overrightarrow{AE} = AB \\times AF = 9 \\times DE$.",
+      "$9 \\times DE = 22{,}5$, donc $DE = 2{,}5$. La longueur $AD = 4$ ne sert pas : seul compte le projeté de $E$ sur $(AB)$."
+    ],
+    "hint": "Où se trouve le projeté orthogonal de $E$ sur la droite $(AB)$ ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Capacités attendues : « Utiliser le produit scalaire pour démontrer une orthogonalité, pour calculer un angle, une longueur dans le plan. »"
+  },
+  {
+    "id": "EX-H013-E-02",
+    "skill_id": "H013",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Deux vecteurs vérifient $\\|\\vec{u}\\| = 4$, $\\|\\vec{v}\\| = 9$ et $\\vec{u} \\cdot \\vec{v} = -30$. Vrai ou faux : $\\vec{u}$ et $\\vec{v}$ ont la même direction et sont de sens contraires.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\| \\times \\|\\vec{v}\\| \\times \\cos \\theta$, soit $-30 = 36 \\cos \\theta$ : $\\cos \\theta = -\\frac{5}{6}$.",
+      "Deux vecteurs de même direction et de sens contraires font un angle plat, de cosinus $-1$ : leur produit scalaire vaudrait $-36$.",
+      "Ici $\\cos \\theta \\neq -1$ : les vecteurs n'ont pas la même direction. Un produit scalaire négatif ne suffit pas. C'est faux."
+    ],
+    "hint": "Calcule le cosinus de l'angle entre les deux vecteurs.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Produit scalaire à partir de la projection orthogonale et de la formule avec le cosinus. Caractérisation de l’orthogonalité. »"
+  },
+  {
+    "id": "EX-H013-M-01",
+    "skill_id": "H013",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Dans un triangle $ABC$, les angles en $A$, $B$ et $C$ mesurent 110°, 40° et 30°. Lequel de ces produits scalaires est positif ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$",
+        "misconception": "L'élève croit qu'un produit scalaire est toujours positif, comme un produit de longueurs : l'angle en $A$ est obtus."
+      },
+      {
+        "key": "b",
+        "text": "$\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$",
+        "misconception": "L'élève lit l'angle du triangle en $B$, alors que les deux vecteurs n'ont pas la même origine : l'angle entre eux est de 140°."
+      },
+      {
+        "key": "c",
+        "text": "$\\overrightarrow{BA} \\cdot \\overrightarrow{BC}$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$\\overrightarrow{CA} \\cdot \\overrightarrow{BC}$",
+        "misconception": "L'élève lit l'angle du triangle en $C$, alors que les deux vecteurs n'ont pas la même origine : l'angle entre eux est de 150°."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le signe de $\\vec{u} \\cdot \\vec{v}$ est celui du cosinus de l'angle entre les deux vecteurs, placés à partir d'une même origine : positif si l'angle est aigu, négatif s'il est obtus.",
+      "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ : les vecteurs partent de $A$, l'angle est de 110°, obtus : négatif.",
+      "$\\overrightarrow{BA} \\cdot \\overrightarrow{BC}$ : les vecteurs partent de $B$, l'angle est de 40°, aigu : positif.",
+      "$\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$ : $\\overrightarrow{AB}$ arrive en $B$ et $\\overrightarrow{BC}$ en part ; en plaçant les deux vecteurs à partir de $B$, $\\overrightarrow{AB}$ devient l'opposé de $\\overrightarrow{BA}$, et l'angle vaut $180° - 40° = 140°$ : négatif. De même, l'angle entre $\\overrightarrow{CA}$ et $\\overrightarrow{BC}$ vaut $180° - 30° = 150°$ : négatif."
+    ],
+    "hint": "Avant de lire un angle, place les deux vecteurs à partir du même point.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Produit scalaire à partir de la projection orthogonale et de la formule avec le cosinus. Caractérisation de l’orthogonalité. »"
+  },
+  {
+    "id": "EX-H013-M-02",
+    "skill_id": "H013",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Dans un triangle $ABC$, $AB = 5$ et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -12$. $H$ est le projeté orthogonal de $C$ sur la droite $(AB)$. Que peut-on dire de $H$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$H$ est sur la demi-droite $[AB)$, et $AH = 2{,}4$",
+        "misconception": "L'élève ignore le signe du produit scalaire : négatif, il place $H$ hors de la demi-droite $[AB)$."
+      },
+      {
+        "key": "b",
+        "text": "$H$ n'est pas sur la demi-droite $[AB)$, et $AH = 0{,}48$",
+        "misconception": "L'élève divise 12 par $AB^2 = 25$ au lieu de $AB = 5$."
+      },
+      {
+        "key": "c",
+        "text": "$H$ est sur la demi-droite $[AB)$, et $AH = 60$",
+        "misconception": "L'élève ignore le signe du produit scalaire, et multiplie 12 par 5 au lieu de diviser."
+      },
+      {
+        "key": "d",
+        "text": "$H$ n'est pas sur la demi-droite $[AB)$, et $AH = 2{,}4$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le produit scalaire est négatif : $H$ n'est pas sur la demi-droite $[AB)$, et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -AB \\times AH$.",
+      "Donc $-5 \\times AH = -12$, soit $AH = \\frac{12}{5} = 2{,}4$.",
+      "$H$ est sur la droite $(AB)$, à 2,4 de $A$, du côté opposé à $B$."
+    ],
+    "hint": "Que dit le signe du produit scalaire sur la position de $H$ ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Capacités attendues : « Utiliser le produit scalaire pour démontrer une orthogonalité, pour calculer un angle, une longueur dans le plan. »"
+  }
+]

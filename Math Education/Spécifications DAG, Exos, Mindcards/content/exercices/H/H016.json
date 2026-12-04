@@ -1,0 +1,155 @@
+[
+  {
+    "id": "EX-H016-D-01",
+    "skill_id": "H016",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Dans un repère orthonormé, un cercle a pour équation $(x - 5)^2 + (y + 6)^2 = 20$. Quels sont son centre et son rayon ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Centre $(-5 ; 6)$, rayon $\\sqrt{20}$",
+        "misconception": "L'élève lit le centre avec les signes de l'équation."
+      },
+      {
+        "key": "b",
+        "text": "Centre $(5 ; -6)$, rayon $20$",
+        "misconception": "L'élève prend $r^2$ pour le rayon."
+      },
+      {
+        "key": "c",
+        "text": "Centre $(5 ; -6)$, rayon $\\sqrt{20}$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Centre $(-5 ; 6)$, rayon $20$",
+        "misconception": "L'élève lit le centre avec les signes de l'équation, et prend $r^2$ pour le rayon."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le cercle de centre $\\Omega(a ; b)$ et de rayon $r$ a pour équation $(x - a)^2 + (y - b)^2 = r^2$.",
+      "$y + 6 = y - (-6)$ : ici $a = 5$, $b = -6$ et $r^2 = 20$.",
+      "Le centre est $\\Omega(5 ; -6)$ et le rayon est $\\sqrt{20}$."
+    ],
+    "hint": "Écris $y + 6$ sous la forme $y - b$.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Équation de cercle. »"
+  },
+  {
+    "id": "EX-H016-D-02",
+    "skill_id": "H016",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Dans un repère orthonormé, le point $M(5 ; b)$, avec $b > 0$, est sur le cercle d'équation $(x - 7)^2 + (y + 3)^2 = 29$. Que vaut $b$ ?",
+    "image": null,
+    "answer": {
+      "value": 2
+    },
+    "solution_steps": [
+      "$M$ est sur le cercle : $(5 - 7)^2 + (b + 3)^2 = 29$, soit $4 + (b + 3)^2 = 29$ et $(b + 3)^2 = 25$.",
+      "Comme $b > 0$, $b + 3$ est positif, et son carré vaut 25 : $b + 3 = \\sqrt{25} = 5$.",
+      "Donc $b = 2$. Vérification : $(5 - 7)^2 + (2 + 3)^2 = 4 + 25 = 29$."
+    ],
+    "hint": "Remplace $x$ par 5 et $y$ par $b$ dans l'équation du cercle.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer et utiliser l’équation d’un cercle donné par son centre et son rayon. »"
+  },
+  {
+    "id": "EX-H016-E-01",
+    "skill_id": "H016",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Dans un repère orthonormé, donne une équation du cercle de centre $\\Omega(-4 ; 0)$ et de rayon $\\sqrt{7}$, sous la forme $(x - a)^2 + (y - b)^2 = r^2$.",
+    "image": null,
+    "answer": {
+      "value": "(x + 4)^2 + y^2 = 7",
+      "forme": "equation",
+      "variables": [
+        "x",
+        "y"
+      ]
+    },
+    "solution_steps": [
+      "$M(x ; y)$ est sur le cercle si et seulement si $\\Omega M = \\sqrt{7}$, soit $\\Omega M^2 = 7$.",
+      "$\\Omega M^2 = (x + 4)^2 + (y - 0)^2$ : une équation est $(x + 4)^2 + y^2 = 7$.",
+      "Erreur à éviter : écrire $\\sqrt{7}$ au lieu de $(\\sqrt{7})^2 = 7$ dans le second membre."
+    ],
+    "hint": "Quel est le carré du rayon ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer et utiliser l’équation d’un cercle donné par son centre et son rayon. »"
+  },
+  {
+    "id": "EX-H016-E-02",
+    "skill_id": "H016",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Dans un repère orthonormé, on considère le cercle de centre $\\Omega(-9 ; 5)$ et de rayon $3{,}5$. Donne les coordonnées du point de ce cercle qui a la plus grande ordonnée, sous la forme $(x ; y)$.",
+    "image": null,
+    "answer": {
+      "value": "(-9 ; 8,5)",
+      "forme": "coordonnees"
+    },
+    "solution_steps": [
+      "Pour $M(x ; y)$ sur le cercle : $(x + 9)^2 + (y - 5)^2 = 12{,}25$. Un carré est positif ou nul : $(y - 5)^2$ vaut au plus $12{,}25$, donc $y - 5$ vaut au plus $3{,}5$.",
+      "$y = 8{,}5$ est atteint quand $(x + 9)^2 = 0$, soit $x = -9$ : le point est à la verticale du centre, au-dessus.",
+      "Le point cherché est $(-9 ; 8{,}5)$."
+    ],
+    "hint": "Le point le plus haut du cercle est à la verticale du centre.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer et utiliser l’équation d’un cercle donné par son centre et son rayon. »"
+  },
+  {
+    "id": "EX-H016-M-01",
+    "skill_id": "H016",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Dans un repère orthonormé, le cercle de centre $\\Omega(4 ; -10)$ touche l'axe des abscisses en un seul point. Donne une équation de ce cercle, sous la forme $(x - a)^2 + (y - b)^2 = r^2$.",
+    "image": null,
+    "answer": {
+      "value": "(x - 4)^2 + (y + 10)^2 = 100",
+      "forme": "equation",
+      "variables": [
+        "x",
+        "y"
+      ]
+    },
+    "solution_steps": [
+      "Un point $P(x ; 0)$ de l'axe des abscisses vérifie $\\Omega P^2 = (x - 4)^2 + (0 + 10)^2 = (x - 4)^2 + 100$ : un carré étant positif ou nul, $\\Omega P^2$ vaut au moins 100, et vaut 100 seulement pour $K(4 ; 0)$, à la verticale de $\\Omega$.",
+      "Si $r < 10$, aucun point de l'axe n'est sur le cercle. Si $r > 10$, les points de l'axe d'abscisses $4 + \\sqrt{r^2 - 100}$ et $4 - \\sqrt{r^2 - 100}$ vérifient tous deux $\\Omega P^2 = r^2$ : deux points. Un seul point commun impose $r = 10$, et ce point est $K$.",
+      "Une équation est $(x - 4)^2 + (y + 10)^2 = 100$."
+    ],
+    "hint": "Quelle est la distance du centre à l'axe des abscisses ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer et utiliser l’équation d’un cercle donné par son centre et son rayon. »"
+  },
+  {
+    "id": "EX-H016-M-02",
+    "skill_id": "H016",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Dans un repère orthonormé, on considère le cercle de centre $\\Omega(-2 ; 11)$ et de rayon 3. Vrai ou faux : ce cercle coupe l'axe des ordonnées.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Un point de l'axe des ordonnées s'écrit $P(0 ; y)$. Il est sur le cercle si et seulement si $(0 + 2)^2 + (y - 11)^2 = 9$, soit $(y - 11)^2 = 5$.",
+      "$y = 11 + \\sqrt{5}$ convient : $(y - 11)^2 = (\\sqrt{5})^2 = 5$. Le cercle coupe l'axe des ordonnées, en deux points d'ailleurs ($y = 11 - \\sqrt{5}$ convient aussi).",
+      "C'est vrai : le centre est à 2 de l'axe, moins que le rayon 3. Erreur à éviter : écrire 3 au lieu de $3^2 = 9$ donne $(y - 11)^2 = -1$, et la conclusion contraire."
+    ],
+    "hint": "Écris la condition pour qu'un point $P(0 ; y)$ soit sur le cercle.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer et utiliser l’équation d’un cercle donné par son centre et son rayon. »"
+  }
+]

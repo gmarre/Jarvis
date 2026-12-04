@@ -1,0 +1,170 @@
+[
+  {
+    "id": "EX-H015-D-01",
+    "skill_id": "H015",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Dans un repère orthonormé, $d$ est une droite de vecteur directeur $\\vec{u}$, et $A$ est un point hors de $d$. Quelle condition caractérise le projeté orthogonal $H$ de $A$ sur $d$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$H$ est sur $d$ et $\\overrightarrow{AH} \\cdot \\vec{u} = 0$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$H$ est sur $d$ et a la même abscisse que $A$",
+        "misconception": "L'élève projette parallèlement à l'axe des ordonnées, et non perpendiculairement à $d$."
+      },
+      {
+        "key": "c",
+        "text": "$H$ est sur $d$ et $\\overrightarrow{AH}$ est colinéaire à $\\vec{u}$",
+        "misconception": "L'élève confond orthogonal et colinéaire : $\\overrightarrow{AH}$ serait alors dirigé comme $d$, et $A$ serait sur $d$."
+      },
+      {
+        "key": "d",
+        "text": "$\\overrightarrow{AH}$ est colinéaire à $\\vec{u}$, sans autre condition",
+        "misconception": "L'élève confond orthogonal et colinéaire, et oublie que $H$ doit être sur $d$ : tous les points de la parallèle à $d$ passant par $A$ vérifient cette condition."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Le projeté orthogonal $H$ de $A$ sur $d$ est le point de $d$ tel que la droite $(AH)$ soit perpendiculaire à $d$.",
+      "Il faut donc deux conditions : $H$ est sur $d$, et $\\overrightarrow{AH}$ est orthogonal au vecteur directeur $\\vec{u}$, soit $\\overrightarrow{AH} \\cdot \\vec{u} = 0$."
+    ],
+    "hint": "Combien de conditions faut-il pour déterminer un point ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Projection orthogonale d’un point sur une droite. »"
+  },
+  {
+    "id": "EX-H015-D-02",
+    "skill_id": "H015",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Dans un repère orthonormé, $d$ est la droite d'équation $y = 5x - 9$, $A(2 ; 9)$ et $K(2 ; 1)$. Vrai ou faux : $K$ est le projeté orthogonal de $A$ sur $d$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$K$ est bien sur $d$ : $5 \\times 2 - 9 = 1$.",
+      "Un vecteur directeur de $d$ est $\\vec{u}(1 ; 5)$, et $\\overrightarrow{AK}(0 ; -8)$ : $\\overrightarrow{AK} \\cdot \\vec{u} = 0 - 40 = -40$, non nul.",
+      "$(AK)$ n'est pas perpendiculaire à $d$ : $K$ n'est pas le projeté orthogonal de $A$. C'est faux. Garder l'abscisse de $A$ revient à projeter parallèlement à l'axe des ordonnées."
+    ],
+    "hint": "$K$ est sur $d$ ; $\\overrightarrow{AK}$ est-il orthogonal à un vecteur directeur de $d$ ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Projection orthogonale d’un point sur une droite. »"
+  },
+  {
+    "id": "EX-H015-E-01",
+    "skill_id": "H015",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Sur la figure, $H$ est le projeté orthogonal du point $A$ sur une droite $d$, qui n'est pas tracée. Donne une équation cartésienne de $d$, de coefficient de $x$ égal à 3.",
+    "image": "figures/EX-H015-E-01",
+    "answer": {
+      "value": "3x + 2y - 9 = 0",
+      "forme": "equation",
+      "variables": [
+        "x",
+        "y"
+      ]
+    },
+    "solution_steps": [
+      "Sur la figure, $A(-2 ; 1)$ et $H(1 ; 3)$, donc $\\overrightarrow{AH}(3 ; 2)$.",
+      "$d$ passe par $H$ et elle est perpendiculaire à $(AH)$ : $\\overrightarrow{AH}(3 ; 2)$ est un vecteur normal à $d$.",
+      "$M(x ; y)$ est sur $d$ si et seulement si $\\overrightarrow{HM} \\cdot \\overrightarrow{AH} = 0$ : $3(x - 1) + 2(y - 3) = 0$, soit $3x + 2y - 9 = 0$."
+    ],
+    "hint": "Que représente $\\overrightarrow{AH}$ pour la droite $d$ ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Projection orthogonale d’un point sur une droite. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-H015-E-02",
+    "skill_id": "H015",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Dans un repère orthonormé, on cherche le projeté orthogonal $H$ du point $A(9 ; 1)$ sur la droite $d$ d'équation $y = -3x + 12$, sous la forme $H(t ; -3t + 12)$. Quelle équation vérifie $t$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$3(t - 9) + (-3t + 11) = 0$",
+        "misconception": "L'élève utilise le vecteur normal $(3 ; 1)$ au lieu d'un vecteur directeur : cette équation n'a pas de solution."
+      },
+      {
+        "key": "b",
+        "text": "$t - 9 = 0$",
+        "misconception": "L'élève garde l'abscisse de $A$ : il projette parallèlement à l'axe des ordonnées."
+      },
+      {
+        "key": "c",
+        "text": "$(t - 9) + (-3t + 11) = 0$",
+        "misconception": "L'élève prend $(1 ; 1)$ comme vecteur directeur, sans tenir compte du coefficient directeur $-3$."
+      },
+      {
+        "key": "d",
+        "text": "$(t - 9) - 3(-3t + 11) = 0$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "$H(t ; -3t + 12)$ est sur $d$ pour tout réel $t$. Un vecteur directeur de $d$ est $\\vec{u}(1 ; -3)$, et $\\overrightarrow{AH}(t - 9 ; -3t + 11)$.",
+      "$\\overrightarrow{AH} \\cdot \\vec{u} = 0$ s'écrit $(t - 9) - 3(-3t + 11) = 0$, soit $10t - 42 = 0$ (d'où $t = 4{,}2$)."
+    ],
+    "hint": "Écris $\\overrightarrow{AH} \\cdot \\vec{u} = 0$ avec un vecteur directeur de $d$.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer les coordonnées du projeté orthogonal d’un point sur une droite. »"
+  },
+  {
+    "id": "EX-H015-M-01",
+    "skill_id": "H015",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans un repère orthonormé, on donne $A(-11 ; 2)$ et la droite $d$ d'équation $y = 4x + p$, où $p$ est un réel. Pour quelle valeur de $p$ le projeté orthogonal de $A$ sur $d$ a-t-il pour abscisse 1 ?",
+    "image": null,
+    "answer": {
+      "value": -5
+    },
+    "solution_steps": [
+      "Le projeté orthogonal $H$ de $A$ sur $d$ est un point de $d$ : d'abscisse 1, c'est $H(1 ; 4 + p)$.",
+      "Un vecteur directeur de $d$ est $\\vec{u}(1 ; 4)$, et $\\overrightarrow{AH}(12 ; 2 + p)$. $H$ est le projeté orthogonal de $A$ si et seulement si $\\overrightarrow{AH} \\cdot \\vec{u} = 0$ : $12 + 4(2 + p) = 0$.",
+      "$20 + 4p = 0$, donc $p = -5$ : $d$ a pour équation $y = 4x - 5$, et $H(1 ; -1)$."
+    ],
+    "hint": "Écris les coordonnées de $H$ à l'aide de $p$, puis traduis l'orthogonalité.",
+    "estimated_duration_s": 130,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer les coordonnées du projeté orthogonal d’un point sur une droite. »"
+  },
+  {
+    "id": "EX-H015-M-02",
+    "skill_id": "H015",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Dans un repère orthonormé, $d$ est la droite d'équation $y = -5x + 4$, $A(-2 ; -3)$ et $B(8 ; -1)$. Vrai ou faux : $A$ et $B$ ont le même projeté orthogonal sur $d$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Un vecteur directeur de $d$ est $\\vec{u}(1 ; -5)$, et $\\overrightarrow{AB}(10 ; 2)$ : $\\overrightarrow{AB} \\cdot \\vec{u} = 10 - 10 = 0$. La droite $(AB)$ est perpendiculaire à $d$.",
+      "Soit $H$ le point d'intersection de $(AB)$ et de $d$ : $H$ est sur $d$, et $\\overrightarrow{AH}$ et $\\overrightarrow{BH}$, colinéaires à $\\overrightarrow{AB}$, sont orthogonaux à $\\vec{u}$.",
+      "$H$ est donc le projeté orthogonal de $A$ et celui de $B$ : c'est vrai, sans calculer ses coordonnées."
+    ],
+    "hint": "Calcule $\\overrightarrow{AB} \\cdot \\vec{u}$, avec $\\vec{u}$ un vecteur directeur de $d$.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Projection orthogonale d’un point sur une droite. »"
+  }
+]

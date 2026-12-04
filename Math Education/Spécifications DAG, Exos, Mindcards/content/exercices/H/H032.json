@@ -1,0 +1,174 @@
+[
+  {
+    "id": "EX-H032-D-01",
+    "skill_id": "H032",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Dans le triangle $RST$ de la figure, quelle égalité est juste ?",
+    "image": "figures/EX-H032-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$RT^2 = SR^2 + ST^2$",
+        "misconception": "L'élève applique le théorème de Pythagore, alors que le triangle n'est pas rectangle en $S$."
+      },
+      {
+        "key": "b",
+        "text": "$SR^2 = RT^2 + ST^2 - 2 \\times RT \\times ST \\times \\cos \\widehat{S}$",
+        "misconception": "L'élève se trompe de côté : avec l'angle en $S$, c'est $RT$ qu'on calcule."
+      },
+      {
+        "key": "c",
+        "text": "$SR^2 = RT^2 + ST^2 - RT \\times ST \\times \\cos \\widehat{S}$",
+        "misconception": "L'élève se trompe de côté (avec l'angle en $S$, c'est $RT$ qu'on calcule) et oublie le facteur 2."
+      },
+      {
+        "key": "d",
+        "text": "$RT^2 = SR^2 + ST^2 - 2 \\times SR \\times ST \\times \\cos \\widehat{S}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "La formule d'Al-Kashi relie un côté à l'angle qui lui fait face : le côté opposé au sommet $S$ est $[RT]$.",
+      "$RT^2 = SR^2 + ST^2 - 2 \\times SR \\times ST \\times \\cos \\widehat{S}$, où $SR$ et $ST$ sont les deux côtés qui forment l'angle $\\widehat{S}$."
+    ],
+    "hint": "Quel côté fait face à l'angle marqué en $S$ ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Formule d’Al-Kashi. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-H032-D-02",
+    "skill_id": "H032",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Dans un triangle $ABC$, $AB = 5$, $AC = 9$ et l'angle $\\widehat{BAC}$ est obtus. Vrai ou faux : $BC^2 \\leqslant 106$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Al-Kashi : $BC^2 = AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos \\widehat{BAC} = 25 + 81 - 90 \\cos \\widehat{BAC} = 106 - 90 \\cos \\widehat{BAC}$.",
+      "L'angle $\\widehat{BAC}$ est obtus : son cosinus est négatif, donc $-90 \\cos \\widehat{BAC} > 0$.",
+      "Ainsi $BC^2 > 106$ : c'est faux.",
+      "Erreur à éviter : appliquer le théorème de Pythagore ($BC^2 = 106$) dans un triangle qui n'est pas rectangle."
+    ],
+    "hint": "Écris la formule d'Al-Kashi pour le côté $BC$, et cherche le signe du terme en cosinus.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Formule d’Al-Kashi. »"
+  },
+  {
+    "id": "EX-H032-E-01",
+    "skill_id": "H032",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Les côtés d'un triangle $ABC$ vérifient $BC^2 = AB^2 + AC^2 + 0{,}6 \\times AB \\times AC$. Donne la mesure de l'angle $\\widehat{BAC}$ en degrés, arrondie à l'unité.",
+    "image": null,
+    "answer": {
+      "value": 107,
+      "unit": "°"
+    },
+    "solution_steps": [
+      "Al-Kashi donne $BC^2 = AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos \\widehat{BAC}$.",
+      "En comparant avec l'égalité de l'énoncé : $-2 \\cos \\widehat{BAC} = 0{,}6$, donc $\\cos \\widehat{BAC} = -0{,}3$.",
+      "À la calculatrice (touche arccos, en mode degrés) : $\\widehat{BAC} \\approx 107{,}46°$, soit 107° à l'unité près.",
+      "Erreur à éviter : prendre $\\cos \\widehat{BAC} = 0{,}6$ ou $0{,}3$, qui donne un angle aigu ; le signe plus devant $0{,}6$ rend le cosinus négatif."
+    ],
+    "hint": "Compare cette égalité à la formule d'Al-Kashi pour le côté $BC$.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Démonstrations : « Formule d’Al-Kashi (démonstration avec le produit scalaire). »"
+  },
+  {
+    "id": "EX-H032-E-02",
+    "skill_id": "H032",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calculatrice permise. $ABCD$ est un parallélogramme tel que $AB = 5$, $AD = 3$ et $\\cos \\widehat{BAD} = 0{,}2$. Donne la longueur de la diagonale $AC$, arrondie au dixième.",
+    "image": null,
+    "answer": {
+      "value": 6.3
+    },
+    "solution_steps": [
+      "Dans le parallélogramme, $\\overrightarrow{BC} = \\overrightarrow{AD}$, donc $\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{AD}$.",
+      "$AC^2 = \\|\\overrightarrow{AB} + \\overrightarrow{AD}\\|^2 = AB^2 + 2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AD} + AD^2$, avec $\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 5 \\times 3 \\times 0{,}2 = 3$.",
+      "$AC^2 = 25 + 6 + 9 = 40$, donc $AC = \\sqrt{40} \\approx 6{,}3$.",
+      "Erreur à éviter : appliquer Al-Kashi avec l'angle $\\widehat{BAD}$ donne l'autre diagonale, $BD = \\sqrt{28} \\approx 5{,}3$."
+    ],
+    "hint": "Écris $\\overrightarrow{AC}$ comme une somme de deux vecteurs qui partent de $A$.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Capacités attendues : « Utiliser le produit scalaire pour résoudre un problème géométrique. »"
+  },
+  {
+    "id": "EX-H032-M-01",
+    "skill_id": "H032",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "$ABC$ est un triangle. On veut démontrer que $BC^2 = AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos \\widehat{A}$. Remets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Par la formule avec le cosinus, $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AC \\times \\cos \\widehat{A}$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Par la relation de Chasles, $\\overrightarrow{BC} = \\overrightarrow{AC} - \\overrightarrow{AB}$, donc $BC^2 = \\|\\overrightarrow{AC} - \\overrightarrow{AB}\\|^2$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "En remplaçant le produit scalaire dans ce développement, $BC^2 = AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos \\widehat{A}$.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "En développant ce carré : $BC^2 = AC^2 - 2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AC} + AB^2$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "b,d,a,c",
+      "accepted": [
+        "b,a,d,c",
+        "a,b,d,c"
+      ]
+    },
+    "solution_steps": [
+      "On exprime $\\overrightarrow{BC}$ avec les vecteurs issus de $A$, on développe le carré de sa norme, puis on remplace le produit scalaire par la formule avec le cosinus.",
+      "Ordre : b (Chasles), d (développement), a (formule avec le cosinus), c (conclusion). L'étape a ne dépend pas de b ni de d : elle peut venir avant elles ; b,a,d,c et a,b,d,c sont acceptés."
+    ],
+    "hint": "Écris d'abord $\\overrightarrow{BC}$ à l'aide de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Démonstrations : « Formule d’Al-Kashi (démonstration avec le produit scalaire). »"
+  },
+  {
+    "id": "EX-H032-M-02",
+    "skill_id": "H032",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Un triangle $ABC$ a pour côtés $AB = 7$, $AC = 4$ et $BC = 6$, et $M$ est le milieu de $[BC]$. Donne la longueur $AM$, arrondie au dixième.",
+    "image": null,
+    "answer": {
+      "value": 4.8
+    },
+    "solution_steps": [
+      "Al-Kashi, sous la forme vectorielle $BC^2 = AB^2 + AC^2 - 2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ : $36 = 49 + 16 - 2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$, donc $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 14{,}5$.",
+      "$M$ est le milieu de $[BC]$ : $\\overrightarrow{AM} = \\overrightarrow{AB} + \\frac{1}{2}\\overrightarrow{BC} = \\overrightarrow{AB} + \\frac{1}{2}(\\overrightarrow{AC} - \\overrightarrow{AB}) = \\frac{1}{2}(\\overrightarrow{AB} + \\overrightarrow{AC})$.",
+      "$AM^2 = \\frac{1}{4}\\left(AB^2 + 2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AC} + AC^2\\right) = \\frac{1}{4}(49 + 29 + 16) = 23{,}5$.",
+      "$AM = \\sqrt{23{,}5} \\approx 4{,}847$, soit 4,8 au dixième près. Erreur à éviter : oublier le produit scalaire, ce qui donne $AM^2 = 16{,}25$."
+    ],
+    "hint": "Calcule d'abord $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$, puis écris $\\overrightarrow{AM}$ à l'aide de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Démonstrations : « Formule d’Al-Kashi (démonstration avec le produit scalaire). »"
+  }
+]

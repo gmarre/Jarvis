@@ -1,0 +1,188 @@
+[
+  {
+    "id": "EX-H033-D-01",
+    "skill_id": "H033",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sur la figure, $[AB]$ est un diamètre du cercle de centre $I$. Pour lequel de ces points $X$ a-t-on $\\overrightarrow{XA} \\cdot \\overrightarrow{XB} > 0$ ?",
+    "image": "figures/EX-H033-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le point $E$",
+        "misconception": "L'élève inverse les signes : à l'intérieur du cercle, $XI < IA$ et le produit est négatif."
+      },
+      {
+        "key": "b",
+        "text": "Le point $F$",
+        "misconception": "L'élève choisit le point du cercle : le produit y est nul, pas positif."
+      },
+      {
+        "key": "c",
+        "text": "Le point $G$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Le point $I$",
+        "misconception": "L'élève croit le produit positif au centre, à égale distance de $A$ et de $B$ : $\\overrightarrow{IA} \\cdot \\overrightarrow{IB} = -IA^2$, négatif."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "$I$ est le milieu de $[AB]$, et $\\overrightarrow{XA} \\cdot \\overrightarrow{XB} = XI^2 - IA^2$, où $IA$ est le rayon du cercle.",
+      "Ce produit est positif si et seulement si $XI > IA$, c'est-à-dire si $X$ est à l'extérieur du cercle.",
+      "Sur la figure, $E$ et le centre $I$ sont à l'intérieur (produit négatif), $F$ est sur le cercle (produit nul) et $G$ est à l'extérieur : c'est $G$."
+    ],
+    "hint": "Compare la distance de chaque point à $I$ avec le rayon du cercle.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Transformation de l’expression »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-H033-D-02",
+    "skill_id": "H033",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "$A$ et $B$ sont deux points distincts. Un point $M$ vérifie $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = -5$. Vrai ou faux : $M$ est à l'extérieur du cercle de diamètre $[AB]$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Avec $I$ milieu de $[AB]$ : $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - IA^2$, et $IA$ est le rayon du cercle de diamètre $[AB]$.",
+      "$MI^2 - IA^2 = -5 < 0$, donc $MI < IA$ : $M$ est à l'intérieur du cercle.",
+      "C'est faux. Il suffit du signe du produit : la longueur $AB$ n'est pas utile."
+    ],
+    "hint": "Que dit le signe de $MI^2 - IA^2$ sur la position de $M$ ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Transformation de l’expression »"
+  },
+  {
+    "id": "EX-H033-E-01",
+    "skill_id": "H033",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "$A$ et $B$ sont deux points tels que $AB = 10$. Quelle est la plus petite valeur que peut prendre $\\overrightarrow{MA} \\cdot \\overrightarrow{MB}$, pour un point $M$ du plan ?",
+    "image": null,
+    "answer": {
+      "value": -25
+    },
+    "solution_steps": [
+      "Avec $I$ milieu de $[AB]$ : $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - IA^2 = MI^2 - 25$, car $IA = 5$.",
+      "$MI^2 \\geqslant 0$, avec égalité quand $M = I$.",
+      "La plus petite valeur est $-25$, atteinte au milieu $I$ de $[AB]$."
+    ],
+    "hint": "Transforme $\\overrightarrow{MA} \\cdot \\overrightarrow{MB}$ avec le milieu $I$ de $[AB]$.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Transformation de l’expression »"
+  },
+  {
+    "id": "EX-H033-E-02",
+    "skill_id": "H033",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Dans un triangle $ABC$, $I$ est le milieu de $[AB]$ et $AB = 18$. Quelle condition équivaut à « l'angle $\\widehat{ACB}$ est obtus » ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$CI < 9$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$CI > 9$",
+        "misconception": "L'élève inverse le signe : quand $CI > 9$, le produit scalaire est positif et l'angle est aigu."
+      },
+      {
+        "key": "c",
+        "text": "$CI = 9$",
+        "misconception": "L'élève confond obtus et droit : $CI = 9$ place $C$ sur le cercle de diamètre $[AB]$."
+      },
+      {
+        "key": "d",
+        "text": "$CI > 18$",
+        "misconception": "L'élève inverse le signe, et prend $IA = AB = 18$ au lieu de la moitié de $AB$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "$I$ est le milieu de $[AB]$ et $IA = 9$ : $\\overrightarrow{CA} \\cdot \\overrightarrow{CB} = CI^2 - IA^2 = CI^2 - 81$.",
+      "$\\overrightarrow{CA} \\cdot \\overrightarrow{CB} = CA \\times CB \\times \\cos \\widehat{ACB}$, avec $CA$ et $CB$ non nuls : l'angle est obtus si et seulement si ce produit scalaire est strictement négatif.",
+      "Donc l'angle est obtus si et seulement si $CI^2 < 81$, soit $CI < 9$, car $CI$ est positif."
+    ],
+    "hint": "Écris $\\overrightarrow{CA} \\cdot \\overrightarrow{CB}$ à l'aide de $CI$ et de $IA$, puis pense à son signe.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Transformation de l’expression »"
+  },
+  {
+    "id": "EX-H033-M-01",
+    "skill_id": "H033",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "$A$ et $B$ sont deux points distincts, $I$ est le milieu de $[AB]$ et $M$ est un point du plan. On veut démontrer que $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - \\frac{AB^2}{4}$. Remets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "En développant par bilinéarité, les deux produits $\\overrightarrow{MI} \\cdot \\overrightarrow{IA}$ s'éliminent : $(\\overrightarrow{MI} + \\overrightarrow{IA}) \\cdot (\\overrightarrow{MI} - \\overrightarrow{IA}) = MI^2 - IA^2$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Par la relation de Chasles, $\\overrightarrow{MA} = \\overrightarrow{MI} + \\overrightarrow{IA}$ et $\\overrightarrow{MB} = \\overrightarrow{MI} + \\overrightarrow{IB}$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Enfin $IA = \\frac{AB}{2}$, donc $IA^2 = \\frac{AB^2}{4}$, et $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - \\frac{AB^2}{4}$.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Comme $I$ est le milieu de $[AB]$, $\\overrightarrow{IB} = -\\overrightarrow{IA}$, donc $\\overrightarrow{MB} = \\overrightarrow{MI} - \\overrightarrow{IA}$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "b,d,a,c"
+    },
+    "solution_steps": [
+      "On fait apparaître le milieu $I$ dans les deux vecteurs par la relation de Chasles, on se sert de $\\overrightarrow{IB} = -\\overrightarrow{IA}$, on développe, puis on exprime $IA$ à l'aide de $AB$.",
+      "Ordre : b (Chasles), d (milieu), a (développement), c (conclusion)."
+    ],
+    "hint": "Comment faire apparaître le point $I$ dans $\\overrightarrow{MA}$ et dans $\\overrightarrow{MB}$ ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Transformation de l’expression »"
+  },
+  {
+    "id": "EX-H033-M-02",
+    "skill_id": "H033",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "$I$ est le milieu d'un segment $[AB]$ de longueur 9. Une droite $d$ passe à 3 de $I$ : le point $H$ de $d$ tel que $(IH) \\perp d$ vérifie $IH = 3$. Quelle est la plus petite valeur de $\\overrightarrow{MA} \\cdot \\overrightarrow{MB}$ pour $M$ sur $d$ ?",
+    "image": null,
+    "answer": {
+      "value": -11.25
+    },
+    "solution_steps": [
+      "$\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - IA^2 = MI^2 - 20{,}25$, car $IA = 4{,}5$.",
+      "Pour $M$ sur $d$, le triangle $IHM$ est rectangle en $H$ (ou $M = H$) : par le théorème de Pythagore, $MI^2 = IH^2 + HM^2 = 9 + HM^2 \\geqslant 9$, avec égalité pour $M = H$.",
+      "La plus petite valeur est $9 - 20{,}25 = -11{,}25$, atteinte en $H$."
+    ],
+    "hint": "Écris $\\overrightarrow{MA} \\cdot \\overrightarrow{MB}$ avec $MI$, puis cherche le point de $d$ le plus proche de $I$.",
+    "estimated_duration_s": 140,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Transformation de l’expression »"
+  }
+]

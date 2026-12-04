@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 4860,
+    "total_exercises": 4914,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -95106,6 +95106,681 @@
       "programme_ref": "Seconde, Géométrie, Droites du plan, Capacités attendues : « Déterminer si deux droites sont parallèles ou sécantes. »"
     },
     {
+      "id": "EX-H013-D-01",
+      "skill_id": "H013",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Sur la figure, $H$ est le projeté orthogonal du point $C$ sur la droite $(AB)$. Quelle égalité est juste ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 240\" width=\"344\" height=\"240\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Triangle ABC dont l'angle en A est obtus, et projeté H de C sur la droite (AB), du côté de A opposé à B</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"4.0\" y1=\"172.0\" x2=\"340.0\" y2=\"172.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"172.0\" x2=\"68.0\" y2=\"68.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"302.0\" y1=\"172.0\" x2=\"68.0\" y2=\"68.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"68.0\" x2=\"68.0\" y2=\"172.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><path d=\"M68.0,161.0 L79.0,161.0 L79.0,172.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/><line x1=\"116.0\" y1=\"168.0\" x2=\"124.0\" y2=\"176.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"116.0\" y1=\"176.0\" x2=\"124.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"111.6\" y=\"188.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><line x1=\"298.0\" y1=\"168.0\" x2=\"306.0\" y2=\"176.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"298.0\" y1=\"176.0\" x2=\"306.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"315.8\" y=\"179.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"64.0\" y1=\"64.0\" x2=\"72.0\" y2=\"72.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"72.0\" x2=\"72.0\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"58.5\" y=\"62.7\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">C</text><line x1=\"64.0\" y1=\"168.0\" x2=\"72.0\" y2=\"176.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"176.0\" x2=\"72.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"54.8\" y=\"181.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">H</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AH$",
+          "misconception": "L'élève oublie le signe moins : $H$ n'est pas sur la demi-droite $[AB)$."
+        },
+        {
+          "key": "b",
+          "text": "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -AB \\times AH$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AC$",
+          "misconception": "L'élève multiplie les longueurs sans passer par le projeté ni par le cosinus."
+        },
+        {
+          "key": "d",
+          "text": "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -AC \\times AH$",
+          "misconception": "L'élève garde le signe moins mais multiplie par $AC$ au lieu de $AB$ : on multiplie la longueur $AB$ par celle du projeté $AH$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Le produit scalaire $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ se calcule avec le projeté orthogonal $H$ de $C$ sur $(AB)$ : il vaut $AB \\times AH$ si $H$ est sur la demi-droite $[AB)$, et $-AB \\times AH$ sinon.",
+        "Sur la figure, $H$ et $B$ sont de part et d'autre de $A$ : $H$ n'est pas sur la demi-droite $[AB)$.",
+        "Donc $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -AB \\times AH$ : le produit scalaire est négatif, comme l'angle $\\widehat{BAC}$ est obtus."
+      ],
+      "hint": "Le point $H$ est-il du même côté de $A$ que le point $B$ ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Produit scalaire à partir de la projection orthogonale et de la formule avec le cosinus. Caractérisation de l’orthogonalité. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-H013-D-02",
+      "skill_id": "H013",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Deux vecteurs $\\vec{u}$ et $\\vec{v}$ vérifient $\\vec{u} \\cdot \\vec{v} = 0$, et $\\vec{u}$ n'est pas le vecteur nul. Vrai ou faux : $\\vec{v}$ est forcément le vecteur nul.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "D'après la caractérisation de l'orthogonalité, $\\vec{u} \\cdot \\vec{v} = 0$ signifie que $\\vec{u}$ et $\\vec{v}$ sont orthogonaux.",
+        "Deux vecteurs non nuls peuvent être orthogonaux : si $ABC$ est un triangle rectangle en $A$, le projeté orthogonal de $C$ sur la droite $(AB)$ est $A$ lui-même, donc $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times 0 = 0$, alors que $\\overrightarrow{AC}$ n'est pas nul.",
+        "C'est faux : un produit scalaire peut être nul sans qu'aucun des deux vecteurs soit nul."
+      ],
+      "hint": "Que signifie un produit scalaire nul ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Produit scalaire à partir de la projection orthogonale et de la formule avec le cosinus. Caractérisation de l’orthogonalité. »"
+    },
+    {
+      "id": "EX-H013-E-01",
+      "skill_id": "H013",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "$ABCD$ est un rectangle tel que $AB = 9$ et $AD = 4$. Le point $E$ du segment $[DC]$ vérifie $\\overrightarrow{AB} \\cdot \\overrightarrow{AE} = 22{,}5$. Calcule la longueur $DE$.",
+      "image": null,
+      "answer": {
+        "value": 2.5
+      },
+      "solution_steps": [
+        "On projette $E$ sur la droite $(AB)$ : le projeté orthogonal est le point $F$ de $[AB]$ tel que $AFED$ soit un rectangle, donc $AF = DE$.",
+        "$F$ est sur la demi-droite $[AB)$ : $\\overrightarrow{AB} \\cdot \\overrightarrow{AE} = AB \\times AF = 9 \\times DE$.",
+        "$9 \\times DE = 22{,}5$, donc $DE = 2{,}5$. La longueur $AD = 4$ ne sert pas : seul compte le projeté de $E$ sur $(AB)$."
+      ],
+      "hint": "Où se trouve le projeté orthogonal de $E$ sur la droite $(AB)$ ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Capacités attendues : « Utiliser le produit scalaire pour démontrer une orthogonalité, pour calculer un angle, une longueur dans le plan. »"
+    },
+    {
+      "id": "EX-H013-E-02",
+      "skill_id": "H013",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Deux vecteurs vérifient $\\|\\vec{u}\\| = 4$, $\\|\\vec{v}\\| = 9$ et $\\vec{u} \\cdot \\vec{v} = -30$. Vrai ou faux : $\\vec{u}$ et $\\vec{v}$ ont la même direction et sont de sens contraires.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "$\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\| \\times \\|\\vec{v}\\| \\times \\cos \\theta$, soit $-30 = 36 \\cos \\theta$ : $\\cos \\theta = -\\frac{5}{6}$.",
+        "Deux vecteurs de même direction et de sens contraires font un angle plat, de cosinus $-1$ : leur produit scalaire vaudrait $-36$.",
+        "Ici $\\cos \\theta \\neq -1$ : les vecteurs n'ont pas la même direction. Un produit scalaire négatif ne suffit pas. C'est faux."
+      ],
+      "hint": "Calcule le cosinus de l'angle entre les deux vecteurs.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Produit scalaire à partir de la projection orthogonale et de la formule avec le cosinus. Caractérisation de l’orthogonalité. »"
+    },
+    {
+      "id": "EX-H013-M-01",
+      "skill_id": "H013",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Dans un triangle $ABC$, les angles en $A$, $B$ et $C$ mesurent 110°, 40° et 30°. Lequel de ces produits scalaires est positif ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$",
+          "misconception": "L'élève croit qu'un produit scalaire est toujours positif, comme un produit de longueurs : l'angle en $A$ est obtus."
+        },
+        {
+          "key": "b",
+          "text": "$\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$",
+          "misconception": "L'élève lit l'angle du triangle en $B$, alors que les deux vecteurs n'ont pas la même origine : l'angle entre eux est de 140°."
+        },
+        {
+          "key": "c",
+          "text": "$\\overrightarrow{BA} \\cdot \\overrightarrow{BC}$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$\\overrightarrow{CA} \\cdot \\overrightarrow{BC}$",
+          "misconception": "L'élève lit l'angle du triangle en $C$, alors que les deux vecteurs n'ont pas la même origine : l'angle entre eux est de 150°."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Le signe de $\\vec{u} \\cdot \\vec{v}$ est celui du cosinus de l'angle entre les deux vecteurs, placés à partir d'une même origine : positif si l'angle est aigu, négatif s'il est obtus.",
+        "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ : les vecteurs partent de $A$, l'angle est de 110°, obtus : négatif.",
+        "$\\overrightarrow{BA} \\cdot \\overrightarrow{BC}$ : les vecteurs partent de $B$, l'angle est de 40°, aigu : positif.",
+        "$\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$ : $\\overrightarrow{AB}$ arrive en $B$ et $\\overrightarrow{BC}$ en part ; en plaçant les deux vecteurs à partir de $B$, $\\overrightarrow{AB}$ devient l'opposé de $\\overrightarrow{BA}$, et l'angle vaut $180° - 40° = 140°$ : négatif. De même, l'angle entre $\\overrightarrow{CA}$ et $\\overrightarrow{BC}$ vaut $180° - 30° = 150°$ : négatif."
+      ],
+      "hint": "Avant de lire un angle, place les deux vecteurs à partir du même point.",
+      "estimated_duration_s": 110,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Produit scalaire à partir de la projection orthogonale et de la formule avec le cosinus. Caractérisation de l’orthogonalité. »"
+    },
+    {
+      "id": "EX-H013-M-02",
+      "skill_id": "H013",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Dans un triangle $ABC$, $AB = 5$ et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -12$. $H$ est le projeté orthogonal de $C$ sur la droite $(AB)$. Que peut-on dire de $H$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$H$ est sur la demi-droite $[AB)$, et $AH = 2{,}4$",
+          "misconception": "L'élève ignore le signe du produit scalaire : négatif, il place $H$ hors de la demi-droite $[AB)$."
+        },
+        {
+          "key": "b",
+          "text": "$H$ n'est pas sur la demi-droite $[AB)$, et $AH = 0{,}48$",
+          "misconception": "L'élève divise 12 par $AB^2 = 25$ au lieu de $AB = 5$."
+        },
+        {
+          "key": "c",
+          "text": "$H$ est sur la demi-droite $[AB)$, et $AH = 60$",
+          "misconception": "L'élève ignore le signe du produit scalaire, et multiplie 12 par 5 au lieu de diviser."
+        },
+        {
+          "key": "d",
+          "text": "$H$ n'est pas sur la demi-droite $[AB)$, et $AH = 2{,}4$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Le produit scalaire est négatif : $H$ n'est pas sur la demi-droite $[AB)$, et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -AB \\times AH$.",
+        "Donc $-5 \\times AH = -12$, soit $AH = \\frac{12}{5} = 2{,}4$.",
+        "$H$ est sur la droite $(AB)$, à 2,4 de $A$, du côté opposé à $B$."
+      ],
+      "hint": "Que dit le signe du produit scalaire sur la position de $H$ ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Capacités attendues : « Utiliser le produit scalaire pour démontrer une orthogonalité, pour calculer un angle, une longueur dans le plan. »"
+    },
+    {
+      "id": "EX-H015-D-01",
+      "skill_id": "H015",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Dans un repère orthonormé, $d$ est une droite de vecteur directeur $\\vec{u}$, et $A$ est un point hors de $d$. Quelle condition caractérise le projeté orthogonal $H$ de $A$ sur $d$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$H$ est sur $d$ et $\\overrightarrow{AH} \\cdot \\vec{u} = 0$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$H$ est sur $d$ et a la même abscisse que $A$",
+          "misconception": "L'élève projette parallèlement à l'axe des ordonnées, et non perpendiculairement à $d$."
+        },
+        {
+          "key": "c",
+          "text": "$H$ est sur $d$ et $\\overrightarrow{AH}$ est colinéaire à $\\vec{u}$",
+          "misconception": "L'élève confond orthogonal et colinéaire : $\\overrightarrow{AH}$ serait alors dirigé comme $d$, et $A$ serait sur $d$."
+        },
+        {
+          "key": "d",
+          "text": "$\\overrightarrow{AH}$ est colinéaire à $\\vec{u}$, sans autre condition",
+          "misconception": "L'élève confond orthogonal et colinéaire, et oublie que $H$ doit être sur $d$ : tous les points de la parallèle à $d$ passant par $A$ vérifient cette condition."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Le projeté orthogonal $H$ de $A$ sur $d$ est le point de $d$ tel que la droite $(AH)$ soit perpendiculaire à $d$.",
+        "Il faut donc deux conditions : $H$ est sur $d$, et $\\overrightarrow{AH}$ est orthogonal au vecteur directeur $\\vec{u}$, soit $\\overrightarrow{AH} \\cdot \\vec{u} = 0$."
+      ],
+      "hint": "Combien de conditions faut-il pour déterminer un point ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Projection orthogonale d’un point sur une droite. »"
+    },
+    {
+      "id": "EX-H015-D-02",
+      "skill_id": "H015",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Dans un repère orthonormé, $d$ est la droite d'équation $y = 5x - 9$, $A(2 ; 9)$ et $K(2 ; 1)$. Vrai ou faux : $K$ est le projeté orthogonal de $A$ sur $d$.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "$K$ est bien sur $d$ : $5 \\times 2 - 9 = 1$.",
+        "Un vecteur directeur de $d$ est $\\vec{u}(1 ; 5)$, et $\\overrightarrow{AK}(0 ; -8)$ : $\\overrightarrow{AK} \\cdot \\vec{u} = 0 - 40 = -40$, non nul.",
+        "$(AK)$ n'est pas perpendiculaire à $d$ : $K$ n'est pas le projeté orthogonal de $A$. C'est faux. Garder l'abscisse de $A$ revient à projeter parallèlement à l'axe des ordonnées."
+      ],
+      "hint": "$K$ est sur $d$ ; $\\overrightarrow{AK}$ est-il orthogonal à un vecteur directeur de $d$ ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Projection orthogonale d’un point sur une droite. »"
+    },
+    {
+      "id": "EX-H015-E-01",
+      "skill_id": "H015",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Sur la figure, $H$ est le projeté orthogonal du point $A$ sur une droite $d$, qui n'est pas tracée. Donne une équation cartésienne de $d$, de coefficient de $x$ égal à 3.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 224 204\" width=\"224\" height=\"204\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère orthonormé avec les points A et H reliés par un segment ; la droite d n'est pas tracée</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"164.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"164.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"164.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"164.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"164.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"164.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"190.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"190.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"190.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"190.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"190.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"138.0\" x2=\"203.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M209.0,138.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"112.0\" y1=\"177.0\" x2=\"112.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M112.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"134.0\" x2=\"34.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−3</text><line x1=\"60.0\" y1=\"134.0\" x2=\"60.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"60.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−2</text><line x1=\"86.0\" y1=\"134.0\" x2=\"86.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"112.0\" y1=\"134.0\" x2=\"112.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"134.0\" x2=\"138.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"164.0\" y1=\"134.0\" x2=\"164.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"190.0\" y1=\"134.0\" x2=\"190.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"108.0\" y1=\"164.0\" x2=\"116.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"108.0\" y1=\"138.0\" x2=\"116.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"108.0\" y1=\"112.0\" x2=\"116.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"108.0\" y1=\"86.0\" x2=\"116.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"108.0\" y1=\"60.0\" x2=\"116.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"108.0\" y1=\"34.0\" x2=\"116.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"60.0\" y1=\"112.0\" x2=\"138.0\" y2=\"60.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"106.0\" y=\"132.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"55.0\" y1=\"107.0\" x2=\"65.0\" y2=\"117.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"55.0\" y1=\"117.0\" x2=\"65.0\" y2=\"107.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"52.0\" y=\"130.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#2563eb\" font-weight=\"600\">A</text><line x1=\"133.0\" y1=\"55.0\" x2=\"143.0\" y2=\"65.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"133.0\" y1=\"65.0\" x2=\"143.0\" y2=\"55.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"146.0\" y=\"52.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">H</text></svg>",
+      "answer": {
+        "value": "3x + 2y - 9 = 0",
+        "forme": "equation",
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      "solution_steps": [
+        "Sur la figure, $A(-2 ; 1)$ et $H(1 ; 3)$, donc $\\overrightarrow{AH}(3 ; 2)$.",
+        "$d$ passe par $H$ et elle est perpendiculaire à $(AH)$ : $\\overrightarrow{AH}(3 ; 2)$ est un vecteur normal à $d$.",
+        "$M(x ; y)$ est sur $d$ si et seulement si $\\overrightarrow{HM} \\cdot \\overrightarrow{AH} = 0$ : $3(x - 1) + 2(y - 3) = 0$, soit $3x + 2y - 9 = 0$."
+      ],
+      "hint": "Que représente $\\overrightarrow{AH}$ pour la droite $d$ ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Projection orthogonale d’un point sur une droite. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-H015-E-02",
+      "skill_id": "H015",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Dans un repère orthonormé, on cherche le projeté orthogonal $H$ du point $A(9 ; 1)$ sur la droite $d$ d'équation $y = -3x + 12$, sous la forme $H(t ; -3t + 12)$. Quelle équation vérifie $t$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$3(t - 9) + (-3t + 11) = 0$",
+          "misconception": "L'élève utilise le vecteur normal $(3 ; 1)$ au lieu d'un vecteur directeur : cette équation n'a pas de solution."
+        },
+        {
+          "key": "b",
+          "text": "$t - 9 = 0$",
+          "misconception": "L'élève garde l'abscisse de $A$ : il projette parallèlement à l'axe des ordonnées."
+        },
+        {
+          "key": "c",
+          "text": "$(t - 9) + (-3t + 11) = 0$",
+          "misconception": "L'élève prend $(1 ; 1)$ comme vecteur directeur, sans tenir compte du coefficient directeur $-3$."
+        },
+        {
+          "key": "d",
+          "text": "$(t - 9) - 3(-3t + 11) = 0$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "$H(t ; -3t + 12)$ est sur $d$ pour tout réel $t$. Un vecteur directeur de $d$ est $\\vec{u}(1 ; -3)$, et $\\overrightarrow{AH}(t - 9 ; -3t + 11)$.",
+        "$\\overrightarrow{AH} \\cdot \\vec{u} = 0$ s'écrit $(t - 9) - 3(-3t + 11) = 0$, soit $10t - 42 = 0$ (d'où $t = 4{,}2$)."
+      ],
+      "hint": "Écris $\\overrightarrow{AH} \\cdot \\vec{u} = 0$ avec un vecteur directeur de $d$.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer les coordonnées du projeté orthogonal d’un point sur une droite. »"
+    },
+    {
+      "id": "EX-H015-M-01",
+      "skill_id": "H015",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Dans un repère orthonormé, on donne $A(-11 ; 2)$ et la droite $d$ d'équation $y = 4x + p$, où $p$ est un réel. Pour quelle valeur de $p$ le projeté orthogonal de $A$ sur $d$ a-t-il pour abscisse 1 ?",
+      "image": null,
+      "answer": {
+        "value": -5
+      },
+      "solution_steps": [
+        "Le projeté orthogonal $H$ de $A$ sur $d$ est un point de $d$ : d'abscisse 1, c'est $H(1 ; 4 + p)$.",
+        "Un vecteur directeur de $d$ est $\\vec{u}(1 ; 4)$, et $\\overrightarrow{AH}(12 ; 2 + p)$. $H$ est le projeté orthogonal de $A$ si et seulement si $\\overrightarrow{AH} \\cdot \\vec{u} = 0$ : $12 + 4(2 + p) = 0$.",
+        "$20 + 4p = 0$, donc $p = -5$ : $d$ a pour équation $y = 4x - 5$, et $H(1 ; -1)$."
+      ],
+      "hint": "Écris les coordonnées de $H$ à l'aide de $p$, puis traduis l'orthogonalité.",
+      "estimated_duration_s": 130,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer les coordonnées du projeté orthogonal d’un point sur une droite. »"
+    },
+    {
+      "id": "EX-H015-M-02",
+      "skill_id": "H015",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Dans un repère orthonormé, $d$ est la droite d'équation $y = -5x + 4$, $A(-2 ; -3)$ et $B(8 ; -1)$. Vrai ou faux : $A$ et $B$ ont le même projeté orthogonal sur $d$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Un vecteur directeur de $d$ est $\\vec{u}(1 ; -5)$, et $\\overrightarrow{AB}(10 ; 2)$ : $\\overrightarrow{AB} \\cdot \\vec{u} = 10 - 10 = 0$. La droite $(AB)$ est perpendiculaire à $d$.",
+        "Soit $H$ le point d'intersection de $(AB)$ et de $d$ : $H$ est sur $d$, et $\\overrightarrow{AH}$ et $\\overrightarrow{BH}$, colinéaires à $\\overrightarrow{AB}$, sont orthogonaux à $\\vec{u}$.",
+        "$H$ est donc le projeté orthogonal de $A$ et celui de $B$ : c'est vrai, sans calculer ses coordonnées."
+      ],
+      "hint": "Calcule $\\overrightarrow{AB} \\cdot \\vec{u}$, avec $\\vec{u}$ un vecteur directeur de $d$.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Projection orthogonale d’un point sur une droite. »"
+    },
+    {
+      "id": "EX-H016-D-01",
+      "skill_id": "H016",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Dans un repère orthonormé, un cercle a pour équation $(x - 5)^2 + (y + 6)^2 = 20$. Quels sont son centre et son rayon ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Centre $(-5 ; 6)$, rayon $\\sqrt{20}$",
+          "misconception": "L'élève lit le centre avec les signes de l'équation."
+        },
+        {
+          "key": "b",
+          "text": "Centre $(5 ; -6)$, rayon $20$",
+          "misconception": "L'élève prend $r^2$ pour le rayon."
+        },
+        {
+          "key": "c",
+          "text": "Centre $(5 ; -6)$, rayon $\\sqrt{20}$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Centre $(-5 ; 6)$, rayon $20$",
+          "misconception": "L'élève lit le centre avec les signes de l'équation, et prend $r^2$ pour le rayon."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Le cercle de centre $\\Omega(a ; b)$ et de rayon $r$ a pour équation $(x - a)^2 + (y - b)^2 = r^2$.",
+        "$y + 6 = y - (-6)$ : ici $a = 5$, $b = -6$ et $r^2 = 20$.",
+        "Le centre est $\\Omega(5 ; -6)$ et le rayon est $\\sqrt{20}$."
+      ],
+      "hint": "Écris $y + 6$ sous la forme $y - b$.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Équation de cercle. »"
+    },
+    {
+      "id": "EX-H016-D-02",
+      "skill_id": "H016",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Dans un repère orthonormé, le point $M(5 ; b)$, avec $b > 0$, est sur le cercle d'équation $(x - 7)^2 + (y + 3)^2 = 29$. Que vaut $b$ ?",
+      "image": null,
+      "answer": {
+        "value": 2
+      },
+      "solution_steps": [
+        "$M$ est sur le cercle : $(5 - 7)^2 + (b + 3)^2 = 29$, soit $4 + (b + 3)^2 = 29$ et $(b + 3)^2 = 25$.",
+        "Comme $b > 0$, $b + 3$ est positif, et son carré vaut 25 : $b + 3 = \\sqrt{25} = 5$.",
+        "Donc $b = 2$. Vérification : $(5 - 7)^2 + (2 + 3)^2 = 4 + 25 = 29$."
+      ],
+      "hint": "Remplace $x$ par 5 et $y$ par $b$ dans l'équation du cercle.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer et utiliser l’équation d’un cercle donné par son centre et son rayon. »"
+    },
+    {
+      "id": "EX-H016-E-01",
+      "skill_id": "H016",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Dans un repère orthonormé, donne une équation du cercle de centre $\\Omega(-4 ; 0)$ et de rayon $\\sqrt{7}$, sous la forme $(x - a)^2 + (y - b)^2 = r^2$.",
+      "image": null,
+      "answer": {
+        "value": "(x + 4)^2 + y^2 = 7",
+        "forme": "equation",
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      "solution_steps": [
+        "$M(x ; y)$ est sur le cercle si et seulement si $\\Omega M = \\sqrt{7}$, soit $\\Omega M^2 = 7$.",
+        "$\\Omega M^2 = (x + 4)^2 + (y - 0)^2$ : une équation est $(x + 4)^2 + y^2 = 7$.",
+        "Erreur à éviter : écrire $\\sqrt{7}$ au lieu de $(\\sqrt{7})^2 = 7$ dans le second membre."
+      ],
+      "hint": "Quel est le carré du rayon ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer et utiliser l’équation d’un cercle donné par son centre et son rayon. »"
+    },
+    {
+      "id": "EX-H016-E-02",
+      "skill_id": "H016",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Dans un repère orthonormé, on considère le cercle de centre $\\Omega(-9 ; 5)$ et de rayon $3{,}5$. Donne les coordonnées du point de ce cercle qui a la plus grande ordonnée, sous la forme $(x ; y)$.",
+      "image": null,
+      "answer": {
+        "value": "(-9 ; 8,5)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "Pour $M(x ; y)$ sur le cercle : $(x + 9)^2 + (y - 5)^2 = 12{,}25$. Un carré est positif ou nul : $(y - 5)^2$ vaut au plus $12{,}25$, donc $y - 5$ vaut au plus $3{,}5$.",
+        "$y = 8{,}5$ est atteint quand $(x + 9)^2 = 0$, soit $x = -9$ : le point est à la verticale du centre, au-dessus.",
+        "Le point cherché est $(-9 ; 8{,}5)$."
+      ],
+      "hint": "Le point le plus haut du cercle est à la verticale du centre.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer et utiliser l’équation d’un cercle donné par son centre et son rayon. »"
+    },
+    {
+      "id": "EX-H016-M-01",
+      "skill_id": "H016",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Dans un repère orthonormé, le cercle de centre $\\Omega(4 ; -10)$ touche l'axe des abscisses en un seul point. Donne une équation de ce cercle, sous la forme $(x - a)^2 + (y - b)^2 = r^2$.",
+      "image": null,
+      "answer": {
+        "value": "(x - 4)^2 + (y + 10)^2 = 100",
+        "forme": "equation",
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      "solution_steps": [
+        "Un point $P(x ; 0)$ de l'axe des abscisses vérifie $\\Omega P^2 = (x - 4)^2 + (0 + 10)^2 = (x - 4)^2 + 100$ : un carré étant positif ou nul, $\\Omega P^2$ vaut au moins 100, et vaut 100 seulement pour $K(4 ; 0)$, à la verticale de $\\Omega$.",
+        "Si $r < 10$, aucun point de l'axe n'est sur le cercle. Si $r > 10$, les points de l'axe d'abscisses $4 + \\sqrt{r^2 - 100}$ et $4 - \\sqrt{r^2 - 100}$ vérifient tous deux $\\Omega P^2 = r^2$ : deux points. Un seul point commun impose $r = 10$, et ce point est $K$.",
+        "Une équation est $(x - 4)^2 + (y + 10)^2 = 100$."
+      ],
+      "hint": "Quelle est la distance du centre à l'axe des abscisses ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer et utiliser l’équation d’un cercle donné par son centre et son rayon. »"
+    },
+    {
+      "id": "EX-H016-M-02",
+      "skill_id": "H016",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Dans un repère orthonormé, on considère le cercle de centre $\\Omega(-2 ; 11)$ et de rayon 3. Vrai ou faux : ce cercle coupe l'axe des ordonnées.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Un point de l'axe des ordonnées s'écrit $P(0 ; y)$. Il est sur le cercle si et seulement si $(0 + 2)^2 + (y - 11)^2 = 9$, soit $(y - 11)^2 = 5$.",
+        "$y = 11 + \\sqrt{5}$ convient : $(y - 11)^2 = (\\sqrt{5})^2 = 5$. Le cercle coupe l'axe des ordonnées, en deux points d'ailleurs ($y = 11 - \\sqrt{5}$ convient aussi).",
+        "C'est vrai : le centre est à 2 de l'axe, moins que le rayon 3. Erreur à éviter : écrire 3 au lieu de $3^2 = 9$ donne $(y - 11)^2 = -1$, et la conclusion contraire."
+      ],
+      "hint": "Écris la condition pour qu'un point $P(0 ; y)$ soit sur le cercle.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer et utiliser l’équation d’un cercle donné par son centre et son rayon. »"
+    },
+    {
+      "id": "EX-H020-D-01",
+      "skill_id": "H020",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Dans un repère orthonormé, une droite $d$ a pour vecteur normal $\\vec{n}(5 ; 8)$. Lequel de ces vecteurs est un vecteur directeur de $d$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$(5 ; 8)$",
+          "misconception": "L'élève prend le vecteur normal pour un vecteur directeur."
+        },
+        {
+          "key": "b",
+          "text": "$(8 ; -5)$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$(8 ; 5)$",
+          "misconception": "L'élève échange les coordonnées sans changer de signe : le produit scalaire vaut 80."
+        },
+        {
+          "key": "d",
+          "text": "$(-5 ; 8)$",
+          "misconception": "L'élève change un signe sans échanger les coordonnées : le produit scalaire vaut 39."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Un vecteur directeur de $d$ est un vecteur non nul orthogonal à $\\vec{n}$ : son produit scalaire avec $\\vec{n}$ est nul.",
+        "$(8 ; -5)$ : $5 \\times 8 + 8 \\times (-5) = 40 - 40 = 0$. C'est un vecteur directeur de $d$.",
+        "$(5 ; 8)$ est $\\vec{n}$ lui-même ; $(8 ; 5)$ donne $80$ et $(-5 ; 8)$ donne $39$ : ils ne sont pas orthogonaux à $\\vec{n}$."
+      ],
+      "hint": "Un vecteur directeur est orthogonal au vecteur normal.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Vecteur normal à une droite. »"
+    },
+    {
+      "id": "EX-H020-D-02",
+      "skill_id": "H020",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Dans un repère orthonormé, on donne $A(1 ; -2)$ et $B(2 ; 8)$. Vrai ou faux : le vecteur $\\vec{n}(-10 ; 1)$ est un vecteur normal à la droite $(AB)$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "$\\overrightarrow{AB}(1 ; 10)$ est un vecteur directeur de $(AB)$ ; un vecteur normal doit lui être orthogonal.",
+        "$\\vec{n} \\cdot \\overrightarrow{AB} = -10 \\times 1 + 1 \\times 10 = 0$ : $\\vec{n}$ est normal à $(AB)$. C'est vrai.",
+        "Erreur à éviter : échanger les coordonnées sans changer de signe ; $(10 ; 1)$ n'est pas normal à $(AB)$, car $10 + 10 = 20 \\neq 0$."
+      ],
+      "hint": "Un vecteur normal est orthogonal à un vecteur directeur de la droite.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Vecteur normal à une droite. »"
+    },
+    {
+      "id": "EX-H020-E-01",
+      "skill_id": "H020",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Dans un repère orthonormé, on donne $A(8 ; 7)$, $B(-2 ; 0)$ et $C(8 ; -4)$. La droite passant par $C$ et perpendiculaire à $(AB)$ coupe l'axe des abscisses en un point. Donne l'abscisse de ce point.",
+      "image": null,
+      "answer": {
+        "value": 5.2
+      },
+      "solution_steps": [
+        "La droite cherchée est perpendiculaire à $(AB)$ : $\\overrightarrow{AB}(-10 ; -7)$ est un vecteur normal.",
+        "$M(x ; y)$ est sur la droite si et seulement si $\\overrightarrow{CM} \\cdot \\overrightarrow{AB} = 0$ : $-10(x - 8) - 7(y + 4) = 0$, soit $10x + 7y - 52 = 0$.",
+        "Sur l'axe des abscisses, $y = 0$ : $10x = 52$, donc $x = 5{,}2$."
+      ],
+      "hint": "Écris une équation de cette droite avec le vecteur normal $\\overrightarrow{AB}$, puis prends $y = 0$.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer une équation cartésienne d’une droite connaissant un point et un vecteur normal. »"
+    },
+    {
+      "id": "EX-H020-E-02",
+      "skill_id": "H020",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "La droite $d$, non tracée, passe par le point $A$ de la figure et a pour vecteur normal $\\vec{n}$. Quelle est l'ordonnée du point de $d$ d'abscisse 4 ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 204\" width=\"250\" height=\"204\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère orthonormé avec le point A et un vecteur n tracé depuis A ; la droite d n'est pas tracée</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"164.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"164.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"164.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"164.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"164.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"164.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"164.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"216.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"216.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"216.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"216.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"216.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"112.0\" x2=\"229.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M235.0,112.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"60.0\" y1=\"177.0\" x2=\"60.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M60.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"108.0\" x2=\"34.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"60.0\" y1=\"108.0\" x2=\"60.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"108.0\" x2=\"86.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"112.0\" y1=\"108.0\" x2=\"112.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"112.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"138.0\" y1=\"108.0\" x2=\"138.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"164.0\" y1=\"108.0\" x2=\"164.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"190.0\" y1=\"108.0\" x2=\"190.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"216.0\" y1=\"108.0\" x2=\"216.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"216.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"56.0\" y1=\"164.0\" x2=\"64.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−2</text><line x1=\"56.0\" y1=\"138.0\" x2=\"64.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"143.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"56.0\" y1=\"112.0\" x2=\"64.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"86.0\" x2=\"64.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"56.0\" y1=\"60.0\" x2=\"64.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"56.0\" y1=\"34.0\" x2=\"64.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"112.0\" y1=\"86.0\" x2=\"181.5\" y2=\"109.2\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M190.0,112.0 L178.0,113.3 L181.1,103.8 Z\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"152.2\" y=\"89.8\" font-size=\"15\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">n</text><line x1=\"151.2\" y1=\"74.8\" x2=\"161.6\" y2=\"74.8\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M163.6,74.8 l-5,-3 v6 z\" fill=\"#2563eb\"/><text x=\"54.0\" y=\"106.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"107.0\" y1=\"81.0\" x2=\"117.0\" y2=\"91.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"107.0\" y1=\"91.0\" x2=\"117.0\" y2=\"81.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"104.0\" y=\"78.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#2563eb\" font-weight=\"600\">A</text></svg>",
+      "answer": {
+        "value": 7
+      },
+      "solution_steps": [
+        "Sur la figure, $A(2 ; 1)$ et $\\vec{n}(3 ; -1)$.",
+        "Le point $M(4 ; y)$ est sur $d$ si et seulement si $\\overrightarrow{AM} \\cdot \\vec{n} = 0$, avec $\\overrightarrow{AM}(2 ; y - 1)$.",
+        "$2 \\times 3 + (y - 1) \\times (-1) = 0$, soit $7 - y = 0$ : $y = 7$."
+      ],
+      "hint": "Lis les coordonnées de $A$ et de $\\vec{n}$, puis traduis $\\overrightarrow{AM} \\cdot \\vec{n} = 0$.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer une équation cartésienne d’une droite connaissant un point et un vecteur normal. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-H020-M-01",
+      "skill_id": "H020",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Dans un repère orthonormé, les droites $d_1 : 4x - 7y + 3 = 0$, $d_2 : 7x + 4y - 2 = 0$, $d_3 : 8x - 14y - 5 = 0$ et $d_4 : 14x + 8y + 1 = 0$ délimitent un quadrilatère. Quelle est sa nature ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "La droite $ax + by + c = 0$ est dirigée par $(-b ; a)$ : $d_1$ par $(7 ; 4)$, $d_3$ par $(14 ; 8)$, $d_2$ par $(-4 ; 7)$ et $d_4$ par $(-8 ; 14)$.",
+        "$(14 ; 8) = 2 \\times (7 ; 4)$ et $(-8 ; 14) = 2 \\times (-4 ; 7)$ : $d_1$ et $d_3$ sont parallèles, $d_2$ et $d_4$ aussi. Les côtés opposés du quadrilatère sont parallèles : c'est un parallélogramme.",
+        "Les vecteurs normaux $\\vec{n_1}(4 ; -7)$ et $\\vec{n_2}(7 ; 4)$ vérifient $4 \\times 7 + (-7) \\times 4 = 0$ : $d_1$ et $d_2$ sont perpendiculaires.",
+        "De même, avec $\\vec{n_3}(8 ; -14)$ et $\\vec{n_4}(14 ; 8)$ : $\\vec{n_1} \\cdot \\vec{n_4} = 56 - 56 = 0$, $\\vec{n_3} \\cdot \\vec{n_2} = 56 - 56 = 0$ et $\\vec{n_3} \\cdot \\vec{n_4} = 112 - 112 = 0$. Les quatre angles du quadrilatère sont droits : c'est un rectangle."
+      ],
+      "hint": "Cherche d'abord les côtés parallèles, puis compare les vecteurs normaux de deux côtés consécutifs.",
+      "estimated_duration_s": 110,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Contenus : « Vecteur normal à une droite. »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Un parallélogramme qui n'a pas d'angle droit",
+          "misconception": "L'élève trouve les deux paires de côtés parallèles mais ne cherche pas l'angle : $4 \\times 7 + (-7) \\times 4 = 0$, deux côtés consécutifs sont perpendiculaires."
+        },
+        {
+          "key": "b",
+          "text": "Un trapèze qui n'est pas un parallélogramme",
+          "misconception": "L'élève ne voit qu'une paire de côtés parallèles : $(-8 ; 14) = 2 \\times (-4 ; 7)$, $d_2$ et $d_4$ sont parallèles aussi."
+        },
+        {
+          "key": "c",
+          "text": "Un rectangle",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Un quadrilatère sans côtés parallèles",
+          "misconception": "L'élève compare les équations terme à terme : $8x - 14y - 5 = 0$ n'est pas le double de $4x - 7y + 3 = 0$, mais leurs vecteurs directeurs sont colinéaires."
+        }
+      ]
+    },
+    {
+      "id": "EX-H020-M-02",
+      "skill_id": "H020",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Dans un repère orthonormé, on donne $A(3 ; -1)$ et $\\vec{u}(1 ; 6)$. Vrai ou faux : l'ensemble des points $M$ tels que $\\overrightarrow{AM} \\cdot \\vec{u} = 5$ est une droite de vecteur normal $\\vec{u}$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Pour $M(x ; y)$ : $\\overrightarrow{AM}(x - 3 ; y + 1)$ et $\\overrightarrow{AM} \\cdot \\vec{u} = (x - 3) + 6(y + 1) = x + 6y + 3$.",
+        "La condition s'écrit $x + 6y + 3 = 5$, soit $x + 6y - 2 = 0$ : c'est l'équation d'une droite.",
+        "Ses coefficients de $x$ et de $y$ donnent le vecteur normal $(1 ; 6)$, c'est-à-dire $\\vec{u}$. C'est vrai : la droite ne passe pas par $A$, mais elle est perpendiculaire à $\\vec{u}$."
+      ],
+      "hint": "Écris la condition avec les coordonnées de $M(x ; y)$.",
+      "estimated_duration_s": 110,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Déterminer une équation cartésienne d’une droite connaissant un point et un vecteur normal. »"
+    },
+    {
       "id": "EX-H021-D-01",
       "skill_id": "H021",
       "level": "decouverte",
@@ -96653,6 +97328,795 @@
       "review_status": "relu_agent",
       "programme_ref": "Seconde, Géométrie, Droites du plan, Capacités attendues : « Déterminer une équation de droite à partir de deux points, un point et un vecteur directeur ou un point et la pente. »",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-H030-D-01",
+      "skill_id": "H030",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Dans la base orthonormée $(\\vec{i}, \\vec{j})$ de la figure, on a tracé le vecteur $\\vec{u}$. Que vaut $\\vec{u} \\cdot \\vec{j}$ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 276 204\" width=\"276\" height=\"204\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère orthonormé avec les vecteurs i et j tracés depuis l'origine, et un vecteur u</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"164.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"164.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"164.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"164.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"164.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"164.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"164.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"164.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"242.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"242.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"242.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"242.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"242.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"112.0\" x2=\"255.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M261.0,112.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"60.0\" y1=\"177.0\" x2=\"60.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M60.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"108.0\" x2=\"34.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"60.0\" y1=\"108.0\" x2=\"60.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"108.0\" x2=\"86.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"112.0\" y1=\"108.0\" x2=\"112.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"112.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"138.0\" y1=\"108.0\" x2=\"138.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"164.0\" y1=\"108.0\" x2=\"164.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"190.0\" y1=\"108.0\" x2=\"190.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"216.0\" y1=\"108.0\" x2=\"216.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"216.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"242.0\" y1=\"108.0\" x2=\"242.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"242.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">7</text><line x1=\"56.0\" y1=\"164.0\" x2=\"64.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−2</text><line x1=\"56.0\" y1=\"138.0\" x2=\"64.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"143.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"56.0\" y1=\"112.0\" x2=\"64.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"86.0\" x2=\"64.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"56.0\" y1=\"60.0\" x2=\"64.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"56.0\" y1=\"34.0\" x2=\"64.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"53.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"60.0\" y1=\"112.0\" x2=\"77.0\" y2=\"112.0\" stroke=\"#c2410c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M86.0,112.0 L75.0,117.0 L75.0,107.0 Z\" fill=\"#c2410c\"/><line x1=\"60.0\" y1=\"112.0\" x2=\"60.0\" y2=\"95.0\" stroke=\"#c2410c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M60.0,86.0 L65.0,97.0 L55.0,97.0 Z\" fill=\"#c2410c\"/><line x1=\"86.0\" y1=\"60.0\" x2=\"233.1\" y2=\"84.5\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M242.0,86.0 L230.3,89.1 L232.0,79.3 Z\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"68.8\" y=\"140.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#c2410c\" font-weight=\"600\">i</text><line x1=\"67.8\" y1=\"125.0\" x2=\"78.2\" y2=\"125.0\" stroke=\"#c2410c\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M80.2,125.0 l-5,-3 v6 z\" fill=\"#c2410c\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"71.0\" y=\"100.8\" font-size=\"15\" text-anchor=\"start\" fill=\"#c2410c\" font-weight=\"600\">j</text><line x1=\"70.0\" y1=\"85.8\" x2=\"80.3\" y2=\"85.8\" stroke=\"#c2410c\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M82.3,85.8 l-5,-3 v6 z\" fill=\"#c2410c\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.1\" y=\"96.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">u</text><line x1=\"156.1\" y1=\"81.5\" x2=\"166.4\" y2=\"81.5\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M168.4,81.5 l-5,-3 v6 z\" fill=\"#2563eb\"/><text x=\"51.0\" y=\"106.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": -1
+      },
+      "solution_steps": [
+        "Sur la figure, $\\vec{u}$ fait aller de 6 carreaux vers la droite et de 1 vers le bas : $\\vec{u}(6 ; -1)$, et $\\vec{j}(0 ; 1)$.",
+        "$\\vec{u} \\cdot \\vec{j} = 6 \\times 0 + (-1) \\times 1 = -1$.",
+        "Le produit scalaire de $\\vec{u}$ par $\\vec{j}$ donne l'ordonnée de $\\vec{u}$, comme $\\vec{u} \\cdot \\vec{i}$ donne son abscisse."
+      ],
+      "hint": "Lis les coordonnées de $\\vec{u}$, puis celles de $\\vec{j}$.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « En base orthonormée, expression du produit scalaire et de la norme, critère d’orthogonalité. Expression des coordonnées dans une base orthonormée en termes de produits scalaires avec les vecteurs de la base. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-H030-D-02",
+      "skill_id": "H030",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Dans une base orthonormée, $a$ et $b$ sont deux réels. Vrai ou faux : les vecteurs $\\vec{u}(a ; b)$ et $\\vec{v}(b ; a)$ sont toujours orthogonaux.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "$\\vec{u} \\cdot \\vec{v} = a \\times b + b \\times a = 2ab$.",
+        "Ce produit n'est pas toujours nul : avec $a = 1$ et $b = 2$, il vaut 4. C'est faux.",
+        "Le vecteur $(-b ; a)$, lui, est toujours orthogonal à $\\vec{u}(a ; b)$ : $a \\times (-b) + b \\times a = 0$."
+      ],
+      "hint": "Calcule $xx' + yy'$ avec ces coordonnées.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « En base orthonormée, expression du produit scalaire et de la norme, critère d’orthogonalité. Expression des coordonnées dans une base orthonormée en termes de produits scalaires avec les vecteurs de la base. »"
+    },
+    {
+      "id": "EX-H030-E-01",
+      "skill_id": "H030",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Dans le repère orthonormé de la figure, on a tracé les vecteurs $\\vec{u}$ et $\\vec{v}$. Calcule $\\vec{u} \\cdot \\vec{v}$.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 276 282\" width=\"276\" height=\"282\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère orthonormé quadrillé avec deux vecteurs u et v tracés</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"242.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"242.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"242.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"242.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"242.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"242.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"242.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"242.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"242.0\" y2=\"242.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"242.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"242.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"242.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"242.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"242.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"242.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"242.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"164.0\" x2=\"255.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M261.0,164.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"164.0\" y1=\"255.0\" x2=\"164.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M164.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"160.0\" x2=\"34.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−5</text><line x1=\"60.0\" y1=\"160.0\" x2=\"60.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"60.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−4</text><line x1=\"86.0\" y1=\"160.0\" x2=\"86.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−3</text><line x1=\"112.0\" y1=\"160.0\" x2=\"112.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"112.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−2</text><line x1=\"138.0\" y1=\"160.0\" x2=\"138.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"164.0\" y1=\"160.0\" x2=\"164.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"160.0\" x2=\"190.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"216.0\" y1=\"160.0\" x2=\"216.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"216.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"242.0\" y1=\"160.0\" x2=\"242.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"242.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"160.0\" y1=\"242.0\" x2=\"168.0\" y2=\"242.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"247.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−3</text><line x1=\"160.0\" y1=\"216.0\" x2=\"168.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"221.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−2</text><line x1=\"160.0\" y1=\"190.0\" x2=\"168.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"195.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"160.0\" y1=\"164.0\" x2=\"168.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"138.0\" x2=\"168.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"143.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"160.0\" y1=\"112.0\" x2=\"168.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"160.0\" y1=\"86.0\" x2=\"168.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"160.0\" y1=\"60.0\" x2=\"168.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"160.0\" y1=\"34.0\" x2=\"168.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"60.0\" y1=\"164.0\" x2=\"183.0\" y2=\"65.6\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M190.0,60.0 L184.5,70.8 L178.3,63.0 Z\" fill=\"#2563eb\"/><line x1=\"216.0\" y1=\"216.0\" x2=\"146.5\" y2=\"192.8\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M138.0,190.0 L150.0,188.7 L146.9,198.2 Z\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"131.3\" y=\"132.1\" font-size=\"15\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">u</text><line x1=\"130.3\" y1=\"117.1\" x2=\"140.7\" y2=\"117.1\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M142.7,117.1 l-5,-3 v6 z\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"167.4\" y=\"226.2\" font-size=\"15\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">v</text><line x1=\"166.4\" y1=\"211.2\" x2=\"176.8\" y2=\"211.2\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M178.8,211.2 l-5,-3 v6 z\" fill=\"#2563eb\"/><text x=\"158.0\" y=\"158.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": -11
+      },
+      "solution_steps": [
+        "Sur la figure, $\\vec{u}$ fait aller de 5 carreaux vers la droite et de 4 vers le haut : $\\vec{u}(5 ; 4)$.",
+        "$\\vec{v}$ fait aller de 3 carreaux vers la gauche et de 1 vers le haut : $\\vec{v}(-3 ; 1)$.",
+        "$\\vec{u} \\cdot \\vec{v} = 5 \\times (-3) + 4 \\times 1 = -15 + 4 = -11$."
+      ],
+      "hint": "Lis les coordonnées de chaque vecteur en comptant les carreaux, signes compris.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « En base orthonormée, expression du produit scalaire et de la norme, critère d’orthogonalité. Expression des coordonnées dans une base orthonormée en termes de produits scalaires avec les vecteurs de la base. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-H030-E-02",
+      "skill_id": "H030",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Dans une base orthonormée $(\\vec{i}, \\vec{j})$, un vecteur $\\vec{u}$ vérifie $\\vec{u} \\cdot \\vec{j} = -4$ et $\\vec{u} \\cdot (\\vec{i} + 2\\vec{j}) = 1$. Donne les coordonnées de $\\vec{u}$, sous la forme $(x ; y)$.",
+      "image": null,
+      "answer": {
+        "value": "(9 ; -4)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "Notons $\\vec{u}(x ; y)$. Comme $\\vec{j}(0 ; 1)$ : $\\vec{u} \\cdot \\vec{j} = y$, donc $y = -4$.",
+        "Le vecteur $\\vec{i} + 2\\vec{j}$ a pour coordonnées $(1 ; 2)$ : $\\vec{u} \\cdot (\\vec{i} + 2\\vec{j}) = x + 2y = x - 8$.",
+        "$x - 8 = 1$, donc $x = 9$ : $\\vec{u}(9 ; -4)$."
+      ],
+      "hint": "Que donne le produit scalaire d'un vecteur par $\\vec{j}$ ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « En base orthonormée, expression du produit scalaire et de la norme, critère d’orthogonalité. Expression des coordonnées dans une base orthonormée en termes de produits scalaires avec les vecteurs de la base. »"
+    },
+    {
+      "id": "EX-H030-M-01",
+      "skill_id": "H030",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Dans une base orthonormée $(\\vec{i}, \\vec{j})$, un vecteur $\\vec{u}$ vérifie $\\vec{u} \\cdot \\vec{i} = \\vec{u} \\cdot \\vec{j}$. Vrai ou faux : $\\vec{u}$ est orthogonal au vecteur $\\vec{i} - \\vec{j}$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Notons $\\vec{u}(x ; y)$ : $\\vec{u} \\cdot \\vec{i} = x$ et $\\vec{u} \\cdot \\vec{j} = y$. L'hypothèse dit $x = y$.",
+        "$\\vec{i} - \\vec{j}$ a pour coordonnées $(1 ; -1)$ : $\\vec{u} \\cdot (\\vec{i} - \\vec{j}) = x \\times 1 + y \\times (-1) = x - y = 0$.",
+        "Le produit scalaire est nul : $\\vec{u}$ est orthogonal à $\\vec{i} - \\vec{j}$, y compris quand $\\vec{u}$ est nul. C'est vrai."
+      ],
+      "hint": "Traduis l'hypothèse sur les coordonnées $(x ; y)$ de $\\vec{u}$.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « En base orthonormée, expression du produit scalaire et de la norme, critère d’orthogonalité. Expression des coordonnées dans une base orthonormée en termes de produits scalaires avec les vecteurs de la base. »"
+    },
+    {
+      "id": "EX-H030-M-02",
+      "skill_id": "H030",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Dans un repère orthonormé, on donne $A(-3 ; 0)$, $B(0 ; 2)$ et $C(10 ; -2)$, et $H$ est le projeté orthogonal de $C$ sur la droite $(AB)$. Où se trouve $H$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Sur la demi-droite $[AB)$, au-delà de $B$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Sur le segment $[AB]$, entre $A$ et $B$",
+          "misconception": "L'élève s'arrête au signe : un produit positif place $H$ sur la demi-droite $[AB)$, il faut aussi comparer avec $AB^2$."
+        },
+        {
+          "key": "c",
+          "text": "Sur la droite $(AB)$, du côté de $A$ opposé à $B$",
+          "misconception": "L'élève se trompe de signe : le produit scalaire, 35, est positif."
+        },
+        {
+          "key": "d",
+          "text": "En $B$",
+          "misconception": "$H = B$ donnerait $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB^2 = 13$, et non 35."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "$\\overrightarrow{AB}(3 ; 2)$ et $\\overrightarrow{AC}(13 ; -2)$ : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 39 - 4 = 35$, positif. $H$ est donc sur la demi-droite $[AB)$, et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AH$.",
+        "$AB^2 = 9 + 4 = 13$. Si $H$ était sur le segment $[AB]$, on aurait $AH \\leqslant AB$, donc $AB \\times AH \\leqslant AB^2 = 13$.",
+        "Or $AB \\times AH = 35 > 13$ : $AH > AB$, et $H$ est sur la demi-droite $[AB)$, au-delà de $B$."
+      ],
+      "hint": "Compare $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ à $AB^2$.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « En base orthonormée, expression du produit scalaire et de la norme, critère d’orthogonalité. Expression des coordonnées dans une base orthonormée en termes de produits scalaires avec les vecteurs de la base. »"
+    },
+    {
+      "id": "EX-H031-D-01",
+      "skill_id": "H031",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Laquelle de ces égalités est vraie pour tous vecteurs $\\vec{u}$, $\\vec{v}$ et $\\vec{w}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$(2\\vec{u}) \\cdot (2\\vec{v}) = 2(\\vec{u} \\cdot \\vec{v})$",
+          "misconception": "L'élève ne sort qu'un des deux coefficients 2 : le produit vaut $4(\\vec{u} \\cdot \\vec{v})$."
+        },
+        {
+          "key": "b",
+          "text": "$(3\\vec{u}) \\cdot (-\\vec{v}) = -3(\\vec{u} \\cdot \\vec{v})$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} + \\vec{v}) = \\vec{u} \\cdot \\vec{u} + \\vec{v} \\cdot \\vec{v}$",
+          "misconception": "L'élève oublie les deux produits croisés, qui font $2\\,\\vec{u} \\cdot \\vec{v}$."
+        },
+        {
+          "key": "d",
+          "text": "$\\vec{u} \\cdot (\\vec{v} + \\vec{w}) = \\vec{u} \\cdot \\vec{v} + \\vec{w}$",
+          "misconception": "L'élève ajoute un nombre et un vecteur : il faut distribuer, $\\vec{u} \\cdot \\vec{v} + \\vec{u} \\cdot \\vec{w}$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Par bilinéarité, un coefficient placé devant un vecteur sort du produit : $(3\\vec{u}) \\cdot (-\\vec{v}) = 3 \\times (-1) \\times (\\vec{u} \\cdot \\vec{v}) = -3(\\vec{u} \\cdot \\vec{v})$.",
+        "Les autres égalités sont fausses : $(2\\vec{u}) \\cdot (2\\vec{v}) = 4(\\vec{u} \\cdot \\vec{v})$ ; $(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} + \\vec{v})$ contient aussi $2\\,\\vec{u} \\cdot \\vec{v}$ ; $\\vec{u} \\cdot (\\vec{v} + \\vec{w}) = \\vec{u} \\cdot \\vec{v} + \\vec{u} \\cdot \\vec{w}$."
+      ],
+      "hint": "Que devient un coefficient placé devant un vecteur dans un produit scalaire ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Bilinéarité, symétrie. »"
+    },
+    {
+      "id": "EX-H031-D-02",
+      "skill_id": "H031",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Deux vecteurs vérifient $\\|\\vec{u}\\| = \\|\\vec{v}\\| = 6{,}5$, et $\\vec{u} + \\vec{v}$, $\\vec{u} - \\vec{v}$ ne sont pas nuls. Vrai ou faux : $\\vec{u} + \\vec{v}$ et $\\vec{u} - \\vec{v}$ sont orthogonaux.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Par bilinéarité : $(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v}) = \\vec{u} \\cdot \\vec{u} - \\vec{u} \\cdot \\vec{v} + \\vec{v} \\cdot \\vec{u} - \\vec{v} \\cdot \\vec{v}$.",
+        "Par symétrie, $\\vec{v} \\cdot \\vec{u} = \\vec{u} \\cdot \\vec{v}$ : les deux termes du milieu s'annulent, et il reste $\\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2 = 6{,}5^2 - 6{,}5^2 = 0$.",
+        "Le produit scalaire est nul : les deux vecteurs sont orthogonaux. C'est vrai."
+      ],
+      "hint": "Développe $(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v})$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Bilinéarité, symétrie. »"
+    },
+    {
+      "id": "EX-H031-E-01",
+      "skill_id": "H031",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Dans un triangle $ABC$, $AB = 4$ et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 7$. Calcule $\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$.",
+      "image": null,
+      "answer": {
+        "value": -9
+      },
+      "solution_steps": [
+        "Relation de Chasles : $\\overrightarrow{BC} = \\overrightarrow{BA} + \\overrightarrow{AC}$.",
+        "Par bilinéarité : $\\overrightarrow{AB} \\cdot \\overrightarrow{BC} = \\overrightarrow{AB} \\cdot \\overrightarrow{BA} + \\overrightarrow{AB} \\cdot \\overrightarrow{AC}$.",
+        "$\\overrightarrow{BA} = -\\overrightarrow{AB}$, donc $\\overrightarrow{AB} \\cdot \\overrightarrow{BA} = -AB^2 = -16$.",
+        "$\\overrightarrow{AB} \\cdot \\overrightarrow{BC} = -16 + 7 = -9$."
+      ],
+      "hint": "Décompose $\\overrightarrow{BC}$ en passant par le point $A$.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Capacités attendues : « (en utilisant la projection orthogonale, à l’aide des coordonnées, à l’aide des normes et d’un angle, à l’aide de normes). »"
+    },
+    {
+      "id": "EX-H031-E-02",
+      "skill_id": "H031",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Calculatrice permise. Dans un triangle $ABC$, $AB = 7$, $AC = 3$ et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -4{,}5$. Donne la longueur $BC$, arrondie au dixième.",
+      "image": null,
+      "answer": {
+        "value": 8.2
+      },
+      "solution_steps": [
+        "$\\overrightarrow{BC} = \\overrightarrow{AC} - \\overrightarrow{AB}$, donc $BC^2 = \\|\\overrightarrow{AC} - \\overrightarrow{AB}\\|^2$.",
+        "$\\|\\overrightarrow{AC} - \\overrightarrow{AB}\\|^2 = AC^2 - 2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AC} + AB^2 = 9 + 9 + 49 = 67$.",
+        "$BC = \\sqrt{67} \\approx 8{,}19$, soit 8,2 au dixième près. Erreur à éviter : oublier le terme $-2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$, qui donne $\\sqrt{58} \\approx 7{,}6$."
+      ],
+      "hint": "Écris $\\overrightarrow{BC}$ à l'aide de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Capacités attendues : « (en utilisant la projection orthogonale, à l’aide des coordonnées, à l’aide des normes et d’un angle, à l’aide de normes). »"
+    },
+    {
+      "id": "EX-H031-M-01",
+      "skill_id": "H031",
+      "level": "maitrise",
+      "type": "ordre",
+      "statement": "On veut démontrer que, pour tous vecteurs $\\vec{u}$ et $\\vec{v}$, $\\|\\vec{u} + \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 + 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2$. Remets les étapes dans l'ordre.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Par bilinéarité, ce produit vaut $\\vec{u} \\cdot \\vec{u} + \\vec{u} \\cdot \\vec{v} + \\vec{v} \\cdot \\vec{u} + \\vec{v} \\cdot \\vec{v}$.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Comme $\\vec{u} \\cdot \\vec{u} = \\|\\vec{u}\\|^2$ et $\\vec{v} \\cdot \\vec{v} = \\|\\vec{v}\\|^2$, on obtient l'égalité voulue.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$\\|\\vec{u} + \\vec{v}\\|^2 = (\\vec{u} + \\vec{v}) \\cdot (\\vec{u} + \\vec{v})$, car le carré de la norme d'un vecteur est son produit scalaire par lui-même.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Par symétrie, $\\vec{v} \\cdot \\vec{u} = \\vec{u} \\cdot \\vec{v}$ : les deux termes du milieu de ce développement font $2\\,\\vec{u} \\cdot \\vec{v}$.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c,a,d,b"
+      },
+      "solution_steps": [
+        "On écrit le carré de la norme comme un produit scalaire, on développe, puis on regroupe.",
+        "Ordre : c (carré de la norme), a (bilinéarité), d (symétrie : les deux termes du milieu), b (conclusion)."
+      ],
+      "hint": "Par quoi commence-t-on pour faire apparaître un produit scalaire ?",
+      "estimated_duration_s": 110,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Bilinéarité, symétrie. »"
+    },
+    {
+      "id": "EX-H031-M-02",
+      "skill_id": "H031",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "$ABCD$ est un rectangle tel que $AB = 8$ et $AD = 3$. Calcule $\\overrightarrow{AC} \\cdot \\overrightarrow{BD}$.",
+      "image": null,
+      "answer": {
+        "value": -55
+      },
+      "solution_steps": [
+        "Relation de Chasles : $\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AB} + \\overrightarrow{AD}$, car $\\overrightarrow{BC} = \\overrightarrow{AD}$ dans le rectangle ; et $\\overrightarrow{BD} = \\overrightarrow{BA} + \\overrightarrow{AD} = \\overrightarrow{AD} - \\overrightarrow{AB}$.",
+        "Par bilinéarité : $\\overrightarrow{AC} \\cdot \\overrightarrow{BD} = (\\overrightarrow{AD} + \\overrightarrow{AB}) \\cdot (\\overrightarrow{AD} - \\overrightarrow{AB}) = AD^2 - AB^2$, les produits $\\overrightarrow{AB} \\cdot \\overrightarrow{AD}$ s'annulant deux à deux (ils sont d'ailleurs nuls, l'angle en $A$ étant droit).",
+        "$\\overrightarrow{AC} \\cdot \\overrightarrow{BD} = 9 - 64 = -55$."
+      ],
+      "hint": "Écris $\\overrightarrow{AC}$ et $\\overrightarrow{BD}$ à l'aide de $\\overrightarrow{AB}$ et de $\\overrightarrow{AD}$.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Capacités attendues : « (en utilisant la projection orthogonale, à l’aide des coordonnées, à l’aide des normes et d’un angle, à l’aide de normes). »"
+    },
+    {
+      "id": "EX-H032-D-01",
+      "skill_id": "H032",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Dans le triangle $RST$ de la figure, quelle égalité est juste ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 266\" width=\"344\" height=\"266\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Triangle RST avec l'angle en S marqué</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"42.0,224.0 146.0,42.0 302.0,224.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M136.1,59.4 A20.0,20.0 0 0 0 159.0,57.2\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"38.0\" y1=\"220.0\" x2=\"46.0\" y2=\"228.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"38.0\" y1=\"228.0\" x2=\"46.0\" y2=\"220.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.5\" y=\"235.3\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">R</text><line x1=\"142.0\" y1=\"38.0\" x2=\"150.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"46.0\" x2=\"150.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"144.0\" y=\"33.1\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">S</text><line x1=\"298.0\" y1=\"220.0\" x2=\"306.0\" y2=\"228.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"298.0\" y1=\"228.0\" x2=\"306.0\" y2=\"220.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"314.8\" y=\"234.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">T</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$RT^2 = SR^2 + ST^2$",
+          "misconception": "L'élève applique le théorème de Pythagore, alors que le triangle n'est pas rectangle en $S$."
+        },
+        {
+          "key": "b",
+          "text": "$SR^2 = RT^2 + ST^2 - 2 \\times RT \\times ST \\times \\cos \\widehat{S}$",
+          "misconception": "L'élève se trompe de côté : avec l'angle en $S$, c'est $RT$ qu'on calcule."
+        },
+        {
+          "key": "c",
+          "text": "$SR^2 = RT^2 + ST^2 - RT \\times ST \\times \\cos \\widehat{S}$",
+          "misconception": "L'élève se trompe de côté (avec l'angle en $S$, c'est $RT$ qu'on calcule) et oublie le facteur 2."
+        },
+        {
+          "key": "d",
+          "text": "$RT^2 = SR^2 + ST^2 - 2 \\times SR \\times ST \\times \\cos \\widehat{S}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "La formule d'Al-Kashi relie un côté à l'angle qui lui fait face : le côté opposé au sommet $S$ est $[RT]$.",
+        "$RT^2 = SR^2 + ST^2 - 2 \\times SR \\times ST \\times \\cos \\widehat{S}$, où $SR$ et $ST$ sont les deux côtés qui forment l'angle $\\widehat{S}$."
+      ],
+      "hint": "Quel côté fait face à l'angle marqué en $S$ ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Formule d’Al-Kashi. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-H032-D-02",
+      "skill_id": "H032",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Dans un triangle $ABC$, $AB = 5$, $AC = 9$ et l'angle $\\widehat{BAC}$ est obtus. Vrai ou faux : $BC^2 \\leqslant 106$.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Al-Kashi : $BC^2 = AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos \\widehat{BAC} = 25 + 81 - 90 \\cos \\widehat{BAC} = 106 - 90 \\cos \\widehat{BAC}$.",
+        "L'angle $\\widehat{BAC}$ est obtus : son cosinus est négatif, donc $-90 \\cos \\widehat{BAC} > 0$.",
+        "Ainsi $BC^2 > 106$ : c'est faux.",
+        "Erreur à éviter : appliquer le théorème de Pythagore ($BC^2 = 106$) dans un triangle qui n'est pas rectangle."
+      ],
+      "hint": "Écris la formule d'Al-Kashi pour le côté $BC$, et cherche le signe du terme en cosinus.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Formule d’Al-Kashi. »"
+    },
+    {
+      "id": "EX-H032-E-01",
+      "skill_id": "H032",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Calculatrice permise. Les côtés d'un triangle $ABC$ vérifient $BC^2 = AB^2 + AC^2 + 0{,}6 \\times AB \\times AC$. Donne la mesure de l'angle $\\widehat{BAC}$ en degrés, arrondie à l'unité.",
+      "image": null,
+      "answer": {
+        "value": 107,
+        "unit": "°"
+      },
+      "solution_steps": [
+        "Al-Kashi donne $BC^2 = AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos \\widehat{BAC}$.",
+        "En comparant avec l'égalité de l'énoncé : $-2 \\cos \\widehat{BAC} = 0{,}6$, donc $\\cos \\widehat{BAC} = -0{,}3$.",
+        "À la calculatrice (touche arccos, en mode degrés) : $\\widehat{BAC} \\approx 107{,}46°$, soit 107° à l'unité près.",
+        "Erreur à éviter : prendre $\\cos \\widehat{BAC} = 0{,}6$ ou $0{,}3$, qui donne un angle aigu ; le signe plus devant $0{,}6$ rend le cosinus négatif."
+      ],
+      "hint": "Compare cette égalité à la formule d'Al-Kashi pour le côté $BC$.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Démonstrations : « Formule d’Al-Kashi (démonstration avec le produit scalaire). »"
+    },
+    {
+      "id": "EX-H032-E-02",
+      "skill_id": "H032",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Calculatrice permise. $ABCD$ est un parallélogramme tel que $AB = 5$, $AD = 3$ et $\\cos \\widehat{BAD} = 0{,}2$. Donne la longueur de la diagonale $AC$, arrondie au dixième.",
+      "image": null,
+      "answer": {
+        "value": 6.3
+      },
+      "solution_steps": [
+        "Dans le parallélogramme, $\\overrightarrow{BC} = \\overrightarrow{AD}$, donc $\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{AD}$.",
+        "$AC^2 = \\|\\overrightarrow{AB} + \\overrightarrow{AD}\\|^2 = AB^2 + 2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AD} + AD^2$, avec $\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 5 \\times 3 \\times 0{,}2 = 3$.",
+        "$AC^2 = 25 + 6 + 9 = 40$, donc $AC = \\sqrt{40} \\approx 6{,}3$.",
+        "Erreur à éviter : appliquer Al-Kashi avec l'angle $\\widehat{BAD}$ donne l'autre diagonale, $BD = \\sqrt{28} \\approx 5{,}3$."
+      ],
+      "hint": "Écris $\\overrightarrow{AC}$ comme une somme de deux vecteurs qui partent de $A$.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Capacités attendues : « Utiliser le produit scalaire pour résoudre un problème géométrique. »"
+    },
+    {
+      "id": "EX-H032-M-01",
+      "skill_id": "H032",
+      "level": "maitrise",
+      "type": "ordre",
+      "statement": "$ABC$ est un triangle. On veut démontrer que $BC^2 = AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos \\widehat{A}$. Remets les étapes dans l'ordre.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Par la formule avec le cosinus, $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AC \\times \\cos \\widehat{A}$.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Par la relation de Chasles, $\\overrightarrow{BC} = \\overrightarrow{AC} - \\overrightarrow{AB}$, donc $BC^2 = \\|\\overrightarrow{AC} - \\overrightarrow{AB}\\|^2$.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "En remplaçant le produit scalaire dans ce développement, $BC^2 = AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos \\widehat{A}$.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "En développant ce carré : $BC^2 = AC^2 - 2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AC} + AB^2$.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "b,d,a,c",
+        "accepted": [
+          "b,a,d,c",
+          "a,b,d,c"
+        ]
+      },
+      "solution_steps": [
+        "On exprime $\\overrightarrow{BC}$ avec les vecteurs issus de $A$, on développe le carré de sa norme, puis on remplace le produit scalaire par la formule avec le cosinus.",
+        "Ordre : b (Chasles), d (développement), a (formule avec le cosinus), c (conclusion). L'étape a ne dépend pas de b ni de d : elle peut venir avant elles ; b,a,d,c et a,b,d,c sont acceptés."
+      ],
+      "hint": "Écris d'abord $\\overrightarrow{BC}$ à l'aide de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Démonstrations : « Formule d’Al-Kashi (démonstration avec le produit scalaire). »"
+    },
+    {
+      "id": "EX-H032-M-02",
+      "skill_id": "H032",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Calculatrice permise. Un triangle $ABC$ a pour côtés $AB = 7$, $AC = 4$ et $BC = 6$, et $M$ est le milieu de $[BC]$. Donne la longueur $AM$, arrondie au dixième.",
+      "image": null,
+      "answer": {
+        "value": 4.8
+      },
+      "solution_steps": [
+        "Al-Kashi, sous la forme vectorielle $BC^2 = AB^2 + AC^2 - 2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ : $36 = 49 + 16 - 2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$, donc $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 14{,}5$.",
+        "$M$ est le milieu de $[BC]$ : $\\overrightarrow{AM} = \\overrightarrow{AB} + \\frac{1}{2}\\overrightarrow{BC} = \\overrightarrow{AB} + \\frac{1}{2}(\\overrightarrow{AC} - \\overrightarrow{AB}) = \\frac{1}{2}(\\overrightarrow{AB} + \\overrightarrow{AC})$.",
+        "$AM^2 = \\frac{1}{4}\\left(AB^2 + 2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AC} + AC^2\\right) = \\frac{1}{4}(49 + 29 + 16) = 23{,}5$.",
+        "$AM = \\sqrt{23{,}5} \\approx 4{,}847$, soit 4,8 au dixième près. Erreur à éviter : oublier le produit scalaire, ce qui donne $AM^2 = 16{,}25$."
+      ],
+      "hint": "Calcule d'abord $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$, puis écris $\\overrightarrow{AM}$ à l'aide de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Démonstrations : « Formule d’Al-Kashi (démonstration avec le produit scalaire). »"
+    },
+    {
+      "id": "EX-H033-D-01",
+      "skill_id": "H033",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Sur la figure, $[AB]$ est un diamètre du cercle de centre $I$. Pour lequel de ces points $X$ a-t-on $\\overrightarrow{XA} \\cdot \\overrightarrow{XB} > 0$ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 292\" width=\"344\" height=\"292\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Cercle de centre I et de diamètre [AB], avec trois points E, F et G</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"172.0\" cy=\"146.0\" r=\"130.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"42.0\" y1=\"146.0\" x2=\"302.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"38.0\" y1=\"142.0\" x2=\"46.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"38.0\" y1=\"150.0\" x2=\"46.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"28.1\" y=\"149.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><line x1=\"298.0\" y1=\"142.0\" x2=\"306.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"298.0\" y1=\"150.0\" x2=\"306.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"315.9\" y=\"149.7\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"168.0\" y1=\"142.0\" x2=\"176.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"150.0\" x2=\"176.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"179.8\" y=\"139.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">I</text><line x1=\"168.0\" y1=\"194.0\" x2=\"176.0\" y2=\"202.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"202.0\" x2=\"176.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"175.0\" y=\"216.7\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><line x1=\"246.0\" y1=\"38.0\" x2=\"254.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"246.0\" y1=\"46.0\" x2=\"254.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"258.3\" y=\"35.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">F</text><line x1=\"38.0\" y1=\"272.0\" x2=\"46.0\" y2=\"280.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"38.0\" y1=\"280.0\" x2=\"46.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"31.9\" y=\"289.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">G</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le point $E$",
+          "misconception": "L'élève inverse les signes : à l'intérieur du cercle, $XI < IA$ et le produit est négatif."
+        },
+        {
+          "key": "b",
+          "text": "Le point $F$",
+          "misconception": "L'élève choisit le point du cercle : le produit y est nul, pas positif."
+        },
+        {
+          "key": "c",
+          "text": "Le point $G$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Le point $I$",
+          "misconception": "L'élève croit le produit positif au centre, à égale distance de $A$ et de $B$ : $\\overrightarrow{IA} \\cdot \\overrightarrow{IB} = -IA^2$, négatif."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "$I$ est le milieu de $[AB]$, et $\\overrightarrow{XA} \\cdot \\overrightarrow{XB} = XI^2 - IA^2$, où $IA$ est le rayon du cercle.",
+        "Ce produit est positif si et seulement si $XI > IA$, c'est-à-dire si $X$ est à l'extérieur du cercle.",
+        "Sur la figure, $E$ et le centre $I$ sont à l'intérieur (produit négatif), $F$ est sur le cercle (produit nul) et $G$ est à l'extérieur : c'est $G$."
+      ],
+      "hint": "Compare la distance de chaque point à $I$ avec le rayon du cercle.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Transformation de l’expression »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-H033-D-02",
+      "skill_id": "H033",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "$A$ et $B$ sont deux points distincts. Un point $M$ vérifie $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = -5$. Vrai ou faux : $M$ est à l'extérieur du cercle de diamètre $[AB]$.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Avec $I$ milieu de $[AB]$ : $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - IA^2$, et $IA$ est le rayon du cercle de diamètre $[AB]$.",
+        "$MI^2 - IA^2 = -5 < 0$, donc $MI < IA$ : $M$ est à l'intérieur du cercle.",
+        "C'est faux. Il suffit du signe du produit : la longueur $AB$ n'est pas utile."
+      ],
+      "hint": "Que dit le signe de $MI^2 - IA^2$ sur la position de $M$ ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Transformation de l’expression »"
+    },
+    {
+      "id": "EX-H033-E-01",
+      "skill_id": "H033",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "$A$ et $B$ sont deux points tels que $AB = 10$. Quelle est la plus petite valeur que peut prendre $\\overrightarrow{MA} \\cdot \\overrightarrow{MB}$, pour un point $M$ du plan ?",
+      "image": null,
+      "answer": {
+        "value": -25
+      },
+      "solution_steps": [
+        "Avec $I$ milieu de $[AB]$ : $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - IA^2 = MI^2 - 25$, car $IA = 5$.",
+        "$MI^2 \\geqslant 0$, avec égalité quand $M = I$.",
+        "La plus petite valeur est $-25$, atteinte au milieu $I$ de $[AB]$."
+      ],
+      "hint": "Transforme $\\overrightarrow{MA} \\cdot \\overrightarrow{MB}$ avec le milieu $I$ de $[AB]$.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Transformation de l’expression »"
+    },
+    {
+      "id": "EX-H033-E-02",
+      "skill_id": "H033",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Dans un triangle $ABC$, $I$ est le milieu de $[AB]$ et $AB = 18$. Quelle condition équivaut à « l'angle $\\widehat{ACB}$ est obtus » ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$CI < 9$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$CI > 9$",
+          "misconception": "L'élève inverse le signe : quand $CI > 9$, le produit scalaire est positif et l'angle est aigu."
+        },
+        {
+          "key": "c",
+          "text": "$CI = 9$",
+          "misconception": "L'élève confond obtus et droit : $CI = 9$ place $C$ sur le cercle de diamètre $[AB]$."
+        },
+        {
+          "key": "d",
+          "text": "$CI > 18$",
+          "misconception": "L'élève inverse le signe, et prend $IA = AB = 18$ au lieu de la moitié de $AB$."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "$I$ est le milieu de $[AB]$ et $IA = 9$ : $\\overrightarrow{CA} \\cdot \\overrightarrow{CB} = CI^2 - IA^2 = CI^2 - 81$.",
+        "$\\overrightarrow{CA} \\cdot \\overrightarrow{CB} = CA \\times CB \\times \\cos \\widehat{ACB}$, avec $CA$ et $CB$ non nuls : l'angle est obtus si et seulement si ce produit scalaire est strictement négatif.",
+        "Donc l'angle est obtus si et seulement si $CI^2 < 81$, soit $CI < 9$, car $CI$ est positif."
+      ],
+      "hint": "Écris $\\overrightarrow{CA} \\cdot \\overrightarrow{CB}$ à l'aide de $CI$ et de $IA$, puis pense à son signe.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Transformation de l’expression »"
+    },
+    {
+      "id": "EX-H033-M-01",
+      "skill_id": "H033",
+      "level": "maitrise",
+      "type": "ordre",
+      "statement": "$A$ et $B$ sont deux points distincts, $I$ est le milieu de $[AB]$ et $M$ est un point du plan. On veut démontrer que $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - \\frac{AB^2}{4}$. Remets les étapes dans l'ordre.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "En développant par bilinéarité, les deux produits $\\overrightarrow{MI} \\cdot \\overrightarrow{IA}$ s'éliminent : $(\\overrightarrow{MI} + \\overrightarrow{IA}) \\cdot (\\overrightarrow{MI} - \\overrightarrow{IA}) = MI^2 - IA^2$.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Par la relation de Chasles, $\\overrightarrow{MA} = \\overrightarrow{MI} + \\overrightarrow{IA}$ et $\\overrightarrow{MB} = \\overrightarrow{MI} + \\overrightarrow{IB}$.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Enfin $IA = \\frac{AB}{2}$, donc $IA^2 = \\frac{AB^2}{4}$, et $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - \\frac{AB^2}{4}$.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Comme $I$ est le milieu de $[AB]$, $\\overrightarrow{IB} = -\\overrightarrow{IA}$, donc $\\overrightarrow{MB} = \\overrightarrow{MI} - \\overrightarrow{IA}$.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "b,d,a,c"
+      },
+      "solution_steps": [
+        "On fait apparaître le milieu $I$ dans les deux vecteurs par la relation de Chasles, on se sert de $\\overrightarrow{IB} = -\\overrightarrow{IA}$, on développe, puis on exprime $IA$ à l'aide de $AB$.",
+        "Ordre : b (Chasles), d (milieu), a (développement), c (conclusion)."
+      ],
+      "hint": "Comment faire apparaître le point $I$ dans $\\overrightarrow{MA}$ et dans $\\overrightarrow{MB}$ ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Transformation de l’expression »"
+    },
+    {
+      "id": "EX-H033-M-02",
+      "skill_id": "H033",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "$I$ est le milieu d'un segment $[AB]$ de longueur 9. Une droite $d$ passe à 3 de $I$ : le point $H$ de $d$ tel que $(IH) \\perp d$ vérifie $IH = 3$. Quelle est la plus petite valeur de $\\overrightarrow{MA} \\cdot \\overrightarrow{MB}$ pour $M$ sur $d$ ?",
+      "image": null,
+      "answer": {
+        "value": -11.25
+      },
+      "solution_steps": [
+        "$\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - IA^2 = MI^2 - 20{,}25$, car $IA = 4{,}5$.",
+        "Pour $M$ sur $d$, le triangle $IHM$ est rectangle en $H$ (ou $M = H$) : par le théorème de Pythagore, $MI^2 = IH^2 + HM^2 = 9 + HM^2 \\geqslant 9$, avec égalité pour $M = H$.",
+        "La plus petite valeur est $9 - 20{,}25 = -11{,}25$, atteinte en $H$."
+      ],
+      "hint": "Écris $\\overrightarrow{MA} \\cdot \\overrightarrow{MB}$ avec $MI$, puis cherche le point de $d$ le plus proche de $I$.",
+      "estimated_duration_s": 140,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Transformation de l’expression »"
+    },
+    {
+      "id": "EX-H034-D-01",
+      "skill_id": "H034",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Dans un repère orthonormé, le cercle de centre $\\Omega(-5 ; 9)$ et de rayon 3 a une équation de la forme $x^2 + y^2 + 10x - 18y + c = 0$. Que vaut $c$ ?",
+      "image": null,
+      "answer": {
+        "value": 97
+      },
+      "solution_steps": [
+        "Une équation du cercle est $(x + 5)^2 + (y - 9)^2 = 9$.",
+        "En développant : $x^2 + 10x + 25 + y^2 - 18y + 81 = 9$, soit $x^2 + y^2 + 10x - 18y + 97 = 0$.",
+        "Donc $c = 25 + 81 - 9 = 97$."
+      ],
+      "hint": "Écris l'équation du cercle avec les carrés, puis développe.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Reconnaitre une équation de cercle, déterminer centre et rayon. »"
+    },
+    {
+      "id": "EX-H034-D-02",
+      "skill_id": "H034",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Dans un repère orthonormé, vrai ou faux : $(x - 9)^2 + (y + 1)^2 = 82$ et $x^2 + y^2 - 18x + 2y = 0$ sont deux équations d'un même cercle.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On développe la première : $(x - 9)^2 + (y + 1)^2 = x^2 - 18x + 81 + y^2 + 2y + 1$.",
+        "L'égalité $x^2 - 18x + 81 + y^2 + 2y + 1 = 82$ s'écrit $x^2 + y^2 - 18x + 2y = 0$ : c'est la seconde équation.",
+        "Les deux équations ont les mêmes solutions : elles décrivent le même cercle, de centre $(9 ; -1)$ et de rayon $\\sqrt{82}$. C'est vrai."
+      ],
+      "hint": "Développe la première équation.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Reconnaitre une équation de cercle, déterminer centre et rayon. »"
+    },
+    {
+      "id": "EX-H034-E-01",
+      "skill_id": "H034",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Dans un repère orthonormé, $\\mathcal{C}_1$ et $\\mathcal{C}_2$ ont pour équations $x^2 + y^2 - 2x - 8 = 0$ et $x^2 + y^2 + 6y = 0$, et pour centres $\\Omega_1$ et $\\Omega_2$. Donne les coordonnées du vecteur $\\overrightarrow{\\Omega_1\\Omega_2}$, sous la forme $(x ; y)$.",
+      "image": null,
+      "answer": {
+        "value": "(-1 ; -3)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "$x^2 - 2x = (x - 1)^2 - 1$ : $\\mathcal{C}_1$ s'écrit $(x - 1)^2 + y^2 = 9$, de centre $\\Omega_1(1 ; 0)$.",
+        "$y^2 + 6y = (y + 3)^2 - 9$ : $\\mathcal{C}_2$ s'écrit $x^2 + (y + 3)^2 = 9$, de centre $\\Omega_2(0 ; -3)$.",
+        "$\\overrightarrow{\\Omega_1\\Omega_2}(0 - 1 ; -3 - 0)$, soit $(-1 ; -3)$."
+      ],
+      "hint": "Complète les carrés pour trouver chaque centre.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Utiliser un repère pour étudier une configuration. »"
+    },
+    {
+      "id": "EX-H034-E-02",
+      "skill_id": "H034",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Dans un repère orthonormé, on considère l'équation $x^2 + y^2 + 12x - 2y + c = 0$, où $c$ est un réel. Quel est le plus grand entier $c$ pour lequel c'est l'équation d'un cercle ?",
+      "image": null,
+      "answer": {
+        "value": 36
+      },
+      "solution_steps": [
+        "$x^2 + 12x = (x + 6)^2 - 36$ et $y^2 - 2y = (y - 1)^2 - 1$.",
+        "L'équation s'écrit $(x + 6)^2 + (y - 1)^2 = 37 - c$.",
+        "C'est l'équation d'un cercle si et seulement si $37 - c > 0$, soit $c < 37$. Pour $c = 37$, l'ensemble est réduit au point $(-6 ; 1)$. Le plus grand entier est 36."
+      ],
+      "hint": "Complète les carrés : à quelle condition le second membre convient-il ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Reconnaitre une équation de cercle, déterminer centre et rayon. »"
+    },
+    {
+      "id": "EX-H034-M-01",
+      "skill_id": "H034",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Dans un repère orthonormé, l'équation $2x^2 + 2y^2 + 36x - 28y + 228 = 0$ est celle d'un cercle. Donne les coordonnées du point de ce cercle qui a la plus petite abscisse, sous la forme $(x ; y)$.",
+      "image": null,
+      "answer": {
+        "value": "(-13 ; 7)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "On divise par 2 : $x^2 + y^2 + 18x - 14y + 114 = 0$.",
+        "$x^2 + 18x = (x + 9)^2 - 81$ et $y^2 - 14y = (y - 7)^2 - 49$ : l'équation s'écrit $(x + 9)^2 + (y - 7)^2 = 16$. Centre $(-9 ; 7)$, rayon 4.",
+        "Pour un point du cercle, $(x + 9)^2 \\leqslant 16$, donc $-4 \\leqslant x + 9 \\leqslant 4$, et $x \\geqslant -13$ ; $x = -13$ est atteint quand $(y - 7)^2 = 0$, soit $y = 7$.",
+        "Le point cherché est $(-13 ; 7)$, à gauche du centre, à la distance du rayon."
+      ],
+      "hint": "Ramène-toi à des coefficients 1 devant $x^2$ et $y^2$, puis complète les carrés.",
+      "estimated_duration_s": 130,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Reconnaitre une équation de cercle, déterminer centre et rayon. »"
+    },
+    {
+      "id": "EX-H034-M-02",
+      "skill_id": "H034",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Dans un repère orthonormé, vrai ou faux : le point $A(-2 ; -2)$ est à l'intérieur du cercle d'équation $x^2 + y^2 - 6x - 2y - 15 = 0$.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "$x^2 - 6x = (x - 3)^2 - 9$ et $y^2 - 2y = (y - 1)^2 - 1$ : l'équation s'écrit $(x - 3)^2 + (y - 1)^2 = 25$. Centre $\\Omega(3 ; 1)$, rayon 5.",
+        "$\\Omega A^2 = (-2 - 3)^2 + (-2 - 1)^2 = 25 + 9 = 34$, et $34 > 25$ : $\\Omega A > 5$.",
+        "$A$ est à l'extérieur du cercle : c'est faux."
+      ],
+      "hint": "Écris l'équation avec les carrés pour lire le centre et le rayon.",
+      "estimated_duration_s": 110,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Géométrie, Géométrie repérée, Capacités attendues : « Utiliser un repère pour étudier une configuration. »"
     },
     {
       "id": "EX-I002-D-01",
