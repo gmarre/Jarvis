@@ -1,0 +1,190 @@
+[
+  {
+    "id": "EX-F044-D-01",
+    "skill_id": "F044",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quel polynôme a pour racines deux nombres dont la somme vaut $-3$ et le produit $-28$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$x^2 - 3x - 28$",
+        "misconception": "L'élève prend $b$ égal à la somme ; or la somme vaut $-\\frac{b}{a}$, ici $-b$ : $b = 3$."
+      },
+      {
+        "key": "b",
+        "text": "$x^2 + 3x - 28$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$x^2 + 3x + 28$",
+        "misconception": "L'élève change le signe du produit en plus de celui de la somme ; le produit vaut $\\frac{c}{a}$, ici $c$ : $c = -28$."
+      },
+      {
+        "key": "d",
+        "text": "$x^2 - 28x - 3$",
+        "misconception": "L'élève échange les rôles de la somme et du produit."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Pour $x^2 + bx + c$, où $a = 1$, la somme des racines vaut $-b$ et leur produit vaut $c$.",
+      "$-b = -3$ donne $b = 3$, et $c = -28$ : le polynôme est $x^2 + 3x - 28$.",
+      "Contrôle : $x^2 + 3x - 28 = (x + 7)(x - 4)$, de racines $-7$ et 4, de somme $-3$ et de produit $-28$."
+    ],
+    "hint": "Avec $a = 1$, que valent la somme et le produit des racines de $x^2 + bx + c$ ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Racines, signe, expression de la somme et du produit des racines. »"
+  },
+  {
+    "id": "EX-F044-D-02",
+    "skill_id": "F044",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le polynôme $2x^2 + 5x - 18$ a deux racines. Que vaut leur produit ?",
+    "image": null,
+    "answer": {
+      "value": -9
+    },
+    "solution_steps": [
+      "Le produit des racines de $ax^2 + bx + c$ vaut $\\frac{c}{a}$.",
+      "Ici, $\\frac{-18}{2} = -9$.",
+      "Contrôle : $2x^2 + 5x - 18 = (x - 2)(2x + 9)$, de racines 2 et $-\\frac{9}{2}$, dont le produit vaut $-9$."
+    ],
+    "hint": "Quels coefficients entrent dans le produit des racines ?",
+    "estimated_duration_s": 30,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Racines, signe, expression de la somme et du produit des racines. »"
+  },
+  {
+    "id": "EX-F044-E-01",
+    "skill_id": "F044",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le nombre 7 est une racine de $x^2 + bx - 42$, où $b$ est un réel. Que vaut $b$ ?",
+    "image": null,
+    "answer": {
+      "value": -1
+    },
+    "solution_steps": [
+      "Le produit des racines vaut $\\frac{-42}{1} = -42$ : l'autre racine est $\\frac{-42}{7} = -6$.",
+      "La somme des racines vaut $7 + (-6) = 1$, et elle est égale à $-b$ : $b = -1$.",
+      "Contrôle : $7^2 + 7 \\times (-1) - 42 = 49 - 7 - 42 = 0$."
+    ],
+    "hint": "Trouve d'abord l'autre racine à l'aide du produit.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Racines, signe, expression de la somme et du produit des racines. »"
+  },
+  {
+    "id": "EX-F044-E-02",
+    "skill_id": "F044",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Laquelle de ces fonctions polynômes s'annule en 3 et en $-5$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$x \\mapsto 2x^2 + 4x - 30$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$x \\mapsto x^2 - 2x - 15$",
+        "misconception": "L'élève prend la somme avec le mauvais signe : cette fonction s'annule en 5 et en $-3$."
+      },
+      {
+        "key": "c",
+        "text": "$x \\mapsto 3x^2 + 6x + 45$",
+        "misconception": "L'élève oublie le signe du produit : $3 \\times (-5) = -15$, alors qu'ici $\\frac{c}{a} = 15$."
+      },
+      {
+        "key": "d",
+        "text": "$x \\mapsto -x^2 - 2x - 15$",
+        "misconception": "L'élève change le signe de $a$ sans changer celui de $c$ : ici $\\frac{c}{a} = 15$, pas $-15$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Les fonctions qui s'annulent en 3 et en $-5$ s'écrivent $a(x - 3)(x + 5)$, avec $a$ non nul.",
+      "Pour chacune, $-\\frac{b}{a}$ doit valoir $3 + (-5) = -2$ et $\\frac{c}{a}$ doit valoir $3 \\times (-5) = -15$.",
+      "$2x^2 + 4x - 30$ : $-\\frac{4}{2} = -2$ et $\\frac{-30}{2} = -15$. C'est a, et $2(x - 3)(x + 5) = 2x^2 + 4x - 30$."
+    ],
+    "hint": "Calcule la somme et le produit de 3 et $-5$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Déterminer les fonctions polynômes du second degré s’annulant en deux nombres réels distincts. »"
+  },
+  {
+    "id": "EX-F044-M-01",
+    "skill_id": "F044",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un rectangle a pour périmètre 44 cm et pour aire 117 cm². Quelle est sa longueur, en cm ?",
+    "image": null,
+    "answer": {
+      "value": 13,
+      "unit": "cm"
+    },
+    "solution_steps": [
+      "La longueur $L$ et la largeur $\\ell$ vérifient $L + \\ell = 22$ et $L \\times \\ell = 117$.",
+      "En développant, $(x - L)(x - \\ell) = x^2 - (L + \\ell)x + L\\ell = x^2 - 22x + 117$ : $L$ et $\\ell$ sont les racines de ce polynôme.",
+      "Deux entiers de produit 117 et de somme 22 : 9 et 13. La longueur est 13 cm, la largeur 9 cm."
+    ],
+    "hint": "Écris la somme et le produit des deux dimensions du rectangle.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Objectifs : « racines entières détectées par calcul mental à partir de leur somme et de leur produit. »"
+  },
+  {
+    "id": "EX-F044-M-02",
+    "skill_id": "F044",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "On veut démontrer que, si $ax^2 + bx + c$ ($a$ non nul) a deux racines $x_1$ et $x_2$, alors $x_1 + x_2 = -\\frac{b}{a}$ et $x_1 x_2 = \\frac{c}{a}$. Remets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "On développe cette forme factorisée : $a(x - x_1)(x - x_2) = ax^2 - a(x_1 + x_2)x + a x_1 x_2$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "On divise ces deux égalités par $a$, non nul : $x_1 + x_2 = -\\frac{b}{a}$ et $x_1 x_2 = \\frac{c}{a}$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Comme $x_1$ et $x_2$ sont les racines, pour tout réel $x$, $ax^2 + bx + c = a(x - x_1)(x - x_2)$.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Les deux écritures sont égales pour tout $x$ : $b = -a(x_1 + x_2)$ et $c = a x_1 x_2$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c,a,d,b"
+    },
+    "solution_steps": [
+      "c : on part de la forme factorisée, qui existe car $x_1$ et $x_2$ sont les racines.",
+      "a : on développe cette forme factorisée.",
+      "d : les deux écritures sont égales pour tout $x$ : on identifie leurs coefficients.",
+      "b : on divise par $a$, non nul. L'ordre est c, a, d, b."
+    ],
+    "hint": "Par quelle écriture de $ax^2 + bx + c$ faut-il commencer pour faire apparaître $x_1$ et $x_2$ ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Racines, signe, expression de la somme et du produit des racines. »"
+  }
+]

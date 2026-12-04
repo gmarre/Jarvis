@@ -1,0 +1,171 @@
+[
+  {
+    "id": "EX-F086-D-01",
+    "skill_id": "F086",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Pour quelle valeur du réel $c$ le nombre 3 est-il une racine de $p(x) = 4x^2 - 7x + c$ ?",
+    "image": null,
+    "answer": {
+      "value": -15
+    },
+    "solution_steps": [
+      "3 est une racine de $p$ si et seulement si $p(3) = 0$.",
+      "$p(3) = 4 \\times 9 - 7 \\times 3 + c = 36 - 21 + c = 15 + c$.",
+      "$15 + c = 0$ donne $c = -15$."
+    ],
+    "hint": "Écris $p(3)$ en gardant la lettre $c$.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Vérifier qu’une valeur conjecturée est racine d’un polynôme de degré 2. »"
+  },
+  {
+    "id": "EX-F086-D-02",
+    "skill_id": "F086",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "La courbe de $p(x) = x^2 - 4x + 3$ semble couper l'axe des abscisses au point d'abscisse 3. Quel argument prouve que 3 est une racine de $p$ ?",
+    "image": "figures/EX-F086-D-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$p(0) = 3$",
+        "misconception": "L'élève calcule l'image de 0, l'ordonnée à l'origine ; elle ne dit rien de la racine 3."
+      },
+      {
+        "key": "b",
+        "text": "Le point $(3 ; 0)$ semble être sur la courbe.",
+        "misconception": "L'élève se fie au dessin : une lecture graphique donne une conjecture, pas une preuve."
+      },
+      {
+        "key": "c",
+        "text": "$p(3) = 9 - 12 + 3 = 0$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$p(-3) = 9 + 12 + 3 = 24$",
+        "misconception": "L'élève remplace $x$ par l'opposé de 3 ; c'est l'image de 3 qu'il faut calculer."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Un nombre est une racine de $p$ si son image par $p$ est nulle.",
+      "$p(3) = 3^2 - 4 \\times 3 + 3 = 9 - 12 + 3 = 0$ : 3 est bien une racine.",
+      "Le dessin ne donne qu'une conjecture : à l'œil, on ne distingue pas 3 de 2,98."
+    ],
+    "hint": "Qu'est-ce qu'une racine de $p$ ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Vérifier qu’une valeur conjecturée est racine d’un polynôme de degré 2. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-F086-E-01",
+    "skill_id": "F086",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Le polynôme $p(x) = 3x^2 + 5x - 8$ a une racine évidente. Trouve-la, puis écris $p(x)$ sous la forme $(x - x_1)(ax + b)$.",
+    "image": null,
+    "answer": {
+      "value": "(x - 1)(3x + 8)",
+      "forme": "factorisee"
+    },
+    "solution_steps": [
+      "On essaie les nombres simples : $p(1) = 3 + 5 - 8 = 0$. 1 est une racine évidente.",
+      "On cherche $p(x) = (x - 1)(ax + b)$. En développant : $ax^2 + (b - a)x - b$.",
+      "On identifie : $a = 3$ et $-b = -8$, donc $b = 8$. Contrôle du terme en $x$ : $b - a = 8 - 3 = 5$.",
+      "$p(x) = (x - 1)(3x + 8)$."
+    ],
+    "hint": "Quels nombres simples peux-tu essayer ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Factoriser une fonction polynôme du second degré, en diversifiant les stratégies : racine évidente, détection des racines par leur somme et leur produit, identité remarquable, application des formules générales. »"
+  },
+  {
+    "id": "EX-F086-E-02",
+    "skill_id": "F086",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le nombre 2 est une racine de $p(x) = x^2 + bx - 22$, où $b$ est un réel. Quelle est l'autre racine de $p$ ?",
+    "image": null,
+    "answer": {
+      "value": -11
+    },
+    "solution_steps": [
+      "$p(2) = 0$ : $4 + 2b - 22 = 0$, donc $b = 9$ et $p(x) = x^2 + 9x - 22$.",
+      "On factorise par $x - 2$ : $p(x) = (x - 2)(x + d)$. Le terme constant donne $-2d = -22$, donc $d = 11$. Contrôle du terme en $x$ : $d - 2 = 9$.",
+      "$p(x) = (x - 2)(x + 11)$ : l'autre racine est $-11$."
+    ],
+    "hint": "Trouve d'abord la valeur de $b$.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Savoir factoriser, dans des cas simples, une expression du second degré connaissant au moins une de ses racines. »"
+  },
+  {
+    "id": "EX-F086-M-01",
+    "skill_id": "F086",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "1 est une racine de $p(x) = 3x^2 + 4x - 7$. Léa en déduit : $p(x) = (x - 1)(3x - 7)$. Que penser de sa factorisation ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Juste, car 1 est bien une racine.",
+        "misconception": "L'élève croit que la racine suffit à valider la factorisation ; le second facteur se contrôle en développant."
+      },
+      {
+        "key": "b",
+        "text": "Fausse : $p(x) = (x - 1)(3x + 7)$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Fausse : $p(x) = (x + 1)(3x - 7)$.",
+        "misconception": "L'élève change le signe de la racine ; $(x + 1)(3x - 7) = 3x^2 - 4x - 7$."
+      },
+      {
+        "key": "d",
+        "text": "Fausse : $p(x) = (x - 1)(x + 7)$.",
+        "misconception": "L'élève oublie le coefficient 3 de $x^2$ ; $(x - 1)(x + 7) = x^2 + 6x - 7$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On développe la proposition de Léa : $(x - 1)(3x - 7) = 3x^2 - 10x + 7$, différent de $p(x)$ : elle est fausse.",
+      "On cherche $(x - 1)(3x + b)$ : le terme constant $-b$ doit valoir $-7$, donc $b = 7$.",
+      "Contrôle : $(x - 1)(3x + 7) = 3x^2 + 7x - 3x - 7 = 3x^2 + 4x - 7$."
+    ],
+    "hint": "Développe la factorisation de Léa et compare-la à $p(x)$.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Savoir factoriser, dans des cas simples, une expression du second degré connaissant au moins une de ses racines. »"
+  },
+  {
+    "id": "EX-F086-M-02",
+    "skill_id": "F086",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Résous l'inéquation $3x^2 - x - 4 \\leqslant 0$ en cherchant une racine évidente. Donne l'ensemble des solutions sous la forme d'un intervalle.",
+    "image": null,
+    "answer": {
+      "value": "[-1 ; 4/3]",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "$p(x) = 3x^2 - x - 4$ ; $p(-1) = 3 + 1 - 4 = 0$ : $-1$ est une racine évidente.",
+      "$p(x) = (x + 1)(3x - 4)$. Contrôle : $3x^2 - 4x + 3x - 4 = 3x^2 - x - 4$.",
+      "Les racines sont $-1$ et $\\frac{4}{3}$ ; $p(x) = 3(x + 1)\\left(x - \\frac{4}{3}\\right)$, de coefficient 3 positif : $p(x) \\leqslant 0$ entre les racines.",
+      "$S = \\left[-1 ; \\frac{4}{3}\\right]$."
+    ],
+    "hint": "Calcule l'image de quelques nombres simples.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Savoir factoriser, dans des cas simples, une expression du second degré connaissant au moins une de ses racines. »"
+  }
+]

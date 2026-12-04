@@ -1,0 +1,186 @@
+[
+  {
+    "id": "EX-F083-D-01",
+    "skill_id": "F083",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le tableau donne le signe de $f(x)$, où $f$ est une fonction polynôme du second degré. Laquelle de ces expressions peut être $f(x)$ ?",
+    "image": "figures/EX-F083-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$3(x + 6)(x - 1)$",
+        "misconception": "L'élève lit bien les racines mais oublie le coefficient : avec 3 positif, $f(x)$ serait positif à l'extérieur des racines."
+      },
+      {
+        "key": "b",
+        "text": "$-3(x - 6)(x + 1)$",
+        "misconception": "L'élève lit les racines avec le mauvais signe : $x - 6$ s'annule en 6, pas en $-6$."
+      },
+      {
+        "key": "c",
+        "text": "$-3(x + 6)(x - 1)$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$-3(x + 6)(x + 1)$",
+        "misconception": "L'élève croit que $x + 1$ s'annule en 1 ; il s'annule en $-1$, absent du tableau."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le tableau montre deux racines, $-6$ et 1, et un signe négatif à l'extérieur des racines.",
+      "$x + 6$ s'annule en $-6$ et $x - 1$ s'annule en 1 : $f(x)$ s'écrit $a(x + 6)(x - 1)$.",
+      "À l'extérieur des racines, $f(x)$ est du signe de $a$ : ici négatif, donc $a < 0$. Seule $-3(x + 6)(x - 1)$ convient."
+    ],
+    "hint": "Lis d'abord les deux nombres où $f(x)$ s'annule, puis le signe à l'extérieur.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Étudier le signe d’une fonction polynôme du second degré donnée sous forme factorisée. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-F083-D-02",
+    "skill_id": "F083",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "$f(x) = -3(x - 4)(x - 11)$. Vrai ou faux : pour tout réel $x$ de l'intervalle $[5 ; 10]$, $f(x) > 0$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Les racines de $f$ sont 4 et 11.",
+      "Le coefficient $-3$ est négatif : $f(x)$ est négatif à l'extérieur des racines et strictement positif entre elles, sur $]4 ; 11[$.",
+      "$[5 ; 10]$ est contenu dans $]4 ; 11[$ : l'affirmation est vraie. Contrôle : $f(5) = -3 \\times 1 \\times (-6) = 18$, positif."
+    ],
+    "hint": "Où se trouve l'intervalle $[5 ; 10]$ par rapport aux deux racines ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Étudier le signe d’une fonction polynôme du second degré donnée sous forme factorisée. »"
+  },
+  {
+    "id": "EX-F083-E-01",
+    "skill_id": "F083",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Laquelle de ces fonctions polynômes du second degré n'a qu'une seule racine ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$x \\mapsto 4x(x - 8)$",
+        "misconception": "L'élève oublie la racine 0 du facteur $4x$ : cette fonction s'annule en 0 et en 8."
+      },
+      {
+        "key": "b",
+        "text": "$x \\mapsto -(x - 5)(5 - x)$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$x \\mapsto -(x - 6)(6 + x)$",
+        "misconception": "L'élève croit que $6 + x$ s'annule en 6 comme $x - 6$ ; il s'annule en $-6$ : deux racines."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$4x(x - 8)$ s'annule en 0 et en 8 : deux racines.",
+      "$-(x - 6)(6 + x)$ s'annule en 6 et en $-6$ : deux racines.",
+      "$5 - x = -(x - 5)$, donc $-(x - 5)(5 - x) = (x - 5)^2$ : une forme $a(x - x_1)^2$, qui ne s'annule qu'en 5."
+    ],
+    "hint": "Pour chaque fonction, cherche les nombres qui annulent chaque facteur.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Fonction polynôme du second degré donnée sous forme factorisée. Racines, signe, expression de la somme et du produit des racines. »"
+  },
+  {
+    "id": "EX-F083-E-02",
+    "skill_id": "F083",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "$f(x) = 2(x - 1)(x - k)$, où $k$ est un réel supérieur à 1. L'ensemble des réels $x$ tels que $f(x) \\leqslant 0$ est un intervalle ; sur une droite graduée, son milieu est le point d'abscisse 6. Que vaut $k$ ?",
+    "image": null,
+    "answer": {
+      "value": 11
+    },
+    "solution_steps": [
+      "Les racines de $f$ sont 1 et $k$, avec $1 < k$.",
+      "Le coefficient 2 est positif : $f(x)$ est négatif ou nul entre les racines, donc $f(x) \\leqslant 0$ sur $[1 ; k]$.",
+      "Le milieu 6 partage $[1 ; k]$ en deux intervalles de même longueur : de 1 à 6, la longueur est $6 - 1 = 5$ ; de 6 à $k$ aussi, donc $k = 6 + 5 = 11$."
+    ],
+    "hint": "Écris d'abord l'ensemble des solutions de $f(x) \\leqslant 0$ avec la lettre $k$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Étudier le signe d’une fonction polynôme du second degré donnée sous forme factorisée. »"
+  },
+  {
+    "id": "EX-F083-M-01",
+    "skill_id": "F083",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "$f(x) = 2(x - 1)(x - 7)$ et $g(x) = -(x - 3)(x - 10)$. Donne, sous la forme d'un intervalle, l'ensemble des réels $x$ tels que $f(x)$ et $g(x)$ soient tous les deux strictement négatifs.",
+    "image": null,
+    "answer": {
+      "value": "]1 ; 3[",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "$f$ a pour racines 1 et 7, et 2 est positif : $f(x) < 0$ entre les racines, sur $]1 ; 7[$.",
+      "$g$ a pour racines 3 et 10, et $-1$ est négatif : $g(x) < 0$ à l'extérieur des racines, pour $x < 3$ ou $x > 10$.",
+      "Les deux conditions ensemble : $1 < x < 3$, car aucun réel de $]1 ; 7[$ n'est supérieur à 10. L'ensemble cherché est $]1 ; 3[$.",
+      "Erreur à éviter : prendre $g(x) < 0$ entre 3 et 10, ce qui donnerait $]3 ; 7[$."
+    ],
+    "hint": "Étudie le signe de $f(x)$, puis celui de $g(x)$, et garde les $x$ qui conviennent aux deux.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Utiliser la forme factorisée (en produit de facteurs du premier degré) d’un polynôme de degré 2 pour trouver ses racines et étudier son signe. »"
+  },
+  {
+    "id": "EX-F083-M-02",
+    "skill_id": "F083",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "$f(x) = a(x - 6)(x + 2)$, où $a$ est un réel non nul. On sait que $f(0) = 36$. Pour quels réels $x$ a-t-on $f(x) > 0$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$-2 < x < 6$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$-6 < x < 2$",
+        "misconception": "L'élève lit les racines avec le mauvais signe : $x - 6$ s'annule en 6 et $x + 2$ en $-2$."
+      },
+      {
+        "key": "c",
+        "text": "$x < -2$ ou $x > 6$",
+        "misconception": "L'élève suppose $a$ positif parce que $f(0)$ l'est ; or $f(0) = -12a$, donc $a = -3$ : $f(x)$ est positif entre les racines."
+      },
+      {
+        "key": "d",
+        "text": "$x < -6$ ou $x > 2$",
+        "misconception": "L'élève lit les racines avec le mauvais signe et suppose $a$ positif."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "$f(0) = a \\times (-6) \\times 2 = -12a$, donc $-12a = 36$ et $a = -3$.",
+      "Les racines sont 6 et $-2$, et $a$ est négatif : $f(x)$ est négatif à l'extérieur des racines et positif entre elles.",
+      "$f(x) > 0$ pour $-2 < x < 6$, soit sur $]-2 ; 6[$."
+    ],
+    "hint": "Calcule $f(0)$ avec la lettre $a$ : quel est le signe de $a$ ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Capacités attendues : « Utiliser la forme factorisée (en produit de facteurs du premier degré) d’un polynôme de degré 2 pour trouver ses racines et étudier son signe. »"
+  }
+]

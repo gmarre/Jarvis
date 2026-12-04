@@ -1,0 +1,154 @@
+[
+  {
+    "id": "EX-F043-D-01",
+    "skill_id": "F043",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "$f(x) = 4x^2 - 8x - 5$ peut s'écrire $4(x - 1)^2 - 9$ ou $(2x + 1)(2x - 5)$. Quelle écriture permet de lire directement le minimum de $f$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$4x^2 - 8x - 5$",
+        "misconception": "L'élève lit $-5$, l'image de 0, comme un minimum ; or $f(1) = -9$ est plus petit."
+      },
+      {
+        "key": "b",
+        "text": "$(2x + 1)(2x - 5)$",
+        "misconception": "L'élève croit que les racines donnent l'extremum ; elles donnent les points où $f$ s'annule."
+      },
+      {
+        "key": "c",
+        "text": "Aucune des trois",
+        "misconception": "L'élève oublie que la forme canonique donne le sommet de la parabole."
+      },
+      {
+        "key": "d",
+        "text": "$4(x - 1)^2 - 9$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "La forme canonique $a(x - \\alpha)^2 + \\beta$ donne le sommet $(\\alpha ; \\beta)$ de la parabole.",
+      "Ici, $4(x - 1)^2 \\geqslant 0$, donc $f(x) \\geqslant -9$, avec égalité en $x = 1$ : le minimum est $-9$.",
+      "La forme factorisée sert au signe et aux racines, la forme développée à l'image de 0."
+    ],
+    "hint": "Quelle écriture fait apparaître un carré, toujours positif ou nul ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Choisir une forme adaptée (développée réduite, canonique, factorisée) d’une fonction polynôme du second degré dans le cadre de la résolution d’un problème (équation, inéquation, optimisation, variations). »"
+  },
+  {
+    "id": "EX-F043-D-02",
+    "skill_id": "F043",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Pour étudier le signe de $f(x) = x^2 - 4x - 45$, Tom a dressé ce tableau. Vrai ou faux : son tableau est juste.",
+    "image": "figures/EX-F043-D-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$\\Delta = (-4)^2 - 4 \\times 1 \\times (-45) = 16 + 180 = 196$ : les racines sont $\\frac{4 - 14}{2} = -5$ et $\\frac{4 + 14}{2} = 9$.",
+      "Tom a placé les racines en $-9$ et en 5 : son tableau est faux. Les signes $+$, $-$, $+$ sont ceux d'un trinôme de coefficient positif, mais autour de $-5$ et de 9.",
+      "Contrôle : $f(-9) = 81 + 36 - 45 = 72$, qui n'est pas nul."
+    ],
+    "hint": "Calcule les racines de $f$ et compare-les au tableau.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Résolution d’une équation du second degré. Signe. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-F043-E-01",
+    "skill_id": "F043",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le trinôme $-x^2 + bx + c$ est positif ou nul exactement pour les réels $x$ de l'intervalle $[-3 ; 7]$. Que vaut $c$ ?",
+    "image": null,
+    "answer": {
+      "value": 21
+    },
+    "solution_steps": [
+      "Un trinôme de coefficient $-1$, négatif, est positif ou nul entre ses racines, et seulement là : ses racines sont donc $-3$ et 7.",
+      "Il s'écrit donc $-(x + 3)(x - 7)$.",
+      "$-(x + 3)(x - 7) = -(x^2 - 4x - 21) = -x^2 + 4x + 21$ : $c = 21$.",
+      "Contrôle : $\\Delta = 4^2 - 4 \\times (-1) \\times 21 = 100$, racines $\\frac{-4 - 10}{-2} = 7$ et $\\frac{-4 + 10}{-2} = -3$."
+    ],
+    "hint": "Que sont $-3$ et 7 pour ce trinôme ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Résolution d’une équation du second degré. Signe. »"
+  },
+  {
+    "id": "EX-F043-E-02",
+    "skill_id": "F043",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Résous l'inéquation $(2x - 7)(x^2 - 3x + 5) \\geqslant 0$. Donne l'ensemble des solutions sous la forme d'un intervalle.",
+    "image": null,
+    "answer": {
+      "value": "[7/2 ; +∞[",
+      "forme": "intervalle",
+      "accepted": [
+        "[3,5 ; +∞["
+      ]
+    },
+    "solution_steps": [
+      "Pour $x^2 - 3x + 5$ : $\\Delta = 9 - 20 = -11$, négatif, et le coefficient 1 est positif : ce facteur est strictement positif pour tout réel $x$.",
+      "Le produit a donc le signe de $2x - 7$.",
+      "$2x - 7 \\geqslant 0$ pour $x \\geqslant \\frac{7}{2}$ : $S = \\left[\\frac{7}{2} ; +\\infty\\right[$."
+    ],
+    "hint": "Étudie d'abord le signe du facteur du second degré.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Résolution d’une équation du second degré. Signe. »"
+  },
+  {
+    "id": "EX-F043-M-01",
+    "skill_id": "F043",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Pour quelles valeurs du réel $m$ a-t-on $x^2 + mx + 4 > 0$ pour tout réel $x$ ? Donne la réponse sous la forme d'un intervalle.",
+    "image": null,
+    "answer": {
+      "value": "]-4 ; 4[",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "Le coefficient de $x^2$ est 1, positif : le trinôme est strictement positif pour tout $x$ si et seulement s'il n'a aucune racine, c'est-à-dire si $\\Delta < 0$.",
+      "$\\Delta = m^2 - 4 \\times 1 \\times 4 = m^2 - 16$.",
+      "$m^2 - 16 < 0$ équivaut à $m^2 < 16$, soit $-4 < m < 4$.",
+      "Pour $m = 4$, $x^2 + 4x + 4 = (x + 2)^2$ s'annule en $-2$ : 4 est exclu, comme $-4$. Réponse : $]-4 ; 4[$."
+    ],
+    "hint": "Le trinôme doit rester positif sans jamais s'annuler : que dire de $\\Delta$ ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Résolution d’une équation du second degré. Signe. »"
+  },
+  {
+    "id": "EX-F043-M-02",
+    "skill_id": "F043",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une balle lancée vers le haut est à la hauteur $h(t) = -5t^2 + 30t$, en mètres, $t$ secondes après le lancer. Pendant combien de secondes est-elle à plus de 25 m de hauteur ?",
+    "image": null,
+    "answer": {
+      "value": 4,
+      "unit": "s"
+    },
+    "solution_steps": [
+      "On résout $-5t^2 + 30t > 25$, soit $-5t^2 + 30t - 25 > 0$.",
+      "En divisant par $-5$, négatif, le sens change : $t^2 - 6t + 5 < 0$. $\\Delta = 36 - 20 = 16$, racines $\\frac{6 - 4}{2} = 1$ et $\\frac{6 + 4}{2} = 5$.",
+      "Le coefficient 1 est positif : $t^2 - 6t + 5 < 0$ entre les racines, pour $1 < t < 5$.",
+      "La balle est à plus de 25 m de $t = 1$ à $t = 5$ : pendant 4 s."
+    ],
+    "hint": "Écris l'inéquation, puis cherche l'intervalle de temps.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Choisir une forme adaptée (développée réduite, canonique, factorisée) d’une fonction polynôme du second degré dans le cadre de la résolution d’un problème (équation, inéquation, optimisation, variations). »"
+  }
+]

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "EX-F084-D-01",
+    "skill_id": "F084",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "La parabole tracée représente l'une des fonctions suivantes. Laquelle ?",
+    "image": "figures/EX-F084-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$x \\mapsto (x + 1)(x - 3)$",
+        "misconception": "L'élève lit bien les points de l'axe des abscisses mais oublie le sens : avec un coefficient positif, la parabole serait tournée vers le haut."
+      },
+      {
+        "key": "b",
+        "text": "$x \\mapsto -(x - 1)(x + 3)$",
+        "misconception": "L'élève lit $-1$ et 3 avec le mauvais signe : cette parabole coupe l'axe des abscisses en 1 et en $-3$."
+      },
+      {
+        "key": "c",
+        "text": "$x \\mapsto -(x + 1)(x - 3)$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$x \\mapsto -x^2 + 3$",
+        "misconception": "L'élève prend le point $(0 ; 3)$ pour le sommet ; le sommet de la parabole tracée n'est pas sur l'axe des ordonnées."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "La parabole est tournée vers le bas : le coefficient de $x^2$ est négatif. Cela écarte a.",
+      "Elle coupe l'axe des abscisses en $-1$ et en 3 : la fonction s'écrit $a(x + 1)(x - 3)$, ce qui écarte b et d.",
+      "Contrôle avec le point $(0 ; 3)$ de la parabole : $-(0 + 1)(0 - 3) = 3$. C'est c."
+    ],
+    "hint": "Regarde le sens de la parabole, puis les points où elle coupe l'axe des abscisses.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Capacités attendues : « Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-F084-D-02",
+    "skill_id": "F084",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : la parabole d'équation $y = -0{,}5x^2 + 7$ est plus resserrée que la parabole d'équation $y = 2x^2 - 1$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Une parabole est d'autant plus resserrée que le coefficient de $x^2$ est loin de 0, quel que soit son signe.",
+      "Ici, $-0{,}5$ est à 0,5 de 0, et 2 est à 2 de 0 : la plus resserrée est celle de $y = 2x^2 - 1$.",
+      "L'affirmation est fausse. Le signe de $-0{,}5$ dit seulement que la parabole est tournée vers le bas."
+    ],
+    "hint": "Quel coefficient décide du resserrement : le terme constant, ou le coefficient de $x^2$ ?",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : »"
+  },
+  {
+    "id": "EX-F084-E-01",
+    "skill_id": "F084",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "La parabole d'équation $y = 3(x + 7)(x - 1)$ a un sommet. Quelle est l'ordonnée de ce sommet ?",
+    "image": null,
+    "answer": {
+      "value": -48
+    },
+    "solution_steps": [
+      "La parabole coupe l'axe des abscisses en $-7$ et en 1. Son axe de symétrie passe au milieu : $x = \\frac{-7 + 1}{2} = -3$.",
+      "Le sommet est sur l'axe : son abscisse est $-3$.",
+      "Son ordonnée : $3(-3 + 7)(-3 - 1) = 3 \\times 4 \\times (-4) = -48$."
+    ],
+    "hint": "Le sommet est sur l'axe de symétrie : trouve d'abord son abscisse.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Capacités attendues : « Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : »"
+  },
+  {
+    "id": "EX-F084-E-02",
+    "skill_id": "F084",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Pour quelles valeurs du réel $c$ la parabole d'équation $y = -2x^2 + c$ coupe-t-elle l'axe des abscisses en deux points ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$c > 0$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$c < 0$",
+        "misconception": "L'élève croit que $c$ doit avoir le signe du coefficient $-2$ ; avec $c < 0$, le sommet $(0 ; c)$ est sous l'axe et la parabole est tournée vers le bas : aucun point commun."
+      },
+      {
+        "key": "c",
+        "text": "$c = 0$",
+        "misconception": "L'élève oublie que le sommet $(0 ; 0)$ est alors le seul point de la parabole sur l'axe des abscisses."
+      },
+      {
+        "key": "d",
+        "text": "Pour toute valeur de $c$",
+        "misconception": "L'élève croit qu'une parabole coupe toujours l'axe des abscisses."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La parabole est tournée vers le bas et son sommet est $(0 ; c)$.",
+      "Si $c > 0$, le sommet est au-dessus de l'axe des abscisses et la parabole descend de part et d'autre : deux points communs. Par le calcul, $-2x^2 + c = 0$ donne $x^2 = \\frac{c}{2}$, qui a deux solutions si $c > 0$.",
+      "Si $c = 0$, un seul point, $(0 ; 0)$ ; si $c < 0$, aucun."
+    ],
+    "hint": "Où est le sommet de cette parabole, et dans quel sens est-elle tournée ?",
+    "estimated_duration_s": 55,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : »"
+  },
+  {
+    "id": "EX-F084-M-01",
+    "skill_id": "F084",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Les paraboles d'équations $y = 2(x - 1)(x - 9)$ et $y = -(x - 3)(x - 7)$ ont chacune un sommet. Calcule la distance entre ces deux sommets, en unités du repère.",
+    "image": null,
+    "answer": {
+      "value": 36,
+      "accepted": [
+        "36 unités"
+      ]
+    },
+    "solution_steps": [
+      "La première coupe l'axe des abscisses en 1 et 9 : axe $x = 5$, sommet $(5 ; 2 \\times 4 \\times (-4))$, soit $(5 ; -32)$.",
+      "La seconde coupe l'axe des abscisses en 3 et 7 : axe $x = 5$, sommet $(5 ; -(5 - 3)(5 - 7))$, soit $(5 ; 4)$.",
+      "Les deux sommets ont la même abscisse : leur distance est l'écart des ordonnées, $4 - (-32) = 36$."
+    ],
+    "hint": "Trouve l'abscisse, puis l'ordonnée, de chaque sommet.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Capacités attendues : « Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : »"
+  },
+  {
+    "id": "EX-F084-M-02",
+    "skill_id": "F084",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "On cherche une parabole tournée vers le bas, de sommet $(0 ; -2)$, plus resserrée que celle d'équation $y = x^2$. Quelle équation convient ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$y = 4x^2 - 2$",
+        "misconception": "L'élève oublie le sens : un coefficient positif tourne la parabole vers le haut."
+      },
+      {
+        "key": "b",
+        "text": "$y = -0{,}25x^2 - 2$",
+        "misconception": "L'élève croit qu'un coefficient plus petit resserre la parabole ; $-0{,}25$ est plus proche de 0 que 1 : la parabole est plus ouverte."
+      },
+      {
+        "key": "c",
+        "text": "$y = -4x^2 + 2$",
+        "misconception": "L'élève se trompe de signe pour le sommet : cette parabole a pour sommet $(0 ; 2)$."
+      },
+      {
+        "key": "d",
+        "text": "$y = -4x^2 - 2$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Tournée vers le bas : coefficient de $x^2$ négatif, ce qui écarte a.",
+      "Sommet $(0 ; -2)$ : l'équation s'écrit $y = ax^2 - 2$, ce qui écarte c.",
+      "Plus resserrée que $y = x^2$ : le coefficient doit être plus loin de 0 que 1. $-4$ convient, $-0{,}25$ non. C'est d."
+    ],
+    "hint": "Vérifie les trois conditions une à une pour chaque équation.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Capacités attendues : « Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : »"
+  }
+]

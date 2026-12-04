@@ -1,0 +1,194 @@
+[
+  {
+    "id": "EX-F041-D-01",
+    "skill_id": "F041",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Calcule le discriminant $\\Delta$ du polynôme $-2x^2 + 9x + 5$.",
+    "image": null,
+    "answer": {
+      "value": 121
+    },
+    "solution_steps": [
+      "$\\Delta = b^2 - 4ac$ avec $a = -2$, $b = 9$ et $c = 5$.",
+      "$\\Delta = 9^2 - 4 \\times (-2) \\times 5 = 81 + 40 = 121$.",
+      "Erreur à éviter : oublier le signe de $a$ et calculer $81 - 40 = 41$."
+    ],
+    "hint": "Repère $a$, $b$ et $c$ avec leurs signes.",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Discriminant. Factorisation éventuelle. Résolution d’une équation du second degré. »"
+  },
+  {
+    "id": "EX-F041-D-02",
+    "skill_id": "F041",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Pour quelle valeur du réel $c$ l'équation $5x^2 + 6x + c = 0$ a-t-elle une seule solution ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "36",
+        "misconception": "L'élève oublie le facteur $4a$ et écrit $\\Delta = b^2 - c$."
+      },
+      {
+        "key": "b",
+        "text": "9",
+        "misconception": "L'élève oublie $a = 5$ et écrit $\\Delta = b^2 - 4c$."
+      },
+      {
+        "key": "c",
+        "text": "$-1{,}8$",
+        "misconception": "L'élève se trompe de signe et écrit $\\Delta = 36 + 20c$."
+      },
+      {
+        "key": "d",
+        "text": "$1{,}8$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "L'équation a une seule solution si et seulement si $\\Delta = 0$.",
+      "$\\Delta = 6^2 - 4 \\times 5 \\times c = 36 - 20c$.",
+      "$36 - 20c = 0$ donne $c = \\frac{36}{20} = 1{,}8$ ; la seule solution est alors $-\\frac{6}{2 \\times 5} = -0{,}6$."
+    ],
+    "hint": "Combien vaut $\\Delta$ quand l'équation a une seule solution ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Discriminant. Factorisation éventuelle. Résolution d’une équation du second degré. »"
+  },
+  {
+    "id": "EX-F041-E-01",
+    "skill_id": "F041",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Le polynôme $4x^2 + bx - 15$, où $b$ est un réel négatif, a pour discriminant 256. Factorise-le sous la forme $a(x - x_1)(x - x_2)$.",
+    "image": null,
+    "answer": {
+      "value": "4(x + 3/2)(x - 5/2)",
+      "forme": "factorisee"
+    },
+    "solution_steps": [
+      "$\\Delta = b^2 - 4 \\times 4 \\times (-15) = b^2 + 240$ ; $b^2 + 240 = 256$ donne $b^2 = 16$, et $b < 0$ : $b = -4$.",
+      "Le polynôme est $4x^2 - 4x - 15$, et $\\sqrt{256} = 16$.",
+      "Racines : $x_1 = \\frac{4 - 16}{8} = -\\frac{3}{2}$ et $x_2 = \\frac{4 + 16}{8} = \\frac{5}{2}$.",
+      "$4x^2 - 4x - 15 = 4\\left(x + \\frac{3}{2}\\right)\\left(x - \\frac{5}{2}\\right)$, qu'on peut aussi écrire $(2x + 3)(2x - 5)$."
+    ],
+    "hint": "Écris $\\Delta$ en gardant la lettre $b$ pour trouver $b$.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Discriminant. Factorisation éventuelle. Résolution d’une équation du second degré. »"
+  },
+  {
+    "id": "EX-F041-E-02",
+    "skill_id": "F041",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "$b$ est un réel quelconque. Combien de solutions a l'équation $3x^2 + bx - 7 = 0$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Deux, quel que soit $b$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Deux, une ou aucune, selon $b$",
+        "misconception": "L'élève croit que $\\Delta$ peut s'annuler ; or $\\Delta = b^2 + 84$ est toujours strictement positif."
+      },
+      {
+        "key": "c",
+        "text": "Aucune si $b$ est négatif",
+        "misconception": "L'élève confond le signe de $b$ et celui de $b^2$, toujours positif ou nul."
+      },
+      {
+        "key": "d",
+        "text": "Une seule si $b = 0$",
+        "misconception": "L'élève croit que $b = 0$ annule $\\Delta$ ; il vaut alors 84 : deux solutions."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "$\\Delta = b^2 - 4 \\times 3 \\times (-7) = b^2 + 84$.",
+      "$b^2 \\geqslant 0$, donc $\\Delta \\geqslant 84$ : $\\Delta$ est strictement positif quel que soit $b$.",
+      "L'équation a toujours deux solutions."
+    ],
+    "hint": "Écris $\\Delta$ en gardant la lettre $b$ : quel est son signe ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Discriminant. Factorisation éventuelle. Résolution d’une équation du second degré. »"
+  },
+  {
+    "id": "EX-F041-M-01",
+    "skill_id": "F041",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Résous l'équation $x^4 - 13x^2 + 36 = 0$ en posant $X = x^2$, ce qui donne $x^4 = X^2$. Donne toutes ses solutions, séparées par un point-virgule.",
+    "image": null,
+    "answer": {
+      "value": "-3 ; -2 ; 2 ; 3",
+      "forme": "solutions"
+    },
+    "solution_steps": [
+      "On pose $X = x^2$ : comme $x^4 = (x^2)^2 = X^2$, l'équation devient $X^2 - 13X + 36 = 0$.",
+      "$\\Delta = 169 - 144 = 25$, donc $X = \\frac{13 - 5}{2} = 4$ ou $X = \\frac{13 + 5}{2} = 9$.",
+      "On revient à $x$ : $x^2 = 4$ donne $x = -2$ ou $x = 2$ ; $x^2 = 9$ donne $x = -3$ ou $x = 3$.",
+      "Quatre solutions : $-3$, $-2$, 2 et 3.",
+      "Erreur à éviter : s'arrêter à 4 et 9, qui sont les valeurs de $X$, pas de $x$."
+    ],
+    "hint": "Écris l'équation vérifiée par $X$, résous-la, puis reviens à $x$.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Discriminant. Factorisation éventuelle. Résolution d’une équation du second degré. »"
+  },
+  {
+    "id": "EX-F041-M-02",
+    "skill_id": "F041",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "On veut démontrer que, si $\\Delta = b^2 - 4ac > 0$, l'équation $ax^2 + bx + c = 0$ ($a$ non nul) a pour solutions $\\frac{-b - \\sqrt{\\Delta}}{2a}$ et $\\frac{-b + \\sqrt{\\Delta}}{2a}$. Remets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Comme $\\Delta > 0$, le terme $\\frac{\\Delta}{4a^2}$ de ce crochet s'écrit $\\left(\\frac{\\sqrt{\\Delta}}{2a}\\right)^2$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Ce produit est nul si et seulement si l'un de ses facteurs l'est ; $a$ n'est pas nul, donc $x = \\frac{-b + \\sqrt{\\Delta}}{2a}$ ou $x = \\frac{-b - \\sqrt{\\Delta}}{2a}$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Le crochet est donc une différence de deux carrés : l'identité $A^2 - B^2 = (A - B)(A + B)$ donne $ax^2 + bx + c = a\\left(x + \\frac{b}{2a} - \\frac{\\sqrt{\\Delta}}{2a}\\right)\\left(x + \\frac{b}{2a} + \\frac{\\sqrt{\\Delta}}{2a}\\right)$.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Comme $a$ n'est pas nul, la forme canonique donne $ax^2 + bx + c = a\\left[\\left(x + \\frac{b}{2a}\\right)^2 - \\frac{\\Delta}{4a^2}\\right]$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d,a,c,b"
+    },
+    "solution_steps": [
+      "d : on part de la forme canonique, qui fait apparaître $\\Delta$.",
+      "a : comme $\\Delta > 0$, $\\frac{\\Delta}{4a^2}$ s'écrit comme un carré.",
+      "c : le crochet est alors une différence de deux carrés, qu'on factorise.",
+      "b : on résout l'équation produit nul. L'ordre est d, a, c, b."
+    ],
+    "hint": "Quelle écriture de $ax^2 + bx + c$ fait apparaître $\\Delta$ ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Démonstration : « Résolution de l’équation du second degré. »"
+  }
+]

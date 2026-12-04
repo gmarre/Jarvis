@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 4692,
+    "total_exercises": 4740,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -61798,6 +61798,683 @@
       "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « d’inclusion, de réunion, d’intersection et de complémentaire »"
     },
     {
+      "id": "EX-F040-D-01",
+      "skill_id": "F040",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Quelle égalité est vraie pour tout réel $x$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$x^2 + 26x = (x + 13)^2$",
+          "misconception": "L'élève oublie de retrancher 169 : $(x + 13)^2 = x^2 + 26x + 169$."
+        },
+        {
+          "key": "b",
+          "text": "$x^2 + 26x = (x + 26)^2 - 676$",
+          "misconception": "L'élève prend 26 au lieu de sa moitié : $(x + 26)^2 - 676 = x^2 + 52x$."
+        },
+        {
+          "key": "c",
+          "text": "$x^2 + 26x = (x + 13)^2 - 169$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$x^2 + 26x = (x - 13)^2 - 169$",
+          "misconception": "L'élève se trompe de signe : $(x - 13)^2 - 169 = x^2 - 26x$."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "$(x + 13)^2 = x^2 + 26x + 169$ (identité remarquable).",
+        "Donc $x^2 + 26x = (x + 13)^2 - 169$ : c'est la complétion du carré, avec 13, la moitié de 26.",
+        "Les trois autres égalités se réfutent en développant leur second membre."
+      ],
+      "hint": "Développe le second membre de chaque égalité.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Objectifs : « Les élèves doivent savoir qu’une fonction polynôme du second degré admet une forme canonique, et être capables de la déterminer dans des cas simples à l’aide de l’identité »"
+    },
+    {
+      "id": "EX-F040-D-02",
+      "skill_id": "F040",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "$f(x) = -3(x + 4)^2 + 7$. Pour quelle valeur de $x$ la fonction $f$ atteint-elle son maximum ?",
+      "image": null,
+      "answer": {
+        "value": -4
+      },
+      "solution_steps": [
+        "$f(x)$ est écrit sous la forme $a(x - \\alpha)^2 + \\beta$ avec $a = -3$, $\\alpha = -4$ et $\\beta = 7$, car $x + 4 = x - (-4)$.",
+        "Comme $(x + 4)^2 \\geqslant 0$ et $-3 < 0$, on a $f(x) \\leqslant 7$, avec égalité seulement si $x + 4 = 0$.",
+        "Le maximum 7 est atteint en $x = -4$."
+      ],
+      "hint": "Quel est le signe de $-3(x + 4)^2$ ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Objectifs : « Les élèves doivent savoir qu’une fonction polynôme du second degré admet une forme canonique, et être capables de la déterminer dans des cas simples à l’aide de l’identité »"
+    },
+    {
+      "id": "EX-F040-E-01",
+      "skill_id": "F040",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "$f(x) = 3(x + 2)^2 - 8$. Écris $f(x)$ sous forme développée réduite.",
+      "image": null,
+      "answer": {
+        "value": "3x^2 + 12x + 4",
+        "forme": "developpee"
+      },
+      "solution_steps": [
+        "$(x + 2)^2 = x^2 + 4x + 4$.",
+        "$3(x^2 + 4x + 4) = 3x^2 + 12x + 12$.",
+        "$f(x) = 3x^2 + 12x + 12 - 8 = 3x^2 + 12x + 4$.",
+        "Erreur à éviter : oublier de multiplier le 4 par 3, ce qui donne $3x^2 + 12x - 4$."
+      ],
+      "hint": "Développe le carré, puis multiplie par 3.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Forme canonique d’une fonction polynôme du second degré. »"
+    },
+    {
+      "id": "EX-F040-E-02",
+      "skill_id": "F040",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Pour quelle valeur du réel $c$ le minimum de la fonction $x \\mapsto x^2 - 8x + c$ est-il égal à 3 ?",
+      "image": null,
+      "answer": {
+        "value": 19
+      },
+      "solution_steps": [
+        "$x^2 - 8x = (x - 4)^2 - 16$, donc $x^2 - 8x + c = (x - 4)^2 + c - 16$.",
+        "Le minimum vaut $c - 16$, atteint en $x = 4$.",
+        "$c - 16 = 3$ donne $c = 19$."
+      ],
+      "hint": "Écris $x^2 - 8x$ à l'aide d'un carré.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Objectifs : « Les élèves doivent savoir qu’une fonction polynôme du second degré admet une forme canonique, et être capables de la déterminer dans des cas simples à l’aide de l’identité »"
+    },
+    {
+      "id": "EX-F040-M-01",
+      "skill_id": "F040",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "$f(x) = ax^2 - 2ax + 3$, où $a$ est un réel non nul. Le sommet de la parabole de $f$ a pour ordonnée 8. Que vaut $a$ ?",
+      "image": null,
+      "answer": {
+        "value": -5
+      },
+      "solution_steps": [
+        "On met $a$ en facteur des termes en $x$ : $f(x) = a(x^2 - 2x) + 3$.",
+        "$x^2 - 2x = (x - 1)^2 - 1$, donc $f(x) = a(x - 1)^2 - a + 3$.",
+        "Le sommet est $(1 ; 3 - a)$ : $3 - a = 8$ donne $a = -5$.",
+        "Contrôle : $f(x) = -5x^2 + 10x + 3$ et $f(1) = -5 + 10 + 3 = 8$."
+      ],
+      "hint": "Mets $a$ en facteur des deux termes en $x$.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Objectifs : « Les élèves doivent savoir qu’une fonction polynôme du second degré admet une forme canonique, et être capables de la déterminer dans des cas simples à l’aide de l’identité »"
+    },
+    {
+      "id": "EX-F040-M-02",
+      "skill_id": "F040",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour tout réel $x$, on pose $A(x) = (x - 2)^2 + (x - 8)^2$. Quelle est la plus petite valeur de $A(x)$ ?",
+      "image": null,
+      "answer": {
+        "value": 18
+      },
+      "solution_steps": [
+        "On développe : $A(x) = x^2 - 4x + 4 + x^2 - 16x + 64 = 2x^2 - 20x + 68$.",
+        "$2x^2 - 20x + 68 = 2(x^2 - 10x) + 68 = 2\\left[(x - 5)^2 - 25\\right] + 68 = 2(x - 5)^2 + 18$.",
+        "$2(x - 5)^2 \\geqslant 0$, donc $A(x) \\geqslant 18$, avec égalité pour $x = 5$. La plus petite valeur est 18."
+      ],
+      "hint": "Développe $A(x)$, puis écris-le sous la forme $a(x - \\alpha)^2 + \\beta$.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Objectifs : « Les élèves doivent savoir qu’une fonction polynôme du second degré admet une forme canonique, et être capables de la déterminer dans des cas simples à l’aide de l’identité »"
+    },
+    {
+      "id": "EX-F041-D-01",
+      "skill_id": "F041",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Calcule le discriminant $\\Delta$ du polynôme $-2x^2 + 9x + 5$.",
+      "image": null,
+      "answer": {
+        "value": 121
+      },
+      "solution_steps": [
+        "$\\Delta = b^2 - 4ac$ avec $a = -2$, $b = 9$ et $c = 5$.",
+        "$\\Delta = 9^2 - 4 \\times (-2) \\times 5 = 81 + 40 = 121$.",
+        "Erreur à éviter : oublier le signe de $a$ et calculer $81 - 40 = 41$."
+      ],
+      "hint": "Repère $a$, $b$ et $c$ avec leurs signes.",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Discriminant. Factorisation éventuelle. Résolution d’une équation du second degré. »"
+    },
+    {
+      "id": "EX-F041-D-02",
+      "skill_id": "F041",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Pour quelle valeur du réel $c$ l'équation $5x^2 + 6x + c = 0$ a-t-elle une seule solution ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "36",
+          "misconception": "L'élève oublie le facteur $4a$ et écrit $\\Delta = b^2 - c$."
+        },
+        {
+          "key": "b",
+          "text": "9",
+          "misconception": "L'élève oublie $a = 5$ et écrit $\\Delta = b^2 - 4c$."
+        },
+        {
+          "key": "c",
+          "text": "$-1{,}8$",
+          "misconception": "L'élève se trompe de signe et écrit $\\Delta = 36 + 20c$."
+        },
+        {
+          "key": "d",
+          "text": "$1{,}8$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "L'équation a une seule solution si et seulement si $\\Delta = 0$.",
+        "$\\Delta = 6^2 - 4 \\times 5 \\times c = 36 - 20c$.",
+        "$36 - 20c = 0$ donne $c = \\frac{36}{20} = 1{,}8$ ; la seule solution est alors $-\\frac{6}{2 \\times 5} = -0{,}6$."
+      ],
+      "hint": "Combien vaut $\\Delta$ quand l'équation a une seule solution ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Discriminant. Factorisation éventuelle. Résolution d’une équation du second degré. »"
+    },
+    {
+      "id": "EX-F041-E-01",
+      "skill_id": "F041",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Le polynôme $4x^2 + bx - 15$, où $b$ est un réel négatif, a pour discriminant 256. Factorise-le sous la forme $a(x - x_1)(x - x_2)$.",
+      "image": null,
+      "answer": {
+        "value": "4(x + 3/2)(x - 5/2)",
+        "forme": "factorisee"
+      },
+      "solution_steps": [
+        "$\\Delta = b^2 - 4 \\times 4 \\times (-15) = b^2 + 240$ ; $b^2 + 240 = 256$ donne $b^2 = 16$, et $b < 0$ : $b = -4$.",
+        "Le polynôme est $4x^2 - 4x - 15$, et $\\sqrt{256} = 16$.",
+        "Racines : $x_1 = \\frac{4 - 16}{8} = -\\frac{3}{2}$ et $x_2 = \\frac{4 + 16}{8} = \\frac{5}{2}$.",
+        "$4x^2 - 4x - 15 = 4\\left(x + \\frac{3}{2}\\right)\\left(x - \\frac{5}{2}\\right)$, qu'on peut aussi écrire $(2x + 3)(2x - 5)$."
+      ],
+      "hint": "Écris $\\Delta$ en gardant la lettre $b$ pour trouver $b$.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Discriminant. Factorisation éventuelle. Résolution d’une équation du second degré. »"
+    },
+    {
+      "id": "EX-F041-E-02",
+      "skill_id": "F041",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "$b$ est un réel quelconque. Combien de solutions a l'équation $3x^2 + bx - 7 = 0$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Deux, quel que soit $b$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Deux, une ou aucune, selon $b$",
+          "misconception": "L'élève croit que $\\Delta$ peut s'annuler ; or $\\Delta = b^2 + 84$ est toujours strictement positif."
+        },
+        {
+          "key": "c",
+          "text": "Aucune si $b$ est négatif",
+          "misconception": "L'élève confond le signe de $b$ et celui de $b^2$, toujours positif ou nul."
+        },
+        {
+          "key": "d",
+          "text": "Une seule si $b = 0$",
+          "misconception": "L'élève croit que $b = 0$ annule $\\Delta$ ; il vaut alors 84 : deux solutions."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "$\\Delta = b^2 - 4 \\times 3 \\times (-7) = b^2 + 84$.",
+        "$b^2 \\geqslant 0$, donc $\\Delta \\geqslant 84$ : $\\Delta$ est strictement positif quel que soit $b$.",
+        "L'équation a toujours deux solutions."
+      ],
+      "hint": "Écris $\\Delta$ en gardant la lettre $b$ : quel est son signe ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Discriminant. Factorisation éventuelle. Résolution d’une équation du second degré. »"
+    },
+    {
+      "id": "EX-F041-M-01",
+      "skill_id": "F041",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Résous l'équation $x^4 - 13x^2 + 36 = 0$ en posant $X = x^2$, ce qui donne $x^4 = X^2$. Donne toutes ses solutions, séparées par un point-virgule.",
+      "image": null,
+      "answer": {
+        "value": "-3 ; -2 ; 2 ; 3",
+        "forme": "solutions"
+      },
+      "solution_steps": [
+        "On pose $X = x^2$ : comme $x^4 = (x^2)^2 = X^2$, l'équation devient $X^2 - 13X + 36 = 0$.",
+        "$\\Delta = 169 - 144 = 25$, donc $X = \\frac{13 - 5}{2} = 4$ ou $X = \\frac{13 + 5}{2} = 9$.",
+        "On revient à $x$ : $x^2 = 4$ donne $x = -2$ ou $x = 2$ ; $x^2 = 9$ donne $x = -3$ ou $x = 3$.",
+        "Quatre solutions : $-3$, $-2$, 2 et 3.",
+        "Erreur à éviter : s'arrêter à 4 et 9, qui sont les valeurs de $X$, pas de $x$."
+      ],
+      "hint": "Écris l'équation vérifiée par $X$, résous-la, puis reviens à $x$.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Discriminant. Factorisation éventuelle. Résolution d’une équation du second degré. »"
+    },
+    {
+      "id": "EX-F041-M-02",
+      "skill_id": "F041",
+      "level": "maitrise",
+      "type": "ordre",
+      "statement": "On veut démontrer que, si $\\Delta = b^2 - 4ac > 0$, l'équation $ax^2 + bx + c = 0$ ($a$ non nul) a pour solutions $\\frac{-b - \\sqrt{\\Delta}}{2a}$ et $\\frac{-b + \\sqrt{\\Delta}}{2a}$. Remets les étapes dans l'ordre.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Comme $\\Delta > 0$, le terme $\\frac{\\Delta}{4a^2}$ de ce crochet s'écrit $\\left(\\frac{\\sqrt{\\Delta}}{2a}\\right)^2$.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Ce produit est nul si et seulement si l'un de ses facteurs l'est ; $a$ n'est pas nul, donc $x = \\frac{-b + \\sqrt{\\Delta}}{2a}$ ou $x = \\frac{-b - \\sqrt{\\Delta}}{2a}$.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Le crochet est donc une différence de deux carrés : l'identité $A^2 - B^2 = (A - B)(A + B)$ donne $ax^2 + bx + c = a\\left(x + \\frac{b}{2a} - \\frac{\\sqrt{\\Delta}}{2a}\\right)\\left(x + \\frac{b}{2a} + \\frac{\\sqrt{\\Delta}}{2a}\\right)$.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Comme $a$ n'est pas nul, la forme canonique donne $ax^2 + bx + c = a\\left[\\left(x + \\frac{b}{2a}\\right)^2 - \\frac{\\Delta}{4a^2}\\right]$.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d,a,c,b"
+      },
+      "solution_steps": [
+        "d : on part de la forme canonique, qui fait apparaître $\\Delta$.",
+        "a : comme $\\Delta > 0$, $\\frac{\\Delta}{4a^2}$ s'écrit comme un carré.",
+        "c : le crochet est alors une différence de deux carrés, qu'on factorise.",
+        "b : on résout l'équation produit nul. L'ordre est d, a, c, b."
+      ],
+      "hint": "Quelle écriture de $ax^2 + bx + c$ fait apparaître $\\Delta$ ?",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Démonstration : « Résolution de l’équation du second degré. »"
+    },
+    {
+      "id": "EX-F043-D-01",
+      "skill_id": "F043",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "$f(x) = 4x^2 - 8x - 5$ peut s'écrire $4(x - 1)^2 - 9$ ou $(2x + 1)(2x - 5)$. Quelle écriture permet de lire directement le minimum de $f$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$4x^2 - 8x - 5$",
+          "misconception": "L'élève lit $-5$, l'image de 0, comme un minimum ; or $f(1) = -9$ est plus petit."
+        },
+        {
+          "key": "b",
+          "text": "$(2x + 1)(2x - 5)$",
+          "misconception": "L'élève croit que les racines donnent l'extremum ; elles donnent les points où $f$ s'annule."
+        },
+        {
+          "key": "c",
+          "text": "Aucune des trois",
+          "misconception": "L'élève oublie que la forme canonique donne le sommet de la parabole."
+        },
+        {
+          "key": "d",
+          "text": "$4(x - 1)^2 - 9$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "La forme canonique $a(x - \\alpha)^2 + \\beta$ donne le sommet $(\\alpha ; \\beta)$ de la parabole.",
+        "Ici, $4(x - 1)^2 \\geqslant 0$, donc $f(x) \\geqslant -9$, avec égalité en $x = 1$ : le minimum est $-9$.",
+        "La forme factorisée sert au signe et aux racines, la forme développée à l'image de 0."
+      ],
+      "hint": "Quelle écriture fait apparaître un carré, toujours positif ou nul ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Choisir une forme adaptée (développée réduite, canonique, factorisée) d’une fonction polynôme du second degré dans le cadre de la résolution d’un problème (équation, inéquation, optimisation, variations). »"
+    },
+    {
+      "id": "EX-F043-D-02",
+      "skill_id": "F043",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Pour étudier le signe de $f(x) = x^2 - 4x - 45$, Tom a dressé ce tableau. Vrai ou faux : son tableau est juste.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 327 74\" width=\"327\" height=\"74\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Tableau de signes dressé par Tom</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"1\" y=\"1\" width=\"116.7\" height=\"72.0\" fill=\"#f1f5f9\"/><rect x=\"1\" y=\"1\" width=\"325.0\" height=\"72.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"117.7\" y1=\"1.0\" x2=\"117.7\" y2=\"73.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"1.0\" y1=\"37.0\" x2=\"326.0\" y2=\"37.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"58.8\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">x</text><text x=\"135.7\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">−∞</text><text x=\"193.1\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">−9</text><text x=\"250.6\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">5</text><text x=\"308.0\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">+∞</text><text x=\"58.8\" y=\"60.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">x² − 4x − 45</text><line x1=\"193.1\" y1=\"37.0\" x2=\"193.1\" y2=\"73.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"193.1\" y=\"60.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">0</text><line x1=\"250.6\" y1=\"37.0\" x2=\"250.6\" y2=\"73.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"250.6\" y=\"60.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">0</text><text x=\"164.4\" y=\"61.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">+</text><text x=\"221.8\" y=\"61.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">−</text><text x=\"279.3\" y=\"61.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">+</text></svg>",
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "$\\Delta = (-4)^2 - 4 \\times 1 \\times (-45) = 16 + 180 = 196$ : les racines sont $\\frac{4 - 14}{2} = -5$ et $\\frac{4 + 14}{2} = 9$.",
+        "Tom a placé les racines en $-9$ et en 5 : son tableau est faux. Les signes $+$, $-$, $+$ sont ceux d'un trinôme de coefficient positif, mais autour de $-5$ et de 9.",
+        "Contrôle : $f(-9) = 81 + 36 - 45 = 72$, qui n'est pas nul."
+      ],
+      "hint": "Calcule les racines de $f$ et compare-les au tableau.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Résolution d’une équation du second degré. Signe. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-F043-E-01",
+      "skill_id": "F043",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le trinôme $-x^2 + bx + c$ est positif ou nul exactement pour les réels $x$ de l'intervalle $[-3 ; 7]$. Que vaut $c$ ?",
+      "image": null,
+      "answer": {
+        "value": 21
+      },
+      "solution_steps": [
+        "Un trinôme de coefficient $-1$, négatif, est positif ou nul entre ses racines, et seulement là : ses racines sont donc $-3$ et 7.",
+        "Il s'écrit donc $-(x + 3)(x - 7)$.",
+        "$-(x + 3)(x - 7) = -(x^2 - 4x - 21) = -x^2 + 4x + 21$ : $c = 21$.",
+        "Contrôle : $\\Delta = 4^2 - 4 \\times (-1) \\times 21 = 100$, racines $\\frac{-4 - 10}{-2} = 7$ et $\\frac{-4 + 10}{-2} = -3$."
+      ],
+      "hint": "Que sont $-3$ et 7 pour ce trinôme ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Résolution d’une équation du second degré. Signe. »"
+    },
+    {
+      "id": "EX-F043-E-02",
+      "skill_id": "F043",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Résous l'inéquation $(2x - 7)(x^2 - 3x + 5) \\geqslant 0$. Donne l'ensemble des solutions sous la forme d'un intervalle.",
+      "image": null,
+      "answer": {
+        "value": "[7/2 ; +∞[",
+        "forme": "intervalle",
+        "accepted": [
+          "[3,5 ; +∞["
+        ]
+      },
+      "solution_steps": [
+        "Pour $x^2 - 3x + 5$ : $\\Delta = 9 - 20 = -11$, négatif, et le coefficient 1 est positif : ce facteur est strictement positif pour tout réel $x$.",
+        "Le produit a donc le signe de $2x - 7$.",
+        "$2x - 7 \\geqslant 0$ pour $x \\geqslant \\frac{7}{2}$ : $S = \\left[\\frac{7}{2} ; +\\infty\\right[$."
+      ],
+      "hint": "Étudie d'abord le signe du facteur du second degré.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Résolution d’une équation du second degré. Signe. »"
+    },
+    {
+      "id": "EX-F043-M-01",
+      "skill_id": "F043",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Pour quelles valeurs du réel $m$ a-t-on $x^2 + mx + 4 > 0$ pour tout réel $x$ ? Donne la réponse sous la forme d'un intervalle.",
+      "image": null,
+      "answer": {
+        "value": "]-4 ; 4[",
+        "forme": "intervalle"
+      },
+      "solution_steps": [
+        "Le coefficient de $x^2$ est 1, positif : le trinôme est strictement positif pour tout $x$ si et seulement s'il n'a aucune racine, c'est-à-dire si $\\Delta < 0$.",
+        "$\\Delta = m^2 - 4 \\times 1 \\times 4 = m^2 - 16$.",
+        "$m^2 - 16 < 0$ équivaut à $m^2 < 16$, soit $-4 < m < 4$.",
+        "Pour $m = 4$, $x^2 + 4x + 4 = (x + 2)^2$ s'annule en $-2$ : 4 est exclu, comme $-4$. Réponse : $]-4 ; 4[$."
+      ],
+      "hint": "Le trinôme doit rester positif sans jamais s'annuler : que dire de $\\Delta$ ?",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Résolution d’une équation du second degré. Signe. »"
+    },
+    {
+      "id": "EX-F043-M-02",
+      "skill_id": "F043",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une balle lancée vers le haut est à la hauteur $h(t) = -5t^2 + 30t$, en mètres, $t$ secondes après le lancer. Pendant combien de secondes est-elle à plus de 25 m de hauteur ?",
+      "image": null,
+      "answer": {
+        "value": 4,
+        "unit": "s"
+      },
+      "solution_steps": [
+        "On résout $-5t^2 + 30t > 25$, soit $-5t^2 + 30t - 25 > 0$.",
+        "En divisant par $-5$, négatif, le sens change : $t^2 - 6t + 5 < 0$. $\\Delta = 36 - 20 = 16$, racines $\\frac{6 - 4}{2} = 1$ et $\\frac{6 + 4}{2} = 5$.",
+        "Le coefficient 1 est positif : $t^2 - 6t + 5 < 0$ entre les racines, pour $1 < t < 5$.",
+        "La balle est à plus de 25 m de $t = 1$ à $t = 5$ : pendant 4 s."
+      ],
+      "hint": "Écris l'inéquation, puis cherche l'intervalle de temps.",
+      "estimated_duration_s": 110,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Choisir une forme adaptée (développée réduite, canonique, factorisée) d’une fonction polynôme du second degré dans le cadre de la résolution d’un problème (équation, inéquation, optimisation, variations). »"
+    },
+    {
+      "id": "EX-F044-D-01",
+      "skill_id": "F044",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Quel polynôme a pour racines deux nombres dont la somme vaut $-3$ et le produit $-28$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$x^2 - 3x - 28$",
+          "misconception": "L'élève prend $b$ égal à la somme ; or la somme vaut $-\\frac{b}{a}$, ici $-b$ : $b = 3$."
+        },
+        {
+          "key": "b",
+          "text": "$x^2 + 3x - 28$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$x^2 + 3x + 28$",
+          "misconception": "L'élève change le signe du produit en plus de celui de la somme ; le produit vaut $\\frac{c}{a}$, ici $c$ : $c = -28$."
+        },
+        {
+          "key": "d",
+          "text": "$x^2 - 28x - 3$",
+          "misconception": "L'élève échange les rôles de la somme et du produit."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Pour $x^2 + bx + c$, où $a = 1$, la somme des racines vaut $-b$ et leur produit vaut $c$.",
+        "$-b = -3$ donne $b = 3$, et $c = -28$ : le polynôme est $x^2 + 3x - 28$.",
+        "Contrôle : $x^2 + 3x - 28 = (x + 7)(x - 4)$, de racines $-7$ et 4, de somme $-3$ et de produit $-28$."
+      ],
+      "hint": "Avec $a = 1$, que valent la somme et le produit des racines de $x^2 + bx + c$ ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Racines, signe, expression de la somme et du produit des racines. »"
+    },
+    {
+      "id": "EX-F044-D-02",
+      "skill_id": "F044",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le polynôme $2x^2 + 5x - 18$ a deux racines. Que vaut leur produit ?",
+      "image": null,
+      "answer": {
+        "value": -9
+      },
+      "solution_steps": [
+        "Le produit des racines de $ax^2 + bx + c$ vaut $\\frac{c}{a}$.",
+        "Ici, $\\frac{-18}{2} = -9$.",
+        "Contrôle : $2x^2 + 5x - 18 = (x - 2)(2x + 9)$, de racines 2 et $-\\frac{9}{2}$, dont le produit vaut $-9$."
+      ],
+      "hint": "Quels coefficients entrent dans le produit des racines ?",
+      "estimated_duration_s": 30,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Racines, signe, expression de la somme et du produit des racines. »"
+    },
+    {
+      "id": "EX-F044-E-01",
+      "skill_id": "F044",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le nombre 7 est une racine de $x^2 + bx - 42$, où $b$ est un réel. Que vaut $b$ ?",
+      "image": null,
+      "answer": {
+        "value": -1
+      },
+      "solution_steps": [
+        "Le produit des racines vaut $\\frac{-42}{1} = -42$ : l'autre racine est $\\frac{-42}{7} = -6$.",
+        "La somme des racines vaut $7 + (-6) = 1$, et elle est égale à $-b$ : $b = -1$.",
+        "Contrôle : $7^2 + 7 \\times (-1) - 42 = 49 - 7 - 42 = 0$."
+      ],
+      "hint": "Trouve d'abord l'autre racine à l'aide du produit.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Racines, signe, expression de la somme et du produit des racines. »"
+    },
+    {
+      "id": "EX-F044-E-02",
+      "skill_id": "F044",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Laquelle de ces fonctions polynômes s'annule en 3 et en $-5$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$x \\mapsto 2x^2 + 4x - 30$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$x \\mapsto x^2 - 2x - 15$",
+          "misconception": "L'élève prend la somme avec le mauvais signe : cette fonction s'annule en 5 et en $-3$."
+        },
+        {
+          "key": "c",
+          "text": "$x \\mapsto 3x^2 + 6x + 45$",
+          "misconception": "L'élève oublie le signe du produit : $3 \\times (-5) = -15$, alors qu'ici $\\frac{c}{a} = 15$."
+        },
+        {
+          "key": "d",
+          "text": "$x \\mapsto -x^2 - 2x - 15$",
+          "misconception": "L'élève change le signe de $a$ sans changer celui de $c$ : ici $\\frac{c}{a} = 15$, pas $-15$."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Les fonctions qui s'annulent en 3 et en $-5$ s'écrivent $a(x - 3)(x + 5)$, avec $a$ non nul.",
+        "Pour chacune, $-\\frac{b}{a}$ doit valoir $3 + (-5) = -2$ et $\\frac{c}{a}$ doit valoir $3 \\times (-5) = -15$.",
+        "$2x^2 + 4x - 30$ : $-\\frac{4}{2} = -2$ et $\\frac{-30}{2} = -15$. C'est a, et $2(x - 3)(x + 5) = 2x^2 + 4x - 30$."
+      ],
+      "hint": "Calcule la somme et le produit de 3 et $-5$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Déterminer les fonctions polynômes du second degré s’annulant en deux nombres réels distincts. »"
+    },
+    {
+      "id": "EX-F044-M-01",
+      "skill_id": "F044",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Un rectangle a pour périmètre 44 cm et pour aire 117 cm². Quelle est sa longueur, en cm ?",
+      "image": null,
+      "answer": {
+        "value": 13,
+        "unit": "cm"
+      },
+      "solution_steps": [
+        "La longueur $L$ et la largeur $\\ell$ vérifient $L + \\ell = 22$ et $L \\times \\ell = 117$.",
+        "En développant, $(x - L)(x - \\ell) = x^2 - (L + \\ell)x + L\\ell = x^2 - 22x + 117$ : $L$ et $\\ell$ sont les racines de ce polynôme.",
+        "Deux entiers de produit 117 et de somme 22 : 9 et 13. La longueur est 13 cm, la largeur 9 cm."
+      ],
+      "hint": "Écris la somme et le produit des deux dimensions du rectangle.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Objectifs : « racines entières détectées par calcul mental à partir de leur somme et de leur produit. »"
+    },
+    {
+      "id": "EX-F044-M-02",
+      "skill_id": "F044",
+      "level": "maitrise",
+      "type": "ordre",
+      "statement": "On veut démontrer que, si $ax^2 + bx + c$ ($a$ non nul) a deux racines $x_1$ et $x_2$, alors $x_1 + x_2 = -\\frac{b}{a}$ et $x_1 x_2 = \\frac{c}{a}$. Remets les étapes dans l'ordre.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "On développe cette forme factorisée : $a(x - x_1)(x - x_2) = ax^2 - a(x_1 + x_2)x + a x_1 x_2$.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "On divise ces deux égalités par $a$, non nul : $x_1 + x_2 = -\\frac{b}{a}$ et $x_1 x_2 = \\frac{c}{a}$.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Comme $x_1$ et $x_2$ sont les racines, pour tout réel $x$, $ax^2 + bx + c = a(x - x_1)(x - x_2)$.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Les deux écritures sont égales pour tout $x$ : $b = -a(x_1 + x_2)$ et $c = a x_1 x_2$.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c,a,d,b"
+      },
+      "solution_steps": [
+        "c : on part de la forme factorisée, qui existe car $x_1$ et $x_2$ sont les racines.",
+        "a : on développe cette forme factorisée.",
+        "d : les deux écritures sont égales pour tout $x$ : on identifie leurs coefficients.",
+        "b : on divise par $a$, non nul. L'ordre est c, a, d, b."
+      ],
+      "hint": "Par quelle écriture de $ax^2 + bx + c$ faut-il commencer pour faire apparaître $x_1$ et $x_2$ ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Racines, signe, expression de la somme et du produit des racines. »"
+    },
+    {
       "id": "EX-F058-D-01",
       "skill_id": "F058",
       "level": "decouverte",
@@ -67716,6 +68393,716 @@
       "estimated_duration_s": 100,
       "review_status": "relu_agent",
       "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient. »"
+    },
+    {
+      "id": "EX-F083-D-01",
+      "skill_id": "F083",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Le tableau donne le signe de $f(x)$, où $f$ est une fonction polynôme du second degré. Laquelle de ces expressions peut être $f(x)$ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 327 74\" width=\"327\" height=\"74\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Tableau de signes de f(x) sur trois intervalles</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"1\" y=\"1\" width=\"50.2\" height=\"72.0\" fill=\"#f1f5f9\"/><rect x=\"1\" y=\"1\" width=\"325.0\" height=\"72.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"51.2\" y1=\"1.0\" x2=\"51.2\" y2=\"73.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"1.0\" y1=\"37.0\" x2=\"326.0\" y2=\"37.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"25.6\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">x</text><text x=\"69.2\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">−∞</text><text x=\"148.8\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">−6</text><text x=\"228.4\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">1</text><text x=\"308.0\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">+∞</text><text x=\"25.6\" y=\"60.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">f(x)</text><line x1=\"148.8\" y1=\"37.0\" x2=\"148.8\" y2=\"73.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"148.8\" y=\"60.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">0</text><line x1=\"228.4\" y1=\"37.0\" x2=\"228.4\" y2=\"73.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"228.4\" y=\"60.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">0</text><text x=\"109.0\" y=\"61.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">−</text><text x=\"188.6\" y=\"61.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">+</text><text x=\"268.2\" y=\"61.0\" font-size=\"17\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">−</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$3(x + 6)(x - 1)$",
+          "misconception": "L'élève lit bien les racines mais oublie le coefficient : avec 3 positif, $f(x)$ serait positif à l'extérieur des racines."
+        },
+        {
+          "key": "b",
+          "text": "$-3(x - 6)(x + 1)$",
+          "misconception": "L'élève lit les racines avec le mauvais signe : $x - 6$ s'annule en 6, pas en $-6$."
+        },
+        {
+          "key": "c",
+          "text": "$-3(x + 6)(x - 1)$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$-3(x + 6)(x + 1)$",
+          "misconception": "L'élève croit que $x + 1$ s'annule en 1 ; il s'annule en $-1$, absent du tableau."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Le tableau montre deux racines, $-6$ et 1, et un signe négatif à l'extérieur des racines.",
+        "$x + 6$ s'annule en $-6$ et $x - 1$ s'annule en 1 : $f(x)$ s'écrit $a(x + 6)(x - 1)$.",
+        "À l'extérieur des racines, $f(x)$ est du signe de $a$ : ici négatif, donc $a < 0$. Seule $-3(x + 6)(x - 1)$ convient."
+      ],
+      "hint": "Lis d'abord les deux nombres où $f(x)$ s'annule, puis le signe à l'extérieur.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Étudier le signe d’une fonction polynôme du second degré donnée sous forme factorisée. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-F083-D-02",
+      "skill_id": "F083",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "$f(x) = -3(x - 4)(x - 11)$. Vrai ou faux : pour tout réel $x$ de l'intervalle $[5 ; 10]$, $f(x) > 0$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Les racines de $f$ sont 4 et 11.",
+        "Le coefficient $-3$ est négatif : $f(x)$ est négatif à l'extérieur des racines et strictement positif entre elles, sur $]4 ; 11[$.",
+        "$[5 ; 10]$ est contenu dans $]4 ; 11[$ : l'affirmation est vraie. Contrôle : $f(5) = -3 \\times 1 \\times (-6) = 18$, positif."
+      ],
+      "hint": "Où se trouve l'intervalle $[5 ; 10]$ par rapport aux deux racines ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Étudier le signe d’une fonction polynôme du second degré donnée sous forme factorisée. »"
+    },
+    {
+      "id": "EX-F083-E-01",
+      "skill_id": "F083",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Laquelle de ces fonctions polynômes du second degré n'a qu'une seule racine ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$x \\mapsto 4x(x - 8)$",
+          "misconception": "L'élève oublie la racine 0 du facteur $4x$ : cette fonction s'annule en 0 et en 8."
+        },
+        {
+          "key": "b",
+          "text": "$x \\mapsto -(x - 5)(5 - x)$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$x \\mapsto -(x - 6)(6 + x)$",
+          "misconception": "L'élève croit que $6 + x$ s'annule en 6 comme $x - 6$ ; il s'annule en $-6$ : deux racines."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "$4x(x - 8)$ s'annule en 0 et en 8 : deux racines.",
+        "$-(x - 6)(6 + x)$ s'annule en 6 et en $-6$ : deux racines.",
+        "$5 - x = -(x - 5)$, donc $-(x - 5)(5 - x) = (x - 5)^2$ : une forme $a(x - x_1)^2$, qui ne s'annule qu'en 5."
+      ],
+      "hint": "Pour chaque fonction, cherche les nombres qui annulent chaque facteur.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Fonction polynôme du second degré donnée sous forme factorisée. Racines, signe, expression de la somme et du produit des racines. »"
+    },
+    {
+      "id": "EX-F083-E-02",
+      "skill_id": "F083",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "$f(x) = 2(x - 1)(x - k)$, où $k$ est un réel supérieur à 1. L'ensemble des réels $x$ tels que $f(x) \\leqslant 0$ est un intervalle ; sur une droite graduée, son milieu est le point d'abscisse 6. Que vaut $k$ ?",
+      "image": null,
+      "answer": {
+        "value": 11
+      },
+      "solution_steps": [
+        "Les racines de $f$ sont 1 et $k$, avec $1 < k$.",
+        "Le coefficient 2 est positif : $f(x)$ est négatif ou nul entre les racines, donc $f(x) \\leqslant 0$ sur $[1 ; k]$.",
+        "Le milieu 6 partage $[1 ; k]$ en deux intervalles de même longueur : de 1 à 6, la longueur est $6 - 1 = 5$ ; de 6 à $k$ aussi, donc $k = 6 + 5 = 11$."
+      ],
+      "hint": "Écris d'abord l'ensemble des solutions de $f(x) \\leqslant 0$ avec la lettre $k$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Étudier le signe d’une fonction polynôme du second degré donnée sous forme factorisée. »"
+    },
+    {
+      "id": "EX-F083-M-01",
+      "skill_id": "F083",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "$f(x) = 2(x - 1)(x - 7)$ et $g(x) = -(x - 3)(x - 10)$. Donne, sous la forme d'un intervalle, l'ensemble des réels $x$ tels que $f(x)$ et $g(x)$ soient tous les deux strictement négatifs.",
+      "image": null,
+      "answer": {
+        "value": "]1 ; 3[",
+        "forme": "intervalle"
+      },
+      "solution_steps": [
+        "$f$ a pour racines 1 et 7, et 2 est positif : $f(x) < 0$ entre les racines, sur $]1 ; 7[$.",
+        "$g$ a pour racines 3 et 10, et $-1$ est négatif : $g(x) < 0$ à l'extérieur des racines, pour $x < 3$ ou $x > 10$.",
+        "Les deux conditions ensemble : $1 < x < 3$, car aucun réel de $]1 ; 7[$ n'est supérieur à 10. L'ensemble cherché est $]1 ; 3[$.",
+        "Erreur à éviter : prendre $g(x) < 0$ entre 3 et 10, ce qui donnerait $]3 ; 7[$."
+      ],
+      "hint": "Étudie le signe de $f(x)$, puis celui de $g(x)$, et garde les $x$ qui conviennent aux deux.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Utiliser la forme factorisée (en produit de facteurs du premier degré) d’un polynôme de degré 2 pour trouver ses racines et étudier son signe. »"
+    },
+    {
+      "id": "EX-F083-M-02",
+      "skill_id": "F083",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "$f(x) = a(x - 6)(x + 2)$, où $a$ est un réel non nul. On sait que $f(0) = 36$. Pour quels réels $x$ a-t-on $f(x) > 0$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$-2 < x < 6$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$-6 < x < 2$",
+          "misconception": "L'élève lit les racines avec le mauvais signe : $x - 6$ s'annule en 6 et $x + 2$ en $-2$."
+        },
+        {
+          "key": "c",
+          "text": "$x < -2$ ou $x > 6$",
+          "misconception": "L'élève suppose $a$ positif parce que $f(0)$ l'est ; or $f(0) = -12a$, donc $a = -3$ : $f(x)$ est positif entre les racines."
+        },
+        {
+          "key": "d",
+          "text": "$x < -6$ ou $x > 2$",
+          "misconception": "L'élève lit les racines avec le mauvais signe et suppose $a$ positif."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "$f(0) = a \\times (-6) \\times 2 = -12a$, donc $-12a = 36$ et $a = -3$.",
+        "Les racines sont 6 et $-2$, et $a$ est négatif : $f(x)$ est négatif à l'extérieur des racines et positif entre elles.",
+        "$f(x) > 0$ pour $-2 < x < 6$, soit sur $]-2 ; 6[$."
+      ],
+      "hint": "Calcule $f(0)$ avec la lettre $a$ : quel est le signe de $a$ ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Capacités attendues : « Utiliser la forme factorisée (en produit de facteurs du premier degré) d’un polynôme de degré 2 pour trouver ses racines et étudier son signe. »"
+    },
+    {
+      "id": "EX-F084-D-01",
+      "skill_id": "F084",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "La parabole tracée représente l'une des fonctions suivantes. Laquelle ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 276 334\" width=\"276\" height=\"334\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Une parabole tracée dans un repère</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"294.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"294.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"294.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"294.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"294.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"294.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"294.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"294.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"242.0\" y2=\"294.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"242.0\" y2=\"268.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"242.0\" y2=\"242.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"242.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"242.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"242.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"242.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"242.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"242.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"242.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"164.0\" x2=\"255.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M261.0,164.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"112.0\" y1=\"307.0\" x2=\"112.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M112.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"160.0\" x2=\"34.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−3</text><line x1=\"60.0\" y1=\"160.0\" x2=\"60.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"60.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−2</text><line x1=\"86.0\" y1=\"160.0\" x2=\"86.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"112.0\" y1=\"160.0\" x2=\"112.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"160.0\" x2=\"138.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"164.0\" y1=\"160.0\" x2=\"164.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"190.0\" y1=\"160.0\" x2=\"190.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"216.0\" y1=\"160.0\" x2=\"216.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"216.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"242.0\" y1=\"160.0\" x2=\"242.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"242.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"108.0\" y1=\"294.0\" x2=\"116.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"299.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−5</text><line x1=\"108.0\" y1=\"268.0\" x2=\"116.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"273.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−4</text><line x1=\"108.0\" y1=\"242.0\" x2=\"116.0\" y2=\"242.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"247.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−3</text><line x1=\"108.0\" y1=\"216.0\" x2=\"116.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"221.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−2</text><line x1=\"108.0\" y1=\"190.0\" x2=\"116.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"195.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"108.0\" y1=\"164.0\" x2=\"116.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"108.0\" y1=\"138.0\" x2=\"116.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"143.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"108.0\" y1=\"112.0\" x2=\"116.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"108.0\" y1=\"86.0\" x2=\"116.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"108.0\" y1=\"60.0\" x2=\"116.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"108.0\" y1=\"34.0\" x2=\"116.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">5</text><path d=\"M60.0,294.0 L60.0,294.0 L60.9,288.8 L61.7,283.7 L62.6,278.7 L63.5,273.7 L64.3,268.7 L65.2,263.8 L66.1,259.0 L66.9,254.2 L67.8,249.5 L68.7,244.9 L69.5,240.3 L70.4,235.8 L71.3,231.3 L72.1,226.9 L73.0,222.5 L73.9,218.2 L74.7,213.9 L75.6,209.8 L76.5,205.6 L77.3,201.6 L78.2,197.5 L79.1,193.6 L79.9,189.7 L80.8,185.8 L81.7,182.1 L82.5,178.3 L83.4,174.7 L84.3,171.0 L85.1,167.5 L86.0,164.0 L86.9,160.6 L87.7,157.2 L88.6,153.9 L89.5,150.6 L90.3,147.4 L91.2,144.2 L92.1,141.1 L92.9,138.1 L93.8,135.1 L94.7,132.2 L95.5,129.4 L96.4,126.6 L97.3,123.8 L98.1,121.1 L99.0,118.5 L99.9,115.9 L100.7,113.4 L101.6,111.0 L102.5,108.6 L103.3,106.2 L104.2,103.9 L105.1,101.7 L105.9,99.5 L106.8,97.4 L107.7,95.4 L108.5,93.4 L109.4,91.5 L110.3,89.6 L111.1,87.8 L112.0,86.0 L112.9,84.3 L113.7,82.6 L114.6,81.1 L115.5,79.5 L116.3,78.1 L117.2,76.6 L118.1,75.3 L118.9,74.0 L119.8,72.7 L120.7,71.6 L121.5,70.4 L122.4,69.4 L123.3,68.3 L124.1,67.4 L125.0,66.5 L125.9,65.7 L126.7,64.9 L127.6,64.2 L128.5,63.5 L129.3,62.9 L130.2,62.3 L131.1,61.8 L131.9,61.4 L132.8,61.0 L133.7,60.7 L134.5,60.5 L135.4,60.3 L136.3,60.1 L137.1,60.0 L138.0,60.0 L138.9,60.0 L139.7,60.1 L140.6,60.3 L141.5,60.5 L142.3,60.7 L143.2,61.0 L144.1,61.4 L144.9,61.8 L145.8,62.3 L146.7,62.9 L147.5,63.5 L148.4,64.2 L149.3,64.9 L150.1,65.7 L151.0,66.5 L151.9,67.4 L152.7,68.3 L153.6,69.4 L154.5,70.4 L155.3,71.6 L156.2,72.7 L157.1,74.0 L157.9,75.3 L158.8,76.6 L159.7,78.1 L160.5,79.5 L161.4,81.1 L162.3,82.6 L163.1,84.3 L164.0,86.0 L164.9,87.8 L165.7,89.6 L166.6,91.5 L167.5,93.4 L168.3,95.4 L169.2,97.4 L170.1,99.5 L170.9,101.7 L171.8,103.9 L172.7,106.2 L173.5,108.6 L174.4,111.0 L175.3,113.4 L176.1,115.9 L177.0,118.5 L177.9,121.1 L178.7,123.8 L179.6,126.6 L180.5,129.4 L181.3,132.2 L182.2,135.1 L183.1,138.1 L183.9,141.1 L184.8,144.2 L185.7,147.4 L186.5,150.6 L187.4,153.9 L188.3,157.2 L189.1,160.6 L190.0,164.0 L190.9,167.5 L191.7,171.0 L192.6,174.7 L193.5,178.3 L194.3,182.1 L195.2,185.8 L196.1,189.7 L196.9,193.6 L197.8,197.5 L198.7,201.6 L199.5,205.6 L200.4,209.8 L201.3,213.9 L202.1,218.2 L203.0,222.5 L203.9,226.9 L204.7,231.3 L205.6,235.8 L206.5,240.3 L207.3,244.9 L208.2,249.5 L209.1,254.2 L209.9,259.0 L210.8,263.8 L211.7,268.7 L212.5,273.7 L213.4,278.7 L214.3,283.7 L215.1,288.8 L216.0,294.0 L216.0,294.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"106.0\" y=\"158.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$x \\mapsto (x + 1)(x - 3)$",
+          "misconception": "L'élève lit bien les points de l'axe des abscisses mais oublie le sens : avec un coefficient positif, la parabole serait tournée vers le haut."
+        },
+        {
+          "key": "b",
+          "text": "$x \\mapsto -(x - 1)(x + 3)$",
+          "misconception": "L'élève lit $-1$ et 3 avec le mauvais signe : cette parabole coupe l'axe des abscisses en 1 et en $-3$."
+        },
+        {
+          "key": "c",
+          "text": "$x \\mapsto -(x + 1)(x - 3)$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$x \\mapsto -x^2 + 3$",
+          "misconception": "L'élève prend le point $(0 ; 3)$ pour le sommet ; le sommet de la parabole tracée n'est pas sur l'axe des ordonnées."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "La parabole est tournée vers le bas : le coefficient de $x^2$ est négatif. Cela écarte a.",
+        "Elle coupe l'axe des abscisses en $-1$ et en 3 : la fonction s'écrit $a(x + 1)(x - 3)$, ce qui écarte b et d.",
+        "Contrôle avec le point $(0 ; 3)$ de la parabole : $-(0 + 1)(0 - 3) = 3$. C'est c."
+      ],
+      "hint": "Regarde le sens de la parabole, puis les points où elle coupe l'axe des abscisses.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Capacités attendues : « Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-F084-D-02",
+      "skill_id": "F084",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : la parabole d'équation $y = -0{,}5x^2 + 7$ est plus resserrée que la parabole d'équation $y = 2x^2 - 1$.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Une parabole est d'autant plus resserrée que le coefficient de $x^2$ est loin de 0, quel que soit son signe.",
+        "Ici, $-0{,}5$ est à 0,5 de 0, et 2 est à 2 de 0 : la plus resserrée est celle de $y = 2x^2 - 1$.",
+        "L'affirmation est fausse. Le signe de $-0{,}5$ dit seulement que la parabole est tournée vers le bas."
+      ],
+      "hint": "Quel coefficient décide du resserrement : le terme constant, ou le coefficient de $x^2$ ?",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : »"
+    },
+    {
+      "id": "EX-F084-E-01",
+      "skill_id": "F084",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "La parabole d'équation $y = 3(x + 7)(x - 1)$ a un sommet. Quelle est l'ordonnée de ce sommet ?",
+      "image": null,
+      "answer": {
+        "value": -48
+      },
+      "solution_steps": [
+        "La parabole coupe l'axe des abscisses en $-7$ et en 1. Son axe de symétrie passe au milieu : $x = \\frac{-7 + 1}{2} = -3$.",
+        "Le sommet est sur l'axe : son abscisse est $-3$.",
+        "Son ordonnée : $3(-3 + 7)(-3 - 1) = 3 \\times 4 \\times (-4) = -48$."
+      ],
+      "hint": "Le sommet est sur l'axe de symétrie : trouve d'abord son abscisse.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Capacités attendues : « Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : »"
+    },
+    {
+      "id": "EX-F084-E-02",
+      "skill_id": "F084",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Pour quelles valeurs du réel $c$ la parabole d'équation $y = -2x^2 + c$ coupe-t-elle l'axe des abscisses en deux points ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$c > 0$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$c < 0$",
+          "misconception": "L'élève croit que $c$ doit avoir le signe du coefficient $-2$ ; avec $c < 0$, le sommet $(0 ; c)$ est sous l'axe et la parabole est tournée vers le bas : aucun point commun."
+        },
+        {
+          "key": "c",
+          "text": "$c = 0$",
+          "misconception": "L'élève oublie que le sommet $(0 ; 0)$ est alors le seul point de la parabole sur l'axe des abscisses."
+        },
+        {
+          "key": "d",
+          "text": "Pour toute valeur de $c$",
+          "misconception": "L'élève croit qu'une parabole coupe toujours l'axe des abscisses."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "La parabole est tournée vers le bas et son sommet est $(0 ; c)$.",
+        "Si $c > 0$, le sommet est au-dessus de l'axe des abscisses et la parabole descend de part et d'autre : deux points communs. Par le calcul, $-2x^2 + c = 0$ donne $x^2 = \\frac{c}{2}$, qui a deux solutions si $c > 0$.",
+        "Si $c = 0$, un seul point, $(0 ; 0)$ ; si $c < 0$, aucun."
+      ],
+      "hint": "Où est le sommet de cette parabole, et dans quel sens est-elle tournée ?",
+      "estimated_duration_s": 55,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : »"
+    },
+    {
+      "id": "EX-F084-M-01",
+      "skill_id": "F084",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Les paraboles d'équations $y = 2(x - 1)(x - 9)$ et $y = -(x - 3)(x - 7)$ ont chacune un sommet. Calcule la distance entre ces deux sommets, en unités du repère.",
+      "image": null,
+      "answer": {
+        "value": 36,
+        "accepted": [
+          "36 unités"
+        ]
+      },
+      "solution_steps": [
+        "La première coupe l'axe des abscisses en 1 et 9 : axe $x = 5$, sommet $(5 ; 2 \\times 4 \\times (-4))$, soit $(5 ; -32)$.",
+        "La seconde coupe l'axe des abscisses en 3 et 7 : axe $x = 5$, sommet $(5 ; -(5 - 3)(5 - 7))$, soit $(5 ; 4)$.",
+        "Les deux sommets ont la même abscisse : leur distance est l'écart des ordonnées, $4 - (-32) = 36$."
+      ],
+      "hint": "Trouve l'abscisse, puis l'ordonnée, de chaque sommet.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Capacités attendues : « Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : »"
+    },
+    {
+      "id": "EX-F084-M-02",
+      "skill_id": "F084",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "On cherche une parabole tournée vers le bas, de sommet $(0 ; -2)$, plus resserrée que celle d'équation $y = x^2$. Quelle équation convient ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$y = 4x^2 - 2$",
+          "misconception": "L'élève oublie le sens : un coefficient positif tourne la parabole vers le haut."
+        },
+        {
+          "key": "b",
+          "text": "$y = -0{,}25x^2 - 2$",
+          "misconception": "L'élève croit qu'un coefficient plus petit resserre la parabole ; $-0{,}25$ est plus proche de 0 que 1 : la parabole est plus ouverte."
+        },
+        {
+          "key": "c",
+          "text": "$y = -4x^2 + 2$",
+          "misconception": "L'élève se trompe de signe pour le sommet : cette parabole a pour sommet $(0 ; 2)$."
+        },
+        {
+          "key": "d",
+          "text": "$y = -4x^2 - 2$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Tournée vers le bas : coefficient de $x^2$ négatif, ce qui écarte a.",
+        "Sommet $(0 ; -2)$ : l'équation s'écrit $y = ax^2 - 2$, ce qui écarte c.",
+        "Plus resserrée que $y = x^2$ : le coefficient doit être plus loin de 0 que 1. $-4$ convient, $-0{,}25$ non. C'est d."
+      ],
+      "hint": "Vérifie les trois conditions une à une pour chaque équation.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Capacités attendues : « Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme : »"
+    },
+    {
+      "id": "EX-F085-D-01",
+      "skill_id": "F085",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "$f(x) = 3x^2 - 12x + 5$. Pour trouver sans formule l'axe de symétrie de sa parabole, quelle équation faut-il résoudre ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$f(x) = 0$",
+          "misconception": "L'élève cherche les points de l'axe des abscisses ; ici, $3x^2 - 12x + 5 = 0$ ne se factorise pas simplement."
+        },
+        {
+          "key": "b",
+          "text": "$f(x) = 5$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$f(x) = -12$",
+          "misconception": "L'élève prend le coefficient de $x$ ; l'équation obtenue garde un terme constant et ne se factorise pas par $x$."
+        },
+        {
+          "key": "d",
+          "text": "$f(x) = 3$",
+          "misconception": "L'élève prend le coefficient de $x^2$ ; l'équation obtenue garde un terme constant et ne se factorise pas par $x$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "$f(x) = 5$ donne $3x^2 - 12x = 0$, soit $3x(x - 4) = 0$ : deux solutions, 0 et 4.",
+        "Ces deux points de la parabole ont la même ordonnée, 5 : ils sont symétriques par rapport à l'axe.",
+        "L'axe passe au milieu de 0 et 4 : c'est la droite d'équation $x = 2$."
+      ],
+      "hint": "Cherche l'équation qui se ramène à un produit nul en mettant $x$ en facteur.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Capacités attendues : « Aucune formule n’est attendue. On déterminera l’axe de symétrie par exemple en résolvant l’équation »"
+    },
+    {
+      "id": "EX-F085-D-02",
+      "skill_id": "F085",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "La parabole d'une fonction polynôme du second degré passe par les points $A(-6 ; 11)$ et $B(4 ; 11)$. Quelle est l'abscisse de son sommet ?",
+      "image": null,
+      "answer": {
+        "value": -1
+      },
+      "solution_steps": [
+        "$A$ et $B$ ont la même ordonnée, 11 : ils sont symétriques par rapport à l'axe de la parabole.",
+        "L'axe passe au milieu de leurs abscisses : $\\frac{-6 + 4}{2} = -1$.",
+        "Le sommet est sur l'axe : son abscisse est $-1$."
+      ],
+      "hint": "Que peut-on dire de deux points d'une parabole qui ont la même ordonnée ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Contenus : « Éléments caractéristiques de la courbe : allure, axe de symétrie, coordonnées du sommet en lien avec la symétrie et tableau de variation de la fonction. »"
+    },
+    {
+      "id": "EX-F085-E-01",
+      "skill_id": "F085",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "$f(x) = x^2 + bx + 11$, où $b$ est un réel. La parabole de $f$ a pour axe de symétrie la droite d'équation $x = -5$. Que vaut $b$ ?",
+      "image": null,
+      "answer": {
+        "value": 10
+      },
+      "solution_steps": [
+        "$f(x) = 11$ donne $x^2 + bx = 0$, soit $x(x + b) = 0$ : $x = 0$ ou $x = -b$.",
+        "L'axe passe au milieu de ces deux solutions : $x = \\frac{0 + (-b)}{2} = -\\frac{b}{2}$.",
+        "$-\\frac{b}{2} = -5$ donne $b = 10$. Contrôle : $f(x) = 11$ a pour solutions 0 et $-10$, de milieu $-5$."
+      ],
+      "hint": "Résous $f(x) = 11$ en gardant la lettre $b$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Capacités attendues : « Aucune formule n’est attendue. On déterminera l’axe de symétrie par exemple en résolvant l’équation »"
+    },
+    {
+      "id": "EX-F085-E-02",
+      "skill_id": "F085",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "$f(x) = 2x^2 - 16x + 9$. Vrai ou faux : $f(-1) = f(9)$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "$f(x) = 9$ donne $2x(x - 8) = 0$ : $x = 0$ ou $x = 8$. L'axe de symétrie est la droite d'équation $x = 4$.",
+        "$-1$ et 9 sont à 5 de part et d'autre de 4 : leurs images sont égales par symétrie.",
+        "Contrôle : $f(-1) = 2 + 16 + 9 = 27$ et $f(9) = 162 - 144 + 9 = 27$. Vrai."
+      ],
+      "hint": "Cherche l'axe de symétrie de la parabole de $f$.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Situations et contenus : « Éléments caractéristiques de la courbe : allure de la courbe, axe de symétrie, coordonnées du sommet en lien avec la symétrie, tableau de variation de la fonction. »"
+    },
+    {
+      "id": "EX-F085-M-01",
+      "skill_id": "F085",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Avec 36 m de grillage, on clôture trois côtés d'un enclos rectangulaire ; le quatrième côté est un mur. Quelle est la plus grande aire possible de l'enclos, en m² ?",
+      "image": null,
+      "answer": {
+        "value": 162,
+        "unit": "m²"
+      },
+      "solution_steps": [
+        "On note $x$ la longueur, en m, des deux côtés perpendiculaires au mur. Le côté parallèle au mur mesure $36 - 2x$ et l'aire vaut $A(x) = x(36 - 2x) = -2x^2 + 36x$, pour $0 < x < 18$.",
+        "$A(x) = 0$ pour $x = 0$ ou $x = 18$ : l'axe de symétrie de la parabole est la droite d'équation $x = 9$.",
+        "Le coefficient $-2$ est négatif : la parabole est tournée vers le bas, l'aire est maximale en $x = 9$.",
+        "$A(9) = 9 \\times 18 = 162$ : 162 m², pour un enclos de 9 m sur 18 m."
+      ],
+      "hint": "Exprime l'aire en fonction de la longueur $x$ des deux côtés perpendiculaires au mur.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Situations et contenus : « Éléments caractéristiques de la courbe : allure de la courbe, axe de symétrie, coordonnées du sommet en lien avec la symétrie, tableau de variation de la fonction. »"
+    },
+    {
+      "id": "EX-F085-M-02",
+      "skill_id": "F085",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Ce tableau de variations est celui de l'une des fonctions suivantes. Laquelle ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 142\" width=\"280\" height=\"142\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Tableau de variations d'une fonction f</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"1\" y=\"1\" width=\"50.2\" height=\"140.0\" fill=\"#f1f5f9\"/><rect x=\"1\" y=\"1\" width=\"278.2\" height=\"140.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"51.2\" y1=\"1.0\" x2=\"51.2\" y2=\"141.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"1.0\" y1=\"37.0\" x2=\"279.2\" y2=\"37.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"25.6\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">x</text><text x=\"25.6\" y=\"94.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">f(x)</text><text x=\"69.2\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">−∞</text><text x=\"165.2\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">6</text><text x=\"261.2\" y=\"24.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">+∞</text><text x=\"165.2\" y=\"129.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\">−7</text><line x1=\"76.2\" y1=\"65.0\" x2=\"146.8\" y2=\"107.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M151.9,111.0 L141.0,109.7 L145.7,102.0 z\" fill=\"#2563eb\"/><line x1=\"178.5\" y1=\"111.0\" x2=\"249.1\" y2=\"68.1\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M254.2,65.0 L248.0,74.0 L243.3,66.3 z\" fill=\"#2563eb\"/></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$x \\mapsto x^2 - 12x + 29$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$x \\mapsto -x^2 + 12x - 43$",
+          "misconception": "L'élève trouve le bon sommet, $(6 ; -7)$, mais oublie le signe du coefficient $-1$ : la fonction croît puis décroît."
+        },
+        {
+          "key": "c",
+          "text": "$x \\mapsto x^2 + 12x + 29$",
+          "misconception": "L'élève se trompe de signe pour l'axe : $f(x) = 29$ donne 0 et $-12$, axe $x = -6$."
+        },
+        {
+          "key": "d",
+          "text": "$x \\mapsto 4x^2 - 24x - 7$",
+          "misconception": "L'élève vérifie seulement que $f(6) = -7$ ; or $f(x) = -7$ donne 0 et 6 : l'axe passe au milieu, en $x = 3$."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Le tableau montre une fonction décroissante puis croissante, de minimum $-7$ atteint en 6.",
+        "Pour $x^2 - 12x + 29$ : $f(x) = 29$ donne $x(x - 12) = 0$, soit 0 et 12, d'où l'axe $x = 6$ ; $f(6) = 36 - 72 + 29 = -7$ ; le coefficient 1 est positif : décroissante puis croissante. Elle convient.",
+        "Les trois autres ont leur sommet ailleurs, ou le mauvais sens de variation."
+      ],
+      "hint": "Pour chaque fonction, cherche l'axe de symétrie par $f(x) = c$, puis l'image de son abscisse.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Modélisation quadratique, Situations et contenus : « Éléments caractéristiques de la courbe : allure de la courbe, axe de symétrie, coordonnées du sommet en lien avec la symétrie, tableau de variation de la fonction. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-F086-D-01",
+      "skill_id": "F086",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Pour quelle valeur du réel $c$ le nombre 3 est-il une racine de $p(x) = 4x^2 - 7x + c$ ?",
+      "image": null,
+      "answer": {
+        "value": -15
+      },
+      "solution_steps": [
+        "3 est une racine de $p$ si et seulement si $p(3) = 0$.",
+        "$p(3) = 4 \\times 9 - 7 \\times 3 + c = 36 - 21 + c = 15 + c$.",
+        "$15 + c = 0$ donne $c = -15$."
+      ],
+      "hint": "Écris $p(3)$ en gardant la lettre $c$.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Vérifier qu’une valeur conjecturée est racine d’un polynôme de degré 2. »"
+    },
+    {
+      "id": "EX-F086-D-02",
+      "skill_id": "F086",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "La courbe de $p(x) = x^2 - 4x + 3$ semble couper l'axe des abscisses au point d'abscisse 3. Quel argument prouve que 3 est une racine de $p$ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 276 308\" width=\"276\" height=\"308\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Courbe de p tracée dans un repère</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"268.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"268.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"268.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"268.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"268.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"268.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"268.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"268.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"242.0\" y2=\"268.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"242.0\" y2=\"242.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"242.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"242.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"242.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"242.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"242.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"242.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"242.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"190.0\" x2=\"255.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M261.0,190.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"86.0\" y1=\"281.0\" x2=\"86.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M86.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"186.0\" x2=\"34.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−2</text><line x1=\"60.0\" y1=\"186.0\" x2=\"60.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"60.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"86.0\" y1=\"186.0\" x2=\"86.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"186.0\" x2=\"112.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"112.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"138.0\" y1=\"186.0\" x2=\"138.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"164.0\" y1=\"186.0\" x2=\"164.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"190.0\" y1=\"186.0\" x2=\"190.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"216.0\" y1=\"186.0\" x2=\"216.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"216.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"242.0\" y1=\"186.0\" x2=\"242.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"242.0\" y=\"209.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"82.0\" y1=\"268.0\" x2=\"90.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"79.0\" y=\"273.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−3</text><line x1=\"82.0\" y1=\"242.0\" x2=\"90.0\" y2=\"242.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"79.0\" y=\"247.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−2</text><line x1=\"82.0\" y1=\"216.0\" x2=\"90.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"79.0\" y=\"221.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"82.0\" y1=\"190.0\" x2=\"90.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"164.0\" x2=\"90.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"79.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"82.0\" y1=\"138.0\" x2=\"90.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"79.0\" y=\"143.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"82.0\" y1=\"112.0\" x2=\"90.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"79.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"82.0\" y1=\"86.0\" x2=\"90.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"79.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"82.0\" y1=\"60.0\" x2=\"90.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"79.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"82.0\" y1=\"34.0\" x2=\"90.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"79.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">6</text><path d=\"M69.2,34.0 L69.5,35.7 L70.4,40.2 L71.3,44.7 L72.1,49.1 L73.0,53.5 L73.9,57.8 L74.7,62.1 L75.6,66.2 L76.5,70.4 L77.3,74.4 L78.2,78.5 L79.1,82.4 L79.9,86.3 L80.8,90.2 L81.7,93.9 L82.5,97.7 L83.4,101.3 L84.3,105.0 L85.1,108.5 L86.0,112.0 L86.9,115.4 L87.7,118.8 L88.6,122.1 L89.5,125.4 L90.3,128.6 L91.2,131.8 L92.1,134.9 L92.9,137.9 L93.8,140.9 L94.7,143.8 L95.5,146.6 L96.4,149.4 L97.3,152.2 L98.1,154.9 L99.0,157.5 L99.9,160.1 L100.7,162.6 L101.6,165.0 L102.5,167.4 L103.3,169.8 L104.2,172.1 L105.1,174.3 L105.9,176.5 L106.8,178.6 L107.7,180.6 L108.5,182.6 L109.4,184.5 L110.3,186.4 L111.1,188.2 L112.0,190.0 L112.9,191.7 L113.7,193.4 L114.6,194.9 L115.5,196.5 L116.3,197.9 L117.2,199.4 L118.1,200.7 L118.9,202.0 L119.8,203.3 L120.7,204.4 L121.5,205.6 L122.4,206.6 L123.3,207.7 L124.1,208.6 L125.0,209.5 L125.9,210.3 L126.7,211.1 L127.6,211.8 L128.5,212.5 L129.3,213.1 L130.2,213.7 L131.1,214.2 L131.9,214.6 L132.8,215.0 L133.7,215.3 L134.5,215.5 L135.4,215.7 L136.3,215.9 L137.1,216.0 L138.0,216.0 L138.9,216.0 L139.7,215.9 L140.6,215.7 L141.5,215.5 L142.3,215.3 L143.2,215.0 L144.1,214.6 L144.9,214.2 L145.8,213.7 L146.7,213.1 L147.5,212.5 L148.4,211.8 L149.3,211.1 L150.1,210.3 L151.0,209.5 L151.9,208.6 L152.7,207.7 L153.6,206.6 L154.5,205.6 L155.3,204.4 L156.2,203.3 L157.1,202.0 L157.9,200.7 L158.8,199.4 L159.7,197.9 L160.5,196.5 L161.4,194.9 L162.3,193.4 L163.1,191.7 L164.0,190.0 L164.9,188.2 L165.7,186.4 L166.6,184.5 L167.5,182.6 L168.3,180.6 L169.2,178.6 L170.1,176.5 L170.9,174.3 L171.8,172.1 L172.7,169.8 L173.5,167.4 L174.4,165.0 L175.3,162.6 L176.1,160.1 L177.0,157.5 L177.9,154.9 L178.7,152.2 L179.6,149.4 L180.5,146.6 L181.3,143.8 L182.2,140.9 L183.1,137.9 L183.9,134.9 L184.8,131.8 L185.7,128.6 L186.5,125.4 L187.4,122.1 L188.3,118.8 L189.1,115.4 L190.0,112.0 L190.9,108.5 L191.7,105.0 L192.6,101.3 L193.5,97.7 L194.3,93.9 L195.2,90.2 L196.1,86.3 L196.9,82.4 L197.8,78.5 L198.7,74.4 L199.5,70.4 L200.4,66.2 L201.3,62.1 L202.1,57.8 L203.0,53.5 L203.9,49.1 L204.7,44.7 L205.6,40.2 L206.5,35.7 L206.8,34.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"80.0\" y=\"184.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$p(0) = 3$",
+          "misconception": "L'élève calcule l'image de 0, l'ordonnée à l'origine ; elle ne dit rien de la racine 3."
+        },
+        {
+          "key": "b",
+          "text": "Le point $(3 ; 0)$ semble être sur la courbe.",
+          "misconception": "L'élève se fie au dessin : une lecture graphique donne une conjecture, pas une preuve."
+        },
+        {
+          "key": "c",
+          "text": "$p(3) = 9 - 12 + 3 = 0$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$p(-3) = 9 + 12 + 3 = 24$",
+          "misconception": "L'élève remplace $x$ par l'opposé de 3 ; c'est l'image de 3 qu'il faut calculer."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Un nombre est une racine de $p$ si son image par $p$ est nulle.",
+        "$p(3) = 3^2 - 4 \\times 3 + 3 = 9 - 12 + 3 = 0$ : 3 est bien une racine.",
+        "Le dessin ne donne qu'une conjecture : à l'œil, on ne distingue pas 3 de 2,98."
+      ],
+      "hint": "Qu'est-ce qu'une racine de $p$ ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Vérifier qu’une valeur conjecturée est racine d’un polynôme de degré 2. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-F086-E-01",
+      "skill_id": "F086",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Le polynôme $p(x) = 3x^2 + 5x - 8$ a une racine évidente. Trouve-la, puis écris $p(x)$ sous la forme $(x - x_1)(ax + b)$.",
+      "image": null,
+      "answer": {
+        "value": "(x - 1)(3x + 8)",
+        "forme": "factorisee"
+      },
+      "solution_steps": [
+        "On essaie les nombres simples : $p(1) = 3 + 5 - 8 = 0$. 1 est une racine évidente.",
+        "On cherche $p(x) = (x - 1)(ax + b)$. En développant : $ax^2 + (b - a)x - b$.",
+        "On identifie : $a = 3$ et $-b = -8$, donc $b = 8$. Contrôle du terme en $x$ : $b - a = 8 - 3 = 5$.",
+        "$p(x) = (x - 1)(3x + 8)$."
+      ],
+      "hint": "Quels nombres simples peux-tu essayer ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Factoriser une fonction polynôme du second degré, en diversifiant les stratégies : racine évidente, détection des racines par leur somme et leur produit, identité remarquable, application des formules générales. »"
+    },
+    {
+      "id": "EX-F086-E-02",
+      "skill_id": "F086",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le nombre 2 est une racine de $p(x) = x^2 + bx - 22$, où $b$ est un réel. Quelle est l'autre racine de $p$ ?",
+      "image": null,
+      "answer": {
+        "value": -11
+      },
+      "solution_steps": [
+        "$p(2) = 0$ : $4 + 2b - 22 = 0$, donc $b = 9$ et $p(x) = x^2 + 9x - 22$.",
+        "On factorise par $x - 2$ : $p(x) = (x - 2)(x + d)$. Le terme constant donne $-2d = -22$, donc $d = 11$. Contrôle du terme en $x$ : $d - 2 = 9$.",
+        "$p(x) = (x - 2)(x + 11)$ : l'autre racine est $-11$."
+      ],
+      "hint": "Trouve d'abord la valeur de $b$.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Savoir factoriser, dans des cas simples, une expression du second degré connaissant au moins une de ses racines. »"
+    },
+    {
+      "id": "EX-F086-M-01",
+      "skill_id": "F086",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "1 est une racine de $p(x) = 3x^2 + 4x - 7$. Léa en déduit : $p(x) = (x - 1)(3x - 7)$. Que penser de sa factorisation ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Juste, car 1 est bien une racine.",
+          "misconception": "L'élève croit que la racine suffit à valider la factorisation ; le second facteur se contrôle en développant."
+        },
+        {
+          "key": "b",
+          "text": "Fausse : $p(x) = (x - 1)(3x + 7)$.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Fausse : $p(x) = (x + 1)(3x - 7)$.",
+          "misconception": "L'élève change le signe de la racine ; $(x + 1)(3x - 7) = 3x^2 - 4x - 7$."
+        },
+        {
+          "key": "d",
+          "text": "Fausse : $p(x) = (x - 1)(x + 7)$.",
+          "misconception": "L'élève oublie le coefficient 3 de $x^2$ ; $(x - 1)(x + 7) = x^2 + 6x - 7$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On développe la proposition de Léa : $(x - 1)(3x - 7) = 3x^2 - 10x + 7$, différent de $p(x)$ : elle est fausse.",
+        "On cherche $(x - 1)(3x + b)$ : le terme constant $-b$ doit valoir $-7$, donc $b = 7$.",
+        "Contrôle : $(x - 1)(3x + 7) = 3x^2 + 7x - 3x - 7 = 3x^2 + 4x - 7$."
+      ],
+      "hint": "Développe la factorisation de Léa et compare-la à $p(x)$.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Savoir factoriser, dans des cas simples, une expression du second degré connaissant au moins une de ses racines. »"
+    },
+    {
+      "id": "EX-F086-M-02",
+      "skill_id": "F086",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Résous l'inéquation $3x^2 - x - 4 \\leqslant 0$ en cherchant une racine évidente. Donne l'ensemble des solutions sous la forme d'un intervalle.",
+      "image": null,
+      "answer": {
+        "value": "[-1 ; 4/3]",
+        "forme": "intervalle"
+      },
+      "solution_steps": [
+        "$p(x) = 3x^2 - x - 4$ ; $p(-1) = 3 + 1 - 4 = 0$ : $-1$ est une racine évidente.",
+        "$p(x) = (x + 1)(3x - 4)$. Contrôle : $3x^2 - 4x + 3x - 4 = 3x^2 - x - 4$.",
+        "Les racines sont $-1$ et $\\frac{4}{3}$ ; $p(x) = 3(x + 1)\\left(x - \\frac{4}{3}\\right)$, de coefficient 3 positif : $p(x) \\leqslant 0$ entre les racines.",
+        "$S = \\left[-1 ; \\frac{4}{3}\\right]$."
+      ],
+      "hint": "Calcule l'image de quelques nombres simples.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Fonctions de la variable réelle, Capacités attendues : « Savoir factoriser, dans des cas simples, une expression du second degré connaissant au moins une de ses racines. »"
     },
     {
       "id": "EX-G001-D-01",
