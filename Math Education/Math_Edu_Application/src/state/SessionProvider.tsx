@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { RepositoryError, repository, useMockData, type Catalog, type Session } from '@/data'
-import { getSkill } from '@/content'
+import { appliquerParcours, getSkill } from '@/content'
 import { needsParentalConsent } from '@/lib/age'
+import { parcoursContenuDe } from '@/lib/parcoursLycee'
 import { descenteVers, emptyProgress, nextReviewDate, type ProgressMap } from '@/lib/dag'
 import { apresDefi } from '@/lib/defis'
 import { valideeParLeTest } from '@/lib/maitrise'
@@ -44,6 +45,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [catalog, setCatalog] = useState<Catalog>(EMPTY_CATALOG)
   const [syncError, setSyncError] = useState<SyncError | null>(null)
+
+  // Le parcours de 1re ou de terminale de l'eleve connecte masque les notions
+  // des autres parcours (decision du 3 decembre 2026). Pose pendant le rendu,
+  // avant que les enfants calculent graphe, plan et test : l'appel ne fait rien
+  // si le parcours n'a pas change.
+  appliquerParcours(parcoursContenuDe(session?.profile))
 
   const dismissSyncError = useCallback(() => setSyncError(null), [])
 

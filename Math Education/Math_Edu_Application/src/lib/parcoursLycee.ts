@@ -8,6 +8,8 @@
 // la specialite : chaque phrase dit honnetement ce que Racine fait pour lui
 // aujourd'hui (regle « jamais de texte mensonger »).
 
+import type { ParcoursActif } from '@/content'
+
 export type VoieLycee = 'generale' | 'technologique'
 export const SERIES_TECHNO = ['STMG', 'STI2D', 'STL', 'ST2S', 'STD2A', 'STHR', 'S2TMD', 'STAV'] as const
 export type SerieTechno = (typeof SERIES_TECHNO)[number]
@@ -116,4 +118,23 @@ export function ceQueRacineSuit(classe: string | null | undefined, p: ParcoursLy
     default:
       return 'Racine suit le programme de la spécialité maths. Les autres options viendront plus tard.'
   }
+}
+
+/**
+ * Le parcours de contenu d'un eleve de 1re ou de terminale (decision de Gauthier
+ * du 3 decembre 2026 : spécialité et tronc commun, l'affichage selon le choix).
+ * Generale avec specialite : `specialite` ; generale sans : `integree` (maths de
+ * l'enseignement scientifique) ; technologique : `techno`. Tant que la voie
+ * n'est pas choisie : la specialite, comme le dit ceQueRacineSuit. Null pour
+ * tous les autres comptes : rien n'est masque.
+ */
+export function parcoursContenuDe(
+  profile: ({ role?: string | null; niveau_scolaire?: string | null } & Partial<ParcoursLycee>) | null | undefined,
+): ParcoursActif | null {
+  if (!profile || profile.role !== 'eleve' || !demandeLeParcours(profile.niveau_scolaire)) return null
+  if (profile.voie_lycee === 'technologique') return { parcours: 'techno', std2a: profile.serie_techno === 'STD2A' }
+  if (profile.voie_lycee === 'generale' && !(profile.options_maths ?? []).includes('specialite')) {
+    return { parcours: 'integree', std2a: false }
+  }
+  return { parcours: 'specialite', std2a: false }
 }

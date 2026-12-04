@@ -18,7 +18,7 @@
 // session ouverte. Le repository garantit que le contenu est installe avant de
 // rendre une session.
 
-import type { Flashcard, Mindmap, PublicExercise, SchoolLevel, Skill, SuperExercise } from '@/types/content'
+import type { Flashcard, Mindmap, ParcoursContenu, PublicExercise, SchoolLevel, Skill, SuperExercise } from '@/types/content'
 import { SCHOOL_LEVELS } from '@/types/content'
 
 export interface ContenuPedagogique {
@@ -37,7 +37,14 @@ export interface Domain {
   skills: Skill[]
 }
 
+/**
+ * Les competences que voit l'eleve connecte : toutes, sauf celles de 1re et de
+ * terminale qui ne sont pas de son parcours (appliquerParcours). `getSkill`
+ * connait toujours toutes les competences.
+ */
 export const skills: Skill[] = []
+/** Toutes les competences installees, avant le masque du parcours. */
+const tousLesSkills: Skill[] = []
 export const exercises: PublicExercise[] = []
 export const mindmaps: Mindmap[] = []
 export const flashcards: Flashcard[] = []
@@ -70,14 +77,14 @@ function remplacer<T>(cible: T[], source: T[]) {
  */
 export function installerContenu(contenu: ContenuPedagogique) {
   // Copie avant tri : l'appelant peut passer les tableaux d'un JSON importe.
-  remplacer(skills, [...contenu.skills].sort((a, b) => a.id.localeCompare(b.id)))
+  remplacer(tousLesSkills, [...contenu.skills].sort((a, b) => a.id.localeCompare(b.id)))
   remplacer(exercises, contenu.exercises)
   remplacer(mindmaps, contenu.mindmaps)
   remplacer(flashcards, contenu.flashcards ?? [])
   remplacer(superExercises, contenu.superExercises ?? [])
 
   skillById.clear()
-  for (const skill of skills) skillById.set(skill.id, skill)
+  for (const skill of tousLesSkills) skillById.set(skill.id, skill)
   exerciseById.clear()
   for (const exercise of exercises) exerciseById.set(exercise.id, exercise)
   mindmapById.clear()
@@ -97,6 +104,39 @@ export function installerContenu(contenu: ContenuPedagogique) {
     else flashcardsBySkill.set(carte.skill_id, [carte])
   }
 
+  indexerSkills()
+
+  installe = true
+}
+
+/**
+ * Parcours de l'eleve connecte en 1re et en terminale (decision de Gauthier du
+ * 3 decembre 2026 : « l'affichage doit dependre de ce que l'eleve a choisi
+ * comme specialite »). Null : tout est visible (college, professeur, parent).
+ */
+export interface ParcoursActif {
+  parcours: ParcoursContenu
+  /** STD2A : l'algorithmique du tronc commun techno ne la concerne pas (arbitrage 12 de l'etape 15). */
+  std2a: boolean
+}
+
+/** Algorithmique de 1re du tronc commun techno, « sauf STD2A » (programme techno 2026). */
+const SAUF_STD2A = new Set(['Q021', 'Q022', 'Q023', 'Q024'])
+let parcoursActif: ParcoursActif | null = null
+
+function estVisible(s: Skill): boolean {
+  if (!parcoursActif || !s.parcours?.length) return true
+  if (parcoursActif.std2a && SAUF_STD2A.has(s.id)) return false
+  return s.parcours.includes(parcoursActif.parcours)
+}
+
+/**
+ * La liste visible, les dependants et les domaines. Chaque parcours a sa chaine
+ * de prerequis complete (validateur, controles_parcours) : une competence
+ * visible ne depend jamais d'une competence masquee.
+ */
+function indexerSkills() {
+  remplacer(skills, tousLesSkills.filter(estVisible))
   dependentsBySkill.clear()
   for (const skill of skills) {
     for (const prereq of skill.prerequisites) {
@@ -116,8 +156,13 @@ export function installerContenu(contenu: ContenuPedagogique) {
     domains,
     [...parDomaine.values()].sort((a, b) => a.id.localeCompare(b.id)),
   )
+}
 
-  installe = true
+/** Pose le parcours de l'eleve connecte ; rejouable, sans effet si rien ne change. */
+export function appliquerParcours(p: ParcoursActif | null) {
+  if (p?.parcours === parcoursActif?.parcours && p?.std2a === parcoursActif?.std2a) return
+  parcoursActif = p
+  if (installe) indexerSkills()
 }
 
 /** Vrai une fois le contenu installe. */
