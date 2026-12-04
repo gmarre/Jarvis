@@ -175,6 +175,52 @@ class Cube(unittest.TestCase, LisibleAuTelephone):
             repere([{"sorte": "cube", "a": 0}])
 
 
+class Exponentielle(unittest.TestCase, LisibleAuTelephone):
+    """Etape 15 (1re) : y = a × base^x + b et y = a e^{kx} + b, tracees exactement."""
+
+    def test_base_rationnelle_lectures_aux_noeuds(self):
+        # 2^x : (0 ; 1), (1 ; 2), (2 ; 4) ; 0,5^x : (-1 ; 2) ; antecedent de 4 : 2.
+        self.assertLisible(repere([{"sorte": "exponentielle", "base": 2, "nom": "f"}],
+                                  lectures=[{"courbe": "f", "x": 2}, {"courbe": "f", "y": 4}], ymin=-1, ymax=6))
+        repere([{"sorte": "exponentielle", "base": "0,5", "a": 1, "nom": "g"}],
+               lectures=[{"courbe": "g", "x": -1}], ymin=-1, ymax=6)
+
+    def test_e_lecture_en_zero_seulement(self):
+        repere([{"sorte": "exponentielle", "base": "e", "k": "0,5", "a": 2, "nom": "f"}],
+               lectures=[{"courbe": "f", "x": 0}], ymin=-1, ymax=6)
+        with self.assertRaisesRegex(FigureInvalide, "demi-graduation"):
+            repere([{"sorte": "exponentielle", "base": "e", "nom": "f"}],
+                   lectures=[{"courbe": "f", "x": 1}], ymin=-1, ymax=6)
+        with self.assertRaisesRegex(FigureInvalide, "demi-graduation"):
+            repere([{"sorte": "exponentielle", "base": "e", "nom": "f"}],
+                   lectures=[{"courbe": "f", "y": 2}], ymin=-1, ymax=6)
+
+    def test_valeur_sous_l_asymptote_sans_antecedent(self):
+        with self.assertRaisesRegex(FigureInvalide, "antécédent"):
+            repere([{"sorte": "exponentielle", "base": 2, "b": 1, "nom": "f"}],
+                   lectures=[{"courbe": "f", "y": 0}], ymin=-1, ymax=6)
+
+    def test_trois_courbes_pour_un_qcm(self):
+        repere([{"sorte": "exponentielle", "base": 2, "nom": "C1"},
+                {"sorte": "exponentielle", "base": 3, "nom": "C2"},
+                {"sorte": "exponentielle", "base": "0,5", "nom": "C3"}], ymin=-1, ymax=6)
+
+    def test_refus_de_forme(self):
+        for cb in ({"sorte": "exponentielle", "base": 1}, {"sorte": "exponentielle", "base": -2},
+                   {"sorte": "exponentielle"}, {"sorte": "exponentielle", "base": 2, "k": 3},
+                   {"sorte": "exponentielle", "base": "e", "k": 0},
+                   {"sorte": "exponentielle", "base": 2, "b": "0,5"},
+                   {"sorte": "cube", "a": 1, "base": 2}):
+            with self.assertRaises(FigureInvalide, msg=str(cb)):
+                repere([cb], ymin=-1, ymax=6)
+
+    def test_intersection_hors_noeud_refusee(self):
+        # 2^x = 3 : x = log2(3), hors de la grille.
+        with self.assertRaisesRegex(FigureInvalide, "se coupent"):
+            repere([{"sorte": "exponentielle", "base": 2}, {"sorte": "affine", "a": 0, "b": 3}], ymin=-1, ymax=6)
+        repere([{"sorte": "exponentielle", "base": 2}, {"sorte": "affine", "a": 0, "b": 4}], ymin=-1, ymax=6)
+
+
 class GrandTexte(unittest.TestCase, LisibleAuTelephone):
     def test_par_defaut_avec_une_courbe_du_lycee(self):
         self.assertLisible(repere([{"sorte": "cube", "a": 1}, {"sorte": "affine", "a": 1, "b": 0}]))

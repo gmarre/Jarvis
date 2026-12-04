@@ -3699,6 +3699,13 @@ def _repere(p: dict) -> tuple[str, str]:
                               (inverse), l'origine de la courbe (racine), le
                               centre (cube) sont des noeuds du cadre, et la
                               courbe passe par deux noeuds au moins.
+                              {"sorte": "exponentielle", "base": 2, "a": 1,
+                              "b": 0} (y = a × base^x + b, base > 0 et ≠ 1)
+                              ou {"sorte": "exponentielle", "base": "e",
+                              "k": "0,5"} (y = a e^(kx) + b ; un seul noeud
+                              exige, en x = 0) : trace exact, asymptote y = b
+                              sur une ligne du quadrillage ; une lecture hors
+                              d'un noeud exact est refusee (1re, etape 15).
                               {"sorte": "lisse", "points": [[-4, -2], [-1, 3],
                               [2, -1], [4, 2]], "bornes": "fermees"} : courbe
                               lisse par ces points (2 a 15, sur la
@@ -4566,7 +4573,7 @@ def _courbes_repere(p: dict, bornes: dict, pas_x: Fraction, pas_y: Fraction) -> 
                 asymptotes = [("v", float(fl.c)), ("h", float(fl.b))]
         else:
             raise FigureInvalide(f"{quoi} : sorte \"affine\", \"carre\", \"second_degre\", \"ligne\", "
-                                 "\"inverse\", \"racine\", \"cube\", \"lisse\" ou \"verticale\"")
+                                 "\"inverse\", \"racine\", \"cube\", \"exponentielle\", \"lisse\" ou \"verticale\"")
         entree = {"sorte": sorte, "nom": nom, "tirets": bool(cb.get("tirets")), "cote_nom": cote,
                   "morceaux": morceaux, "marques": marques, "fonction": fonction,
                   "position_nom": pos}
@@ -4749,7 +4756,8 @@ def _racine(d: Fraction):
 #  Courbes de reference du lycee dans `repere` (inverse, racine carree, cube)
 # ---------------------------------------------------------------------------
 
-SORTES_LYCEE = ("inverse", "racine", "cube", "lisse")
+# "exponentielle" (etape 15, 1re) : y = a × base^x + b, ou y = a e^{kx} + b.
+SORTES_LYCEE = ("inverse", "racine", "cube", "lisse", "exponentielle")
 # Largeur utile d'une figure sur un telephone de 360 px (marges de l'ecran
 # d'exercice ôtees, mesure de A10 5e lot G1) : en dessous, elle s'affiche sans
 # reduction, et un texte de 14 px reste a 14 px.
@@ -4779,15 +4787,23 @@ def _approche(x: float) -> Fraction:
 
 
 class _FonctionLycee:
-    """y = a/(x - c) + b, y = a√x + b ou y = a x³ + b.
+    """y = a/(x - c) + b, y = a√x + b, y = a x³ + b, ou y = a × base^x + b
+    (base > 0, base ≠ 1) et y = a e^{kx} + b (base "e", etape 15).
 
     Les methodes prennent et rendent des graduations (u en abscisse, v en
     ordonnee) ; X = u pas_x et Y = v pas_y sont les valeurs ecrites. Tout ce
     qui decide d'un refus est exact (fractions) ; seul le trace est en flottants.
     """
 
-    def __init__(self, sorte: str, a: Fraction, b: Fraction, c: Fraction, px: Fraction, py: Fraction):
+    def __init__(self, sorte: str, a: Fraction, b: Fraction, c: Fraction, px: Fraction, py: Fraction,
+                 base=None, k: Fraction = Fraction(1)):
         self.sorte, self.a, self.b, self.c, self.px, self.py = sorte, a, b, c, px, py
+        # base : Fraction (y = a base^x + b) ou "e" (y = a e^{kx} + b).
+        self.base, self.k = base, k
+
+    def _taux(self) -> float:
+        """Logarithme de la base (base^x = e^{x × taux})."""
+        return float(self.k) if self.base == "e" else math.log(float(self.base))
 
     @classmethod
     def depuis(cls, cb: dict, quoi: str, bornes: dict, px: Fraction, py: Fraction) -> "_FonctionLycee":
@@ -4799,26 +4815,47 @@ class _FonctionLycee:
         c = _nombre(cb.get("c", 0), f"{quoi}.c") if sorte == "inverse" else Fraction(0)
         if a == 0:
             raise FigureInvalide(f"{quoi} : a non nul")
+        base, k = None, Fraction(1)
+        if sorte != "exponentielle" and ("base" in cb or "k" in cb):
+            raise FigureInvalide(f"{quoi} : \"base\" et \"k\" seulement pour la sorte exponentielle")
+        if sorte == "exponentielle":
+            # Trace exact de la fonction, jamais une courbe "lisse" par des points
+            # arrondis : e^{0,5} ne tombe sur aucun noeud (cartographe, etape 15).
+            if cb.get("base") == "e":
+                base = "e"
+                k = _nombre(cb.get("k", 1), f"{quoi}.k")
+                if k == 0:
+                    raise FigureInvalide(f"{quoi} : k non nul")
+            else:
+                if "k" in cb:
+                    raise FigureInvalide(f"{quoi} : \"k\" seulement avec \"base\": \"e\" (y = a e^(kx) + b)")
+                base = _nombre(cb.get("base"), f"{quoi}.base")
+                if base <= 0 or base == 1:
+                    raise FigureInvalide(f"{quoi} : base strictement positive et différente de 1 (ou \"e\")")
         x0, x1, y0, y1 = bornes["xmin"], bornes["xmax"], bornes["ymin"], bornes["ymax"]
         if (b / py).denominator != 1 or not y0 <= b / py <= y1:
             quoi_b = {"inverse": f"l'asymptote y = {_relatif(b)}",
                       "racine": f"l'origine (0 ; {_relatif(b)}) de la courbe",
-                      "cube": f"le centre (0 ; {_relatif(b)}) de la courbe"}[sorte]
+                      "cube": f"le centre (0 ; {_relatif(b)}) de la courbe",
+                      "exponentielle": f"l'asymptote y = {_relatif(b)}"}[sorte]
             raise FigureInvalide(f"{quoi} : {quoi_b} doit être une ligne ou un nœud du quadrillage, dans le cadre")
         if sorte == "inverse" and ((c / px).denominator != 1 or not x0 <= c / px <= x1):
             raise FigureInvalide(f"{quoi} : l'asymptote x = {_coord(c)} doit être une ligne du quadrillage, dans le cadre")
         if sorte == "racine" and x1 <= 0:
             raise FigureInvalide(f"{quoi} : la fonction racine carrée n'existe que pour x ⩾ 0 ; xmax doit être positif")
-        f = cls(sorte, a, b, c, px, py)
+        f = cls(sorte, a, b, c, px, py, base, k)
         noeuds = []
         for u in range(x0, x1 + 1):
             if f.definie(Fraction(u)):
                 v = f.exacte(Fraction(u))
                 if v is not None and v.denominator == 1 and y0 <= v <= y1:
                     noeuds.append(u)
-        if len(noeuds) < 2:
-            raise FigureInvalide(f"{quoi} : la courbe passe par moins de deux nœuds du quadrillage dans le cadre ; "
-                                 "ni a ni une image ne se lisent sûrement")
+        # y = a e^{kx} + b ne passe par un noeud qu'en x = 0 : un seul suffit,
+        # les lectures ailleurs sont refusees (valeur irrationnelle).
+        minimum = 1 if base == "e" else 2
+        if len(noeuds) < minimum:
+            raise FigureInvalide(f"{quoi} : la courbe passe par moins de {'un nœud' if minimum == 1 else 'deux nœuds'} "
+                                 "du quadrillage dans le cadre ; ni a ni une image ne se lisent sûrement")
         return f
 
     def definie(self, u) -> bool:
@@ -4829,7 +4866,8 @@ class _FonctionLycee:
         return True
 
     def domaine_texte(self) -> str:
-        return {"inverse": f"x ≠ {_coord(self.c)}", "racine": "x ⩾ 0", "cube": "tous les réels"}[self.sorte]
+        return {"inverse": f"x ≠ {_coord(self.c)}", "racine": "x ⩾ 0", "cube": "tous les réels",
+                "exponentielle": "tous les réels"}[self.sorte]
 
     def exacte(self, u: Fraction):
         """Ordonnee exacte en graduations, ou None si elle est irrationnelle."""
@@ -4839,6 +4877,11 @@ class _FonctionLycee:
         if self.sorte == "racine":
             r = _racine(X)
             return (self.a * r + self.b) / self.py if isinstance(r, Fraction) else None
+        if self.sorte == "exponentielle":
+            # Exacte seulement pour un exposant entier (base rationnelle) ou nul (e).
+            if self.base == "e":
+                return (self.a + self.b) / self.py if X == 0 else None
+            return (self.a * self.base ** int(X) + self.b) / self.py if X.denominator == 1 else None
         return (self.a * X ** 3 + self.b) / self.py
 
     def valeur(self, u: Fraction) -> Fraction:
@@ -4854,6 +4897,9 @@ class _FonctionLycee:
             return None if X == c else (a / (X - c) + b) / py
         if self.sorte == "racine":
             return None if X < 0 else (a * math.sqrt(X) + b) / py
+        if self.sorte == "exponentielle":
+            e = X * self._taux()
+            return None if e > 700 else (a * math.exp(e) + b) / py
         return (a * X ** 3 + b) / py
 
     def reciproque(self, v: float):
@@ -4865,6 +4911,8 @@ class _FonctionLycee:
         t = (Y - b) / a
         if self.sorte == "racine":
             return None if t < 0 else t * t / float(self.px)
+        if self.sorte == "exponentielle":
+            return None if t <= 0 else math.log(t) / self._taux() / float(self.px)
         return math.copysign(abs(t) ** (1 / 3), t) / float(self.px)
 
     def antecedents(self, v: Fraction, bornes: dict) -> list:
@@ -4877,7 +4925,11 @@ class _FonctionLycee:
             X = self.c + self.a / (Y - self.b)
         else:
             t = (Y - self.b) / self.a
-            if self.sorte == "racine":
+            if self.sorte == "exponentielle":
+                if t <= 0:
+                    return []
+                X = self._exposant(t)
+            elif self.sorte == "racine":
                 if t < 0:
                     return []
                 X = t * t
@@ -4888,6 +4940,17 @@ class _FonctionLycee:
         if bornes["xmin"] <= u <= bornes["xmax"] and self.definie(u):
             return [u]
         return []
+
+    def _exposant(self, t: Fraction) -> Fraction:
+        """X tel que base^X = t (ou e^{kX} = t) : exact s'il est entier, sinon
+        rendu hors de la grille (_approche)."""
+        X = math.log(float(t)) / self._taux()
+        if self.base == "e":
+            return Fraction(0) if t == 1 else _approche(X)
+        n = round(X)
+        if abs(X - n) < 1e-6 and abs(n) <= 200 and self.base ** n == t:
+            return Fraction(n)
+        return _approche(X)
 
     def poles(self) -> list[float]:
         return [float(self.c / self.px)] if self.sorte == "inverse" else []
