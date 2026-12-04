@@ -2,7 +2,6 @@ import { useState } from 'react'
 
 import { repository, RepositoryError } from '@/data'
 import { jourLocal } from '@/lib/devoirs'
-import { formatDateLong } from '@/lib/format'
 import {
   SEMAINES_BILAN,
   SEMAINES_MENTORAT,
@@ -13,6 +12,7 @@ import {
 import { cn } from '@/lib/cn'
 import { Button } from '@/components/ui/Button'
 import { FicheSynthese } from '@/components/mentorat/FicheSynthese'
+import { BilanAEcrire, CarteBilan, ResumeSemaine } from '@/components/mentorat/BilanMentorat'
 import { ObjectifsDuMentor } from '@/components/mentorat/ObjectifsDuMentor'
 import { TravailDuMentorat } from '@/components/mentorat/TravailDuMentorat'
 import type { Mentorat } from '@/types/domain'
@@ -25,8 +25,6 @@ import type { Mentorat } from '@/types/domain'
 const CHAMP =
   'min-h-[72px] w-full rounded-[12px] border border-line bg-surface px-3 py-2 text-corps text-ink focus:border-accent focus:shadow-focus focus:outline-none'
 
-const dateDe = (iso: string) =>
-  formatDateLong(iso.length === 10 ? `${iso}T12:00:00` : iso)
 
 /** Une action qui ecrit : en cours, puis un message ; jamais d'echec silencieux. */
 function useAction(onFait: () => void) {
@@ -97,7 +95,6 @@ export function CarteMentorat({
     pointDeLaSemaine(m, aujourdhui)?.point ?? '',
   )
   const [reponses, setReponses] = useState<Record<number, string>>({})
-  const [bilan, setBilan] = useState('')
   const attendu = vue === 'mentor' ? bilanAttendu(m, aujourdhui) : null
   const prochainBilan = semaine
     ? (SEMAINES_BILAN.find(
@@ -255,6 +252,8 @@ export function CarteMentorat({
                 <span className="text-petit font-semibold text-ink-muted">
                   Semaine {s.semaine}
                 </span>
+                {/* 0056 : avancee et ressenti, lus par le mentor et le parent. */}
+                {vue !== 'eleve' && <ResumeSemaine s={s} />}
                 {s.point && <p className="text-corps text-ink">{s.point}</p>}
                 {s.reponse ? (
                   <p className="text-corps text-ink">
@@ -318,45 +317,10 @@ export function CarteMentorat({
           {[...m.bilans]
             .sort((a, b) => a.semaine - b.semaine)
             .map((b) => (
-              <div
-                key={b.semaine}
-                className="rounded-[12px] border border-line px-3 py-2.5"
-              >
-                <span className="text-petit font-semibold text-ink-muted">
-                  Bilan de la semaine {b.semaine} · {dateDe(b.ecrit_le)}
-                </span>
-                <p className="text-corps text-ink">{b.texte}</p>
-              </div>
+              <CarteBilan key={b.semaine} b={b} m={m} />
             ))}
-          {attendu && (
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor={`bilan-${m.id}`}
-                className="text-petit font-semibold text-ink"
-              >
-                Le bilan de la semaine {attendu} est à écrire
-              </label>
-              <textarea
-                id={`bilan-${m.id}`}
-                className={CHAMP}
-                maxLength={1500}
-                value={bilan}
-                onChange={(e) => setBilan(e.target.value)}
-              />
-              <Button
-                size="sm"
-                className="self-start"
-                disabled={action.enCours || bilan.trim() === ''}
-                onClick={() =>
-                  void action.agir(() =>
-                    repository.ecrireBilanMentorat(m.id, attendu, bilan),
-                  )
-                }
-              >
-                Envoyer le bilan
-              </Button>
-            </div>
-          )}
+          {/* Mentorat v2 (0056) : le bilan structure, avec l'avis de l'eleve sous les yeux. */}
+          {attendu && <BilanAEcrire m={m} semaine={attendu} onChange={onChange} />}
         </div>
       )}
 
