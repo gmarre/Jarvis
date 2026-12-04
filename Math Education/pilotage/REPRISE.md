@@ -4,19 +4,17 @@
 
 > **Liste permanente du 25/11/26 : `RETOURS_25NOV.md`** (70 cases, retours de Gauthier sur toute l'application et le lycée). Elle reste la référence même quand d'autres « reste à faire » viendront : compter son avancement à chaque session.
 
-## 0. Dernière session (2 décembre 2026, fin de journée) : à lire d'abord
+## 0. Dernière session (4 décembre 2026) : à lire d'abord
 
-**Design (U1 à U8, décision de Gauthier du 2/12 : « OK pour toutes les recommandations »)**
-- Fait et commité : socle (`9a1fae3` : échelle de texte, boutons 44, 48 et 56 px, cliquet `src/lib/finition.test.ts`, texte du téléphone plafonné à 120 %) ; échelle appliquée partout (`e92b1d2`, captures avant et après dans `Management de Projet/captures/echelle/`) ; **accueil A** (`af1a71b`) ; **Messages M2** (`5f20775`) et **espace Mentorat à trois onglets** (`2e17d95`) ; `notifier` v3 (`a467168`). Essais n° 83 à 85.
-- **Couleurs (U8)** : 8 palettes proposées (`_travail/design/U8_couleurs/`), page de choix publiée : https://claude.ai/artifact/PA8G7rjiQRMJuZkLFiFpfo . **Attendre le résumé de Gauthier**, puis coder les palettes gardées dans `themes.css` (une migration d'une ligne pour la contrainte de 0037, à coller par Gauthier) et le correctif du graphe (« en cours » en anneau, « à faire » en pointillé).
-- Reste du design : U7 (chaque écran repassé : exercice, Cartable, graphe, Profil…), avec le cliquet à abaisser écran par écran ; fil de messages M6 (en-tête, « Signaler » dans un menu, champ collé en bas), frise des 9 semaines M7, fiche en « tu » M8, « Arrêter » dans un menu M9.
-- À confirmer par Gauthier : onglet Mentorat caché au primaire (fait par défaut).
+**Faits et commités (3 et 4 décembre)**
+- Couleurs : huit ambiances (`188aa58`), 0054 en base. Espace parent élargi (`3379a05`). Compte de démonstration réel : **Marion (1re) rattachée au parent de test** (`_travail/demo/lier_marion_parent.sql`, collé).
+- **Mentorat v2** (choix de Gauthier du 3/12 : option A, 1 à 3 objectifs, notion réussie au niveau 4, ressenti lu par le mentor et le parent, onglets Objectif, Cette semaine, Messages) : 0056 en base ; base et calcul (`5084e69`), onglets Objectif et Cette semaine, objectifs fixés par le mentor (`52a11a3`), bilan structuré (`f1de41a`). **Reste** : fil de messages refait (lot 2), deux colonnes sur ordinateur (lot 5). Essai n° 87 à faire par Gauthier (Marion).
+- **1re (étape 15)** : spécialité ET tronc commun, affichage selon le parcours (décision du 3/12). DAG de 71 compétences fusionné (`649e4b9`) ; 0055 (colonne `parcours`) en base ; masque par parcours dans l'application (`4bbe9fb`) ; correction des écritures de 1re (`a07f00f`), fonctions `corriger` v36, `rendre-super` v19, `rendre-sujet` v9. **En cours : rédacteur du lot R1 (suites)**, consigne `_travail/L4/brief_redacteurs_etape15.md`. Ordre : R1, R2, R3, R5, R6, R7, puis figures (cercle trigonométrique, courbe exponentielle) avant R4 et R8.
+- Avant de publier la 1re : mettre à jour `ceQueRacineSuit` (`lib/parcoursLycee.ts`), qui dit encore « les maths du tronc commun viendront plus tard ».
 
-**Étape 14 (fin de la seconde) : entièrement écrite** (bilan `qualite/14_etape14_seconde_fin.md`, `afd465d`). Publiés le 2/12 (n° 59) : exercices, cartes, cartes défi ; **super exercices S1 et S2 fusionnés (`cb8877a`, `a92f086`) mais pas publiés** : le classifieur de sécurité a refusé ma publication ; Gauthier la lance (`.venv\Scripts\python.exe scripts\publier.py --apply`) ou l'autorise. Prochaine étape du contenu : étape 15 (1re, décision du 1/12 : 1re avant terminale).
+**Règle de Gauthier (3/12)** : quand il ne répond pas, avancer le contenu mathématique, pas l'interface. **Attention** : la limite d'utilisation hebdomadaire a été atteinte le 3/12 ; un agent à la fois.
 
-**Couleurs (U8)** : huit ambiances codées (`188aa58`) ; **migration 0054 à coller par Gauthier**, puis vérifier en base et mettre à jour ETAT §3.
-
-**Questions ouvertes à Gauthier** : couleurs ; Mentorat au primaire ; publication du lot des 34 défauts de leçons (`8117e65`) ; essais n° 80 à 85 (nouvel APK à installer, téléphone à brancher) ; réglage « Taille de police » de son téléphone.
+**Questions ouvertes à Gauthier** : essais n° 82, 85, 87 (téléphone à brancher pour installer la dernière application) ; D7 avec le compte de Marion.
 
 ## 1. Où on en est
 
