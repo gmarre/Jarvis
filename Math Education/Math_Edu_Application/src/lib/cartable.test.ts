@@ -61,8 +61,10 @@ describe('domaines et chapitres', () => {
   it('donne les domaines dans l ordre des maquettes (Q en dernier), avec leurs noms', () => {
     const d = domainesDuCartable('4e')
     // H (geometrie reperee) arrive avec les cartes de seconde de l'etape 13 :
-    // une 4e le voit, ses chapitres « plus tard » seulement.
-    expect(d.map((x) => x.id)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'J', 'G', 'H', 'P', 'K', 'L', 'Q'])
+    // une 4e le voit, ses chapitres « plus tard » seulement. M et N arrivent de
+    // meme avec les cartes de 1re de l'etape 15 (lot C1).
+    expect(d.map((x) => x.id)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'J', 'M', 'N', 'G', 'H', 'P', 'K', 'L', 'Q'])
+    expect(d.find((x) => x.id === 'M')).toMatchObject({ chapitres: 0 })
     expect(d.find((x) => x.id === 'H')).toMatchObject({ chapitres: 0 })
     expect(d.map((x) => x.nom).slice(0, 3)).toEqual(['Numération', 'Calcul', 'Fractions'])
     expect(nomDuDomaine('G')).toBe('Espace et géométrie')

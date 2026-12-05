@@ -1,0 +1,99 @@
+{
+  "id": "MM-N-04",
+  "title": "Fonctions x ↦ aˣ et taux d'évolution moyen (1re)",
+  "domain": "N",
+  "skill_ids": [
+    "N041",
+    "N042",
+    "N043"
+  ],
+  "school_levels": [
+    "1ere"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, présentation : « Les fonctions exponentielles sont présentées comme un prolongement des suites géométriques de raison positive à des valeurs non entières positives. » ; « Les propriétés algébriques des fonctions exponentielles sont admises, par extension des propriétés des puissances entières. » ; « Les professeurs peuvent mettre en parallèle le sens de variation des fonctions exponentielles et celui des suites géométriques. » ; « de « compléter » le nuage de points représentant une suite géométrique pour obtenir la courbe d'une fonction continue ; ». 1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, Situations et contenus : « Valeur au bout d'une fraction d'annuité d'un capital placé à intérêts composés à taux annuel constant. » ; « Cas particulier de l'exposant ». 1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Variation exponentielle, Capacités attendues : « Réaliser et exploiter la représentation graphique des termes d'une suite géométrique ou d'une fonction exponentielle. » ; « Résoudre un problème de seuil dans le cas d'une croissance ou décroissance exponentielle par le calcul, à l'aide d'une représentation graphique ou en utilisant un outil numérique. » ; « Calculer un taux d'évolution moyen. ».",
+  "markdown": "# Fonctions x ↦ aˣ et taux d'évolution moyen\n## Fonction x ↦ aˣ, prolongement d'une suite géométrique (1re)\n### Définition : pour un nombre $a > 0$, la **fonction exponentielle de base $a$** est la fonction $x \\mapsto a^x$, définie pour tout réel $x \\geqslant 0$ ; aux entiers, elle prend les valeurs $a^0 = 1$, $a^1 = a$, $a^2$, … de la suite géométrique $(a^n)$, et elle la prolonge entre deux entiers\n### Définition : pour $a > 0$ et un réel $x \\geqslant 0$ qui n'est pas entier, on obtient $a^x$ à la calculatrice ; dans tous les cas, $a^x > 0$\n### Propriété : les règles de calcul des puissances entières restent vraies pour des exposants réels positifs ou nuls ; pour $a > 0$, $b > 0$, $x \\geqslant 0$ et $y \\geqslant 0$ :\n#### $a^{x + y} = a^x \\times a^y$\n#### $(a^x)^y = a^{xy}$\n#### $a^x \\times b^x = (ab)^x$\n### Propriété : si une grandeur est multipliée par $a$ à chaque unité de temps, elle est multipliée par $a^x$ en une durée $x$, mesurée dans cette unité, même quand $x$ n'est pas entier\n### Méthode : simplifier un calcul avec des exposants réels, sans calculatrice\n#### 1. Repère une même base (règles de $a^{x + y}$ et de $(a^x)^y$) ou un même exposant (règle de $(ab)^x$)\n#### 2. Applique la règle qui regroupe les puissances en une seule\n#### 3. Calcule l'exposant obtenu : s'il est entier, finis le calcul à la main\n### Exemple résolu : sans calculatrice, calculer $\\left(1{,}5^{0{,}4}\\right)^5$ et $0{,}4^{1{,}5} \\times 2{,}5^{1{,}5}$\n#### avec $(a^x)^y = a^{xy}$ : $\\left(1{,}5^{0{,}4}\\right)^5 = 1{,}5^{0{,}4 \\times 5} = 1{,}5^2 = 2{,}25$\n#### avec $a^x \\times b^x = (ab)^x$ : $0{,}4^{1{,}5} \\times 2{,}5^{1{,}5} = (0{,}4 \\times 2{,}5)^{1{,}5} = 1^{1{,}5} = 1$\n#### contrôle à la calculatrice : $1{,}5^{0{,}4} \\approx 1{,}1761$, et $1{,}1761^5 \\approx 2{,}25$\n### Erreur à éviter : écrire $2^{0{,}5} \\times 3^{1{,}5} = 6^2$ ; c'est **faux**, on additionne les exposants seulement pour une même base, et on multiplie les bases seulement pour un même exposant : ici, ni les bases ni les exposants ne sont égaux, et à la calculatrice $2^{0{,}5} \\times 3^{1{,}5} \\approx 7{,}35$, loin de 36\n## Variations et courbe de x ↦ aˣ (1re)\n### Définition : la **courbe** de la fonction $x \\mapsto k \\times a^x$, où $k > 0$ et $a > 0$, est l'ensemble des points de coordonnées $(x ; k \\times a^x)$ pour $x \\geqslant 0$ ; elle passe par le point $(0 ; k)$ et par les points $(n ; k \\times a^n)$ du nuage de la suite géométrique\n### Propriété : comme la suite géométrique $(a^n)$, la fonction $x \\mapsto a^x$ est strictement croissante sur $[0 ; +\\infty[$ si $a > 1$, strictement décroissante sur $[0 ; +\\infty[$ si $0 < a < 1$, et constante, égale à 1, si $a = 1$\n### Propriété : pour $k > 0$ et $a \\neq 1$, la courbe de $x \\mapsto k \\times a^x$ n'est pas une droite : pour $a > 1$, elle monte de plus en plus vite ; pour $0 < a < 1$, elle descend de moins en moins vite et reste au-dessus de l'axe des abscisses\n### Méthode : résoudre un problème de seuil avec une fonction $x \\mapsto k \\times a^x$\n#### 1. Donne le sens de variation : croissante si $a > 1$, décroissante si $0 < a < 1$\n#### 2. Calcule des valeurs à la calculatrice ou au tableur, en resserrant le pas, jusqu'à encadrer le seuil\n#### 3. Conclus avec le sens de variation : une fois le seuil franchi, toutes les valeurs suivantes restent du même côté\n### Méthode : ranger des puissances $a^x$, sans calculatrice\n#### 1. Pour une même base, compare-la à 1 : elle donne le sens de variation de $x \\mapsto a^x$\n#### 2. Range les exposants, puis déduis l'ordre des puissances de ce sens de variation\n#### 3. Pour des bases différentes, compare chaque puissance à 1 : pour $x > 0$, $a^x > 1$ si $a > 1$, et $a^x < 1$ si $0 < a < 1$ ; cela les range quand l'une dépasse 1 et l'autre non\n### Exemple résolu : sans calculatrice, ranger dans l'ordre croissant $1{,}7^{2{,}1}$, $0{,}62^{1{,}6}$ et $1{,}7^{0{,}3}$\n#### $1{,}7 > 1$ : la fonction $x \\mapsto 1{,}7^x$ est strictement croissante sur $[0 ; +\\infty[$ ; comme $0 < 0{,}3 < 2{,}1$, on a $1 = 1{,}7^0 < 1{,}7^{0{,}3} < 1{,}7^{2{,}1}$\n#### $0 < 0{,}62 < 1$ : la fonction $x \\mapsto 0{,}62^x$ est strictement décroissante sur $[0 ; +\\infty[$ ; comme $1{,}6 > 0$, on a $0{,}62^{1{,}6} < 0{,}62^0 = 1$\n#### dans l'ordre croissant : $0{,}62^{1{,}6} < 1{,}7^{0{,}3} < 1{,}7^{2{,}1}$\n### Erreur à éviter : pour savoir à partir de quelle durée $x$ une grandeur $f(x)$ dépasse $1\\,000$, répondre par une valeur lue sur l'axe des ordonnées ; c'est **faux**, $1\\,000$ est une valeur de $f$ : on part de $1\\,000$ sur l'axe des ordonnées, on rejoint la courbe, et la durée cherchée est l'**abscisse** du point atteint\n## Racine n-ième et taux d'évolution moyen (1re)\n### Définition : pour $a > 0$ et un entier $n$ non nul, $a^{1/n}$ est le nombre positif dont la puissance $n$-ième vaut $a$ : c'est la **racine $n$-ième** de $a$ ; en particulier, $a^{1/2} = \\sqrt{a}$\n### Définition : une grandeur subit $n$ évolutions successives, de coefficient multiplicateur global $C$ ; son **taux d'évolution moyen** est le taux $t$ tel que $(1 + t)^n = C$ : appliqué $n$ fois, il donne la même évolution globale\n### Propriété : le coefficient multiplicateur moyen vaut $C^{1/n}$, et le taux d'évolution moyen vaut $t = C^{1/n} - 1$\n#### $(1 + t)^n = C$, avec $1 + t > 0$ : $1 + t$ est le nombre positif dont la puissance $n$-ième vaut $C$\n#### donc $1 + t = C^{1/n}$, et $t = C^{1/n} - 1$\n### Propriété : le taux d'évolution moyen n'est pas la moyenne des taux : les évolutions successives se composent en multipliant les coefficients, pas en additionnant les taux\n### Méthode : calculer un taux d'évolution moyen\n#### 1. Calcule le coefficient multiplicateur global $C$ : valeur finale divisée par valeur initiale, ou produit des coefficients successifs\n#### 2. Compte le nombre $n$ d'évolutions, c'est-à-dire de passages d'une valeur à la suivante\n#### 3. Calcule $C^{1/n}$ à la calculatrice, retranche 1, et écris le taux en pourcentage\n### Exemple résolu : un prix augmente de 16 % la première année, baisse de 9 % la deuxième, puis augmente de 24 % la troisième ; calculer son taux d'évolution annuel moyen, en pourcentage arrondi au centième, calculatrice permise\n#### coefficient global : $C = 1{,}16 \\times 0{,}91 \\times 1{,}24 = 1{,}308944$\n#### trois évolutions : le coefficient moyen est $C^{1/3} \\approx 1{,}0939$\n#### taux d'évolution moyen : $1{,}0939 - 1 = 0{,}0939$, soit environ 9,39 % par an ; contrôle : $1{,}0939^3 \\approx 1{,}309$\n### Erreur à éviter : prendre le coefficient moyen $C^{1/n}$ pour le taux moyen ; c'est **faux**, pour un coefficient global $C = 1{,}308944$ sur 3 ans, $C^{1/3} \\approx 1{,}0939$ est un coefficient : le taux d'évolution moyen est $1{,}0939 - 1 = 0{,}0939$, environ 9,39 % par an, et non 109,39 %\n## Erreurs à éviter\n### Arrondir le coefficient global avant d'en prendre la racine $n$-ième ; c'est **faux**, l'arrondi se propage : on garde $C$ exact, ou en mémoire de la calculatrice, et on n'arrondit que le taux final\n### Croire que $a^x$ n'existe que pour un entier $x$ ; c'est **faux**, pour $a > 0$, $a^x$ existe pour tout réel $x \\geqslant 0$ et s'obtient à la calculatrice\n### Croire que la courbe de $x \\mapsto k \\times a^x$, avec $k > 0$ et $0 < a < 1$, finit par couper l'axe des abscisses ; c'est **faux**, $k \\times a^x > 0$ pour tout $x$ : la courbe reste au-dessus de cet axe",
+  "autrement": [
+    {
+      "id": "MM-N-04-A01",
+      "idee": "Définition : pour un nombre $a > 0$, la **fonction exponentielle",
+      "methode": "image",
+      "titre": "Une courbe dans le nuage",
+      "texte": "Regarde le repère : il montre les points $(0 ; 4)$, $(1 ; 6)$, $(2 ; 9)$ et $(3 ; 13{,}5)$ de la suite $4 \\times 1{,}5^n$, et la courbe de $x \\mapsto 4 \\times 1{,}5^x$. La courbe passe par chacun de ces points et continue entre eux : elle donne une valeur pour toute durée $x$, entière ou non. La fonction **prolonge** la suite géométrique.",
+      "image": "figures/MM-N-04-A01",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-04-A02",
+      "idee": "Propriété : les règles de calcul des puissances entières",
+      "methode": "mots",
+      "titre": "Des durées qui s'ajoutent",
+      "texte": "Lis $a^{x + y} = a^x \\times a^y$ avec des durées : « être multiplié par $a$ pendant $x$ heures, puis encore pendant $y$ heures, c'est être multiplié par $a$ pendant $x + y$ heures ». Ainsi, 0,4 heure puis 1,8 heure font 2,2 heures : $a^{0{,}4} \\times a^{1{,}8} = a^{2{,}2}$. La règle des puissances entières **reste vraie**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-04-A03",
+      "idee": "Erreur à éviter : écrire $2^{0{,}5} \\times 3^{1{,}5} = 6^2$",
+      "methode": "autocontrole",
+      "titre": "Le test des entiers",
+      "texte": "Teste la règle fausse sur un cas qui se calcule de tête, avec des exposants entiers : $2^1 \\times 3^0 = 2 \\times 1 = 2$, alors que la règle donnerait $6^{1 + 0} = 6^1 = 6$. « Multiplier les bases et additionner les exposants » est donc **faux**. On ne multiplie les bases que pour un **même exposant**, qu'on garde : $a^x \\times b^x = (ab)^x$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-04-A04",
+      "idee": "Propriété : comme la suite géométrique $(a^n)$",
+      "methode": "variation",
+      "titre": "Multiplier par moins que 1",
+      "texte": "Garde les exposants 0, 1 et 2 et change seulement la base. Base 3 : 1, puis 3, puis 9 ; chaque pas multiplie par 3, plus que 1 : les valeurs montent. Base 0,5 : 1, puis 0,5, puis 0,25 ; chaque pas multiplie par 0,5, moins que 1 : elles descendent. La fonction suit le **même sens** entre deux entiers.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-04-A05",
+      "idee": "Erreur à éviter : pour savoir à partir de quelle durée",
+      "methode": "mots",
+      "titre": "Une durée se lit en bas",
+      "texte": "Lis la question à voix haute : « à partir de quelle **durée** ». La réponse est une durée, en heures ou en jours, comme les graduations de l'axe des abscisses. Le nombre $1\\,000$ est une valeur de la grandeur, lue sur l'axe des ordonnées : il sert de point de départ pour la lecture, pas de réponse.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-04-A06",
+      "idee": "Propriété : le taux d'évolution moyen n'est pas la moyenne",
+      "methode": "concret",
+      "titre": "Doubler puis diviser par 2",
+      "texte": "Suis un prix de 30 € qui double, puis baisse de 50 % : il passe à 60 €, puis revient à 30 €. Sur les deux ans, il n'a pas bougé : son taux d'évolution moyen est 0 %. Pourtant, la moyenne des taux +100 % et −50 % est positive. Les coefficients se multiplient, $2 \\times 0{,}5 = 1$ : le taux moyen n'est **pas** la moyenne des taux.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-04-A07",
+      "idee": "Exemple résolu : un prix augmente de 16 %",
+      "methode": "autocontrole",
+      "titre": "Trois fois le taux moyen",
+      "texte": "Vérifie ton taux en l'appliquant trois fois à un prix de 100 €. Avec +9,39 % par an : 109,39 €, puis environ 119,66 €, puis environ 130,90 €. Avec les vrais taux : $100 \\times 1{,}308944 \\approx 130{,}89$ €. Les deux résultats se rejoignent, à l'arrondi près : le taux moyen redonne bien l'évolution **globale**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-04-A08",
+      "idee": "Erreur à éviter : prendre le coefficient moyen",
+      "methode": "mots",
+      "titre": "Multiplier ou augmenter",
+      "texte": "Distingue les deux mots. Le **coefficient** dit par combien on multiplie : 1,0939. Le **taux** dit de combien on augmente : $1{,}0939 - 1 = 0{,}0939$, soit 9,39 %. Un taux de 109,39 % ferait plus que doubler le prix chaque année, alors qu'en trois ans il n'augmente que d'environ 31 %.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-04-A09",
+      "idee": "Croire que la courbe de $x \\mapsto k \\times a^x$",
+      "methode": "mots",
+      "titre": "Un produit toujours positif",
+      "texte": "Lis $k \\times a^x$ comme le produit de deux nombres strictement positifs : $k$, et $a^x$, qui l'est toujours. Un tel produit ne vaut jamais 0 et n'est jamais négatif. La courbe peut descendre de plus en plus près de l'axe des abscisses, mais elle reste toujours **au-dessus**.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
+}
