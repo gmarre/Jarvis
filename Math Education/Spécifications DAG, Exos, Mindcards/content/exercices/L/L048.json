@@ -1,0 +1,141 @@
+[
+  {
+    "id": "EX-L048-D-01",
+    "skill_id": "L048",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Une variable aléatoire $X$ vérifie $E(2X - 3) = 11$. Que vaut $E(X)$ ?",
+    "image": null,
+    "answer": {
+      "value": 7
+    },
+    "solution_steps": [
+      "Linéarité : $E(2X - 3) = 2E(X) - 3$.",
+      "$2E(X) - 3 = 11$ donne $2E(X) = 14$, donc $E(X) = 7$."
+    ],
+    "hint": "Écris $E(2X - 3)$ à l'aide de $E(X)$.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Linéarité de l’espérance. »"
+  },
+  {
+    "id": "EX-L048-D-02",
+    "skill_id": "L048",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Deux variables aléatoires $X$ et $Y$ vérifient $E(X) = 2$ et $E(Y) = 5$. Que vaut $E(X - Y)$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$7$",
+        "misconception": "L'élève ajoute les espérances au lieu de les soustraire."
+      },
+      {
+        "key": "b",
+        "text": "$-3$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$3$",
+        "misconception": "L'élève calcule $E(Y) - E(X)$."
+      },
+      {
+        "key": "d",
+        "text": "$10$",
+        "misconception": "L'élève multiplie les espérances."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$X - Y = X + (-1) \\times Y$ : l'espérance d'une somme est la somme des espérances, et $E(-Y) = -E(Y)$.",
+      "$E(X - Y) = E(X) - E(Y) = 2 - 5 = -3$."
+    ],
+    "hint": "$E(-Y) = -E(Y)$.",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Linéarité de l’espérance. »"
+  },
+  {
+    "id": "EX-L048-E-01",
+    "skill_id": "L048",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "La loi d'une variable aléatoire $X$ est donnée par le tableau ci-dessous, et une variable aléatoire $Y$ a pour espérance $E(Y) = 3{,}5$. On pose $Z = X + Y$. Calcule $E(Z)$.\n\n$$\\begin{array}{|c|c|c|c|} \\hline a & 0 & 2 & 5 \\\\ \\hline P(X = a) & 0{,}2 & 0{,}47 & 0{,}33 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 6.09
+    },
+    "solution_steps": [
+      "$E(X) = 0 \\times 0{,}2 + 2 \\times 0{,}47 + 5 \\times 0{,}33 = 0{,}94 + 1{,}65 = 2{,}59$.",
+      "L'espérance d'une somme est la somme des espérances : $E(Z) = E(X + Y) = E(X) + E(Y) = 2{,}59 + 3{,}5 = 6{,}09$."
+    ],
+    "hint": "Calcule $E(X)$, puis utilise l'espérance d'une somme : $E(X + Y) = E(X) + E(Y)$.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Linéarité de l’espérance. »"
+  },
+  {
+    "id": "EX-L048-E-02",
+    "skill_id": "L048",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une variable aléatoire $X$ vérifie $E(X) = -2$. Pour quelle valeur du réel $a$ a-t-on $E(aX + 10) = 4$ ?",
+    "image": null,
+    "answer": {
+      "value": 3
+    },
+    "solution_steps": [
+      "Linéarité : $E(aX + 10) = aE(X) + 10 = -2a + 10$.",
+      "$-2a + 10 = 4$ donne $-2a = -6$, donc $a = 3$."
+    ],
+    "hint": "Exprime $E(aX + 10)$ en fonction de $a$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Linéarité de l’espérance. »"
+  },
+  {
+    "id": "EX-L048-M-01",
+    "skill_id": "L048",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Le gain algébrique $G$ d'une partie a pour espérance $1{,}2$ €. Vrai ou faux : jouer deux parties, de gains $G_1$ et $G_2$ de même loi que $G$, rapporte en moyenne autant que jouer une seule partie où chaque gain est doublé.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Deux parties : le gain total est $G_1 + G_2$, et $E(G_1 + G_2) = E(G_1) + E(G_2) = 1{,}2 + 1{,}2 = 2{,}4$ €.",
+      "Une partie à gains doublés : le gain est $2G$, et $E(2G) = 2E(G) = 2{,}4$ €.",
+      "Les deux espérances valent $2{,}4$ € : c'est vrai.",
+      "Les deux situations n'ont pourtant pas la même loi : avec deux parties, un gain peut compenser l'autre."
+    ],
+    "hint": "Écris le gain dans chaque situation, puis calcule son espérance.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Linéarité de l’espérance. »"
+  },
+  {
+    "id": "EX-L048-M-02",
+    "skill_id": "L048",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Deux variables aléatoires $X$ et $Y$ vérifient $E(X) = 8$ et $E(X + 3Y) = 2$. Calcule $E(Y)$.",
+    "image": null,
+    "answer": {
+      "value": -2
+    },
+    "solution_steps": [
+      "L'espérance d'une somme est la somme des espérances, et $E(3Y) = 3E(Y)$ : $E(X + 3Y) = E(X) + 3E(Y) = 8 + 3E(Y)$.",
+      "$8 + 3E(Y) = 2$ donne $3E(Y) = -6$, donc $E(Y) = -2$.",
+      "Erreur à éviter : oublier le coefficient 3 ($E(Y) = -6$), ou ajouter 8 au lieu de le retrancher ($E(Y) = \\dfrac{10}{3}$)."
+    ],
+    "hint": "Écris $E(X + 3Y)$ à l'aide de $E(X)$ et de $E(Y)$.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Linéarité de l’espérance. »"
+  }
+]

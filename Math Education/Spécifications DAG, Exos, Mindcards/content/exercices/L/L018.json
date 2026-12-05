@@ -1,0 +1,156 @@
+[
+  {
+    "id": "EX-L018-D-01",
+    "skill_id": "L018",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Une variable aléatoire $X$ prend les valeurs 0, 1, 2 et 3. Vrai ou faux : le tableau ci-dessous peut être la loi de probabilité de $X$.\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline a & 0 & 1 & 2 & 3 \\\\ \\hline P(X = a) & 0{,}17 & 0{,}36 & 0{,}31 & 0{,}21 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Les probabilités d'une loi ont pour somme 1.",
+      "Ici, $0{,}17 + 0{,}36 + 0{,}31 + 0{,}21 = 1{,}05$.",
+      "La somme dépasse 1 : ce tableau ne peut pas être une loi de probabilité. C'est faux.",
+      "Erreur à éviter : se contenter de vérifier que chaque nombre est compris entre 0 et 1."
+    ],
+    "hint": "Fais la somme des probabilités du tableau.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Déterminer la loi de probabilité d’une variable aléatoire. »"
+  },
+  {
+    "id": "EX-L018-D-02",
+    "skill_id": "L018",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Une variable aléatoire $X$ prend les valeurs 1, 2, 3 et 4. On sait que $P(X \\leqslant 2) = 0{,}51$ et $P(X = 1) = 0{,}12$. Que vaut $P(X = 2)$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$0{,}39$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$0{,}51$",
+        "misconception": "L'élève confond $P(X \\leqslant 2)$ et $P(X = 2)$."
+      },
+      {
+        "key": "c",
+        "text": "$0{,}63$",
+        "misconception": "L'élève ajoute $P(X = 1)$ au lieu de la retrancher : $0{,}51 + 0{,}12$."
+      },
+      {
+        "key": "d",
+        "text": "$0{,}49$",
+        "misconception": "L'élève calcule $1 - 0{,}51$, la probabilité de $\\{X > 2\\}$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "$X$ ne prend que les valeurs 1, 2, 3 et 4 : $\\{X \\leqslant 2\\}$ est réalisé quand $X$ vaut 1 ou 2.",
+      "$P(X \\leqslant 2) = P(X = 1) + P(X = 2)$, donc $P(X = 2) = 0{,}51 - 0{,}12 = 0{,}39$."
+    ],
+    "hint": "Quelles valeurs de $X$ réalisent $\\{X \\leqslant 2\\}$ ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Déterminer la loi de probabilité d’une variable aléatoire. »"
+  },
+  {
+    "id": "EX-L018-E-01",
+    "skill_id": "L018",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "La loi d'une variable aléatoire $X$ est donnée par le tableau ci-dessous. Quelle est la plus petite valeur $a$ prise par $X$ telle que $P(X \\leqslant a) \\geqslant 0{,}5$ ?\n\n$$\\begin{array}{|c|c|} \\hline a & P(X = a) \\\\ \\hline 0 & 0{,}07 \\\\ \\hline 1 & 0{,}32 \\\\ \\hline 2 & 0{,}31 \\\\ \\hline 3 & 0{,}2 \\\\ \\hline 4 & 0{,}1 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 2
+    },
+    "solution_steps": [
+      "$P(X \\leqslant 0) = 0{,}07$, puis $P(X \\leqslant 1) = 0{,}07 + 0{,}32 = 0{,}39$.",
+      "$P(X \\leqslant 2) = 0{,}39 + 0{,}31 = 0{,}7$.",
+      "$0{,}39 < 0{,}5$ et $0{,}7 \\geqslant 0{,}5$ : la plus petite valeur est $a = 2$.",
+      "Erreur à éviter : prendre la valeur la plus probable, 1, sans cumuler les probabilités."
+    ],
+    "hint": "Ajoute les probabilités de gauche à droite jusqu'à atteindre $0{,}5$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Déterminer la loi de probabilité d’une variable aléatoire. »"
+  },
+  {
+    "id": "EX-L018-E-02",
+    "skill_id": "L018",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une urne contient 2 boules rouges ($R$) et 5 noires ($N$). On tire deux boules l'une après l'autre, sans remise (arbre ci-dessous). $X$ est la variable aléatoire égale au nombre de boules rouges tirées. Calcule $P(X = 1)$ ; donne sa valeur exacte.",
+    "image": "figures/EX-L018-E-02",
+    "answer": {
+      "value": "10/21"
+    },
+    "solution_steps": [
+      "$\\{X = 1\\}$ est réalisé par deux chemins : « $R$ puis $N$ » et « $N$ puis $R$ ».",
+      "$P(R \\text{ puis } N) = \\dfrac{2}{7} \\times \\dfrac{5}{6} = \\dfrac{10}{42}$ et $P(N \\text{ puis } R) = \\dfrac{5}{7} \\times \\dfrac{2}{6} = \\dfrac{10}{42}$.",
+      "$P(X = 1) = \\dfrac{10}{42} + \\dfrac{10}{42} = \\dfrac{20}{42} = \\dfrac{10}{21}$.",
+      "Erreur à éviter : ne compter qu'un des deux chemins ($\\dfrac{5}{21}$), ou oublier que la boule n'est pas remise."
+    ],
+    "hint": "Quels chemins de l'arbre donnent exactement une boule rouge ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Déterminer la loi de probabilité d’une variable aléatoire. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-L018-M-01",
+    "skill_id": "L018",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une variable aléatoire $X$ prend les valeurs 1, 2, 3 et 4, et $P(X = k)$ est proportionnelle à $k$ : $P(X = 1) = c$, $P(X = 2) = 2c$, $P(X = 3) = 3c$ et $P(X = 4) = 4c$, où $c$ est un réel. Calcule $P(X \\geqslant 3)$, en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.7,
+      "accepted": [
+        "70 %",
+        "70%"
+      ]
+    },
+    "solution_steps": [
+      "Les probabilités de la loi ont pour somme 1 : $c + 2c + 3c + 4c = 10c = 1$, donc $c = 0{,}1$.",
+      "$P(X \\geqslant 3) = P(X = 3) + P(X = 4) = 0{,}3 + 0{,}4 = 0{,}7$.",
+      "Erreur à éviter : oublier que la somme des probabilités vaut 1, ou ne compter que $P(X = 4)$."
+    ],
+    "hint": "Utilise la somme des probabilités pour trouver $c$.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Déterminer la loi de probabilité d’une variable aléatoire. »"
+  },
+  {
+    "id": "EX-L018-M-02",
+    "skill_id": "L018",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une variable aléatoire $X$ prend les valeurs 1, 2, 3 et 4. On sait que $P(X \\geqslant 2) = 0{,}96$ et $P(X \\leqslant 3) = 0{,}63$. Quelle est la probabilité que $X$ prenne la valeur 2 ou la valeur 3 ? Donne-la en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.59,
+      "accepted": [
+        "59 %",
+        "59%"
+      ]
+    },
+    "solution_steps": [
+      "$X$ ne prend que les valeurs 1, 2, 3 et 4 : le contraire de $\\{X \\geqslant 2\\}$ est $\\{X = 1\\}$, donc $P(X = 1) = 1 - 0{,}96 = 0{,}04$.",
+      "De même, le contraire de $\\{X \\leqslant 3\\}$ est $\\{X = 4\\}$, donc $P(X = 4) = 1 - 0{,}63 = 0{,}37$.",
+      "Les probabilités de la loi ont pour somme 1 : $P(X = 2) + P(X = 3) = 1 - 0{,}04 - 0{,}37 = 0{,}59$.",
+      "Erreur à éviter : multiplier ou ajouter $0{,}96$ et $0{,}63$ ; les évènements $\\{X \\geqslant 2\\}$ et $\\{X \\leqslant 3\\}$ ont en commun les valeurs 2 et 3."
+    ],
+    "hint": "Quel est le contraire de $\\{X \\geqslant 2\\}$ ? Et celui de $\\{X \\leqslant 3\\}$ ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Déterminer la loi de probabilité d’une variable aléatoire. »"
+  }
+]

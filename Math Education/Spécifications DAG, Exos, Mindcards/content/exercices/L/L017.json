@@ -1,0 +1,190 @@
+[
+  {
+    "id": "EX-L017-D-01",
+    "skill_id": "L017",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Un joueur tire cinq fois au panier. $N$ est la variable aléatoire égale au nombre de paniers réussis. Que signifie l'évènement $\\{N \\leqslant 3\\}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le joueur réussit au moins 3 paniers.",
+        "misconception": "L'élève traduit $\\leqslant$ par « au moins »."
+      },
+      {
+        "key": "b",
+        "text": "Le joueur réussit au plus 3 paniers.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Le joueur réussit moins de 3 paniers.",
+        "misconception": "L'élève exclut la borne 3."
+      },
+      {
+        "key": "d",
+        "text": "Le joueur réussit exactement 3 paniers.",
+        "misconception": "L'élève confond $\\{N \\leqslant 3\\}$ et $\\{N = 3\\}$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$\\{N \\leqslant 3\\}$ est réalisé quand $N$ vaut 0, 1, 2 ou 3.",
+      "Le joueur réussit donc au plus 3 paniers."
+    ],
+    "hint": "Le symbole $\\leqslant$ se lit « inférieur ou égal ».",
+    "estimated_duration_s": 30,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Interpréter en situation et utiliser les notations {X = a}, {X ⩽ a}, P(X = a), P(X ⩽ a). Passer du registre de la langue naturelle au registre symbolique et inversement. »"
+  },
+  {
+    "id": "EX-L017-D-02",
+    "skill_id": "L017",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On lance deux dés à quatre faces, numérotées de 1 à 4. Une partie coûte 5 € ; le joueur reçoit, en euros, le double du plus grand des deux nombres obtenus. $G$ est la variable aléatoire égale au gain algébrique du joueur (somme reçue moins la mise). Que vaut $G$ pour l'issue $(2 ; 4)$ ?",
+    "image": null,
+    "answer": {
+      "value": 3,
+      "unit": "€"
+    },
+    "solution_steps": [
+      "Pour l'issue $(2 ; 4)$, le plus grand nombre est 4 : le joueur reçoit $2 \\times 4 = 8$ €.",
+      "Son gain algébrique est $8 - 5 = 3$ : $G$ vaut 3 pour cette issue.",
+      "Erreur à éviter : oublier la mise, et répondre 8."
+    ],
+    "hint": "Calcule la somme reçue, puis retranche la mise.",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Modéliser une situation à l’aide d’une variable aléatoire. »"
+  },
+  {
+    "id": "EX-L017-E-01",
+    "skill_id": "L017",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On répète six fois une expérience ; $X$ est la variable aléatoire égale au nombre de succès, qui prend les valeurs entières de 0 à 6. Quel évènement est le contraire de $\\{X \\geqslant 3\\}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\{X \\leqslant 3\\}$",
+        "misconception": "L'élève garde la borne 3, qui réalise déjà $\\{X \\geqslant 3\\}$."
+      },
+      {
+        "key": "b",
+        "text": "$\\{X < 2\\}$",
+        "misconception": "L'élève oublie la valeur 2."
+      },
+      {
+        "key": "c",
+        "text": "$\\{X \\leqslant 2\\}$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$\\{X > 3\\}$",
+        "misconception": "L'élève croit que le contraire de « au moins 3 » est « plus de 3 » : il retire seulement la borne."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le contraire de $\\{X \\geqslant 3\\}$ est $\\{X < 3\\}$.",
+      "$X$ ne prend que des valeurs entières : $\\{X < 3\\}$ est réalisé quand $X$ vaut 0, 1 ou 2, c'est l'évènement $\\{X \\leqslant 2\\}$.",
+      "Erreur à éviter : garder la borne 3 dans le contraire."
+    ],
+    "hint": "Quelles valeurs de $X$ ne réalisent pas $\\{X \\geqslant 3\\}$ ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Interpréter en situation et utiliser les notations {X = a}, {X ⩽ a}, P(X = a), P(X ⩽ a). Passer du registre de la langue naturelle au registre symbolique et inversement. »"
+  },
+  {
+    "id": "EX-L017-E-02",
+    "skill_id": "L017",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une partie coûte 4 €. Selon le résultat, le joueur reçoit une somme fixe, et la variable aléatoire $G$, gain algébrique (somme reçue moins la mise), prend les valeurs $-4$, 2 et 11. Quelle somme, en euros, le joueur reçoit-il quand l'évènement $\\{G = 11\\}$ est réalisé ?",
+    "image": null,
+    "answer": {
+      "value": 15,
+      "unit": "€"
+    },
+    "solution_steps": [
+      "Le gain algébrique est la somme reçue moins la mise : $G = S - 4$, où $S$ est la somme reçue.",
+      "$\\{G = 11\\}$ correspond à $S - 4 = 11$, soit $S = 15$ €.",
+      "Erreur à éviter : répondre 11, qui est le gain, et non la somme reçue."
+    ],
+    "hint": "Le gain algébrique tient compte de la mise.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Variable aléatoire réelle : modélisation du résultat numérique d’une expérience aléatoire ; formalisation comme fonction définie sur l’univers et à valeurs réelles. »"
+  },
+  {
+    "id": "EX-L017-M-01",
+    "skill_id": "L017",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Dans un jeu, le gain algébrique $G$ d'une partie, en euros, prend les valeurs $-2$ ; $1{,}5$ et $4$. Vrai ou faux : les évènements $\\{G > 1\\}$ et $\\{G \\geqslant 1{,}5\\}$ sont le même évènement.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$\\{G > 1\\}$ est réalisé quand $G$ vaut $1{,}5$ ou $4$.",
+      "$\\{G \\geqslant 1{,}5\\}$ est réalisé quand $G$ vaut $1{,}5$ ou $4$.",
+      "Les deux évènements sont réalisés par les mêmes valeurs de $G$, donc par les mêmes issues : c'est le même évènement. C'est vrai.",
+      "Erreur à éviter : raisonner sur tous les nombres entre 1 et $1{,}5$ ; seules comptent les valeurs que $G$ prend vraiment."
+    ],
+    "hint": "Liste les valeurs de $G$ qui réalisent chaque évènement.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Interpréter en situation et utiliser les notations {X = a}, {X ⩽ a}, P(X = a), P(X ⩽ a). Passer du registre de la langue naturelle au registre symbolique et inversement. »"
+  },
+  {
+    "id": "EX-L017-M-02",
+    "skill_id": "L017",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "On tire successivement cinq boules, avec remise, dans une urne ; $R$ est la variable aléatoire égale au nombre de boules rouges obtenues, qui prend les valeurs entières de 0 à 5. Quel évènement est réalisé exactement quand $\\{R > 1\\}$ et $\\{R < 5\\}$ le sont tous les deux ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\{2 \\leqslant R \\leqslant 4\\}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$\\{1 \\leqslant R \\leqslant 5\\}$",
+        "misconception": "L'élève garde les bornes 1 et 5, qui ne réalisent pas les évènements."
+      },
+      {
+        "key": "c",
+        "text": "$\\{1 < R \\leqslant 5\\}$",
+        "misconception": "L'élève garde la borne 5, exclue par $\\{R < 5\\}$."
+      },
+      {
+        "key": "d",
+        "text": "$\\{2 \\leqslant R < 4\\}$",
+        "misconception": "L'élève oublie la valeur 4."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "$\\{R > 1\\}$ est réalisé pour $R$ égal à 2, 3, 4 ou 5 ; $\\{R < 5\\}$ pour $R$ égal à 0, 1, 2, 3 ou 4.",
+      "Les deux le sont pour $R$ égal à 2, 3 ou 4.",
+      "$R$ ne prend que des valeurs entières : c'est l'évènement $\\{2 \\leqslant R \\leqslant 4\\}$."
+    ],
+    "hint": "Liste les valeurs de $R$ qui réalisent chacun des deux évènements.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Interpréter en situation et utiliser les notations {X = a}, {X ⩽ a}, P(X = a), P(X ⩽ a). Passer du registre de la langue naturelle au registre symbolique et inversement. »"
+  }
+]

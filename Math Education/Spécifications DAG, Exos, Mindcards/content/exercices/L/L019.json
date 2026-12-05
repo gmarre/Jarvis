@@ -1,0 +1,159 @@
+[
+  {
+    "id": "EX-L019-D-01",
+    "skill_id": "L019",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "À la roue, on perd 1 € avec la probabilité $0{,}6$ et on gagne 2 € sinon. Aux cartes, on gagne 1 € avec la probabilité $0{,}75$ et on perd 4 € sinon. Pour jouer un grand nombre de parties, quelle réponse donne le bon jeu avec la bonne raison ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Les cartes, car on y gagne plus souvent.",
+        "misconception": "L'élève regarde la probabilité de gagner, pas l'espérance."
+      },
+      {
+        "key": "b",
+        "text": "Les cartes, car le gain moyen par partie y est le plus grand.",
+        "misconception": "L'élève compte la perte des cartes comme un gain : $1 \\times 0{,}75 + 4 \\times 0{,}25 = 1{,}75$ €, plus que $0{,}2$ €."
+      },
+      {
+        "key": "c",
+        "text": "Les deux se valent : chacun a une issue gagnante et une perdante.",
+        "misconception": "L'élève compte les issues sans les pondérer."
+      },
+      {
+        "key": "d",
+        "text": "La roue, car le gain moyen par partie y est le plus grand.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Roue : $E(G_1) = -1 \\times 0{,}6 + 2 \\times 0{,}4 = -0{,}6 + 0{,}8 = 0{,}2$ €.",
+      "Cartes : $E(G_2) = 1 \\times 0{,}75 - 4 \\times 0{,}25 = 0{,}75 - 1 = -0{,}25$ €.",
+      "Sur un grand nombre de parties, le gain moyen par partie est proche de l'espérance : il vaut mieux choisir la roue, même si l'on y gagne moins souvent."
+    ],
+    "hint": "Calcule l'espérance du gain de chaque jeu.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Capacités attendues : « Calculer et interpréter en contexte l'espérance d'une variable aléatoire discrète. »"
+  },
+  {
+    "id": "EX-L019-D-02",
+    "skill_id": "L019",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Dans un jeu, le gain algébrique $G$ d'une partie a pour espérance $E(G) = -0{,}38$ €. Quel gain total, en euros, le joueur peut-il prévoir en moyenne sur 400 parties ?",
+    "image": null,
+    "answer": {
+      "value": -152,
+      "unit": "€"
+    },
+    "solution_steps": [
+      "Sur un grand nombre de parties, le gain moyen par partie est proche de $E(G) = -0{,}38$ €.",
+      "Sur 400 parties, le gain total est donc proche de $400 \\times (-0{,}38) = -152$ € : le joueur perd environ 152 €.",
+      "Erreur à éviter : oublier le signe ; un gain total de $-152$ € est une perte."
+    ],
+    "hint": "L'espérance est le gain moyen par partie.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Capacités attendues : « Calculer et interpréter en contexte l'espérance d'une variable aléatoire discrète. »"
+  },
+  {
+    "id": "EX-L019-E-01",
+    "skill_id": "L019",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "À une roue, on perd 4 € avec la probabilité $0{,}3$, on gagne 5 € avec la probabilité $p$, et on gagne 1 € sinon. Pour quelle valeur de $p$ le jeu est-il équitable ? Donne $p$ en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.125,
+      "accepted": [
+        "12,5 %",
+        "12,5%"
+      ]
+    },
+    "solution_steps": [
+      "Le gain algébrique $G$ prend les valeurs $-4$, 1 et 5, avec les probabilités $0{,}3$, $0{,}7 - p$ et $p$ : leur somme vaut 1.",
+      "$E(G) = -4 \\times 0{,}3 + 1 \\times (0{,}7 - p) + 5 \\times p = -1{,}2 + 0{,}7 - p + 5p = -0{,}5 + 4p$.",
+      "Le jeu est équitable quand $E(G) = 0$ : $4p = 0{,}5$, donc $p = 0{,}125$.",
+      "Vérification : $P(G = 1) = 0{,}7 - 0{,}125 = 0{,}575$ et $-1{,}2 + 0{,}575 + 0{,}625 = 0$.",
+      "Erreur à éviter : garder $0{,}7$ pour la probabilité de gagner 1 € ; on trouverait $p = 0{,}1$, et les probabilités n'auraient plus pour somme 1."
+    ],
+    "hint": "Écris la probabilité de gagner 1 € à l'aide de $p$, puis $E(G)$ en fonction de $p$.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Utiliser la notion d’espérance dans une résolution de problème (mise pour un jeu équitable, etc.). »"
+  },
+  {
+    "id": "EX-L019-E-02",
+    "skill_id": "L019",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une roue a un secteur « jackpot » qui sort avec la probabilité $0{,}17$. L'organisateur augmente de 4 € la somme reçue pour le jackpot, sans rien changer d'autre. De combien d'euros l'espérance du gain algébrique augmente-t-elle ?",
+    "image": null,
+    "answer": {
+      "value": 0.68,
+      "unit": "€"
+    },
+    "solution_steps": [
+      "Dans $E(G)$, le jackpot intervient par le terme $g \\times 0{,}17$, où $g$ est le gain algébrique du jackpot ; les autres termes ne changent pas.",
+      "$g$ augmente de 4 : ce terme augmente de $4 \\times 0{,}17 = 0{,}68$.",
+      "L'espérance augmente donc de $0{,}68$ €.",
+      "Erreur à éviter : répondre 4 € : le jackpot ne sort qu'avec la probabilité $0{,}17$."
+    ],
+    "hint": "Quel terme de la somme qui donne $E(G)$ change ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Utiliser la notion d’espérance dans une résolution de problème (mise pour un jeu équitable, etc.). »"
+  },
+  {
+    "id": "EX-L019-M-01",
+    "skill_id": "L019",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une équipe marque 0, 1 ou 2 buts par match ; $X$ est la variable aléatoire égale au nombre de buts d'un match. On sait que $P(X = 0) = 0{,}22$ et $E(X) = 1{,}31$. Calcule $P(X = 2)$, en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.53,
+      "accepted": [
+        "53 %",
+        "53%"
+      ]
+    },
+    "solution_steps": [
+      "Les probabilités ont pour somme 1 : $P(X = 1) + P(X = 2) = 1 - 0{,}22 = 0{,}78$.",
+      "$E(X) = 0 \\times 0{,}22 + 1 \\times P(X = 1) + 2 \\times P(X = 2) = (P(X = 1) + P(X = 2)) + P(X = 2) = 0{,}78 + P(X = 2)$.",
+      "Donc $P(X = 2) = 1{,}31 - 0{,}78 = 0{,}53$, et $P(X = 1) = 0{,}78 - 0{,}53 = 0{,}25$.",
+      "Erreur à éviter : diviser $E(X)$ par 2, ou oublier que les probabilités ont pour somme 1."
+    ],
+    "hint": "Écris $E(X)$ avec $P(X = 1)$ et $P(X = 2)$, puis utilise leur somme.",
+    "estimated_duration_s": 140,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Capacités attendues : « Calculer et interpréter en contexte l'espérance d'une variable aléatoire discrète. »"
+  },
+  {
+    "id": "EX-L019-M-02",
+    "skill_id": "L019",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Le gain algébrique $G$ d'une partie a la loi donnée par le tableau ci-dessous. Vrai ou faux : le jeu est défavorable au joueur, et pourtant il a plus d'une chance sur deux de gagner de l'argent à une partie.\n\n$$\\begin{array}{|c|c|c|c|} \\hline a & -5 & 1 & 7 \\\\ \\hline P(G = a) & 0{,}36 & 0{,}58 & 0{,}06 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$E(G) = -5 \\times 0{,}36 + 1 \\times 0{,}58 + 7 \\times 0{,}06 = -1{,}8 + 0{,}58 + 0{,}42 = -0{,}8$, négatif : le jeu est défavorable au joueur.",
+      "Le joueur gagne de l'argent quand $G$ vaut 1 ou 7 : $P(G > 0) = 0{,}58 + 0{,}06 = 0{,}64$, plus que $0{,}5$.",
+      "Les deux affirmations sont justes : c'est vrai. Une espérance négative dit que le gain moyen sur beaucoup de parties est négatif, pas que le joueur perd souvent.",
+      "Erreur à éviter : faire la moyenne des valeurs, $\\dfrac{-5 + 1 + 7}{3} = 1$, qui ferait croire le jeu favorable."
+    ],
+    "hint": "Calcule $E(G)$, puis $P(G > 0)$.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Utiliser la notion d’espérance dans une résolution de problème (mise pour un jeu équitable, etc.). »"
+  }
+]

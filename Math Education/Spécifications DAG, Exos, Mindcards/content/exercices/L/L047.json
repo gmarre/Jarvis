@@ -1,0 +1,157 @@
+[
+  {
+    "id": "EX-L047-D-01",
+    "skill_id": "L047",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On tire une boule au hasard dans une urne. Quelle situation est modélisée par la loi de Bernoulli de paramètre $0{,}3$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "6 rouges et 14 noires ; $X$ vaut 1 si la boule est noire, 0 sinon",
+        "misconception": "L'élève prend pour paramètre la probabilité de l'échec : ici $P(X = 1) = 0{,}7$."
+      },
+      {
+        "key": "b",
+        "text": "6 rouges et 14 noires ; $X$ vaut 1 si la boule est rouge, 0 sinon",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "6 rouges et 20 noires ; $X$ vaut 1 si la boule est noire, 0 sinon",
+        "misconception": "L'élève lit $0{,}3$ dans le rapport du nombre de rouges au nombre de noires, et ne voit pas que $X$ code la noire : ici $P(X = 1) = \\dfrac{20}{26} = \\dfrac{10}{13}$."
+      },
+      {
+        "key": "d",
+        "text": "6 rouges et 14 noires ; $X$ est le nombre de rouges en deux tirages",
+        "misconception": "L'élève ne voit pas que cette variable prend trois valeurs, 0, 1 et 2."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Une variable de Bernoulli vaut 1 en cas de succès et 0 en cas d'échec ; son paramètre est la probabilité du succès.",
+      "Avec 6 boules rouges et 14 noires, la probabilité de tirer une rouge est $\\dfrac{6}{20} = 0{,}3$ : $X$, qui vaut 1 pour une rouge et 0 sinon, suit la loi de Bernoulli de paramètre $0{,}3$.",
+      "Erreur à éviter : prendre pour paramètre la probabilité de l'échec, ou le rapport du nombre de boules rouges au nombre de boules noires."
+    ],
+    "hint": "Le paramètre est la probabilité de la valeur 1.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Capacités attendues : « Reconnaitre une situation aléatoire modélisée par une loi de Bernoulli. »"
+  },
+  {
+    "id": "EX-L047-D-02",
+    "skill_id": "L047",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "On lance un dé équilibré à six faces. $X$ vaut 1 si le dé donne 6, et 0 sinon ; $Y$ vaut 1 si le dé ne donne pas 6, et 0 sinon. Vrai ou faux : $E(Y) - E(X) = \\dfrac{2}{3}$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$X$ et $Y$ ne prennent que les valeurs 0 et 1 : elles suivent des lois de Bernoulli, et l'espérance d'une loi de Bernoulli est son paramètre.",
+      "Le paramètre est la probabilité de la valeur 1 : $E(X) = P(X = 1) = \\dfrac{1}{6}$ et $E(Y) = P(Y = 1) = \\dfrac{5}{6}$.",
+      "$E(Y) - E(X) = \\dfrac{5}{6} - \\dfrac{1}{6} = \\dfrac{4}{6} = \\dfrac{2}{3}$ : c'est vrai.",
+      "Erreur à éviter : prendre $1 - p$ pour paramètre ; on trouverait $E(X) = \\dfrac{5}{6}$, $E(Y) = \\dfrac{1}{6}$ et une différence de $-\\dfrac{2}{3}$."
+    ],
+    "hint": "Pour chaque variable, quelle issue est codée par 1 ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Contenus : « Loi de Bernoulli (0,1) de paramètre »"
+  },
+  {
+    "id": "EX-L047-E-01",
+    "skill_id": "L047",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une épreuve de Bernoulli a la probabilité de succès $0{,}93$. On la répète deux fois, de façon identique et indépendante. $X$ vaut 1 si la première épreuve est un succès et la seconde un échec, et 0 sinon. Calcule $E(X)$ ; donne sa valeur exacte, en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.0651,
+      "accepted": [
+        "6,51 %",
+        "6,51%"
+      ]
+    },
+    "solution_steps": [
+      "$X$ ne prend que les valeurs 0 et 1 : elle suit une loi de Bernoulli, dont le paramètre est $P(X = 1)$.",
+      "$X$ vaut 1 pour le seul chemin « succès puis échec » : $P(X = 1) = 0{,}93 \\times 0{,}07 = 0{,}0651$.",
+      "L'espérance d'une loi de Bernoulli est son paramètre : $E(X) = 0{,}0651$.",
+      "Erreur à éviter : donner $0{,}93$, la probabilité de succès d'une seule épreuve, ou compter aussi le chemin « échec puis succès »."
+    ],
+    "hint": "Quel chemin de l'arbre réalise $\\{X = 1\\}$ ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Contenus : « Loi de Bernoulli (0,1) de paramètre »"
+  },
+  {
+    "id": "EX-L047-E-02",
+    "skill_id": "L047",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "On lance deux fois un dé équilibré à quatre faces, numérotées de 1 à 4. $Y$ vaut 1 si les deux nombres obtenus sont égaux, et 0 sinon. Vrai ou faux : $E(Y) = \\dfrac{3}{4}$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$Y$ suit une loi de Bernoulli ; son paramètre est $P(Y = 1)$, la probabilité d'obtenir deux nombres égaux.",
+      "Sur les 16 couples équiprobables, 4 ont deux nombres égaux : $(1 ; 1)$, $(2 ; 2)$, $(3 ; 3)$ et $(4 ; 4)$. Donc $P(Y = 1) = \\dfrac{4}{16} = \\dfrac{1}{4}$.",
+      "L'espérance d'une loi de Bernoulli est son paramètre : $E(Y) = \\dfrac{1}{4}$, et non $\\dfrac{3}{4}$. C'est faux.",
+      "Erreur à éviter : prendre $1 - p$ pour paramètre ; $\\dfrac{3}{4}$ est $P(Y = 0)$."
+    ],
+    "hint": "Combien de couples ont deux nombres égaux ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Contenus : « Loi de Bernoulli (0,1) de paramètre »"
+  },
+  {
+    "id": "EX-L047-M-01",
+    "skill_id": "L047",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "On lance un dé à quatre faces et un dé à six faces, équilibrés. $X$ vaut 1 si le produit des deux nombres est strictement supérieur à 12, et 0 sinon. Calcule $E(X)$ ; donne sa valeur exacte.",
+    "image": null,
+    "answer": {
+      "value": "5/24"
+    },
+    "solution_steps": [
+      "Les $4 \\times 6 = 24$ couples sont équiprobables. Le produit est strictement supérieur à 12 pour $(3 ; 5)$, $(3 ; 6)$, $(4 ; 4)$, $(4 ; 5)$ et $(4 ; 6)$ : 15, 18, 16, 20 et 24.",
+      "$P(X = 1) = \\dfrac{5}{24}$ : $X$ suit la loi de Bernoulli de paramètre $\\dfrac{5}{24}$.",
+      "L'espérance d'une loi de Bernoulli est son paramètre : $E(X) = \\dfrac{5}{24}$.",
+      "Erreur à éviter : compter $(2 ; 6)$ et $(4 ; 3)$, dont le produit vaut 12 et n'est donc pas strictement supérieur à 12."
+    ],
+    "hint": "Dresse le tableau des 24 produits, ou liste les couples qui conviennent.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Capacités attendues : « Reconnaitre une situation aléatoire modélisée par une loi de Bernoulli. »"
+  },
+  {
+    "id": "EX-L047-M-02",
+    "skill_id": "L047",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une variable aléatoire $X$ suit une loi de Bernoulli, et $P(X = 1) = 3 \\times P(X = 0)$. Calcule $E(X)$ ; donne-la en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.75,
+      "accepted": [
+        "75 %",
+        "75%"
+      ]
+    },
+    "solution_steps": [
+      "Notons $p = P(X = 1)$ ; alors $P(X = 0) = 1 - p$.",
+      "$p = 3(1 - p)$ donne $4p = 3$, soit $p = 0{,}75$.",
+      "L'espérance d'une loi de Bernoulli est son paramètre : $E(X) = 0{,}75$.",
+      "Erreur à éviter : répondre $0{,}25$, qui est $P(X = 0)$."
+    ],
+    "hint": "Écris $P(X = 0)$ à l'aide de $p = P(X = 1)$.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Contenus : « Loi de Bernoulli (0,1) de paramètre »"
+  }
+]

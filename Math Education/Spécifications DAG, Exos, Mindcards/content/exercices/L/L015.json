@@ -1,0 +1,182 @@
+[
+  {
+    "id": "EX-L015-D-01",
+    "skill_id": "L015",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "L'arbre pondéré ci-dessous décrit deux évènements $A$ et $B$. Vrai ou faux : $A$ et $B$ sont indépendants.",
+    "image": "figures/EX-L015-D-01",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Les deux chemins qui mènent à $B$ donnent $P(A \\cap B) = 0{,}47 \\times 0{,}71 = 0{,}3337$ et $P(\\bar{A} \\cap B) = 0{,}53 \\times 0{,}71 = 0{,}3763$.",
+      "$B$ est réalisé par l'un ou l'autre de ces chemins : $P(B) = 0{,}3337 + 0{,}3763 = 0{,}71$.",
+      "Ainsi $P_A(B) = 0{,}71 = P(B)$ : $A$ et $B$ sont indépendants. C'est vrai.",
+      "Erreur à éviter : confondre indépendants et incompatibles. Ici $P(A \\cap B) = 0{,}3337$ n'est pas nulle, et $A$ et $B$ sont pourtant indépendants."
+    ],
+    "hint": "Calcule $P(B)$ avec les deux chemins qui mènent à $B$, puis compare-la à $P_A(B)$.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Savoir utiliser ou justifier l’indépendance de deux évènements. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-L015-D-02",
+    "skill_id": "L015",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Deux évènements $A$ et $B$ sont indépendants, avec $P(A) = 0{,}64$ et $P(B) = 0{,}37$. Que vaut $P_A(\\bar{B})$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$0{,}4032$",
+        "misconception": "L'élève calcule $P(A \\cap \\bar{B})$ au lieu de $P_A(\\bar{B})$."
+      },
+      {
+        "key": "b",
+        "text": "$0{,}37$",
+        "misconception": "L'élève donne $P(B)$ et oublie de passer au contraire de $B$."
+      },
+      {
+        "key": "c",
+        "text": "$0{,}63$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$0{,}36$",
+        "misconception": "L'élève prend la probabilité du contraire de $A$."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "$A$ et $B$ sont indépendants, donc $A$ et $\\bar{B}$ le sont aussi : $P_A(\\bar{B}) = P(\\bar{B})$.",
+      "$P(\\bar{B}) = 1 - 0{,}37 = 0{,}63$, donc $P_A(\\bar{B}) = 0{,}63$.",
+      "Erreur à éviter : confondre $P_A(\\bar{B})$ et $P(A \\cap \\bar{B}) = 0{,}64 \\times 0{,}63 = 0{,}4032$."
+    ],
+    "hint": "Savoir que $A$ est réalisé change-t-il la probabilité de $\\bar{B}$ ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Objectifs : « deux évènements A et B sont dits indépendants si la probabilité conditionnelle de A sachant B est égale à la probabilité de A (sous réserve de la non-nullité de celle de B). »"
+  },
+  {
+    "id": "EX-L015-E-01",
+    "skill_id": "L015",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "On choisit au hasard un des 175 adhérents d'une médiathèque. $L$ est l'évènement « il emprunte des livres audio », $J$ l'évènement « il a moins de 25 ans ». Pour quelle valeur de $x$ les évènements $L$ et $J$ sont-ils indépendants ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & J & \\text{non } J & \\text{Total} \\\\ \\hline L & x &  & 70 \\\\ \\hline \\text{non } L &  &  & 105 \\\\ \\hline \\text{Total} & 35 & 140 & 175 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 14
+    },
+    "solution_steps": [
+      "$P(L) = \\dfrac{70}{175} = 0{,}4$ et $P(J) = \\dfrac{35}{175} = 0{,}2$.",
+      "$L$ et $J$ sont indépendants si et seulement si $P(L \\cap J) = P(L) \\times P(J) = 0{,}4 \\times 0{,}2 = 0{,}08$.",
+      "Or $P(L \\cap J) = \\dfrac{x}{175}$ : il faut $x = 0{,}08 \\times 175 = 14$.",
+      "Vérification : $P_L(J) = \\dfrac{14}{70} = 0{,}2 = P(J)$."
+    ],
+    "hint": "Calcule $P(L)$ et $P(J)$ : que doit valoir $P(L \\cap J)$ ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Savoir utiliser ou justifier l’indépendance de deux évènements. »"
+  },
+  {
+    "id": "EX-L015-E-02",
+    "skill_id": "L015",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Dans une entreprise, 57,5 % des salariés sont des femmes, et 27 % des hommes viennent à vélo. On tire un salarié au hasard, et l'on suppose que les évènements « être une femme » et « venir à vélo » sont indépendants. Quel pourcentage des femmes vient à vélo ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "57,5 %",
+        "misconception": "L'élève donne la part des femmes dans l'entreprise."
+      },
+      {
+        "key": "b",
+        "text": "27 %",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "73 %",
+        "misconception": "L'élève passe au contraire : il donne la part des hommes qui ne viennent pas à vélo."
+      },
+      {
+        "key": "d",
+        "text": "15,525 %",
+        "misconception": "L'élève calcule $P(F \\cap V)$, la part des salariés qui sont des femmes venant à vélo, au lieu de $P_F(V)$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Notons $F$ « être une femme » et $V$ « venir à vélo » ; « être un homme » est l'évènement $\\bar{F}$.",
+      "$F$ et $V$ sont indépendants, donc $\\bar{F}$ et $V$ le sont aussi : $P_{\\bar{F}}(V) = P(V)$, soit $P(V) = 0{,}27$.",
+      "Par indépendance de $F$ et $V$, $P_{F}(V) = P(V) = 0{,}27$ : 27 % des femmes viennent à vélo.",
+      "Erreur à éviter : calculer $P(F \\cap V) = 0{,}575 \\times 0{,}27$, qui est la part des salariés qui sont des femmes venant à vélo, et non la part des femmes qui viennent à vélo."
+    ],
+    "hint": "Que dit l'indépendance de $F$ et $V$ sur $P_{F}(V)$ ? Et celle de $\\bar{F}$ et $V$ ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Savoir utiliser ou justifier l’indépendance de deux évènements. »"
+  },
+  {
+    "id": "EX-L015-M-01",
+    "skill_id": "L015",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Deux évènements $A$ et $B$ sont indépendants, avec $P(A \\cap B) = 0{,}085$ et $P(A \\cap \\bar{B}) = 0{,}165$. Calcule $P(B)$, en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.34,
+      "accepted": [
+        "34 %",
+        "34%"
+      ]
+    },
+    "solution_steps": [
+      "$A$ est réalisé soit avec $B$, soit avec $\\bar{B}$, et ces deux cas sont incompatibles : $P(A) = 0{,}085 + 0{,}165 = 0{,}25$.",
+      "$P_A(B) = \\dfrac{P(A \\cap B)}{P(A)} = \\dfrac{0{,}085}{0{,}25} = 0{,}34$.",
+      "$A$ et $B$ sont indépendants : $P(B) = P_A(B) = 0{,}34$.",
+      "Erreur à éviter : diviser par $0{,}165$ au lieu de $P(A)$, ou prendre $P(B) = 0{,}085$, qui est $P(A \\cap B)$."
+    ],
+    "hint": "Commence par $P(A)$, puis calcule $P_A(B)$.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Indépendance de deux évènements. »"
+  },
+  {
+    "id": "EX-L015-M-02",
+    "skill_id": "L015",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans l'arbre pondéré ci-dessous, les évènements $A$ et $B$ sont indépendants. Quelle est la probabilité qu'un seul des deux évènements $A$ et $B$ soit réalisé ? Donne la valeur exacte, en écriture décimale.",
+    "image": "figures/EX-L015-M-02",
+    "answer": {
+      "value": 0.3056,
+      "accepted": [
+        "30,56 %",
+        "30,56%"
+      ]
+    },
+    "solution_steps": [
+      "$A$ et $B$ sont indépendants : $P(B) = P_A(B) = 0{,}14$. $\\bar{A}$ et $B$ le sont aussi : $P_{\\bar{A}}(B) = P(B) = 0{,}14$.",
+      "Un seul des deux est réalisé pour les chemins $A \\cap \\bar{B}$ et $\\bar{A} \\cap B$.",
+      "$P(A \\cap \\bar{B}) = 0{,}23 \\times 0{,}86 = 0{,}1978$ et $P(\\bar{A} \\cap B) = 0{,}77 \\times 0{,}14 = 0{,}1078$.",
+      "La probabilité cherchée est $0{,}1978 + 0{,}1078 = 0{,}3056$.",
+      "Erreur à éviter : porter $0{,}77$ ou $0{,}23$ sur les branches issues de $\\bar{A}$ ; elles portent des probabilités sachant $\\bar{A}$."
+    ],
+    "hint": "Avec l'indépendance, que valent les branches issues de $\\bar{A}$ ? Quels chemins conviennent ?",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Savoir utiliser ou justifier l’indépendance de deux évènements. »",
+    "methode": "image"
+  }
+]

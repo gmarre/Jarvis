@@ -1,0 +1,168 @@
+[
+  {
+    "id": "EX-L045-D-01",
+    "skill_id": "L045",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Une urne contient 4 boules blanches et 6 noires. On tire une boule, on la garde, puis on en tire une seconde ; un succès est « tirer une blanche ». Vrai ou faux : on répète deux épreuves de Bernoulli identiques et indépendantes.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Au premier tirage, la probabilité d'un succès est $\\dfrac{4}{10}$.",
+      "La boule n'est pas remise : si la première est blanche, la probabilité d'un succès au second tirage devient $\\dfrac{3}{9}$, sinon $\\dfrac{4}{9}$.",
+      "La probabilité d'un succès au second tirage dépend du résultat du premier : les deux épreuves ne sont pas indépendantes. C'est faux.",
+      "Avec remise, ce serait vrai : chaque tirage aurait la probabilité de succès $0{,}4$."
+    ],
+    "hint": "La probabilité de tirer une blanche est-elle la même au second tirage, quel que soit le premier ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Pour 𝑛 ⩽ 4, répétition de 𝑛 épreuves de Bernoulli indépendantes et identiques. »"
+  },
+  {
+    "id": "EX-L045-D-02",
+    "skill_id": "L045",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On répète 4 fois une épreuve de Bernoulli, de façon identique et indépendante. Dans l'arbre de cette expérience, combien de chemins mènent à exactement 2 succès ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "8",
+        "misconception": "L'élève multiplie le nombre de succès par le nombre d'épreuves, $2 \\times 4$."
+      },
+      {
+        "key": "b",
+        "text": "12",
+        "misconception": "L'élève compte deux fois chaque chemin : 4 places pour un premier succès, puis 3 pour l'autre, sans voir que l'ordre des deux succès ne compte pas."
+      },
+      {
+        "key": "c",
+        "text": "16",
+        "misconception": "L'élève compte tous les chemins de l'arbre, $2 \\times 2 \\times 2 \\times 2$."
+      },
+      {
+        "key": "d",
+        "text": "6",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Un chemin à exactement 2 succès place les 2 succès parmi les 4 épreuves.",
+      "On les liste : SSEE, SESE, SEES, ESSE, ESES, EESS (S succès, E échec).",
+      "Il y en a 6."
+    ],
+    "hint": "Écris les chemins avec S et E : où peuvent être les deux S ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Phénomènes aléatoires, Capacités attendues : « Représenter par un arbre de probabilités la répétition de n épreuves aléatoires identiques et indépendantes de Bernoulli avec n ⩽ 4 afin de calculer des probabilités. »"
+  },
+  {
+    "id": "EX-L045-E-01",
+    "skill_id": "L045",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un joueur tire au but trois fois ; à chaque tir, il marque avec la probabilité $0{,}75$, indépendamment des autres tirs. Quelle est la probabilité que son deuxième but soit marqué au troisième tir ? Donne la valeur exacte, en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.28125,
+      "accepted": [
+        "28,125 %",
+        "28,125%"
+      ]
+    },
+    "solution_steps": [
+      "Le deuxième but arrive au troisième tir : il marque au troisième tir, et exactement une fois sur les deux premiers.",
+      "Les chemins qui conviennent sont SES et ESS (S : but, E : tir manqué).",
+      "Chacun comporte deux buts et un tir manqué : sa probabilité est $0{,}75 \\times 0{,}75 \\times 0{,}25 = 0{,}140625$, l'ordre des facteurs ne comptant pas.",
+      "La probabilité cherchée est $2 \\times 0{,}140625 = 0{,}28125$.",
+      "Erreur à éviter : oublier le chemin ESS, ou ajouter le chemin SSE, où le deuxième but arrive au deuxième tir."
+    ],
+    "hint": "Écris les chemins de l'arbre où le troisième tir est le deuxième but.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Pour 𝑛 ⩽ 4, répétition de 𝑛 épreuves de Bernoulli indépendantes et identiques. »"
+  },
+  {
+    "id": "EX-L045-E-02",
+    "skill_id": "L045",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "On répète trois fois, de façon identique et indépendante, une épreuve de Bernoulli de probabilité de succès $0{,}56$ (arbre ci-dessous). Quelle est la probabilité que deux épreuves successives ne donnent jamais le même résultat ? Donne sa valeur exacte, en écriture décimale.",
+    "image": "figures/EX-L045-E-02",
+    "answer": {
+      "value": 0.2464,
+      "accepted": [
+        "24,64 %",
+        "24,64%"
+      ]
+    },
+    "solution_steps": [
+      "Les issues où deux épreuves successives diffèrent toujours sont SES et ESE.",
+      "$P(\\text{SES}) = 0{,}56 \\times 0{,}44 \\times 0{,}56 = 0{,}137984$ et $P(\\text{ESE}) = 0{,}44 \\times 0{,}56 \\times 0{,}44 = 0{,}108416$.",
+      "La probabilité cherchée est $0{,}137984 + 0{,}108416 = 0{,}2464$.",
+      "Erreur à éviter : ne garder qu'une des deux issues, ou ajouter les probabilités le long d'un chemin au lieu de les multiplier."
+    ],
+    "hint": "Repère sur l'arbre les deux issues qui alternent.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Phénomènes aléatoires, Capacités attendues : « Représenter par un arbre de probabilités la répétition de n épreuves aléatoires identiques et indépendantes de Bernoulli avec n ⩽ 4 afin de calculer des probabilités. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-L045-M-01",
+    "skill_id": "L045",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "On répète 4 fois, de façon identique et indépendante, une épreuve de Bernoulli de probabilité de succès $0{,}6$. Quelle est la probabilité d'obtenir exactement deux succès, et que ces deux succès soient consécutifs ? Donne sa valeur exacte, en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.1728,
+      "accepted": [
+        "17,28 %",
+        "17,28%"
+      ]
+    },
+    "solution_steps": [
+      "Notons S un succès et E un échec. Les chemins à deux succès consécutifs sont SSEE, ESSE et EESS : il y en a 3.",
+      "Chacun comporte deux succès et deux échecs : sa probabilité est $0{,}6 \\times 0{,}6 \\times 0{,}4 \\times 0{,}4 = 0{,}0576$.",
+      "La probabilité cherchée est $3 \\times 0{,}0576 = 0{,}1728$.",
+      "Erreur à éviter : compter aussi des chemins où les deux succès ne se suivent pas, comme SESE."
+    ],
+    "hint": "Écris les chemins où les deux S se suivent.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Phénomènes aléatoires, Capacités attendues : « Représenter par un arbre de probabilités la répétition de n épreuves aléatoires identiques et indépendantes de Bernoulli avec n ⩽ 4 afin de calculer des probabilités. »"
+  },
+  {
+    "id": "EX-L045-M-02",
+    "skill_id": "L045",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "On répète 3 fois, de façon identique et indépendante, une épreuve de Bernoulli de probabilité de succès $\\dfrac{1}{4}$. Quelle est la probabilité d'obtenir au moins un succès et au moins un échec ? Donne sa valeur exacte.",
+    "image": null,
+    "answer": {
+      "value": "9/16",
+      "accepted": [
+        "0,5625",
+        "56,25 %",
+        "56,25%"
+      ]
+    },
+    "solution_steps": [
+      "Le contraire de « au moins un succès et au moins un échec » est « trois succès ou trois échecs ».",
+      "$P(\\text{SSS}) = \\dfrac{1}{4} \\times \\dfrac{1}{4} \\times \\dfrac{1}{4} = \\dfrac{1}{64}$ et $P(\\text{EEE}) = \\dfrac{3}{4} \\times \\dfrac{3}{4} \\times \\dfrac{3}{4} = \\dfrac{27}{64}$.",
+      "La probabilité cherchée est $1 - \\dfrac{1}{64} - \\dfrac{27}{64} = \\dfrac{36}{64} = \\dfrac{9}{16}$.",
+      "Erreur à éviter : prendre pour contraire « aucun succès » seulement : il manque l'issue SSS."
+    ],
+    "hint": "Quel est le contraire de l'évènement ? Il est réalisé par deux issues.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Modèle associé à une expérience aléatoire à plusieurs épreuves indépendantes : « Probabilité associée à la répétition d’épreuves aléatoires identiques et indépendantes de Bernoulli. »"
+  }
+]

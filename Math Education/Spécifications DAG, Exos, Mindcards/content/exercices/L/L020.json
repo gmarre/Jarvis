@@ -1,0 +1,150 @@
+[
+  {
+    "id": "EX-L020-D-01",
+    "skill_id": "L020",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Une variable aléatoire $X$ vérifie $E(X) = 2{,}5$ et $V(X) = 2{,}75$. Que vaut $E(X^2)$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$5{,}25$",
+        "misconception": "L'élève ajoute $E(X)$ au lieu de son carré : $2{,}75 + 2{,}5$."
+      },
+      {
+        "key": "b",
+        "text": "$7{,}75$",
+        "misconception": "L'élève double $E(X)$ au lieu de l'élever au carré : $2{,}75 + 2 \\times 2{,}5$."
+      },
+      {
+        "key": "c",
+        "text": "$9$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$3{,}5$",
+        "misconception": "L'élève retranche au lieu d'ajouter : $6{,}25 - 2{,}75$."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Formule de König-Huygens : $V(X) = E(X^2) - (E(X))^2$.",
+      "Donc $E(X^2) = V(X) + (E(X))^2 = 2{,}75 + 6{,}25 = 9$."
+    ],
+    "hint": "Écris la formule de König-Huygens.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Formule de König-Huygens. »"
+  },
+  {
+    "id": "EX-L020-D-02",
+    "skill_id": "L020",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Une variable aléatoire $X$ vérifie $E(X) = 5$ et $E(X^2) = 29$. Vrai ou faux : $V(X) = 24$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Formule de König-Huygens : $V(X) = E(X^2) - (E(X))^2 = 29 - 25 = 4$.",
+      "$V(X) = 4$, pas 24 : c'est faux.",
+      "Erreur à éviter : retrancher $E(X)$ au lieu de son carré ; on trouverait $29 - 5 = 24$."
+    ],
+    "hint": "Dans la formule de König-Huygens, $E(X)$ est élevée au carré.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Formule de König-Huygens. »"
+  },
+  {
+    "id": "EX-L020-E-01",
+    "skill_id": "L020",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une variable aléatoire $X$ prend les valeurs 0 et $a$, avec $a > 0$, chacune avec la probabilité $\\dfrac{1}{2}$. Son écart type vaut $7{,}5$. Que vaut $a$ ?",
+    "image": null,
+    "answer": {
+      "value": 15
+    },
+    "solution_steps": [
+      "$E(X) = 0 \\times \\dfrac{1}{2} + a \\times \\dfrac{1}{2} = \\dfrac{a}{2}$.",
+      "Les écarts à l'espérance valent $-\\dfrac{a}{2}$ et $\\dfrac{a}{2}$ : $V(X) = \\dfrac{1}{2} \\times \\dfrac{a^2}{4} + \\dfrac{1}{2} \\times \\dfrac{a^2}{4} = \\dfrac{a^2}{4}$.",
+      "$\\sigma(X) = \\sqrt{\\dfrac{a^2}{4}} = \\dfrac{a}{2}$, car $a > 0$.",
+      "$\\dfrac{a}{2} = 7{,}5$ donne $a = 15$."
+    ],
+    "hint": "Calcule $E(X)$, puis $V(X)$ en fonction de $a$.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Calculer une espérance, une variance, un écart type. »"
+  },
+  {
+    "id": "EX-L020-E-02",
+    "skill_id": "L020",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une variable aléatoire $Y$ prend les valeurs 0, 5 et 10, avec $P(Y = 0) = P(Y = 10) = p$. On sait que $V(Y) = 10$. Que vaut $p$ ? Donne-le en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.2,
+      "accepted": [
+        "20 %",
+        "20%"
+      ]
+    },
+    "solution_steps": [
+      "$P(Y = 5) = 1 - 2p$, d'où $E(Y) = 0 \\times p + 5 \\times (1 - 2p) + 10 \\times p = 5$.",
+      "Les écarts à l'espérance valent $-5$, 0 et 5 : $V(Y) = p \\times 25 + (1 - 2p) \\times 0 + p \\times 25 = 50p$.",
+      "$50p = 10$ donne $p = 0{,}2$.",
+      "Erreur à éviter : diviser par le nombre de valeurs, ou oublier les carrés des écarts ; la variance tient compte des probabilités."
+    ],
+    "hint": "Calcule d'abord $E(Y)$, puis écris $V(Y)$ en fonction de $p$.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Espérance, variance, écart type d’une variable aléatoire. »"
+  },
+  {
+    "id": "EX-L020-M-01",
+    "skill_id": "L020",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une variable aléatoire $X$ prend les valeurs 1 et 11, et $E(X) = 3{,}5$. Calcule $V(X)$.",
+    "image": null,
+    "answer": {
+      "value": 18.75
+    },
+    "solution_steps": [
+      "Notons $p = P(X = 11)$ ; alors $P(X = 1) = 1 - p$ et $E(X) = 1 \\times (1 - p) + 11p = 1 + 10p$.",
+      "$1 + 10p = 3{,}5$ donne $p = 0{,}25$.",
+      "$V(X) = 0{,}75 \\times (1 - 3{,}5)^2 + 0{,}25 \\times (11 - 3{,}5)^2 = 0{,}75 \\times 6{,}25 + 0{,}25 \\times 56{,}25 = 4{,}6875 + 14{,}0625 = 18{,}75$.",
+      "Erreur à éviter : prendre $\\dfrac{1}{2}$ pour chaque valeur ; l'espérance vaudrait alors 6, et non $3{,}5$."
+    ],
+    "hint": "Commence par trouver $P(X = 11)$ grâce à l'espérance.",
+    "estimated_duration_s": 130,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Calculer une espérance, une variance, un écart type. »"
+  },
+  {
+    "id": "EX-L020-M-02",
+    "skill_id": "L020",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : il existe une variable aléatoire $X$ telle que $E(X) = 4$ et $E(X^2) = 15$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Si une telle variable existait, la formule de König-Huygens donnerait $V(X) = E(X^2) - (E(X))^2 = 15 - 16 = -1$.",
+      "Or une variance est une somme de termes $P(X = a) \\times (a - E(X))^2$, tous positifs ou nuls : elle ne peut pas être négative.",
+      "Une telle variable n'existe pas : c'est faux."
+    ],
+    "hint": "Que donnerait la formule de König-Huygens ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Formule de König-Huygens. »"
+  }
+]

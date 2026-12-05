@@ -1,0 +1,160 @@
+[
+  {
+    "id": "EX-L046-D-01",
+    "skill_id": "L046",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Une urne contient 4 boules bleues ($B$), 2 jaunes ($J$) et 3 vertes ($V$). On tire une boule, on la remet, puis on en tire une seconde. Quelle probabilité porte la branche « ? » de l'arbre ?",
+    "image": "figures/EX-L046-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\dfrac{2}{9}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$\\dfrac{1}{4}$",
+        "misconception": "L'élève enlève la première boule de l'urne, alors qu'elle a été remise : $\\dfrac{2}{8}$."
+      },
+      {
+        "key": "c",
+        "text": "$\\dfrac{1}{3}$",
+        "misconception": "L'élève ne compte que les trois couleurs, comme si elles étaient également probables."
+      },
+      {
+        "key": "d",
+        "text": "$\\dfrac{2}{5}$",
+        "misconception": "L'élève ne compte que les boules qui ne sont pas bleues."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La première boule est remise : l'urne contient de nouveau 4 bleues, 2 jaunes et 3 vertes au second tirage.",
+      "La probabilité de tirer une jaune au second tirage ne dépend pas du premier : elle vaut $\\dfrac{2}{9}$.",
+      "Erreur à éviter : retirer la boule bleue de l'urne ($\\dfrac{2}{8}$) alors qu'elle a été remise."
+    ],
+    "hint": "Que contient l'urne au moment du second tirage ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Représenter la succession de deux épreuves indépendantes par un arbre ou un tableau. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-L046-D-02",
+    "skill_id": "L046",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "On lance deux fois un dé équilibré à six faces. Vrai ou faux : sachant que le premier lancer donne 5, la somme vaut au moins 10 avec la probabilité $\\dfrac{1}{3}$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Les deux lancers sont deux épreuves indépendantes : le second dé donne chaque face avec la probabilité $\\dfrac{1}{6}$, quel que soit le premier.",
+      "Le premier lancer donne 5 : la somme vaut au moins 10 si le second donne 5 ou 6.",
+      "La probabilité cherchée est $\\dfrac{2}{6} = \\dfrac{1}{3}$ : c'est vrai.",
+      "Erreur à éviter : calculer la probabilité de « 5 puis 5 ou 6 », $\\dfrac{2}{36} = \\dfrac{1}{18}$, au lieu de la probabilité sachant que le premier lancer donne 5 ; ou compter parmi les 36 couples sans tenir compte du premier lancer, $\\dfrac{6}{36} = \\dfrac{1}{6}$."
+    ],
+    "hint": "Une fois le 5 obtenu, quelles faces du second dé conviennent ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Succession de deux épreuves indépendantes. Représentation par un arbre ou un tableau. »"
+  },
+  {
+    "id": "EX-L046-E-01",
+    "skill_id": "L046",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "On lance une pièce truquée, qui donne pile avec la probabilité $0{,}8$, puis un dé équilibré à six faces. Quelle est la probabilité d'obtenir « pile et un nombre pair » ou « face et 6 » ? Donne sa valeur exacte.",
+    "image": null,
+    "answer": {
+      "value": "13/30"
+    },
+    "solution_steps": [
+      "La pièce et le dé sont deux épreuves indépendantes : la probabilité d'un couple de résultats est un produit.",
+      "$P(\\text{pile et pair}) = 0{,}8 \\times \\dfrac{1}{2} = \\dfrac{2}{5}$ et $P(\\text{face et 6}) = 0{,}2 \\times \\dfrac{1}{6} = \\dfrac{1}{30}$.",
+      "Ces deux évènements sont incompatibles : $\\dfrac{2}{5} + \\dfrac{1}{30} = \\dfrac{12}{30} + \\dfrac{1}{30} = \\dfrac{13}{30}$.",
+      "Erreur à éviter : prendre $0{,}8$ pour la probabilité de face ; face a pour probabilité $1 - 0{,}8 = 0{,}2$."
+    ],
+    "hint": "Calcule la probabilité de chaque couple par un produit, puis ajoute.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, présentation : « modéliser des cas simples d’expériences aléatoires à plusieurs épreuves indépendantes ; »"
+  },
+  {
+    "id": "EX-L046-E-02",
+    "skill_id": "L046",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une roue s'arrête sur le rouge ou non. On la fait tourner, puis on lance un dé équilibré à six faces, indépendamment. On obtient « rouge, puis 5 ou 6 » avec la probabilité $0{,}13$. Quelle est la probabilité de « pas rouge, puis un nombre pair » ? Donne-la en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.305,
+      "accepted": [
+        "30,5 %",
+        "30,5%"
+      ]
+    },
+    "solution_steps": [
+      "Notons $R$ « la roue s'arrête sur le rouge » et $D$ « le dé donne 5 ou 6 » : $P(D) = \\dfrac{2}{6} = \\dfrac{1}{3}$ et $P(R \\cap D) = 0{,}13$.",
+      "$P_D(R) = \\dfrac{P(R \\cap D)}{P(D)} = 0{,}13 \\times 3 = 0{,}39$ ; les deux épreuves sont indépendantes, donc $P(R) = P_D(R) = 0{,}39$.",
+      "$P(\\bar{R}) = 1 - 0{,}39 = 0{,}61$, et la probabilité d'un nombre pair au dé est $\\dfrac{3}{6} = \\dfrac{1}{2}$.",
+      "La probabilité cherchée est $0{,}61 \\times \\dfrac{1}{2} = 0{,}305$.",
+      "Erreur à éviter : multiplier $0{,}13$ par $\\dfrac{1}{3}$ au lieu de diviser par $\\dfrac{1}{3}$, ou garder $0{,}39$ au lieu de passer au contraire."
+    ],
+    "hint": "Trouve d'abord la probabilité du rouge : écris $P_D(R)$ comme un quotient.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, présentation : « modéliser des cas simples d’expériences aléatoires à plusieurs épreuves indépendantes ; »"
+  },
+  {
+    "id": "EX-L046-M-01",
+    "skill_id": "L046",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une roue donne 1, 2 ou 3 avec les probabilités respectives $0{,}41$, $0{,}39$ et $0{,}2$. On la fait tourner, puis on lance un dé équilibré à quatre faces (1 à 4). Quelle est la probabilité que le dé dépasse strictement le nombre de la roue ? Donne-la en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.5525,
+      "accepted": [
+        "55,25 %",
+        "55,25%"
+      ]
+    },
+    "solution_steps": [
+      "La roue et le dé sont deux épreuves indépendantes : la probabilité d'un couple de résultats est un produit.",
+      "Si la roue donne 1, le dé convient pour 2, 3 ou 4 : $0{,}41 \\times \\dfrac{3}{4} = 0{,}3075$.",
+      "Si la roue donne 2, le dé convient pour 3 ou 4 : $0{,}39 \\times \\dfrac{2}{4} = 0{,}195$. Si la roue donne 3, seul 4 convient : $0{,}2 \\times \\dfrac{1}{4} = 0{,}05$.",
+      "Ces cas sont incompatibles : la probabilité cherchée est $0{,}3075 + 0{,}195 + 0{,}05 = 0{,}5525$.",
+      "Erreur à éviter : compter les couples sans les pondérer ; les résultats de la roue ne sont pas équiprobables."
+    ],
+    "hint": "Distingue les trois résultats de la roue, puis compte les faces du dé qui conviennent.",
+    "estimated_duration_s": 130,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, présentation : « modéliser des cas simples d’expériences aléatoires à plusieurs épreuves indépendantes ; »"
+  },
+  {
+    "id": "EX-L046-M-02",
+    "skill_id": "L046",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Une urne contient 6 boules rouges et 2 vertes. On tire deux boules l'une après l'autre. Vrai ou faux : tirer deux vertes est plus probable avec remise de la première boule que sans remise.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Avec remise, les deux tirages sont indépendants : $P = \\dfrac{2}{8} \\times \\dfrac{2}{8} = \\dfrac{4}{64} = \\dfrac{1}{16}$.",
+      "Sans remise, si la première boule est verte, il reste 1 verte parmi 7 boules : $P = \\dfrac{2}{8} \\times \\dfrac{1}{7} = \\dfrac{2}{56} = \\dfrac{1}{28}$.",
+      "$\\dfrac{1}{16} = \\dfrac{7}{112}$ et $\\dfrac{1}{28} = \\dfrac{4}{112}$ : la probabilité est plus grande avec remise. C'est vrai.",
+      "Erreur à éviter : garder les mêmes probabilités au second tirage sans remise ; on trouverait deux fois $\\dfrac{1}{16}$."
+    ],
+    "hint": "Calcule la probabilité dans les deux cas, avec un arbre pour chacun.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Succession de deux épreuves indépendantes. Représentation par un arbre ou un tableau. »"
+  }
+]

@@ -1,0 +1,161 @@
+[
+  {
+    "id": "EX-L044-D-01",
+    "skill_id": "L044",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On lance un dé équilibré à six faces. Quelle famille d'évènements forme une partition de l'univers ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\{1 ; 2 ; 3\\}$, $\\{3 ; 4\\}$ et $\\{5 ; 6\\}$",
+        "misconception": "L'élève oublie que les évènements doivent être incompatibles : 3 est dans deux d'entre eux."
+      },
+      {
+        "key": "b",
+        "text": "$\\{1 ; 2\\}$ et $\\{4 ; 5 ; 6\\}$",
+        "misconception": "L'élève oublie que la réunion doit être l'univers : la face 3 manque."
+      },
+      {
+        "key": "c",
+        "text": "« pair », « impair » et $\\{6\\}$",
+        "misconception": "L'élève ne voit pas que 6 est à la fois pair et dans $\\{6\\}$."
+      },
+      {
+        "key": "d",
+        "text": "$\\{1 ; 2\\}$, $\\{3 ; 4 ; 5\\}$ et $\\{6\\}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Une partition de l'univers est formée d'évènements deux à deux incompatibles dont la réunion est l'univers $\\{1 ; 2 ; 3 ; 4 ; 5 ; 6\\}$.",
+      "$\\{1 ; 2\\}$, $\\{3 ; 4 ; 5\\}$ et $\\{6\\}$ n'ont aucune issue commune, et chaque face est dans l'un d'eux : c'est une partition.",
+      "Les autres familles ont une issue commune (3, ou 6) ou oublient une issue (3)."
+    ],
+    "hint": "Chaque face doit être dans un évènement de la famille, et dans un seul.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Partition de l’univers (systèmes complets d’évènements). Formule des probabilités totales. »"
+  },
+  {
+    "id": "EX-L044-D-02",
+    "skill_id": "L044",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On sait que $P(B) = 0{,}63$ et $P(A \\cap B) = 0{,}19$. Que vaut $P(\\bar{A} \\cap B)$ ? Donne-la en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.44,
+      "accepted": [
+        "44 %",
+        "44%"
+      ]
+    },
+    "solution_steps": [
+      "$A$ et $\\bar{A}$ forment une partition de l'univers : $P(B) = P(A \\cap B) + P(\\bar{A} \\cap B)$.",
+      "Donc $P(\\bar{A} \\cap B) = 0{,}63 - 0{,}19 = 0{,}44$."
+    ],
+    "hint": "$B$ se réalise soit avec $A$, soit avec $\\bar{A}$.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Partition de l’univers (systèmes complets d’évènements). Formule des probabilités totales. »"
+  },
+  {
+    "id": "EX-L044-E-01",
+    "skill_id": "L044",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Léa prend le bus 1, 2 ou 3 avec les probabilités $0{,}69$, $0{,}11$ et $0{,}2$. Elle est en retard avec la probabilité $0{,}02$ en bus 1, $0{,}1$ en bus 2 et $0{,}0468$ tous bus confondus. Quelle est la probabilité qu'elle prenne le bus 3 et soit en retard ? Donne-la en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.022,
+      "accepted": [
+        "2,2 %",
+        "2,2%"
+      ]
+    },
+    "solution_steps": [
+      "Notons $B_1$, $B_2$, $B_3$ « Léa prend le bus 1, 2, 3 » et $R$ « elle est en retard ». $B_1$, $B_2$ et $B_3$ forment une partition de l'univers.",
+      "Probabilités totales : $P(R) = P(B_1 \\cap R) + P(B_2 \\cap R) + P(B_3 \\cap R)$.",
+      "$P(B_1 \\cap R) = 0{,}69 \\times 0{,}02 = 0{,}0138$ et $P(B_2 \\cap R) = 0{,}11 \\times 0{,}1 = 0{,}011$.",
+      "Donc $P(B_3 \\cap R) = 0{,}0468 - 0{,}0138 - 0{,}011 = 0{,}022$.",
+      "Erreur à éviter : retrancher $0{,}02$ et $0{,}1$ sans les multiplier par $0{,}69$ et $0{,}11$, ou diviser par $0{,}2$ : on obtiendrait $P_{B_3}(R) = 0{,}11$, qui n'est pas demandée."
+    ],
+    "hint": "Écris $P(R)$ par la formule des probabilités totales : un seul terme est inconnu.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Dans des cas simples, calculer une probabilité à l’aide de la formule des probabilités totales. »"
+  },
+  {
+    "id": "EX-L044-E-02",
+    "skill_id": "L044",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Les évènements $A$ et $\\bar{A}$ ont la même probabilité, et $P(B) = 0{,}435$. Que vaut la somme $P_A(B) + P_{\\bar{A}}(B)$ ? Donne-la en écriture décimale (tape le nombre seul).",
+    "image": null,
+    "answer": {
+      "value": 0.87
+    },
+    "solution_steps": [
+      "$P(A) = P(\\bar{A}) = 0{,}5$, puisque leur somme vaut 1.",
+      "Probabilités totales : $P(B) = 0{,}5 \\times P_A(B) + 0{,}5 \\times P_{\\bar{A}}(B)$.",
+      "En multipliant les deux membres par 2 : $2 \\times P(B) = P_A(B) + P_{\\bar{A}}(B)$.",
+      "Donc $P_A(B) + P_{\\bar{A}}(B) = 2 \\times 0{,}435 = 0{,}87$."
+    ],
+    "hint": "Que valent $P(A)$ et $P(\\bar{A})$ ? Écris ensuite la formule des probabilités totales.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Dans des cas simples, calculer une probabilité à l’aide de la formule des probabilités totales. »"
+  },
+  {
+    "id": "EX-L044-M-01",
+    "skill_id": "L044",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "On sait que $P(A) = 0{,}2$, $P_A(B) = 0{,}33$ et $P_B(A) = 0{,}275$. Calcule $P_{\\bar{A}}(B)$, en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.2175,
+      "accepted": [
+        "21,75 %",
+        "21,75%"
+      ]
+    },
+    "solution_steps": [
+      "$P(A \\cap B) = P(A) \\times P_A(B) = 0{,}2 \\times 0{,}33 = 0{,}066$.",
+      "$P_B(A) = \\dfrac{P(A \\cap B)}{P(B)}$, donc $P(B) = \\dfrac{0{,}066}{0{,}275} = 0{,}24$.",
+      "Probabilités totales : $P(\\bar{A} \\cap B) = P(B) - P(A \\cap B) = 0{,}24 - 0{,}066 = 0{,}174$.",
+      "$P_{\\bar{A}}(B) = \\dfrac{0{,}174}{0{,}8} = 0{,}2175$.",
+      "Erreur à éviter : prendre $P(B) = 0{,}275$ en confondant $P_B(A)$ et $P(B)$, ou oublier de diviser par $P(\\bar{A}) = 0{,}8$."
+    ],
+    "hint": "Commence par $P(A \\cap B)$, puis tire $P(B)$ de $P_B(A)$.",
+    "estimated_duration_s": 140,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Dans des cas simples, calculer une probabilité à l’aide de la formule des probabilités totales. »"
+  },
+  {
+    "id": "EX-L044-M-02",
+    "skill_id": "L044",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Trois évènements $A_1$, $A_2$ et $A_3$ forment une partition de l'univers, et $P_{A_1}(B) = P_{A_2}(B) = P_{A_3}(B) = 0{,}045$. Vrai ou faux : $P(B) = 0{,}045$, quelles que soient les probabilités de $A_1$, $A_2$ et $A_3$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Probabilités totales : $P(B) = P(A_1) \\times 0{,}045 + P(A_2) \\times 0{,}045 + P(A_3) \\times 0{,}045$.",
+      "Les trois termes ont le facteur commun $0{,}045$ : $P(B) = 0{,}045 \\times (P(A_1) + P(A_2) + P(A_3))$.",
+      "$A_1$, $A_2$ et $A_3$ forment une partition : $P(A_1) + P(A_2) + P(A_3) = 1$. Donc $P(B) = 0{,}045$ : c'est vrai.",
+      "Erreur à éviter : additionner les probabilités conditionnelles ; on trouverait $0{,}135$, ce qui conclurait à tort « faux »."
+    ],
+    "hint": "Écris la formule des probabilités totales, puis mets $0{,}045$ en facteur.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Dans des cas simples, calculer une probabilité à l’aide de la formule des probabilités totales. »"
+  }
+]

@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 4914,
+    "total_exercises": 4974,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -119145,6 +119145,186 @@
       "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, Capacités attendues : « Calculer des probabilités conditionnelles lorsque les évènements sont présentés sous forme de tableau croisé d’effectifs (tirage au sort avec équiprobabilité d’un individu dans une population) ou d’un arbre de probabilité. »"
     },
     {
+      "id": "EX-L015-D-01",
+      "skill_id": "L015",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "L'arbre pondéré ci-dessous décrit deux évènements $A$ et $B$. Vrai ou faux : $A$ et $B$ sont indépendants.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 164\" width=\"360\" height=\"164\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Arbre pondéré à deux niveaux : A puis B ou non B, et non A puis B ou non B</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"14.0\" cy=\"84.0\" r=\"3\" fill=\"#334155\"/><line x1=\"18.0\" y1=\"84.0\" x2=\"168.8\" y2=\"48.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"178.0\" y=\"53.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"111.5\" y=\"56.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,47</text><line x1=\"187.2\" y1=\"48.0\" x2=\"332.8\" y2=\"30.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"35.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"277.5\" y=\"31.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,71</text><line x1=\"187.2\" y1=\"48.0\" x2=\"328.7\" y2=\"66.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"71.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"338.8\" y1=\"56.3\" x2=\"345.2\" y2=\"56.3\" stroke=\"#334155\" stroke-width=\"1.5\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"274.9\" y=\"75.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,29</text><line x1=\"18.0\" y1=\"84.0\" x2=\"168.8\" y2=\"120.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"178.0\" y=\"125.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Ā</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"111.5\" y=\"122.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,53</text><line x1=\"187.2\" y1=\"120.0\" x2=\"332.8\" y2=\"102.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"107.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"277.5\" y=\"103.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,71</text><line x1=\"187.2\" y1=\"120.0\" x2=\"328.7\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"143.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"338.8\" y1=\"128.3\" x2=\"345.2\" y2=\"128.3\" stroke=\"#334155\" stroke-width=\"1.5\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"274.9\" y=\"147.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,29</text></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Les deux chemins qui mènent à $B$ donnent $P(A \\cap B) = 0{,}47 \\times 0{,}71 = 0{,}3337$ et $P(\\bar{A} \\cap B) = 0{,}53 \\times 0{,}71 = 0{,}3763$.",
+        "$B$ est réalisé par l'un ou l'autre de ces chemins : $P(B) = 0{,}3337 + 0{,}3763 = 0{,}71$.",
+        "Ainsi $P_A(B) = 0{,}71 = P(B)$ : $A$ et $B$ sont indépendants. C'est vrai.",
+        "Erreur à éviter : confondre indépendants et incompatibles. Ici $P(A \\cap B) = 0{,}3337$ n'est pas nulle, et $A$ et $B$ sont pourtant indépendants."
+      ],
+      "hint": "Calcule $P(B)$ avec les deux chemins qui mènent à $B$, puis compare-la à $P_A(B)$.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Savoir utiliser ou justifier l’indépendance de deux évènements. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-L015-D-02",
+      "skill_id": "L015",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Deux évènements $A$ et $B$ sont indépendants, avec $P(A) = 0{,}64$ et $P(B) = 0{,}37$. Que vaut $P_A(\\bar{B})$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$0{,}4032$",
+          "misconception": "L'élève calcule $P(A \\cap \\bar{B})$ au lieu de $P_A(\\bar{B})$."
+        },
+        {
+          "key": "b",
+          "text": "$0{,}37$",
+          "misconception": "L'élève donne $P(B)$ et oublie de passer au contraire de $B$."
+        },
+        {
+          "key": "c",
+          "text": "$0{,}63$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$0{,}36$",
+          "misconception": "L'élève prend la probabilité du contraire de $A$."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "$A$ et $B$ sont indépendants, donc $A$ et $\\bar{B}$ le sont aussi : $P_A(\\bar{B}) = P(\\bar{B})$.",
+        "$P(\\bar{B}) = 1 - 0{,}37 = 0{,}63$, donc $P_A(\\bar{B}) = 0{,}63$.",
+        "Erreur à éviter : confondre $P_A(\\bar{B})$ et $P(A \\cap \\bar{B}) = 0{,}64 \\times 0{,}63 = 0{,}4032$."
+      ],
+      "hint": "Savoir que $A$ est réalisé change-t-il la probabilité de $\\bar{B}$ ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Objectifs : « deux évènements A et B sont dits indépendants si la probabilité conditionnelle de A sachant B est égale à la probabilité de A (sous réserve de la non-nullité de celle de B). »"
+    },
+    {
+      "id": "EX-L015-E-01",
+      "skill_id": "L015",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "On choisit au hasard un des 175 adhérents d'une médiathèque. $L$ est l'évènement « il emprunte des livres audio », $J$ l'évènement « il a moins de 25 ans ». Pour quelle valeur de $x$ les évènements $L$ et $J$ sont-ils indépendants ?\n\n$$\\begin{array}{|c|c|c|c|} \\hline  & J & \\text{non } J & \\text{Total} \\\\ \\hline L & x &  & 70 \\\\ \\hline \\text{non } L &  &  & 105 \\\\ \\hline \\text{Total} & 35 & 140 & 175 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": 14
+      },
+      "solution_steps": [
+        "$P(L) = \\dfrac{70}{175} = 0{,}4$ et $P(J) = \\dfrac{35}{175} = 0{,}2$.",
+        "$L$ et $J$ sont indépendants si et seulement si $P(L \\cap J) = P(L) \\times P(J) = 0{,}4 \\times 0{,}2 = 0{,}08$.",
+        "Or $P(L \\cap J) = \\dfrac{x}{175}$ : il faut $x = 0{,}08 \\times 175 = 14$.",
+        "Vérification : $P_L(J) = \\dfrac{14}{70} = 0{,}2 = P(J)$."
+      ],
+      "hint": "Calcule $P(L)$ et $P(J)$ : que doit valoir $P(L \\cap J)$ ?",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Savoir utiliser ou justifier l’indépendance de deux évènements. »"
+    },
+    {
+      "id": "EX-L015-E-02",
+      "skill_id": "L015",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Dans une entreprise, 57,5 % des salariés sont des femmes, et 27 % des hommes viennent à vélo. On tire un salarié au hasard, et l'on suppose que les évènements « être une femme » et « venir à vélo » sont indépendants. Quel pourcentage des femmes vient à vélo ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "57,5 %",
+          "misconception": "L'élève donne la part des femmes dans l'entreprise."
+        },
+        {
+          "key": "b",
+          "text": "27 %",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "73 %",
+          "misconception": "L'élève passe au contraire : il donne la part des hommes qui ne viennent pas à vélo."
+        },
+        {
+          "key": "d",
+          "text": "15,525 %",
+          "misconception": "L'élève calcule $P(F \\cap V)$, la part des salariés qui sont des femmes venant à vélo, au lieu de $P_F(V)$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Notons $F$ « être une femme » et $V$ « venir à vélo » ; « être un homme » est l'évènement $\\bar{F}$.",
+        "$F$ et $V$ sont indépendants, donc $\\bar{F}$ et $V$ le sont aussi : $P_{\\bar{F}}(V) = P(V)$, soit $P(V) = 0{,}27$.",
+        "Par indépendance de $F$ et $V$, $P_{F}(V) = P(V) = 0{,}27$ : 27 % des femmes viennent à vélo.",
+        "Erreur à éviter : calculer $P(F \\cap V) = 0{,}575 \\times 0{,}27$, qui est la part des salariés qui sont des femmes venant à vélo, et non la part des femmes qui viennent à vélo."
+      ],
+      "hint": "Que dit l'indépendance de $F$ et $V$ sur $P_{F}(V)$ ? Et celle de $\\bar{F}$ et $V$ ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Savoir utiliser ou justifier l’indépendance de deux évènements. »"
+    },
+    {
+      "id": "EX-L015-M-01",
+      "skill_id": "L015",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Deux évènements $A$ et $B$ sont indépendants, avec $P(A \\cap B) = 0{,}085$ et $P(A \\cap \\bar{B}) = 0{,}165$. Calcule $P(B)$, en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.34,
+        "accepted": [
+          "34 %",
+          "34%"
+        ]
+      },
+      "solution_steps": [
+        "$A$ est réalisé soit avec $B$, soit avec $\\bar{B}$, et ces deux cas sont incompatibles : $P(A) = 0{,}085 + 0{,}165 = 0{,}25$.",
+        "$P_A(B) = \\dfrac{P(A \\cap B)}{P(A)} = \\dfrac{0{,}085}{0{,}25} = 0{,}34$.",
+        "$A$ et $B$ sont indépendants : $P(B) = P_A(B) = 0{,}34$.",
+        "Erreur à éviter : diviser par $0{,}165$ au lieu de $P(A)$, ou prendre $P(B) = 0{,}085$, qui est $P(A \\cap B)$."
+      ],
+      "hint": "Commence par $P(A)$, puis calcule $P_A(B)$.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Indépendance de deux évènements. »"
+    },
+    {
+      "id": "EX-L015-M-02",
+      "skill_id": "L015",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Dans l'arbre pondéré ci-dessous, les évènements $A$ et $B$ sont indépendants. Quelle est la probabilité qu'un seul des deux évènements $A$ et $B$ soit réalisé ? Donne la valeur exacte, en écriture décimale.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 164\" width=\"360\" height=\"164\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Arbre pondéré à deux niveaux ; les branches issues de non A portent un point d'interrogation</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"14.0\" cy=\"84.0\" r=\"3\" fill=\"#334155\"/><line x1=\"18.0\" y1=\"84.0\" x2=\"168.8\" y2=\"48.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"178.0\" y=\"53.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"111.5\" y=\"56.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,23</text><line x1=\"187.2\" y1=\"48.0\" x2=\"332.8\" y2=\"30.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"35.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"277.5\" y=\"31.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,14</text><line x1=\"187.2\" y1=\"48.0\" x2=\"328.7\" y2=\"66.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"71.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"338.8\" y1=\"56.3\" x2=\"345.2\" y2=\"56.3\" stroke=\"#334155\" stroke-width=\"1.5\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"274.9\" y=\"75.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,86</text><line x1=\"18.0\" y1=\"84.0\" x2=\"168.8\" y2=\"120.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"178.0\" y=\"125.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Ā</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"111.5\" y=\"122.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,77</text><line x1=\"187.2\" y1=\"120.0\" x2=\"332.8\" y2=\"102.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"107.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"277.5\" y=\"103.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">?</text><line x1=\"187.2\" y1=\"120.0\" x2=\"328.7\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"143.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"338.8\" y1=\"128.3\" x2=\"345.2\" y2=\"128.3\" stroke=\"#334155\" stroke-width=\"1.5\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"274.9\" y=\"147.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">?</text></svg>",
+      "answer": {
+        "value": 0.3056,
+        "accepted": [
+          "30,56 %",
+          "30,56%"
+        ]
+      },
+      "solution_steps": [
+        "$A$ et $B$ sont indépendants : $P(B) = P_A(B) = 0{,}14$. $\\bar{A}$ et $B$ le sont aussi : $P_{\\bar{A}}(B) = P(B) = 0{,}14$.",
+        "Un seul des deux est réalisé pour les chemins $A \\cap \\bar{B}$ et $\\bar{A} \\cap B$.",
+        "$P(A \\cap \\bar{B}) = 0{,}23 \\times 0{,}86 = 0{,}1978$ et $P(\\bar{A} \\cap B) = 0{,}77 \\times 0{,}14 = 0{,}1078$.",
+        "La probabilité cherchée est $0{,}1978 + 0{,}1078 = 0{,}3056$.",
+        "Erreur à éviter : porter $0{,}77$ ou $0{,}23$ sur les branches issues de $\\bar{A}$ ; elles portent des probabilités sachant $\\bar{A}$."
+      ],
+      "hint": "Avec l'indépendance, que valent les branches issues de $\\bar{A}$ ? Quels chemins conviennent ?",
+      "estimated_duration_s": 110,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Savoir utiliser ou justifier l’indépendance de deux évènements. »",
+      "methode": "image"
+    },
+    {
       "id": "EX-L016-D-01",
       "skill_id": "L016",
       "level": "decouverte",
@@ -119542,6 +119722,653 @@
       "estimated_duration_s": 100,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+    },
+    {
+      "id": "EX-L017-D-01",
+      "skill_id": "L017",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Un joueur tire cinq fois au panier. $N$ est la variable aléatoire égale au nombre de paniers réussis. Que signifie l'évènement $\\{N \\leqslant 3\\}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le joueur réussit au moins 3 paniers.",
+          "misconception": "L'élève traduit $\\leqslant$ par « au moins »."
+        },
+        {
+          "key": "b",
+          "text": "Le joueur réussit au plus 3 paniers.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Le joueur réussit moins de 3 paniers.",
+          "misconception": "L'élève exclut la borne 3."
+        },
+        {
+          "key": "d",
+          "text": "Le joueur réussit exactement 3 paniers.",
+          "misconception": "L'élève confond $\\{N \\leqslant 3\\}$ et $\\{N = 3\\}$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "$\\{N \\leqslant 3\\}$ est réalisé quand $N$ vaut 0, 1, 2 ou 3.",
+        "Le joueur réussit donc au plus 3 paniers."
+      ],
+      "hint": "Le symbole $\\leqslant$ se lit « inférieur ou égal ».",
+      "estimated_duration_s": 30,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Interpréter en situation et utiliser les notations {X = a}, {X ⩽ a}, P(X = a), P(X ⩽ a). Passer du registre de la langue naturelle au registre symbolique et inversement. »"
+    },
+    {
+      "id": "EX-L017-D-02",
+      "skill_id": "L017",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "On lance deux dés à quatre faces, numérotées de 1 à 4. Une partie coûte 5 € ; le joueur reçoit, en euros, le double du plus grand des deux nombres obtenus. $G$ est la variable aléatoire égale au gain algébrique du joueur (somme reçue moins la mise). Que vaut $G$ pour l'issue $(2 ; 4)$ ?",
+      "image": null,
+      "answer": {
+        "value": 3,
+        "unit": "€"
+      },
+      "solution_steps": [
+        "Pour l'issue $(2 ; 4)$, le plus grand nombre est 4 : le joueur reçoit $2 \\times 4 = 8$ €.",
+        "Son gain algébrique est $8 - 5 = 3$ : $G$ vaut 3 pour cette issue.",
+        "Erreur à éviter : oublier la mise, et répondre 8."
+      ],
+      "hint": "Calcule la somme reçue, puis retranche la mise.",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Modéliser une situation à l’aide d’une variable aléatoire. »"
+    },
+    {
+      "id": "EX-L017-E-01",
+      "skill_id": "L017",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "On répète six fois une expérience ; $X$ est la variable aléatoire égale au nombre de succès, qui prend les valeurs entières de 0 à 6. Quel évènement est le contraire de $\\{X \\geqslant 3\\}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\{X \\leqslant 3\\}$",
+          "misconception": "L'élève garde la borne 3, qui réalise déjà $\\{X \\geqslant 3\\}$."
+        },
+        {
+          "key": "b",
+          "text": "$\\{X < 2\\}$",
+          "misconception": "L'élève oublie la valeur 2."
+        },
+        {
+          "key": "c",
+          "text": "$\\{X \\leqslant 2\\}$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$\\{X > 3\\}$",
+          "misconception": "L'élève croit que le contraire de « au moins 3 » est « plus de 3 » : il retire seulement la borne."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Le contraire de $\\{X \\geqslant 3\\}$ est $\\{X < 3\\}$.",
+        "$X$ ne prend que des valeurs entières : $\\{X < 3\\}$ est réalisé quand $X$ vaut 0, 1 ou 2, c'est l'évènement $\\{X \\leqslant 2\\}$.",
+        "Erreur à éviter : garder la borne 3 dans le contraire."
+      ],
+      "hint": "Quelles valeurs de $X$ ne réalisent pas $\\{X \\geqslant 3\\}$ ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Interpréter en situation et utiliser les notations {X = a}, {X ⩽ a}, P(X = a), P(X ⩽ a). Passer du registre de la langue naturelle au registre symbolique et inversement. »"
+    },
+    {
+      "id": "EX-L017-E-02",
+      "skill_id": "L017",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une partie coûte 4 €. Selon le résultat, le joueur reçoit une somme fixe, et la variable aléatoire $G$, gain algébrique (somme reçue moins la mise), prend les valeurs $-4$, 2 et 11. Quelle somme, en euros, le joueur reçoit-il quand l'évènement $\\{G = 11\\}$ est réalisé ?",
+      "image": null,
+      "answer": {
+        "value": 15,
+        "unit": "€"
+      },
+      "solution_steps": [
+        "Le gain algébrique est la somme reçue moins la mise : $G = S - 4$, où $S$ est la somme reçue.",
+        "$\\{G = 11\\}$ correspond à $S - 4 = 11$, soit $S = 15$ €.",
+        "Erreur à éviter : répondre 11, qui est le gain, et non la somme reçue."
+      ],
+      "hint": "Le gain algébrique tient compte de la mise.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Variable aléatoire réelle : modélisation du résultat numérique d’une expérience aléatoire ; formalisation comme fonction définie sur l’univers et à valeurs réelles. »"
+    },
+    {
+      "id": "EX-L017-M-01",
+      "skill_id": "L017",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Dans un jeu, le gain algébrique $G$ d'une partie, en euros, prend les valeurs $-2$ ; $1{,}5$ et $4$. Vrai ou faux : les évènements $\\{G > 1\\}$ et $\\{G \\geqslant 1{,}5\\}$ sont le même évènement.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "$\\{G > 1\\}$ est réalisé quand $G$ vaut $1{,}5$ ou $4$.",
+        "$\\{G \\geqslant 1{,}5\\}$ est réalisé quand $G$ vaut $1{,}5$ ou $4$.",
+        "Les deux évènements sont réalisés par les mêmes valeurs de $G$, donc par les mêmes issues : c'est le même évènement. C'est vrai.",
+        "Erreur à éviter : raisonner sur tous les nombres entre 1 et $1{,}5$ ; seules comptent les valeurs que $G$ prend vraiment."
+      ],
+      "hint": "Liste les valeurs de $G$ qui réalisent chaque évènement.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Interpréter en situation et utiliser les notations {X = a}, {X ⩽ a}, P(X = a), P(X ⩽ a). Passer du registre de la langue naturelle au registre symbolique et inversement. »"
+    },
+    {
+      "id": "EX-L017-M-02",
+      "skill_id": "L017",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "On tire successivement cinq boules, avec remise, dans une urne ; $R$ est la variable aléatoire égale au nombre de boules rouges obtenues, qui prend les valeurs entières de 0 à 5. Quel évènement est réalisé exactement quand $\\{R > 1\\}$ et $\\{R < 5\\}$ le sont tous les deux ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\{2 \\leqslant R \\leqslant 4\\}$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$\\{1 \\leqslant R \\leqslant 5\\}$",
+          "misconception": "L'élève garde les bornes 1 et 5, qui ne réalisent pas les évènements."
+        },
+        {
+          "key": "c",
+          "text": "$\\{1 < R \\leqslant 5\\}$",
+          "misconception": "L'élève garde la borne 5, exclue par $\\{R < 5\\}$."
+        },
+        {
+          "key": "d",
+          "text": "$\\{2 \\leqslant R < 4\\}$",
+          "misconception": "L'élève oublie la valeur 4."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "$\\{R > 1\\}$ est réalisé pour $R$ égal à 2, 3, 4 ou 5 ; $\\{R < 5\\}$ pour $R$ égal à 0, 1, 2, 3 ou 4.",
+        "Les deux le sont pour $R$ égal à 2, 3 ou 4.",
+        "$R$ ne prend que des valeurs entières : c'est l'évènement $\\{2 \\leqslant R \\leqslant 4\\}$."
+      ],
+      "hint": "Liste les valeurs de $R$ qui réalisent chacun des deux évènements.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Interpréter en situation et utiliser les notations {X = a}, {X ⩽ a}, P(X = a), P(X ⩽ a). Passer du registre de la langue naturelle au registre symbolique et inversement. »"
+    },
+    {
+      "id": "EX-L018-D-01",
+      "skill_id": "L018",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Une variable aléatoire $X$ prend les valeurs 0, 1, 2 et 3. Vrai ou faux : le tableau ci-dessous peut être la loi de probabilité de $X$.\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline a & 0 & 1 & 2 & 3 \\\\ \\hline P(X = a) & 0{,}17 & 0{,}36 & 0{,}31 & 0{,}21 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Les probabilités d'une loi ont pour somme 1.",
+        "Ici, $0{,}17 + 0{,}36 + 0{,}31 + 0{,}21 = 1{,}05$.",
+        "La somme dépasse 1 : ce tableau ne peut pas être une loi de probabilité. C'est faux.",
+        "Erreur à éviter : se contenter de vérifier que chaque nombre est compris entre 0 et 1."
+      ],
+      "hint": "Fais la somme des probabilités du tableau.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Déterminer la loi de probabilité d’une variable aléatoire. »"
+    },
+    {
+      "id": "EX-L018-D-02",
+      "skill_id": "L018",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Une variable aléatoire $X$ prend les valeurs 1, 2, 3 et 4. On sait que $P(X \\leqslant 2) = 0{,}51$ et $P(X = 1) = 0{,}12$. Que vaut $P(X = 2)$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$0{,}39$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$0{,}51$",
+          "misconception": "L'élève confond $P(X \\leqslant 2)$ et $P(X = 2)$."
+        },
+        {
+          "key": "c",
+          "text": "$0{,}63$",
+          "misconception": "L'élève ajoute $P(X = 1)$ au lieu de la retrancher : $0{,}51 + 0{,}12$."
+        },
+        {
+          "key": "d",
+          "text": "$0{,}49$",
+          "misconception": "L'élève calcule $1 - 0{,}51$, la probabilité de $\\{X > 2\\}$."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "$X$ ne prend que les valeurs 1, 2, 3 et 4 : $\\{X \\leqslant 2\\}$ est réalisé quand $X$ vaut 1 ou 2.",
+        "$P(X \\leqslant 2) = P(X = 1) + P(X = 2)$, donc $P(X = 2) = 0{,}51 - 0{,}12 = 0{,}39$."
+      ],
+      "hint": "Quelles valeurs de $X$ réalisent $\\{X \\leqslant 2\\}$ ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Déterminer la loi de probabilité d’une variable aléatoire. »"
+    },
+    {
+      "id": "EX-L018-E-01",
+      "skill_id": "L018",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "La loi d'une variable aléatoire $X$ est donnée par le tableau ci-dessous. Quelle est la plus petite valeur $a$ prise par $X$ telle que $P(X \\leqslant a) \\geqslant 0{,}5$ ?\n\n$$\\begin{array}{|c|c|} \\hline a & P(X = a) \\\\ \\hline 0 & 0{,}07 \\\\ \\hline 1 & 0{,}32 \\\\ \\hline 2 & 0{,}31 \\\\ \\hline 3 & 0{,}2 \\\\ \\hline 4 & 0{,}1 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": 2
+      },
+      "solution_steps": [
+        "$P(X \\leqslant 0) = 0{,}07$, puis $P(X \\leqslant 1) = 0{,}07 + 0{,}32 = 0{,}39$.",
+        "$P(X \\leqslant 2) = 0{,}39 + 0{,}31 = 0{,}7$.",
+        "$0{,}39 < 0{,}5$ et $0{,}7 \\geqslant 0{,}5$ : la plus petite valeur est $a = 2$.",
+        "Erreur à éviter : prendre la valeur la plus probable, 1, sans cumuler les probabilités."
+      ],
+      "hint": "Ajoute les probabilités de gauche à droite jusqu'à atteindre $0{,}5$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Déterminer la loi de probabilité d’une variable aléatoire. »"
+    },
+    {
+      "id": "EX-L018-E-02",
+      "skill_id": "L018",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une urne contient 2 boules rouges ($R$) et 5 noires ($N$). On tire deux boules l'une après l'autre, sans remise (arbre ci-dessous). $X$ est la variable aléatoire égale au nombre de boules rouges tirées. Calcule $P(X = 1)$ ; donne sa valeur exacte.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 186\" width=\"360\" height=\"186\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Arbre de deux tirages sans remise, boules R et N, probabilités sur les branches</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"14.0\" cy=\"106.0\" r=\"3\" fill=\"#334155\"/><line x1=\"18.0\" y1=\"106.0\" x2=\"168.8\" y2=\"70.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"178.0\" y=\"75.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">R</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"111.5\" y=\"78.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2/7</text><line x1=\"187.2\" y1=\"70.0\" x2=\"332.8\" y2=\"52.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"57.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">R</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"277.5\" y=\"53.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1/6</text><line x1=\"187.2\" y1=\"70.0\" x2=\"332.8\" y2=\"88.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"93.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">N</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"277.5\" y=\"97.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">5/6</text><line x1=\"18.0\" y1=\"106.0\" x2=\"168.8\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"178.0\" y=\"147.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">N</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"111.5\" y=\"144.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">5/7</text><line x1=\"187.2\" y1=\"142.0\" x2=\"332.8\" y2=\"124.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"129.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">R</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"277.5\" y=\"125.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2/6</text><line x1=\"187.2\" y1=\"142.0\" x2=\"332.8\" y2=\"160.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"165.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">N</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"277.5\" y=\"169.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4/6</text><text x=\"178.0\" y=\"18.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#94a3b8\">1re boule</text><text x=\"327.0\" y=\"18.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#94a3b8\">2e boule</text></svg>",
+      "answer": {
+        "value": "10/21"
+      },
+      "solution_steps": [
+        "$\\{X = 1\\}$ est réalisé par deux chemins : « $R$ puis $N$ » et « $N$ puis $R$ ».",
+        "$P(R \\text{ puis } N) = \\dfrac{2}{7} \\times \\dfrac{5}{6} = \\dfrac{10}{42}$ et $P(N \\text{ puis } R) = \\dfrac{5}{7} \\times \\dfrac{2}{6} = \\dfrac{10}{42}$.",
+        "$P(X = 1) = \\dfrac{10}{42} + \\dfrac{10}{42} = \\dfrac{20}{42} = \\dfrac{10}{21}$.",
+        "Erreur à éviter : ne compter qu'un des deux chemins ($\\dfrac{5}{21}$), ou oublier que la boule n'est pas remise."
+      ],
+      "hint": "Quels chemins de l'arbre donnent exactement une boule rouge ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Déterminer la loi de probabilité d’une variable aléatoire. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-L018-M-01",
+      "skill_id": "L018",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une variable aléatoire $X$ prend les valeurs 1, 2, 3 et 4, et $P(X = k)$ est proportionnelle à $k$ : $P(X = 1) = c$, $P(X = 2) = 2c$, $P(X = 3) = 3c$ et $P(X = 4) = 4c$, où $c$ est un réel. Calcule $P(X \\geqslant 3)$, en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.7,
+        "accepted": [
+          "70 %",
+          "70%"
+        ]
+      },
+      "solution_steps": [
+        "Les probabilités de la loi ont pour somme 1 : $c + 2c + 3c + 4c = 10c = 1$, donc $c = 0{,}1$.",
+        "$P(X \\geqslant 3) = P(X = 3) + P(X = 4) = 0{,}3 + 0{,}4 = 0{,}7$.",
+        "Erreur à éviter : oublier que la somme des probabilités vaut 1, ou ne compter que $P(X = 4)$."
+      ],
+      "hint": "Utilise la somme des probabilités pour trouver $c$.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Déterminer la loi de probabilité d’une variable aléatoire. »"
+    },
+    {
+      "id": "EX-L018-M-02",
+      "skill_id": "L018",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une variable aléatoire $X$ prend les valeurs 1, 2, 3 et 4. On sait que $P(X \\geqslant 2) = 0{,}96$ et $P(X \\leqslant 3) = 0{,}63$. Quelle est la probabilité que $X$ prenne la valeur 2 ou la valeur 3 ? Donne-la en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.59,
+        "accepted": [
+          "59 %",
+          "59%"
+        ]
+      },
+      "solution_steps": [
+        "$X$ ne prend que les valeurs 1, 2, 3 et 4 : le contraire de $\\{X \\geqslant 2\\}$ est $\\{X = 1\\}$, donc $P(X = 1) = 1 - 0{,}96 = 0{,}04$.",
+        "De même, le contraire de $\\{X \\leqslant 3\\}$ est $\\{X = 4\\}$, donc $P(X = 4) = 1 - 0{,}63 = 0{,}37$.",
+        "Les probabilités de la loi ont pour somme 1 : $P(X = 2) + P(X = 3) = 1 - 0{,}04 - 0{,}37 = 0{,}59$.",
+        "Erreur à éviter : multiplier ou ajouter $0{,}96$ et $0{,}63$ ; les évènements $\\{X \\geqslant 2\\}$ et $\\{X \\leqslant 3\\}$ ont en commun les valeurs 2 et 3."
+      ],
+      "hint": "Quel est le contraire de $\\{X \\geqslant 2\\}$ ? Et celui de $\\{X \\leqslant 3\\}$ ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Déterminer la loi de probabilité d’une variable aléatoire. »"
+    },
+    {
+      "id": "EX-L019-D-01",
+      "skill_id": "L019",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "À la roue, on perd 1 € avec la probabilité $0{,}6$ et on gagne 2 € sinon. Aux cartes, on gagne 1 € avec la probabilité $0{,}75$ et on perd 4 € sinon. Pour jouer un grand nombre de parties, quelle réponse donne le bon jeu avec la bonne raison ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Les cartes, car on y gagne plus souvent.",
+          "misconception": "L'élève regarde la probabilité de gagner, pas l'espérance."
+        },
+        {
+          "key": "b",
+          "text": "Les cartes, car le gain moyen par partie y est le plus grand.",
+          "misconception": "L'élève compte la perte des cartes comme un gain : $1 \\times 0{,}75 + 4 \\times 0{,}25 = 1{,}75$ €, plus que $0{,}2$ €."
+        },
+        {
+          "key": "c",
+          "text": "Les deux se valent : chacun a une issue gagnante et une perdante.",
+          "misconception": "L'élève compte les issues sans les pondérer."
+        },
+        {
+          "key": "d",
+          "text": "La roue, car le gain moyen par partie y est le plus grand.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Roue : $E(G_1) = -1 \\times 0{,}6 + 2 \\times 0{,}4 = -0{,}6 + 0{,}8 = 0{,}2$ €.",
+        "Cartes : $E(G_2) = 1 \\times 0{,}75 - 4 \\times 0{,}25 = 0{,}75 - 1 = -0{,}25$ €.",
+        "Sur un grand nombre de parties, le gain moyen par partie est proche de l'espérance : il vaut mieux choisir la roue, même si l'on y gagne moins souvent."
+      ],
+      "hint": "Calcule l'espérance du gain de chaque jeu.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Capacités attendues : « Calculer et interpréter en contexte l'espérance d'une variable aléatoire discrète. »"
+    },
+    {
+      "id": "EX-L019-D-02",
+      "skill_id": "L019",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Dans un jeu, le gain algébrique $G$ d'une partie a pour espérance $E(G) = -0{,}38$ €. Quel gain total, en euros, le joueur peut-il prévoir en moyenne sur 400 parties ?",
+      "image": null,
+      "answer": {
+        "value": -152,
+        "unit": "€"
+      },
+      "solution_steps": [
+        "Sur un grand nombre de parties, le gain moyen par partie est proche de $E(G) = -0{,}38$ €.",
+        "Sur 400 parties, le gain total est donc proche de $400 \\times (-0{,}38) = -152$ € : le joueur perd environ 152 €.",
+        "Erreur à éviter : oublier le signe ; un gain total de $-152$ € est une perte."
+      ],
+      "hint": "L'espérance est le gain moyen par partie.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Capacités attendues : « Calculer et interpréter en contexte l'espérance d'une variable aléatoire discrète. »"
+    },
+    {
+      "id": "EX-L019-E-01",
+      "skill_id": "L019",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "À une roue, on perd 4 € avec la probabilité $0{,}3$, on gagne 5 € avec la probabilité $p$, et on gagne 1 € sinon. Pour quelle valeur de $p$ le jeu est-il équitable ? Donne $p$ en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.125,
+        "accepted": [
+          "12,5 %",
+          "12,5%"
+        ]
+      },
+      "solution_steps": [
+        "Le gain algébrique $G$ prend les valeurs $-4$, 1 et 5, avec les probabilités $0{,}3$, $0{,}7 - p$ et $p$ : leur somme vaut 1.",
+        "$E(G) = -4 \\times 0{,}3 + 1 \\times (0{,}7 - p) + 5 \\times p = -1{,}2 + 0{,}7 - p + 5p = -0{,}5 + 4p$.",
+        "Le jeu est équitable quand $E(G) = 0$ : $4p = 0{,}5$, donc $p = 0{,}125$.",
+        "Vérification : $P(G = 1) = 0{,}7 - 0{,}125 = 0{,}575$ et $-1{,}2 + 0{,}575 + 0{,}625 = 0$.",
+        "Erreur à éviter : garder $0{,}7$ pour la probabilité de gagner 1 € ; on trouverait $p = 0{,}1$, et les probabilités n'auraient plus pour somme 1."
+      ],
+      "hint": "Écris la probabilité de gagner 1 € à l'aide de $p$, puis $E(G)$ en fonction de $p$.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Utiliser la notion d’espérance dans une résolution de problème (mise pour un jeu équitable, etc.). »"
+    },
+    {
+      "id": "EX-L019-E-02",
+      "skill_id": "L019",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une roue a un secteur « jackpot » qui sort avec la probabilité $0{,}17$. L'organisateur augmente de 4 € la somme reçue pour le jackpot, sans rien changer d'autre. De combien d'euros l'espérance du gain algébrique augmente-t-elle ?",
+      "image": null,
+      "answer": {
+        "value": 0.68,
+        "unit": "€"
+      },
+      "solution_steps": [
+        "Dans $E(G)$, le jackpot intervient par le terme $g \\times 0{,}17$, où $g$ est le gain algébrique du jackpot ; les autres termes ne changent pas.",
+        "$g$ augmente de 4 : ce terme augmente de $4 \\times 0{,}17 = 0{,}68$.",
+        "L'espérance augmente donc de $0{,}68$ €.",
+        "Erreur à éviter : répondre 4 € : le jackpot ne sort qu'avec la probabilité $0{,}17$."
+      ],
+      "hint": "Quel terme de la somme qui donne $E(G)$ change ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Utiliser la notion d’espérance dans une résolution de problème (mise pour un jeu équitable, etc.). »"
+    },
+    {
+      "id": "EX-L019-M-01",
+      "skill_id": "L019",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une équipe marque 0, 1 ou 2 buts par match ; $X$ est la variable aléatoire égale au nombre de buts d'un match. On sait que $P(X = 0) = 0{,}22$ et $E(X) = 1{,}31$. Calcule $P(X = 2)$, en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.53,
+        "accepted": [
+          "53 %",
+          "53%"
+        ]
+      },
+      "solution_steps": [
+        "Les probabilités ont pour somme 1 : $P(X = 1) + P(X = 2) = 1 - 0{,}22 = 0{,}78$.",
+        "$E(X) = 0 \\times 0{,}22 + 1 \\times P(X = 1) + 2 \\times P(X = 2) = (P(X = 1) + P(X = 2)) + P(X = 2) = 0{,}78 + P(X = 2)$.",
+        "Donc $P(X = 2) = 1{,}31 - 0{,}78 = 0{,}53$, et $P(X = 1) = 0{,}78 - 0{,}53 = 0{,}25$.",
+        "Erreur à éviter : diviser $E(X)$ par 2, ou oublier que les probabilités ont pour somme 1."
+      ],
+      "hint": "Écris $E(X)$ avec $P(X = 1)$ et $P(X = 2)$, puis utilise leur somme.",
+      "estimated_duration_s": 140,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Capacités attendues : « Calculer et interpréter en contexte l'espérance d'une variable aléatoire discrète. »"
+    },
+    {
+      "id": "EX-L019-M-02",
+      "skill_id": "L019",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Le gain algébrique $G$ d'une partie a la loi donnée par le tableau ci-dessous. Vrai ou faux : le jeu est défavorable au joueur, et pourtant il a plus d'une chance sur deux de gagner de l'argent à une partie.\n\n$$\\begin{array}{|c|c|c|c|} \\hline a & -5 & 1 & 7 \\\\ \\hline P(G = a) & 0{,}36 & 0{,}58 & 0{,}06 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "$E(G) = -5 \\times 0{,}36 + 1 \\times 0{,}58 + 7 \\times 0{,}06 = -1{,}8 + 0{,}58 + 0{,}42 = -0{,}8$, négatif : le jeu est défavorable au joueur.",
+        "Le joueur gagne de l'argent quand $G$ vaut 1 ou 7 : $P(G > 0) = 0{,}58 + 0{,}06 = 0{,}64$, plus que $0{,}5$.",
+        "Les deux affirmations sont justes : c'est vrai. Une espérance négative dit que le gain moyen sur beaucoup de parties est négatif, pas que le joueur perd souvent.",
+        "Erreur à éviter : faire la moyenne des valeurs, $\\dfrac{-5 + 1 + 7}{3} = 1$, qui ferait croire le jeu favorable."
+      ],
+      "hint": "Calcule $E(G)$, puis $P(G > 0)$.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Utiliser la notion d’espérance dans une résolution de problème (mise pour un jeu équitable, etc.). »"
+    },
+    {
+      "id": "EX-L020-D-01",
+      "skill_id": "L020",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Une variable aléatoire $X$ vérifie $E(X) = 2{,}5$ et $V(X) = 2{,}75$. Que vaut $E(X^2)$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$5{,}25$",
+          "misconception": "L'élève ajoute $E(X)$ au lieu de son carré : $2{,}75 + 2{,}5$."
+        },
+        {
+          "key": "b",
+          "text": "$7{,}75$",
+          "misconception": "L'élève double $E(X)$ au lieu de l'élever au carré : $2{,}75 + 2 \\times 2{,}5$."
+        },
+        {
+          "key": "c",
+          "text": "$9$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$3{,}5$",
+          "misconception": "L'élève retranche au lieu d'ajouter : $6{,}25 - 2{,}75$."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Formule de König-Huygens : $V(X) = E(X^2) - (E(X))^2$.",
+        "Donc $E(X^2) = V(X) + (E(X))^2 = 2{,}75 + 6{,}25 = 9$."
+      ],
+      "hint": "Écris la formule de König-Huygens.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Formule de König-Huygens. »"
+    },
+    {
+      "id": "EX-L020-D-02",
+      "skill_id": "L020",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Une variable aléatoire $X$ vérifie $E(X) = 5$ et $E(X^2) = 29$. Vrai ou faux : $V(X) = 24$.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Formule de König-Huygens : $V(X) = E(X^2) - (E(X))^2 = 29 - 25 = 4$.",
+        "$V(X) = 4$, pas 24 : c'est faux.",
+        "Erreur à éviter : retrancher $E(X)$ au lieu de son carré ; on trouverait $29 - 5 = 24$."
+      ],
+      "hint": "Dans la formule de König-Huygens, $E(X)$ est élevée au carré.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Formule de König-Huygens. »"
+    },
+    {
+      "id": "EX-L020-E-01",
+      "skill_id": "L020",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une variable aléatoire $X$ prend les valeurs 0 et $a$, avec $a > 0$, chacune avec la probabilité $\\dfrac{1}{2}$. Son écart type vaut $7{,}5$. Que vaut $a$ ?",
+      "image": null,
+      "answer": {
+        "value": 15
+      },
+      "solution_steps": [
+        "$E(X) = 0 \\times \\dfrac{1}{2} + a \\times \\dfrac{1}{2} = \\dfrac{a}{2}$.",
+        "Les écarts à l'espérance valent $-\\dfrac{a}{2}$ et $\\dfrac{a}{2}$ : $V(X) = \\dfrac{1}{2} \\times \\dfrac{a^2}{4} + \\dfrac{1}{2} \\times \\dfrac{a^2}{4} = \\dfrac{a^2}{4}$.",
+        "$\\sigma(X) = \\sqrt{\\dfrac{a^2}{4}} = \\dfrac{a}{2}$, car $a > 0$.",
+        "$\\dfrac{a}{2} = 7{,}5$ donne $a = 15$."
+      ],
+      "hint": "Calcule $E(X)$, puis $V(X)$ en fonction de $a$.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Calculer une espérance, une variance, un écart type. »"
+    },
+    {
+      "id": "EX-L020-E-02",
+      "skill_id": "L020",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une variable aléatoire $Y$ prend les valeurs 0, 5 et 10, avec $P(Y = 0) = P(Y = 10) = p$. On sait que $V(Y) = 10$. Que vaut $p$ ? Donne-le en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.2,
+        "accepted": [
+          "20 %",
+          "20%"
+        ]
+      },
+      "solution_steps": [
+        "$P(Y = 5) = 1 - 2p$, d'où $E(Y) = 0 \\times p + 5 \\times (1 - 2p) + 10 \\times p = 5$.",
+        "Les écarts à l'espérance valent $-5$, 0 et 5 : $V(Y) = p \\times 25 + (1 - 2p) \\times 0 + p \\times 25 = 50p$.",
+        "$50p = 10$ donne $p = 0{,}2$.",
+        "Erreur à éviter : diviser par le nombre de valeurs, ou oublier les carrés des écarts ; la variance tient compte des probabilités."
+      ],
+      "hint": "Calcule d'abord $E(Y)$, puis écris $V(Y)$ en fonction de $p$.",
+      "estimated_duration_s": 110,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Espérance, variance, écart type d’une variable aléatoire. »"
+    },
+    {
+      "id": "EX-L020-M-01",
+      "skill_id": "L020",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une variable aléatoire $X$ prend les valeurs 1 et 11, et $E(X) = 3{,}5$. Calcule $V(X)$.",
+      "image": null,
+      "answer": {
+        "value": 18.75
+      },
+      "solution_steps": [
+        "Notons $p = P(X = 11)$ ; alors $P(X = 1) = 1 - p$ et $E(X) = 1 \\times (1 - p) + 11p = 1 + 10p$.",
+        "$1 + 10p = 3{,}5$ donne $p = 0{,}25$.",
+        "$V(X) = 0{,}75 \\times (1 - 3{,}5)^2 + 0{,}25 \\times (11 - 3{,}5)^2 = 0{,}75 \\times 6{,}25 + 0{,}25 \\times 56{,}25 = 4{,}6875 + 14{,}0625 = 18{,}75$.",
+        "Erreur à éviter : prendre $\\dfrac{1}{2}$ pour chaque valeur ; l'espérance vaudrait alors 6, et non $3{,}5$."
+      ],
+      "hint": "Commence par trouver $P(X = 11)$ grâce à l'espérance.",
+      "estimated_duration_s": 130,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Capacités attendues : « Calculer une espérance, une variance, un écart type. »"
+    },
+    {
+      "id": "EX-L020-M-02",
+      "skill_id": "L020",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : il existe une variable aléatoire $X$ telle que $E(X) = 4$ et $E(X^2) = 15$.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Si une telle variable existait, la formule de König-Huygens donnerait $V(X) = E(X^2) - (E(X))^2 = 15 - 16 = -1$.",
+        "Or une variance est une somme de termes $P(X = a) \\times (a - E(X))^2$, tous positifs ou nuls : elle ne peut pas être négative.",
+        "Une telle variable n'existe pas : c'est faux."
+      ],
+      "hint": "Que donnerait la formule de König-Huygens ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Formule de König-Huygens. »"
     },
     {
       "id": "EX-L024-D-01",
@@ -122314,6 +123141,783 @@
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Seconde, Statistiques et probabilités, Probabilités, présentation : « introduire la notion de probabilité conditionnelle, sous-jacente dans toute modélisation probabiliste, et mettre en évidence la problématique de l’inversion des conditionnements ; »"
+    },
+    {
+      "id": "EX-L044-D-01",
+      "skill_id": "L044",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "On lance un dé équilibré à six faces. Quelle famille d'évènements forme une partition de l'univers ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\{1 ; 2 ; 3\\}$, $\\{3 ; 4\\}$ et $\\{5 ; 6\\}$",
+          "misconception": "L'élève oublie que les évènements doivent être incompatibles : 3 est dans deux d'entre eux."
+        },
+        {
+          "key": "b",
+          "text": "$\\{1 ; 2\\}$ et $\\{4 ; 5 ; 6\\}$",
+          "misconception": "L'élève oublie que la réunion doit être l'univers : la face 3 manque."
+        },
+        {
+          "key": "c",
+          "text": "« pair », « impair » et $\\{6\\}$",
+          "misconception": "L'élève ne voit pas que 6 est à la fois pair et dans $\\{6\\}$."
+        },
+        {
+          "key": "d",
+          "text": "$\\{1 ; 2\\}$, $\\{3 ; 4 ; 5\\}$ et $\\{6\\}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Une partition de l'univers est formée d'évènements deux à deux incompatibles dont la réunion est l'univers $\\{1 ; 2 ; 3 ; 4 ; 5 ; 6\\}$.",
+        "$\\{1 ; 2\\}$, $\\{3 ; 4 ; 5\\}$ et $\\{6\\}$ n'ont aucune issue commune, et chaque face est dans l'un d'eux : c'est une partition.",
+        "Les autres familles ont une issue commune (3, ou 6) ou oublient une issue (3)."
+      ],
+      "hint": "Chaque face doit être dans un évènement de la famille, et dans un seul.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Partition de l’univers (systèmes complets d’évènements). Formule des probabilités totales. »"
+    },
+    {
+      "id": "EX-L044-D-02",
+      "skill_id": "L044",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "On sait que $P(B) = 0{,}63$ et $P(A \\cap B) = 0{,}19$. Que vaut $P(\\bar{A} \\cap B)$ ? Donne-la en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.44,
+        "accepted": [
+          "44 %",
+          "44%"
+        ]
+      },
+      "solution_steps": [
+        "$A$ et $\\bar{A}$ forment une partition de l'univers : $P(B) = P(A \\cap B) + P(\\bar{A} \\cap B)$.",
+        "Donc $P(\\bar{A} \\cap B) = 0{,}63 - 0{,}19 = 0{,}44$."
+      ],
+      "hint": "$B$ se réalise soit avec $A$, soit avec $\\bar{A}$.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Partition de l’univers (systèmes complets d’évènements). Formule des probabilités totales. »"
+    },
+    {
+      "id": "EX-L044-E-01",
+      "skill_id": "L044",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Léa prend le bus 1, 2 ou 3 avec les probabilités $0{,}69$, $0{,}11$ et $0{,}2$. Elle est en retard avec la probabilité $0{,}02$ en bus 1, $0{,}1$ en bus 2 et $0{,}0468$ tous bus confondus. Quelle est la probabilité qu'elle prenne le bus 3 et soit en retard ? Donne-la en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.022,
+        "accepted": [
+          "2,2 %",
+          "2,2%"
+        ]
+      },
+      "solution_steps": [
+        "Notons $B_1$, $B_2$, $B_3$ « Léa prend le bus 1, 2, 3 » et $R$ « elle est en retard ». $B_1$, $B_2$ et $B_3$ forment une partition de l'univers.",
+        "Probabilités totales : $P(R) = P(B_1 \\cap R) + P(B_2 \\cap R) + P(B_3 \\cap R)$.",
+        "$P(B_1 \\cap R) = 0{,}69 \\times 0{,}02 = 0{,}0138$ et $P(B_2 \\cap R) = 0{,}11 \\times 0{,}1 = 0{,}011$.",
+        "Donc $P(B_3 \\cap R) = 0{,}0468 - 0{,}0138 - 0{,}011 = 0{,}022$.",
+        "Erreur à éviter : retrancher $0{,}02$ et $0{,}1$ sans les multiplier par $0{,}69$ et $0{,}11$, ou diviser par $0{,}2$ : on obtiendrait $P_{B_3}(R) = 0{,}11$, qui n'est pas demandée."
+      ],
+      "hint": "Écris $P(R)$ par la formule des probabilités totales : un seul terme est inconnu.",
+      "estimated_duration_s": 110,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Dans des cas simples, calculer une probabilité à l’aide de la formule des probabilités totales. »"
+    },
+    {
+      "id": "EX-L044-E-02",
+      "skill_id": "L044",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Les évènements $A$ et $\\bar{A}$ ont la même probabilité, et $P(B) = 0{,}435$. Que vaut la somme $P_A(B) + P_{\\bar{A}}(B)$ ? Donne-la en écriture décimale (tape le nombre seul).",
+      "image": null,
+      "answer": {
+        "value": 0.87
+      },
+      "solution_steps": [
+        "$P(A) = P(\\bar{A}) = 0{,}5$, puisque leur somme vaut 1.",
+        "Probabilités totales : $P(B) = 0{,}5 \\times P_A(B) + 0{,}5 \\times P_{\\bar{A}}(B)$.",
+        "En multipliant les deux membres par 2 : $2 \\times P(B) = P_A(B) + P_{\\bar{A}}(B)$.",
+        "Donc $P_A(B) + P_{\\bar{A}}(B) = 2 \\times 0{,}435 = 0{,}87$."
+      ],
+      "hint": "Que valent $P(A)$ et $P(\\bar{A})$ ? Écris ensuite la formule des probabilités totales.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Dans des cas simples, calculer une probabilité à l’aide de la formule des probabilités totales. »"
+    },
+    {
+      "id": "EX-L044-M-01",
+      "skill_id": "L044",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "On sait que $P(A) = 0{,}2$, $P_A(B) = 0{,}33$ et $P_B(A) = 0{,}275$. Calcule $P_{\\bar{A}}(B)$, en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.2175,
+        "accepted": [
+          "21,75 %",
+          "21,75%"
+        ]
+      },
+      "solution_steps": [
+        "$P(A \\cap B) = P(A) \\times P_A(B) = 0{,}2 \\times 0{,}33 = 0{,}066$.",
+        "$P_B(A) = \\dfrac{P(A \\cap B)}{P(B)}$, donc $P(B) = \\dfrac{0{,}066}{0{,}275} = 0{,}24$.",
+        "Probabilités totales : $P(\\bar{A} \\cap B) = P(B) - P(A \\cap B) = 0{,}24 - 0{,}066 = 0{,}174$.",
+        "$P_{\\bar{A}}(B) = \\dfrac{0{,}174}{0{,}8} = 0{,}2175$.",
+        "Erreur à éviter : prendre $P(B) = 0{,}275$ en confondant $P_B(A)$ et $P(B)$, ou oublier de diviser par $P(\\bar{A}) = 0{,}8$."
+      ],
+      "hint": "Commence par $P(A \\cap B)$, puis tire $P(B)$ de $P_B(A)$.",
+      "estimated_duration_s": 140,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Dans des cas simples, calculer une probabilité à l’aide de la formule des probabilités totales. »"
+    },
+    {
+      "id": "EX-L044-M-02",
+      "skill_id": "L044",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Trois évènements $A_1$, $A_2$ et $A_3$ forment une partition de l'univers, et $P_{A_1}(B) = P_{A_2}(B) = P_{A_3}(B) = 0{,}045$. Vrai ou faux : $P(B) = 0{,}045$, quelles que soient les probabilités de $A_1$, $A_2$ et $A_3$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Probabilités totales : $P(B) = P(A_1) \\times 0{,}045 + P(A_2) \\times 0{,}045 + P(A_3) \\times 0{,}045$.",
+        "Les trois termes ont le facteur commun $0{,}045$ : $P(B) = 0{,}045 \\times (P(A_1) + P(A_2) + P(A_3))$.",
+        "$A_1$, $A_2$ et $A_3$ forment une partition : $P(A_1) + P(A_2) + P(A_3) = 1$. Donc $P(B) = 0{,}045$ : c'est vrai.",
+        "Erreur à éviter : additionner les probabilités conditionnelles ; on trouverait $0{,}135$, ce qui conclurait à tort « faux »."
+      ],
+      "hint": "Écris la formule des probabilités totales, puis mets $0{,}045$ en facteur.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Dans des cas simples, calculer une probabilité à l’aide de la formule des probabilités totales. »"
+    },
+    {
+      "id": "EX-L045-D-01",
+      "skill_id": "L045",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Une urne contient 4 boules blanches et 6 noires. On tire une boule, on la garde, puis on en tire une seconde ; un succès est « tirer une blanche ». Vrai ou faux : on répète deux épreuves de Bernoulli identiques et indépendantes.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Au premier tirage, la probabilité d'un succès est $\\dfrac{4}{10}$.",
+        "La boule n'est pas remise : si la première est blanche, la probabilité d'un succès au second tirage devient $\\dfrac{3}{9}$, sinon $\\dfrac{4}{9}$.",
+        "La probabilité d'un succès au second tirage dépend du résultat du premier : les deux épreuves ne sont pas indépendantes. C'est faux.",
+        "Avec remise, ce serait vrai : chaque tirage aurait la probabilité de succès $0{,}4$."
+      ],
+      "hint": "La probabilité de tirer une blanche est-elle la même au second tirage, quel que soit le premier ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Pour 𝑛 ⩽ 4, répétition de 𝑛 épreuves de Bernoulli indépendantes et identiques. »"
+    },
+    {
+      "id": "EX-L045-D-02",
+      "skill_id": "L045",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "On répète 4 fois une épreuve de Bernoulli, de façon identique et indépendante. Dans l'arbre de cette expérience, combien de chemins mènent à exactement 2 succès ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "8",
+          "misconception": "L'élève multiplie le nombre de succès par le nombre d'épreuves, $2 \\times 4$."
+        },
+        {
+          "key": "b",
+          "text": "12",
+          "misconception": "L'élève compte deux fois chaque chemin : 4 places pour un premier succès, puis 3 pour l'autre, sans voir que l'ordre des deux succès ne compte pas."
+        },
+        {
+          "key": "c",
+          "text": "16",
+          "misconception": "L'élève compte tous les chemins de l'arbre, $2 \\times 2 \\times 2 \\times 2$."
+        },
+        {
+          "key": "d",
+          "text": "6",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Un chemin à exactement 2 succès place les 2 succès parmi les 4 épreuves.",
+        "On les liste : SSEE, SESE, SEES, ESSE, ESES, EESS (S succès, E échec).",
+        "Il y en a 6."
+      ],
+      "hint": "Écris les chemins avec S et E : où peuvent être les deux S ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Phénomènes aléatoires, Capacités attendues : « Représenter par un arbre de probabilités la répétition de n épreuves aléatoires identiques et indépendantes de Bernoulli avec n ⩽ 4 afin de calculer des probabilités. »"
+    },
+    {
+      "id": "EX-L045-E-01",
+      "skill_id": "L045",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Un joueur tire au but trois fois ; à chaque tir, il marque avec la probabilité $0{,}75$, indépendamment des autres tirs. Quelle est la probabilité que son deuxième but soit marqué au troisième tir ? Donne la valeur exacte, en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.28125,
+        "accepted": [
+          "28,125 %",
+          "28,125%"
+        ]
+      },
+      "solution_steps": [
+        "Le deuxième but arrive au troisième tir : il marque au troisième tir, et exactement une fois sur les deux premiers.",
+        "Les chemins qui conviennent sont SES et ESS (S : but, E : tir manqué).",
+        "Chacun comporte deux buts et un tir manqué : sa probabilité est $0{,}75 \\times 0{,}75 \\times 0{,}25 = 0{,}140625$, l'ordre des facteurs ne comptant pas.",
+        "La probabilité cherchée est $2 \\times 0{,}140625 = 0{,}28125$.",
+        "Erreur à éviter : oublier le chemin ESS, ou ajouter le chemin SSE, où le deuxième but arrive au deuxième tir."
+      ],
+      "hint": "Écris les chemins de l'arbre où le troisième tir est le deuxième but.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Pour 𝑛 ⩽ 4, répétition de 𝑛 épreuves de Bernoulli indépendantes et identiques. »"
+    },
+    {
+      "id": "EX-L045-E-02",
+      "skill_id": "L045",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "On répète trois fois, de façon identique et indépendante, une épreuve de Bernoulli de probabilité de succès $0{,}56$ (arbre ci-dessous). Quelle est la probabilité que deux épreuves successives ne donnent jamais le même résultat ? Donne sa valeur exacte, en écriture décimale.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 308\" width=\"360\" height=\"308\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Arbre de trois épreuves de Bernoulli, succès S et échec E, issues écrites au bout des branches</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"14.0\" cy=\"156.0\" r=\"3\" fill=\"#334155\"/><line x1=\"18.0\" y1=\"156.0\" x2=\"101.8\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"110.9\" y=\"89.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">S</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"69.9\" y=\"106.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,56</text><line x1=\"120.1\" y1=\"84.0\" x2=\"198.7\" y2=\"48.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"207.8\" y=\"53.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">S</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"168.8\" y=\"56.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,56</text><line x1=\"217.0\" y1=\"48.0\" x2=\"295.6\" y2=\"30.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"304.7\" y=\"35.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">S</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"265.7\" y=\"31.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,56</text><line x1=\"217.0\" y1=\"48.0\" x2=\"295.6\" y2=\"66.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"304.7\" y=\"71.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"265.7\" y=\"75.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,44</text><line x1=\"120.1\" y1=\"84.0\" x2=\"198.7\" y2=\"120.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"207.8\" y=\"125.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"168.8\" y=\"122.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,44</text><line x1=\"217.0\" y1=\"120.0\" x2=\"295.6\" y2=\"102.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"304.7\" y=\"107.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">S</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"265.7\" y=\"103.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,56</text><line x1=\"217.0\" y1=\"120.0\" x2=\"295.6\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"304.7\" y=\"143.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"265.7\" y=\"147.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,44</text><line x1=\"18.0\" y1=\"156.0\" x2=\"101.8\" y2=\"228.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"110.9\" y=\"233.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"69.9\" y=\"216.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,44</text><line x1=\"120.1\" y1=\"228.0\" x2=\"198.7\" y2=\"192.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"207.8\" y=\"197.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">S</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"168.8\" y=\"200.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,56</text><line x1=\"217.0\" y1=\"192.0\" x2=\"295.6\" y2=\"174.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"304.7\" y=\"179.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">S</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"265.7\" y=\"175.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,56</text><line x1=\"217.0\" y1=\"192.0\" x2=\"295.6\" y2=\"210.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"304.7\" y=\"215.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"265.7\" y=\"219.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,44</text><line x1=\"120.1\" y1=\"228.0\" x2=\"198.7\" y2=\"264.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"207.8\" y=\"269.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"168.8\" y=\"266.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,44</text><line x1=\"217.0\" y1=\"264.0\" x2=\"295.6\" y2=\"246.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"304.7\" y=\"251.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">S</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"265.7\" y=\"247.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,56</text><line x1=\"217.0\" y1=\"264.0\" x2=\"295.6\" y2=\"282.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"304.7\" y=\"287.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"265.7\" y=\"291.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">0,44</text><text x=\"322.9\" y=\"35.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#94a3b8\">SSS</text><text x=\"322.9\" y=\"71.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#94a3b8\">SSE</text><text x=\"322.9\" y=\"107.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#94a3b8\">SES</text><text x=\"322.9\" y=\"143.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#94a3b8\">SEE</text><text x=\"322.9\" y=\"179.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#94a3b8\">ESS</text><text x=\"322.9\" y=\"215.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#94a3b8\">ESE</text><text x=\"322.9\" y=\"251.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#94a3b8\">EES</text><text x=\"322.9\" y=\"287.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#94a3b8\">EEE</text></svg>",
+      "answer": {
+        "value": 0.2464,
+        "accepted": [
+          "24,64 %",
+          "24,64%"
+        ]
+      },
+      "solution_steps": [
+        "Les issues où deux épreuves successives diffèrent toujours sont SES et ESE.",
+        "$P(\\text{SES}) = 0{,}56 \\times 0{,}44 \\times 0{,}56 = 0{,}137984$ et $P(\\text{ESE}) = 0{,}44 \\times 0{,}56 \\times 0{,}44 = 0{,}108416$.",
+        "La probabilité cherchée est $0{,}137984 + 0{,}108416 = 0{,}2464$.",
+        "Erreur à éviter : ne garder qu'une des deux issues, ou ajouter les probabilités le long d'un chemin au lieu de les multiplier."
+      ],
+      "hint": "Repère sur l'arbre les deux issues qui alternent.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Phénomènes aléatoires, Capacités attendues : « Représenter par un arbre de probabilités la répétition de n épreuves aléatoires identiques et indépendantes de Bernoulli avec n ⩽ 4 afin de calculer des probabilités. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-L045-M-01",
+      "skill_id": "L045",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "On répète 4 fois, de façon identique et indépendante, une épreuve de Bernoulli de probabilité de succès $0{,}6$. Quelle est la probabilité d'obtenir exactement deux succès, et que ces deux succès soient consécutifs ? Donne sa valeur exacte, en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.1728,
+        "accepted": [
+          "17,28 %",
+          "17,28%"
+        ]
+      },
+      "solution_steps": [
+        "Notons S un succès et E un échec. Les chemins à deux succès consécutifs sont SSEE, ESSE et EESS : il y en a 3.",
+        "Chacun comporte deux succès et deux échecs : sa probabilité est $0{,}6 \\times 0{,}6 \\times 0{,}4 \\times 0{,}4 = 0{,}0576$.",
+        "La probabilité cherchée est $3 \\times 0{,}0576 = 0{,}1728$.",
+        "Erreur à éviter : compter aussi des chemins où les deux succès ne se suivent pas, comme SESE."
+      ],
+      "hint": "Écris les chemins où les deux S se suivent.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, mathématiques intégrées à l'enseignement scientifique, Phénomènes aléatoires, Capacités attendues : « Représenter par un arbre de probabilités la répétition de n épreuves aléatoires identiques et indépendantes de Bernoulli avec n ⩽ 4 afin de calculer des probabilités. »"
+    },
+    {
+      "id": "EX-L045-M-02",
+      "skill_id": "L045",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "On répète 3 fois, de façon identique et indépendante, une épreuve de Bernoulli de probabilité de succès $\\dfrac{1}{4}$. Quelle est la probabilité d'obtenir au moins un succès et au moins un échec ? Donne sa valeur exacte.",
+      "image": null,
+      "answer": {
+        "value": "9/16",
+        "accepted": [
+          "0,5625",
+          "56,25 %",
+          "56,25%"
+        ]
+      },
+      "solution_steps": [
+        "Le contraire de « au moins un succès et au moins un échec » est « trois succès ou trois échecs ».",
+        "$P(\\text{SSS}) = \\dfrac{1}{4} \\times \\dfrac{1}{4} \\times \\dfrac{1}{4} = \\dfrac{1}{64}$ et $P(\\text{EEE}) = \\dfrac{3}{4} \\times \\dfrac{3}{4} \\times \\dfrac{3}{4} = \\dfrac{27}{64}$.",
+        "La probabilité cherchée est $1 - \\dfrac{1}{64} - \\dfrac{27}{64} = \\dfrac{36}{64} = \\dfrac{9}{16}$.",
+        "Erreur à éviter : prendre pour contraire « aucun succès » seulement : il manque l'issue SSS."
+      ],
+      "hint": "Quel est le contraire de l'évènement ? Il est réalisé par deux issues.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Modèle associé à une expérience aléatoire à plusieurs épreuves indépendantes : « Probabilité associée à la répétition d’épreuves aléatoires identiques et indépendantes de Bernoulli. »"
+    },
+    {
+      "id": "EX-L046-D-01",
+      "skill_id": "L046",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Une urne contient 4 boules bleues ($B$), 2 jaunes ($J$) et 3 vertes ($V$). On tire une boule, on la remet, puis on en tire une seconde. Quelle probabilité porte la branche « ? » de l'arbre ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 366\" width=\"360\" height=\"366\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Arbre de deux tirages, couleurs B, J, V ; seule la branche B du premier tirage porte sa probabilité, la branche J du second tirage après B porte un point d'interrogation</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"14.0\" cy=\"196.0\" r=\"3\" fill=\"#334155\"/><line x1=\"18.0\" y1=\"196.0\" x2=\"168.8\" y2=\"88.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"178.0\" y=\"93.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"111.5\" y=\"124.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4/9</text><line x1=\"187.2\" y1=\"88.0\" x2=\"332.8\" y2=\"52.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"57.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"187.2\" y1=\"88.0\" x2=\"332.8\" y2=\"88.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"93.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">J</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"277.5\" y=\"83.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">?</text><line x1=\"187.2\" y1=\"88.0\" x2=\"332.8\" y2=\"124.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"129.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">V</text><line x1=\"18.0\" y1=\"196.0\" x2=\"168.8\" y2=\"196.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"178.0\" y=\"201.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">J</text><line x1=\"187.2\" y1=\"196.0\" x2=\"332.8\" y2=\"160.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"165.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"187.2\" y1=\"196.0\" x2=\"332.8\" y2=\"196.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"201.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">J</text><line x1=\"187.2\" y1=\"196.0\" x2=\"332.8\" y2=\"232.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"237.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">V</text><line x1=\"18.0\" y1=\"196.0\" x2=\"168.8\" y2=\"304.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"178.0\" y=\"309.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">V</text><line x1=\"187.2\" y1=\"304.0\" x2=\"332.8\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"273.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"187.2\" y1=\"304.0\" x2=\"332.8\" y2=\"304.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"309.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">J</text><line x1=\"187.2\" y1=\"304.0\" x2=\"332.8\" y2=\"340.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"345.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">V</text><text x=\"178.0\" y=\"18.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#94a3b8\">1er tirage</text><text x=\"323.1\" y=\"18.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#94a3b8\">2e tirage</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\dfrac{2}{9}$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$\\dfrac{1}{4}$",
+          "misconception": "L'élève enlève la première boule de l'urne, alors qu'elle a été remise : $\\dfrac{2}{8}$."
+        },
+        {
+          "key": "c",
+          "text": "$\\dfrac{1}{3}$",
+          "misconception": "L'élève ne compte que les trois couleurs, comme si elles étaient également probables."
+        },
+        {
+          "key": "d",
+          "text": "$\\dfrac{2}{5}$",
+          "misconception": "L'élève ne compte que les boules qui ne sont pas bleues."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "La première boule est remise : l'urne contient de nouveau 4 bleues, 2 jaunes et 3 vertes au second tirage.",
+        "La probabilité de tirer une jaune au second tirage ne dépend pas du premier : elle vaut $\\dfrac{2}{9}$.",
+        "Erreur à éviter : retirer la boule bleue de l'urne ($\\dfrac{2}{8}$) alors qu'elle a été remise."
+      ],
+      "hint": "Que contient l'urne au moment du second tirage ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Représenter la succession de deux épreuves indépendantes par un arbre ou un tableau. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-L046-D-02",
+      "skill_id": "L046",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "On lance deux fois un dé équilibré à six faces. Vrai ou faux : sachant que le premier lancer donne 5, la somme vaut au moins 10 avec la probabilité $\\dfrac{1}{3}$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Les deux lancers sont deux épreuves indépendantes : le second dé donne chaque face avec la probabilité $\\dfrac{1}{6}$, quel que soit le premier.",
+        "Le premier lancer donne 5 : la somme vaut au moins 10 si le second donne 5 ou 6.",
+        "La probabilité cherchée est $\\dfrac{2}{6} = \\dfrac{1}{3}$ : c'est vrai.",
+        "Erreur à éviter : calculer la probabilité de « 5 puis 5 ou 6 », $\\dfrac{2}{36} = \\dfrac{1}{18}$, au lieu de la probabilité sachant que le premier lancer donne 5 ; ou compter parmi les 36 couples sans tenir compte du premier lancer, $\\dfrac{6}{36} = \\dfrac{1}{6}$."
+      ],
+      "hint": "Une fois le 5 obtenu, quelles faces du second dé conviennent ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Succession de deux épreuves indépendantes. Représentation par un arbre ou un tableau. »"
+    },
+    {
+      "id": "EX-L046-E-01",
+      "skill_id": "L046",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "On lance une pièce truquée, qui donne pile avec la probabilité $0{,}8$, puis un dé équilibré à six faces. Quelle est la probabilité d'obtenir « pile et un nombre pair » ou « face et 6 » ? Donne sa valeur exacte.",
+      "image": null,
+      "answer": {
+        "value": "13/30"
+      },
+      "solution_steps": [
+        "La pièce et le dé sont deux épreuves indépendantes : la probabilité d'un couple de résultats est un produit.",
+        "$P(\\text{pile et pair}) = 0{,}8 \\times \\dfrac{1}{2} = \\dfrac{2}{5}$ et $P(\\text{face et 6}) = 0{,}2 \\times \\dfrac{1}{6} = \\dfrac{1}{30}$.",
+        "Ces deux évènements sont incompatibles : $\\dfrac{2}{5} + \\dfrac{1}{30} = \\dfrac{12}{30} + \\dfrac{1}{30} = \\dfrac{13}{30}$.",
+        "Erreur à éviter : prendre $0{,}8$ pour la probabilité de face ; face a pour probabilité $1 - 0{,}8 = 0{,}2$."
+      ],
+      "hint": "Calcule la probabilité de chaque couple par un produit, puis ajoute.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, présentation : « modéliser des cas simples d’expériences aléatoires à plusieurs épreuves indépendantes ; »"
+    },
+    {
+      "id": "EX-L046-E-02",
+      "skill_id": "L046",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une roue s'arrête sur le rouge ou non. On la fait tourner, puis on lance un dé équilibré à six faces, indépendamment. On obtient « rouge, puis 5 ou 6 » avec la probabilité $0{,}13$. Quelle est la probabilité de « pas rouge, puis un nombre pair » ? Donne-la en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.305,
+        "accepted": [
+          "30,5 %",
+          "30,5%"
+        ]
+      },
+      "solution_steps": [
+        "Notons $R$ « la roue s'arrête sur le rouge » et $D$ « le dé donne 5 ou 6 » : $P(D) = \\dfrac{2}{6} = \\dfrac{1}{3}$ et $P(R \\cap D) = 0{,}13$.",
+        "$P_D(R) = \\dfrac{P(R \\cap D)}{P(D)} = 0{,}13 \\times 3 = 0{,}39$ ; les deux épreuves sont indépendantes, donc $P(R) = P_D(R) = 0{,}39$.",
+        "$P(\\bar{R}) = 1 - 0{,}39 = 0{,}61$, et la probabilité d'un nombre pair au dé est $\\dfrac{3}{6} = \\dfrac{1}{2}$.",
+        "La probabilité cherchée est $0{,}61 \\times \\dfrac{1}{2} = 0{,}305$.",
+        "Erreur à éviter : multiplier $0{,}13$ par $\\dfrac{1}{3}$ au lieu de diviser par $\\dfrac{1}{3}$, ou garder $0{,}39$ au lieu de passer au contraire."
+      ],
+      "hint": "Trouve d'abord la probabilité du rouge : écris $P_D(R)$ comme un quotient.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, présentation : « modéliser des cas simples d’expériences aléatoires à plusieurs épreuves indépendantes ; »"
+    },
+    {
+      "id": "EX-L046-M-01",
+      "skill_id": "L046",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une roue donne 1, 2 ou 3 avec les probabilités respectives $0{,}41$, $0{,}39$ et $0{,}2$. On la fait tourner, puis on lance un dé équilibré à quatre faces (1 à 4). Quelle est la probabilité que le dé dépasse strictement le nombre de la roue ? Donne-la en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.5525,
+        "accepted": [
+          "55,25 %",
+          "55,25%"
+        ]
+      },
+      "solution_steps": [
+        "La roue et le dé sont deux épreuves indépendantes : la probabilité d'un couple de résultats est un produit.",
+        "Si la roue donne 1, le dé convient pour 2, 3 ou 4 : $0{,}41 \\times \\dfrac{3}{4} = 0{,}3075$.",
+        "Si la roue donne 2, le dé convient pour 3 ou 4 : $0{,}39 \\times \\dfrac{2}{4} = 0{,}195$. Si la roue donne 3, seul 4 convient : $0{,}2 \\times \\dfrac{1}{4} = 0{,}05$.",
+        "Ces cas sont incompatibles : la probabilité cherchée est $0{,}3075 + 0{,}195 + 0{,}05 = 0{,}5525$.",
+        "Erreur à éviter : compter les couples sans les pondérer ; les résultats de la roue ne sont pas équiprobables."
+      ],
+      "hint": "Distingue les trois résultats de la roue, puis compte les faces du dé qui conviennent.",
+      "estimated_duration_s": 130,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, présentation : « modéliser des cas simples d’expériences aléatoires à plusieurs épreuves indépendantes ; »"
+    },
+    {
+      "id": "EX-L046-M-02",
+      "skill_id": "L046",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Une urne contient 6 boules rouges et 2 vertes. On tire deux boules l'une après l'autre. Vrai ou faux : tirer deux vertes est plus probable avec remise de la première boule que sans remise.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Avec remise, les deux tirages sont indépendants : $P = \\dfrac{2}{8} \\times \\dfrac{2}{8} = \\dfrac{4}{64} = \\dfrac{1}{16}$.",
+        "Sans remise, si la première boule est verte, il reste 1 verte parmi 7 boules : $P = \\dfrac{2}{8} \\times \\dfrac{1}{7} = \\dfrac{2}{56} = \\dfrac{1}{28}$.",
+        "$\\dfrac{1}{16} = \\dfrac{7}{112}$ et $\\dfrac{1}{28} = \\dfrac{4}{112}$ : la probabilité est plus grande avec remise. C'est vrai.",
+        "Erreur à éviter : garder les mêmes probabilités au second tirage sans remise ; on trouverait deux fois $\\dfrac{1}{16}$."
+      ],
+      "hint": "Calcule la probabilité dans les deux cas, avec un arbre pour chacun.",
+      "estimated_duration_s": 110,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Succession de deux épreuves indépendantes. Représentation par un arbre ou un tableau. »"
+    },
+    {
+      "id": "EX-L047-D-01",
+      "skill_id": "L047",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "On tire une boule au hasard dans une urne. Quelle situation est modélisée par la loi de Bernoulli de paramètre $0{,}3$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "6 rouges et 14 noires ; $X$ vaut 1 si la boule est noire, 0 sinon",
+          "misconception": "L'élève prend pour paramètre la probabilité de l'échec : ici $P(X = 1) = 0{,}7$."
+        },
+        {
+          "key": "b",
+          "text": "6 rouges et 14 noires ; $X$ vaut 1 si la boule est rouge, 0 sinon",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "6 rouges et 20 noires ; $X$ vaut 1 si la boule est noire, 0 sinon",
+          "misconception": "L'élève lit $0{,}3$ dans le rapport du nombre de rouges au nombre de noires, et ne voit pas que $X$ code la noire : ici $P(X = 1) = \\dfrac{20}{26} = \\dfrac{10}{13}$."
+        },
+        {
+          "key": "d",
+          "text": "6 rouges et 14 noires ; $X$ est le nombre de rouges en deux tirages",
+          "misconception": "L'élève ne voit pas que cette variable prend trois valeurs, 0, 1 et 2."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Une variable de Bernoulli vaut 1 en cas de succès et 0 en cas d'échec ; son paramètre est la probabilité du succès.",
+        "Avec 6 boules rouges et 14 noires, la probabilité de tirer une rouge est $\\dfrac{6}{20} = 0{,}3$ : $X$, qui vaut 1 pour une rouge et 0 sinon, suit la loi de Bernoulli de paramètre $0{,}3$.",
+        "Erreur à éviter : prendre pour paramètre la probabilité de l'échec, ou le rapport du nombre de boules rouges au nombre de boules noires."
+      ],
+      "hint": "Le paramètre est la probabilité de la valeur 1.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Capacités attendues : « Reconnaitre une situation aléatoire modélisée par une loi de Bernoulli. »"
+    },
+    {
+      "id": "EX-L047-D-02",
+      "skill_id": "L047",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "On lance un dé équilibré à six faces. $X$ vaut 1 si le dé donne 6, et 0 sinon ; $Y$ vaut 1 si le dé ne donne pas 6, et 0 sinon. Vrai ou faux : $E(Y) - E(X) = \\dfrac{2}{3}$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "$X$ et $Y$ ne prennent que les valeurs 0 et 1 : elles suivent des lois de Bernoulli, et l'espérance d'une loi de Bernoulli est son paramètre.",
+        "Le paramètre est la probabilité de la valeur 1 : $E(X) = P(X = 1) = \\dfrac{1}{6}$ et $E(Y) = P(Y = 1) = \\dfrac{5}{6}$.",
+        "$E(Y) - E(X) = \\dfrac{5}{6} - \\dfrac{1}{6} = \\dfrac{4}{6} = \\dfrac{2}{3}$ : c'est vrai.",
+        "Erreur à éviter : prendre $1 - p$ pour paramètre ; on trouverait $E(X) = \\dfrac{5}{6}$, $E(Y) = \\dfrac{1}{6}$ et une différence de $-\\dfrac{2}{3}$."
+      ],
+      "hint": "Pour chaque variable, quelle issue est codée par 1 ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Contenus : « Loi de Bernoulli (0,1) de paramètre »"
+    },
+    {
+      "id": "EX-L047-E-01",
+      "skill_id": "L047",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une épreuve de Bernoulli a la probabilité de succès $0{,}93$. On la répète deux fois, de façon identique et indépendante. $X$ vaut 1 si la première épreuve est un succès et la seconde un échec, et 0 sinon. Calcule $E(X)$ ; donne sa valeur exacte, en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.0651,
+        "accepted": [
+          "6,51 %",
+          "6,51%"
+        ]
+      },
+      "solution_steps": [
+        "$X$ ne prend que les valeurs 0 et 1 : elle suit une loi de Bernoulli, dont le paramètre est $P(X = 1)$.",
+        "$X$ vaut 1 pour le seul chemin « succès puis échec » : $P(X = 1) = 0{,}93 \\times 0{,}07 = 0{,}0651$.",
+        "L'espérance d'une loi de Bernoulli est son paramètre : $E(X) = 0{,}0651$.",
+        "Erreur à éviter : donner $0{,}93$, la probabilité de succès d'une seule épreuve, ou compter aussi le chemin « échec puis succès »."
+      ],
+      "hint": "Quel chemin de l'arbre réalise $\\{X = 1\\}$ ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Contenus : « Loi de Bernoulli (0,1) de paramètre »"
+    },
+    {
+      "id": "EX-L047-E-02",
+      "skill_id": "L047",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "On lance deux fois un dé équilibré à quatre faces, numérotées de 1 à 4. $Y$ vaut 1 si les deux nombres obtenus sont égaux, et 0 sinon. Vrai ou faux : $E(Y) = \\dfrac{3}{4}$.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "$Y$ suit une loi de Bernoulli ; son paramètre est $P(Y = 1)$, la probabilité d'obtenir deux nombres égaux.",
+        "Sur les 16 couples équiprobables, 4 ont deux nombres égaux : $(1 ; 1)$, $(2 ; 2)$, $(3 ; 3)$ et $(4 ; 4)$. Donc $P(Y = 1) = \\dfrac{4}{16} = \\dfrac{1}{4}$.",
+        "L'espérance d'une loi de Bernoulli est son paramètre : $E(Y) = \\dfrac{1}{4}$, et non $\\dfrac{3}{4}$. C'est faux.",
+        "Erreur à éviter : prendre $1 - p$ pour paramètre ; $\\dfrac{3}{4}$ est $P(Y = 0)$."
+      ],
+      "hint": "Combien de couples ont deux nombres égaux ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Contenus : « Loi de Bernoulli (0,1) de paramètre »"
+    },
+    {
+      "id": "EX-L047-M-01",
+      "skill_id": "L047",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "On lance un dé à quatre faces et un dé à six faces, équilibrés. $X$ vaut 1 si le produit des deux nombres est strictement supérieur à 12, et 0 sinon. Calcule $E(X)$ ; donne sa valeur exacte.",
+      "image": null,
+      "answer": {
+        "value": "5/24"
+      },
+      "solution_steps": [
+        "Les $4 \\times 6 = 24$ couples sont équiprobables. Le produit est strictement supérieur à 12 pour $(3 ; 5)$, $(3 ; 6)$, $(4 ; 4)$, $(4 ; 5)$ et $(4 ; 6)$ : 15, 18, 16, 20 et 24.",
+        "$P(X = 1) = \\dfrac{5}{24}$ : $X$ suit la loi de Bernoulli de paramètre $\\dfrac{5}{24}$.",
+        "L'espérance d'une loi de Bernoulli est son paramètre : $E(X) = \\dfrac{5}{24}$.",
+        "Erreur à éviter : compter $(2 ; 6)$ et $(4 ; 3)$, dont le produit vaut 12 et n'est donc pas strictement supérieur à 12."
+      ],
+      "hint": "Dresse le tableau des 24 produits, ou liste les couples qui conviennent.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Capacités attendues : « Reconnaitre une situation aléatoire modélisée par une loi de Bernoulli. »"
+    },
+    {
+      "id": "EX-L047-M-02",
+      "skill_id": "L047",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une variable aléatoire $X$ suit une loi de Bernoulli, et $P(X = 1) = 3 \\times P(X = 0)$. Calcule $E(X)$ ; donne-la en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.75,
+        "accepted": [
+          "75 %",
+          "75%"
+        ]
+      },
+      "solution_steps": [
+        "Notons $p = P(X = 1)$ ; alors $P(X = 0) = 1 - p$.",
+        "$p = 3(1 - p)$ donne $4p = 3$, soit $p = 0{,}75$.",
+        "L'espérance d'une loi de Bernoulli est son paramètre : $E(X) = 0{,}75$.",
+        "Erreur à éviter : répondre $0{,}25$, qui est $P(X = 0)$."
+      ],
+      "hint": "Écris $P(X = 0)$ à l'aide de $p = P(X = 1)$.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Contenus : « Loi de Bernoulli (0,1) de paramètre »"
+    },
+    {
+      "id": "EX-L048-D-01",
+      "skill_id": "L048",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Une variable aléatoire $X$ vérifie $E(2X - 3) = 11$. Que vaut $E(X)$ ?",
+      "image": null,
+      "answer": {
+        "value": 7
+      },
+      "solution_steps": [
+        "Linéarité : $E(2X - 3) = 2E(X) - 3$.",
+        "$2E(X) - 3 = 11$ donne $2E(X) = 14$, donc $E(X) = 7$."
+      ],
+      "hint": "Écris $E(2X - 3)$ à l'aide de $E(X)$.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Linéarité de l’espérance. »"
+    },
+    {
+      "id": "EX-L048-D-02",
+      "skill_id": "L048",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Deux variables aléatoires $X$ et $Y$ vérifient $E(X) = 2$ et $E(Y) = 5$. Que vaut $E(X - Y)$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$7$",
+          "misconception": "L'élève ajoute les espérances au lieu de les soustraire."
+        },
+        {
+          "key": "b",
+          "text": "$-3$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$3$",
+          "misconception": "L'élève calcule $E(Y) - E(X)$."
+        },
+        {
+          "key": "d",
+          "text": "$10$",
+          "misconception": "L'élève multiplie les espérances."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "$X - Y = X + (-1) \\times Y$ : l'espérance d'une somme est la somme des espérances, et $E(-Y) = -E(Y)$.",
+        "$E(X - Y) = E(X) - E(Y) = 2 - 5 = -3$."
+      ],
+      "hint": "$E(-Y) = -E(Y)$.",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Linéarité de l’espérance. »"
+    },
+    {
+      "id": "EX-L048-E-01",
+      "skill_id": "L048",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "La loi d'une variable aléatoire $X$ est donnée par le tableau ci-dessous, et une variable aléatoire $Y$ a pour espérance $E(Y) = 3{,}5$. On pose $Z = X + Y$. Calcule $E(Z)$.\n\n$$\\begin{array}{|c|c|c|c|} \\hline a & 0 & 2 & 5 \\\\ \\hline P(X = a) & 0{,}2 & 0{,}47 & 0{,}33 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": 6.09
+      },
+      "solution_steps": [
+        "$E(X) = 0 \\times 0{,}2 + 2 \\times 0{,}47 + 5 \\times 0{,}33 = 0{,}94 + 1{,}65 = 2{,}59$.",
+        "L'espérance d'une somme est la somme des espérances : $E(Z) = E(X + Y) = E(X) + E(Y) = 2{,}59 + 3{,}5 = 6{,}09$."
+      ],
+      "hint": "Calcule $E(X)$, puis utilise l'espérance d'une somme : $E(X + Y) = E(X) + E(Y)$.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Linéarité de l’espérance. »"
+    },
+    {
+      "id": "EX-L048-E-02",
+      "skill_id": "L048",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une variable aléatoire $X$ vérifie $E(X) = -2$. Pour quelle valeur du réel $a$ a-t-on $E(aX + 10) = 4$ ?",
+      "image": null,
+      "answer": {
+        "value": 3
+      },
+      "solution_steps": [
+        "Linéarité : $E(aX + 10) = aE(X) + 10 = -2a + 10$.",
+        "$-2a + 10 = 4$ donne $-2a = -6$, donc $a = 3$."
+      ],
+      "hint": "Exprime $E(aX + 10)$ en fonction de $a$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Linéarité de l’espérance. »"
+    },
+    {
+      "id": "EX-L048-M-01",
+      "skill_id": "L048",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Le gain algébrique $G$ d'une partie a pour espérance $1{,}2$ €. Vrai ou faux : jouer deux parties, de gains $G_1$ et $G_2$ de même loi que $G$, rapporte en moyenne autant que jouer une seule partie où chaque gain est doublé.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Deux parties : le gain total est $G_1 + G_2$, et $E(G_1 + G_2) = E(G_1) + E(G_2) = 1{,}2 + 1{,}2 = 2{,}4$ €.",
+        "Une partie à gains doublés : le gain est $2G$, et $E(2G) = 2E(G) = 2{,}4$ €.",
+        "Les deux espérances valent $2{,}4$ € : c'est vrai.",
+        "Les deux situations n'ont pourtant pas la même loi : avec deux parties, un gain peut compenser l'autre."
+      ],
+      "hint": "Écris le gain dans chaque situation, puis calcule son espérance.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Linéarité de l’espérance. »"
+    },
+    {
+      "id": "EX-L048-M-02",
+      "skill_id": "L048",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Deux variables aléatoires $X$ et $Y$ vérifient $E(X) = 8$ et $E(X + 3Y) = 2$. Calcule $E(Y)$.",
+      "image": null,
+      "answer": {
+        "value": -2
+      },
+      "solution_steps": [
+        "L'espérance d'une somme est la somme des espérances, et $E(3Y) = 3E(Y)$ : $E(X + 3Y) = E(X) + 3E(Y) = 8 + 3E(Y)$.",
+        "$8 + 3E(Y) = 2$ donne $3E(Y) = -6$, donc $E(Y) = -2$.",
+        "Erreur à éviter : oublier le coefficient 3 ($E(Y) = -6$), ou ajouter 8 au lieu de le retrancher ($E(Y) = \\dfrac{10}{3}$)."
+      ],
+      "hint": "Écris $E(X + 3Y)$ à l'aide de $E(X)$ et de $E(Y)$.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Linéarité de l’espérance. »"
     },
     {
       "id": "EX-M001-D-01",
