@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 
-import { appliquerParcours, getSkill, installerContenu, skills, type ContenuPedagogique } from './index'
+import { appliquerParcours, getMindmap, getSkill, installerContenu, mindmaps, skills, type ContenuPedagogique } from './index'
 import { parcoursContenuDe } from '@/lib/parcoursLycee'
 import type { Skill } from '@/types/content'
 
@@ -87,5 +87,30 @@ describe('parcoursContenuDe', () => {
     expect(parcoursContenuDe({ role: 'eleve', niveau_scolaire: '4e' })).toBeNull()
     expect(parcoursContenuDe({ role: 'prof', niveau_scolaire: '1ere' })).toBeNull()
     expect(parcoursContenuDe(null)).toBeNull()
+  })
+})
+
+describe('cartes mentales et parcours', () => {
+  const carte = {
+    id: 'MM-N-99',
+    title: 'Essai',
+    domain: 'N',
+    skill_ids: ['N006', 'N039'],
+    school_levels: ['1ere'],
+    review_status: 'brouillon',
+    programme_ref: null,
+    markdown: '# Essai\n## Dérivée (1re)\n### Définition : d\n## Exponentielle (1re)\n### Définition : e',
+  }
+  const avecCarte = { ...contenu, mindmaps: [carte] } as unknown as ContenuPedagogique
+
+  it('techno : la carte ne garde que ses parties du parcours ; integree : elle disparait', () => {
+    installerContenu(avecCarte)
+    expect(getMindmap('MM-N-99')?.skill_ids).toEqual(['N006', 'N039'])
+    appliquerParcours({ parcours: 'techno', std2a: false })
+    expect(getMindmap('MM-N-99')?.skill_ids).toEqual(['N006'])
+    expect(getMindmap('MM-N-99')?.markdown).not.toContain('Exponentielle')
+    appliquerParcours({ parcours: 'integree', std2a: false })
+    expect(getMindmap('MM-N-99')).toBeUndefined()
+    expect(mindmaps).toHaveLength(0)
   })
 })

@@ -20,6 +20,7 @@
 
 import type { Flashcard, Mindmap, ParcoursContenu, PublicExercise, SchoolLevel, Skill, SuperExercise } from '@/types/content'
 import { SCHOOL_LEVELS } from '@/types/content'
+import { carteDuParcours } from '@/lib/carteParParcours'
 
 export interface ContenuPedagogique {
   skills: Skill[]
@@ -46,7 +47,10 @@ export const skills: Skill[] = []
 /** Toutes les competences installees, avant le masque du parcours. */
 const tousLesSkills: Skill[] = []
 export const exercises: PublicExercise[] = []
+/** Les cartes mentales que lit l'eleve : seulement les parties de son parcours (carteDuParcours). */
 export const mindmaps: Mindmap[] = []
+/** Toutes les cartes installees, avant le masque du parcours. */
+const toutesLesCartes: Mindmap[] = []
 export const flashcards: Flashcard[] = []
 export const superExercises: SuperExercise[] = []
 /** Domaines reellement presents dans le contenu, dans l'ordre alphabetique. */
@@ -79,7 +83,7 @@ export function installerContenu(contenu: ContenuPedagogique) {
   // Copie avant tri : l'appelant peut passer les tableaux d'un JSON importe.
   remplacer(tousLesSkills, [...contenu.skills].sort((a, b) => a.id.localeCompare(b.id)))
   remplacer(exercises, contenu.exercises)
-  remplacer(mindmaps, contenu.mindmaps)
+  remplacer(toutesLesCartes, contenu.mindmaps)
   remplacer(flashcards, contenu.flashcards ?? [])
   remplacer(superExercises, contenu.superExercises ?? [])
 
@@ -87,8 +91,6 @@ export function installerContenu(contenu: ContenuPedagogique) {
   for (const skill of tousLesSkills) skillById.set(skill.id, skill)
   exerciseById.clear()
   for (const exercise of exercises) exerciseById.set(exercise.id, exercise)
-  mindmapById.clear()
-  for (const mindmap of mindmaps) mindmapById.set(mindmap.id, mindmap)
   superById.clear()
   superBySkill.clear()
   for (const sx of [...superExercises].sort((a, b) => a.id.localeCompare(b.id))) {
@@ -137,6 +139,16 @@ function estVisible(s: Skill): boolean {
  */
 function indexerSkills() {
   remplacer(skills, tousLesSkills.filter(estVisible))
+  const visible = (id: string) => {
+    const skill = skillById.get(id)
+    return !skill || estVisible(skill)
+  }
+  remplacer(
+    mindmaps,
+    toutesLesCartes.map((m) => carteDuParcours(m, visible)).filter((m): m is Mindmap => m !== null),
+  )
+  mindmapById.clear()
+  for (const mindmap of mindmaps) mindmapById.set(mindmap.id, mindmap)
   dependentsBySkill.clear()
   for (const skill of skills) {
     for (const prereq of skill.prerequisites) {
