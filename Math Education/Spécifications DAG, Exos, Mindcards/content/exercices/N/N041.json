@@ -1,0 +1,147 @@
+[
+  {
+    "id": "EX-N041-D-01",
+    "skill_id": "N041",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Sans calculatrice. Une quantité est multipliée par $16^{0{,}25}$ chaque jour. Par quel nombre est-elle multipliée en 6 jours ?",
+    "image": null,
+    "answer": {
+      "value": 64
+    },
+    "solution_steps": [
+      "En 6 jours, la quantité est multipliée 6 fois de suite par $16^{0{,}25}$ : par $\\left(16^{0{,}25}\\right)^6$.",
+      "Avec $(a^x)^y = a^{xy}$ : $\\left(16^{0{,}25}\\right)^6 = 16^{0{,}25 \\times 6} = 16^{1{,}5}$.",
+      "$16 = 4^2$, donc $16^{1{,}5} = \\left(4^2\\right)^{1{,}5} = 4^{2 \\times 1{,}5} = 4^3 = 64$ : la quantité est multipliée par 64 en 6 jours."
+    ],
+    "hint": "Multiplier 6 fois par le même nombre, c'est multiplier par sa puissance 6 ; écris ensuite 16 comme une puissance de 4.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, présentation : « Les propriétés algébriques des fonctions exponentielles sont admises, par extension des propriétés des puissances entières. »"
+  },
+  {
+    "id": "EX-N041-D-02",
+    "skill_id": "N041",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Calculatrice permise. La suite $(u_n)$ définie par $u_n = 3 \\times 2^n$ est prolongée par la fonction $f$ définie pour $x \\geqslant 0$ par $f(x) = 3 \\times 2^x$. Vrai ou faux : $f(3{,}5) = 36$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$u_3 = 24$ et $u_4 = 48$ : 36 est le nombre situé à mi-chemin entre les deux, mais $f$ ne passe pas de $u_3$ à $u_4$ en ajoutant la même quantité à chaque demi-unité.",
+      "À la calculatrice, $f(3{,}5) = 3 \\times 2^{3{,}5} \\approx 33{,}94$.",
+      "$f(3{,}5) \\neq 36$ : c'est faux."
+    ],
+    "hint": "Calcule $3 \\times 2^{3{,}5}$ à la calculatrice.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, présentation : « Les fonctions exponentielles sont présentées comme un prolongement des suites géométriques de raison positive à des valeurs non entières positives. »"
+  },
+  {
+    "id": "EX-N041-E-01",
+    "skill_id": "N041",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Calculatrice permise. On place un même capital pendant un an et demi, à intérêts composés : un premier placement rapporte 5 % par an, un second rapporte 2,5 % par semestre. Lequel rapporte le plus au bout d'un an et demi ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le placement à 2,5 % par semestre",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Le placement à 5 % par an",
+        "misconception": "L'élève compare les taux 5 % et 2,5 % sans compter les périodes : le taux de 2,5 % s'applique 3 fois en un an et demi."
+      },
+      {
+        "key": "c",
+        "text": "Les deux rapportent autant",
+        "misconception": "L'élève croit que 2,5 % par semestre font 5 % par an : en un an, $1{,}025^2 = 1{,}050625$, un peu plus que 1,05."
+      },
+      {
+        "key": "d",
+        "text": "Cela dépend du montant du capital placé",
+        "misconception": "L'élève croit que le montant change la comparaison : les deux capitaux, égaux, sont multipliés par un nombre, le plus grand nombre l'emporte toujours."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Placement à 5 % par an : en un an et demi, soit 1,5 année, le capital est multiplié par $1{,}05^{1{,}5} \\approx 1{,}0759$.",
+      "Placement à 2,5 % par semestre : un an et demi, ce sont 3 semestres ; le capital est multiplié par $1{,}025^3 \\approx 1{,}0769$.",
+      "$1{,}0769 > 1{,}0759$ : c'est le placement à 2,5 % par semestre. Les intérêts de chaque semestre rapportent eux-mêmes des intérêts le semestre suivant."
+    ],
+    "hint": "Calcule, pour chaque placement, le nombre par lequel le capital est multiplié en un an et demi.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, Situations et contenus : « Valeur au bout d'une fraction d'annuité d'un capital placé à intérêts composés à taux annuel constant. »"
+  },
+  {
+    "id": "EX-N041-E-02",
+    "skill_id": "N041",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Sans calculatrice. La fonction $f$ est définie pour $x \\geqslant 0$ par $f(x) = k \\times 3^x$, où $k$ est un nombre strictement positif. On sait que $f(0{,}7) = 8$. Que vaut $f(2{,}7)$ ?",
+    "image": null,
+    "answer": {
+      "value": 72
+    },
+    "solution_steps": [
+      "$2{,}7 = 0{,}7 + 2$. Avec $a^{x + y} = a^x \\times a^y$ : $3^{2{,}7} = 3^{0{,}7} \\times 3^2$.",
+      "Donc $f(2{,}7) = k \\times 3^{0{,}7} \\times 3^2 = f(0{,}7) \\times 3^2$.",
+      "$3^2 = 9$, donc $f(2{,}7) = 8 \\times 9 = 72$. Sans connaître $k$ : de $x = 0{,}7$ à $x = 2{,}7$, $f$ est multipliée par $3^2$, et non par $3 \\times 2 = 6$."
+    ],
+    "hint": "Écris $2{,}7$ comme $0{,}7$ plus un entier.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, présentation : « Les propriétés algébriques des fonctions exponentielles sont admises, par extension des propriétés des puissances entières. »"
+  },
+  {
+    "id": "EX-N041-M-01",
+    "skill_id": "N041",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Un capital placé à intérêts composés, à taux annuel constant, est multiplié par 1,1664 en 2 ans. Par quel nombre est-il multiplié en 9 mois ? Donne-le arrondi au millième.",
+    "image": null,
+    "answer": {
+      "value": 1.059,
+      "tolerance": 0.0005
+    },
+    "solution_steps": [
+      "Prenons 2 ans pour unité de temps : en $t$ périodes de 2 ans, le capital est multiplié par $1{,}1664^t$.",
+      "9 mois font $\\frac{9}{12} = 0{,}75$ année, soit $\\frac{0{,}75}{2} = 0{,}375$ période de 2 ans : le capital est multiplié par $1{,}1664^{0{,}375} \\approx 1{,}05942$, soit 1,059 au millième près.",
+      "Contrôle avec $(a^x)^y = a^{xy}$ : $1{,}1664 = 1{,}08^2$, donc $1{,}1664^{0{,}375} = \\left(1{,}08^2\\right)^{0{,}375} = 1{,}08^{0{,}75}$, coefficient annuel 1,08 sur 0,75 année : même résultat.",
+      "Erreur à éviter : prendre 1,1664 pour le coefficient d'une année, $1{,}1664^{0{,}75} \\approx 1{,}122$, ou faire une règle de trois sur la hausse, $1 + 0{,}1664 \\times 0{,}375 \\approx 1{,}062$."
+    ],
+    "hint": "Quelle fraction d'une période de 2 ans font 9 mois ?",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, Situations et contenus : « Valeur au bout d'une fraction d'annuité d'un capital placé à intérêts composés à taux annuel constant. »"
+  },
+  {
+    "id": "EX-N041-M-02",
+    "skill_id": "N041",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Calculatrice permise. Chaque année, le prix unitaire d'un article est multiplié par 1,25 et le nombre d'articles vendus est multiplié par 1,6. Le chiffre d'affaires est le produit du prix unitaire par le nombre d'articles vendus. Vrai ou faux : en deux ans et demi, le chiffre d'affaires est multiplié par plus de 5.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "En 2,5 années, le prix unitaire est multiplié par $1{,}25^{2{,}5}$ et le nombre d'articles vendus par $1{,}6^{2{,}5}$ : le chiffre d'affaires est multiplié par $1{,}25^{2{,}5} \\times 1{,}6^{2{,}5}$.",
+      "Avec $a^x \\times b^x = (ab)^x$ : $1{,}25^{2{,}5} \\times 1{,}6^{2{,}5} = (1{,}25 \\times 1{,}6)^{2{,}5} = 2^{2{,}5}$.",
+      "À la calculatrice, $2^{2{,}5} \\approx 5{,}66$, plus que 5 : c'est vrai.",
+      "Erreur à éviter : compter « multiplié par 2 chaque année, donc par $2 \\times 2{,}5 = 5$ » ; on multiplie par 2 à chaque année : $2^{2{,}5} = 2^2 \\times 2^{0{,}5}$. Additionner les taux, 25 % + 60 % = 85 % par an, donnerait aussi un résultat faux : $1{,}85^{2{,}5} \\approx 4{,}66$."
+    ],
+    "hint": "Par quel nombre le chiffre d'affaires est-il multiplié en un an ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, présentation : « Les propriétés algébriques des fonctions exponentielles sont admises, par extension des propriétés des puissances entières. »"
+  }
+]

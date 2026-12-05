@@ -1,0 +1,167 @@
+[
+  {
+    "id": "EX-N042-D-01",
+    "skill_id": "N042",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Les trois courbes tracées représentent, pour $x \\geqslant 0$, les fonctions $x \\mapsto 4 \\times 2^x$, $x \\mapsto 2 \\times 0{,}5^x$ et $x \\mapsto 4 \\times 0{,}5^x$, dans un ordre inconnu. Laquelle représente $x \\mapsto 4 \\times 0{,}5^x$ ?",
+    "image": "figures/EX-N042-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\mathcal{C}_1$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$\\mathcal{C}_2$",
+        "misconception": "L'élève vérifie seulement le point $(0 ; 4)$ : $\\mathcal{C}_2$ monte, c'est la courbe de $4 \\times 2^x$, de base plus grande que 1."
+      },
+      {
+        "key": "c",
+        "text": "$\\mathcal{C}_3$",
+        "misconception": "L'élève reconnaît une courbe qui descend sans vérifier le point de départ : $\\mathcal{C}_3$ part de 2, c'est la courbe de $2 \\times 0{,}5^x$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Pour $x = 0$ : $4 \\times 0{,}5^0 = 4 \\times 1 = 4$. La courbe cherchée passe par le point $(0 ; 4)$, comme $\\mathcal{C}_1$ et $\\mathcal{C}_2$.",
+      "$0 < 0{,}5 < 1$ : la fonction $x \\mapsto 0{,}5^x$ est décroissante, et $x \\mapsto 4 \\times 0{,}5^x$ aussi.",
+      "C'est $\\mathcal{C}_1$, qui part de 4 et descend. $\\mathcal{C}_2$ part de 4 et monte : c'est $4 \\times 2^x$ ; $\\mathcal{C}_3$ part de 2 : c'est $2 \\times 0{,}5^x$."
+    ],
+    "hint": "Calcule la valeur de la fonction pour $x = 0$, puis regarde si la courbe monte ou descend.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, Capacités attendues : « Réaliser et exploiter la représentation graphique des termes d'une suite géométrique ou d'une fonction exponentielle. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-N042-D-02",
+    "skill_id": "N042",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "La courbe $\\mathcal{C}_f$ représente la fonction $f$ définie pour $x \\geqslant 0$ par $f(x) = 0{,}5 \\times 2^x$. Pour $x \\geqslant 0$, on a $f(x) > 4$ exactement quand $x > a$. Lis $a$ sur la figure.",
+    "image": "figures/EX-N042-D-02",
+    "answer": {
+      "value": 3
+    },
+    "solution_steps": [
+      "On part de 4 sur l'axe des ordonnées et on va horizontalement jusqu'à la courbe : on la rencontre au point $(3 ; 4)$.",
+      "$2 > 1$ : $f$ est croissante, donc $f(x) > 4$ exactement quand $x > 3$. Le seuil se lit sur l'axe des abscisses : $a = 3$.",
+      "Contrôle : $f(3) = 0{,}5 \\times 2^3 = 0{,}5 \\times 8 = 4$."
+    ],
+    "hint": "Cherche le point de la courbe d'ordonnée 4, puis lis son abscisse.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, Capacités attendues : « Résoudre un problème de seuil dans le cas d'une croissance ou décroissance exponentielle par le calcul, à l'aide d'une représentation graphique ou en utilisant un outil numérique. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-N042-E-01",
+    "skill_id": "N042",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Sans calculatrice. Vrai ou faux : $0{,}85^{2{,}4} < 0{,}85^{1{,}9}$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$0 < 0{,}85 < 1$ : la fonction $x \\mapsto 0{,}85^x$ est strictement décroissante sur $[0 ; +\\infty[$.",
+      "$2{,}4 > 1{,}9$ : la fonction étant décroissante, l'ordre est inversé, $0{,}85^{2{,}4} < 0{,}85^{1{,}9}$.",
+      "C'est vrai. Un exposant plus grand donne ici un nombre plus petit, car la base est inférieure à 1."
+    ],
+    "hint": "La base est-elle plus grande ou plus petite que 1 ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, présentation : « Les professeurs peuvent mettre en parallèle le sens de variation des fonctions exponentielles et celui des suites géométriques. »"
+  },
+  {
+    "id": "EX-N042-E-02",
+    "skill_id": "N042",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Sans calculatrice. Une population double tous les 5 ans. Par quel nombre est-elle environ multipliée en 100 ans ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Exactement 40",
+        "misconception": "L'élève additionne : 20 doublements font $20 \\times 2 = 40$, au lieu de multiplier 20 fois par 2."
+      },
+      {
+        "key": "b",
+        "text": "Environ $10^3$",
+        "misconception": "L'élève applique la règle des dix doublements sans compter : il y en a 20 ici."
+      },
+      {
+        "key": "c",
+        "text": "Environ $10^6$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Environ $10^{20}$",
+        "misconception": "L'élève croit que chaque doublement multiplie par 10."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "En 100 ans, il y a $100 \\div 5 = 20$ doublements : la population est multipliée par $2^{20}$.",
+      "Dix doublements multiplient environ par mille ($2^{10} = 1\\,024$).",
+      "Vingt doublements multiplient donc environ par $1\\,000 \\times 1\\,000 = 10^6$, soit un million ($2^{20} = 1\\,048\\,576$)."
+    ],
+    "hint": "Compte les doublements, puis regroupe-les par dix.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, présentation : « Les professeurs peuvent mettre en parallèle le sens de variation des fonctions exponentielles et celui des suites géométriques. »"
+  },
+  {
+    "id": "EX-N042-M-01",
+    "skill_id": "N042",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "La courbe $\\mathcal{C}_f$ ci-contre représente une fonction $f$ définie pour $x \\geqslant 0$ par $f(x) = k \\times a^x$, où $k$ et $a$ sont deux nombres strictement positifs. Calcule $f(7)$.",
+    "image": "figures/EX-N042-M-01",
+    "answer": {
+      "value": 0.0625,
+      "accepted": [
+        "1/16"
+      ]
+    },
+    "solution_steps": [
+      "$f(0) = k \\times a^0 = k$, car $a^0 = 1$. La courbe passe par $(0 ; 8)$ : $k = 8$.",
+      "La courbe passe par $(1 ; 4)$ : $f(1) = 8 \\times a = 4$, donc $a = 0{,}5$. Contrôle : $f(2) = 8 \\times 0{,}5^2 = 2$, comme sur la figure.",
+      "$f(7) = 8 \\times 0{,}5^7 = 8 \\times \\frac{1}{128} = \\frac{1}{16} = 0{,}0625$."
+    ],
+    "hint": "Lis $f(0)$ pour trouver $k$, puis $f(1)$ pour trouver $a$.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, Capacités attendues : « Réaliser et exploiter la représentation graphique des termes d'une suite géométrique ou d'une fonction exponentielle. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-N042-M-02",
+    "skill_id": "N042",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Calculatrice permise. Vrai ou faux : pour tout réel $x \\geqslant 0$, $1{,}2^x \\geqslant 1 + 0{,}2x$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Pour $x = 0$, les deux membres valent 1 ; pour $x = 1$, ils valent 1,2. Il faut regarder aussi entre 0 et 1.",
+      "Pour $x = 0{,}6$ : à la calculatrice, $1{,}2^{0{,}6} \\approx 1{,}116$, alors que $1 + 0{,}2 \\times 0{,}6 = 1{,}12$.",
+      "$1{,}116 < 1{,}12$ : l'inégalité est fausse pour $x = 0{,}6$, donc elle n'est pas vraie pour tout $x \\geqslant 0$. C'est faux. Entre $x = 0$ et $x = 1$, la courbe de $x \\mapsto 1{,}2^x$ passe sous la droite qui joint ses points $(0 ; 1)$ et $(1 ; 1{,}2)$."
+    ],
+    "hint": "Compare les deux membres pour plusieurs valeurs de $x$, pas seulement des entiers.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, présentation : « Les professeurs peuvent mettre en parallèle le sens de variation des fonctions exponentielles et celui des suites géométriques. »"
+  }
+]

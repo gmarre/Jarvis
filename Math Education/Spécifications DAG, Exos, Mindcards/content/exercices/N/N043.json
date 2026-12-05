@@ -1,0 +1,178 @@
+[
+  {
+    "id": "EX-N043-D-01",
+    "skill_id": "N043",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Sans calculatrice. $n$ est un entier naturel non nul tel que $2{,}0736^{1/n} = 1{,}2$. Que vaut $n$ ?",
+    "image": null,
+    "answer": {
+      "value": 4,
+      "accepted": [
+        "n = 4",
+        "n=4"
+      ]
+    },
+    "solution_steps": [
+      "$2{,}0736^{1/n}$ est le nombre positif dont la puissance $n$-ième vaut 2,0736 : dire que $2{,}0736^{1/n} = 1{,}2$, c'est dire que $1{,}2^n = 2{,}0736$.",
+      "$1{,}2^2 = 1{,}44$, $1{,}2^3 = 1{,}728$ et $1{,}2^4 = 1{,}44 \\times 1{,}44 = 2{,}0736$.",
+      "Donc $n = 4$ : 1,2 est la racine quatrième de 2,0736."
+    ],
+    "hint": "Traduis l'égalité par une puissance de 1,2.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, Situations et contenus : « Cas particulier de l'exposant 1/n. »"
+  },
+  {
+    "id": "EX-N043-D-02",
+    "skill_id": "N043",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Entre 2018 et 2024, le prix d'un service a évolué avec un taux d'évolution annuel moyen de 3 %. Que peut-on affirmer ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le prix a augmenté de 3 % chaque année.",
+        "misconception": "L'élève prend le taux moyen pour le taux de chaque année : les hausses ont pu être différentes, seul le résultat global est fixé."
+      },
+      {
+        "key": "b",
+        "text": "Le prix de 2024 est celui de 2018 multiplié par $1{,}03^6$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Le prix de 2024 est celui de 2018 multiplié par $1{,}03^7$.",
+        "misconception": "L'élève compte 7 années de 2018 à 2024, au lieu de 6 évolutions."
+      },
+      {
+        "key": "d",
+        "text": "Le prix a augmenté de 18 % en tout.",
+        "misconception": "L'élève additionne 6 fois 3 % : les évolutions se composent en multipliant les coefficients ($1{,}03^6 \\approx 1{,}194$)."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "De 2018 à 2024, il y a $2024 - 2018 = 6$ évolutions annuelles.",
+      "Un taux annuel moyen de 3 % signifie que le coefficient multiplicateur global vaut $1{,}03^6$ : le prix de 2024 est celui de 2018 multiplié par $1{,}03^6$.",
+      "Le taux moyen ne dit pas que le prix a augmenté de 3 % chaque année : seules les évolutions mises bout à bout sont connues."
+    ],
+    "hint": "Combien d'évolutions annuelles y a-t-il de 2018 à 2024 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, Capacités attendues : « Calculer un taux d'évolution moyen. »"
+  },
+  {
+    "id": "EX-N043-E-01",
+    "skill_id": "N043",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Le loyer d'un local a augmenté de 3 % la première année, puis de 19 % la deuxième année. Quel est son taux d'évolution annuel moyen sur ces deux ans, en pourcentage arrondi au centième ?",
+    "image": null,
+    "answer": {
+      "value": 10.71,
+      "tolerance": 0.005,
+      "unit": "%",
+      "accepted": [
+        "0,1071",
+        "0.1071",
+        "hausse de 10,71 %",
+        "hausse de 10,71%",
+        "une hausse de 10,71 %"
+      ]
+    },
+    "solution_steps": [
+      "Coefficient multiplicateur global sur les deux ans : $1{,}03 \\times 1{,}19 = 1{,}2257$.",
+      "Le coefficient annuel moyen est $1{,}2257^{1/2} \\approx 1{,}10711$ : le nombre positif dont le carré vaut 1,2257.",
+      "Le taux annuel moyen est $1{,}10711 - 1 \\approx 0{,}1071$, soit 10,71 % au centième près.",
+      "Ce n'est pas la moyenne des deux taux, $(3 + 19) \\div 2 = 11$ % : avec 11 % deux années de suite, le coefficient global serait $1{,}11^2 = 1{,}2321$, plus que 1,2257."
+    ],
+    "hint": "Calcule d'abord le coefficient multiplicateur global sur les deux ans.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, Capacités attendues : « Calculer un taux d'évolution moyen. »"
+  },
+  {
+    "id": "EX-N043-E-02",
+    "skill_id": "N043",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Sur trois ans, le prix d'un abonnement a évolué avec un taux d'évolution annuel moyen de 7 %. La première année, il a augmenté de 12 %. Quel est son taux d'évolution annuel moyen sur les deux années suivantes, en pourcentage arrondi au centième ?",
+    "image": null,
+    "answer": {
+      "value": 4.58,
+      "tolerance": 0.005,
+      "unit": "%",
+      "accepted": [
+        "0,0458",
+        "0.0458",
+        "hausse de 4,58 %",
+        "hausse de 4,58%",
+        "une hausse de 4,58 %"
+      ]
+    },
+    "solution_steps": [
+      "Sur les trois ans, le coefficient multiplicateur global est $1{,}07^3 = 1{,}225043$.",
+      "La première année compte pour 1,12 : sur les deux années suivantes, le coefficient global est $1{,}225043 \\div 1{,}12 \\approx 1{,}093788$.",
+      "Coefficient annuel moyen de ces deux années : $1{,}093788^{1/2} \\approx 1{,}045843$, soit un taux moyen de 4,58 % au centième près. Contrôle : $1{,}12 \\times 1{,}045843^2 \\approx 1{,}225043$.",
+      "Erreur à éviter : raisonner sur les taux, $(3 \\times 7 - 12) \\div 2 = 4{,}5$ %, ou oublier la racine carrée, ce qui donne 9,38 %."
+    ],
+    "hint": "Calcule le coefficient global sur les trois ans, puis celui des deux dernières années.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, Capacités attendues : « Calculer un taux d'évolution moyen. »"
+  },
+  {
+    "id": "EX-N043-M-01",
+    "skill_id": "N043",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Calculatrice permise. De 2016 à 2020, le nombre d'adhérents d'un club a évolué avec un taux d'évolution annuel moyen de 5 % ; de 2020 à 2022, avec un taux d'évolution annuel moyen de −3 %. Quel est son taux d'évolution annuel moyen de 2016 à 2022, en pourcentage arrondi au centième ?",
+    "image": null,
+    "answer": {
+      "value": 2.26,
+      "tolerance": 0.005,
+      "unit": "%",
+      "accepted": [
+        "0,0226",
+        "0.0226",
+        "hausse de 2,26 %",
+        "hausse de 2,26%",
+        "une hausse de 2,26 %"
+      ]
+    },
+    "solution_steps": [
+      "De 2016 à 2020, il y a 4 évolutions : le coefficient global est $1{,}05^4$. De 2020 à 2022, il y en a 2, de coefficient moyen $1 - 0{,}03 = 0{,}97$ : le coefficient global est $0{,}97^2$.",
+      "De 2016 à 2022, il y a 6 évolutions, de coefficient global $1{,}05^4 \\times 0{,}97^2 \\approx 1{,}14367$.",
+      "Coefficient annuel moyen : $\\left(1{,}05^4 \\times 0{,}97^2\\right)^{1/6} \\approx 1{,}02263$. Taux annuel moyen : environ 0,0226, soit 2,26 % au centième près.",
+      "Erreur à éviter : faire la moyenne des taux en comptant chacun autant de fois que d'années, $(4 \\times 5 - 2 \\times 3) \\div 6 \\approx 2{,}33$ %, ou compter 7 années de 2016 à 2022 au lieu de 6 évolutions."
+    ],
+    "hint": "Combien d'évolutions annuelles chaque période compte-t-elle ? Calcule le coefficient global de 2016 à 2022.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, Capacités attendues : « Calculer un taux d'évolution moyen. »"
+  },
+  {
+    "id": "EX-N043-M-02",
+    "skill_id": "N043",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Sur 5 ans, le prix d'un produit a évolué avec un taux d'évolution annuel moyen de 6 %. Vrai ou faux : au moins une de ces 5 années, son taux d'évolution annuel a été supérieur ou égal à 6 %.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le taux moyen de 6 % signifie que le produit des 5 coefficients annuels, tous positifs, vaut $1{,}06^5$ : les 5 taux annuels ont pu être différents.",
+      "Supposons chaque taux inférieur à 6 % : les coefficients $c_1$, …, $c_5$ sont positifs et inférieurs à 1,06. En multipliant $c_1 < 1{,}06$ par $c_2 > 0$ : $c_1 c_2 < 1{,}06\\,c_2$, et $1{,}06\\,c_2 < 1{,}06^2$ ; donc $c_1 c_2 < 1{,}06^2$. De même avec $c_3$, $c_4$ puis $c_5$ : $c_1 c_2 c_3 c_4 c_5 < 1{,}06^5$, ce qui est impossible.",
+      "Une année au moins, le taux a donc été supérieur ou égal à 6 % : c'est vrai. Le taux moyen ne donne pas le taux de chaque année, mais il en fixe un au moins à 6 % ou plus."
+    ],
+    "hint": "Que se passerait-il si les 5 taux annuels étaient tous inférieurs à 6 % ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Variation exponentielle, Capacités attendues : « Calculer un taux d'évolution moyen. »"
+  }
+]

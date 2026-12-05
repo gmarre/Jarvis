@@ -1,0 +1,149 @@
+[
+  {
+    "id": "EX-K053-D-01",
+    "skill_id": "K053",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le tableau donne, pour cinq magasins, la dépense publicitaire $x$ (en milliers d'euros) et les ventes $y$ (en milliers d'articles). On a placé le nuage de points et un point $G$ présenté comme son point moyen ; $G$, nommé sur la figure, ne fait pas partie du nuage. Que peut-on dire de $G$ ?$$\\begin{array}{|c|c|c|c|c|c|} \\hline x & 1 & 3 & 4 & 6 & 11 \\\\ \\hline y & 2 & 9 & 5 & 8 & 6 \\\\ \\hline \\end{array}$$",
+    "image": "figures/EX-K053-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$G$ est bien le point moyen du nuage.",
+        "misconception": "L'élève prend pour ordonnée moyenne la valeur écrite au milieu de la ligne des $y$, 5 : la moyenne des ordonnées vaut $30 \\div 5 = 6$."
+      },
+      {
+        "key": "b",
+        "text": "L'abscisse de $G$ est juste, son ordonnée est fausse.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "L'ordonnée de $G$ est juste, son abscisse est fausse.",
+        "misconception": "L'élève prend le point du milieu du tableau, $(4 ; 5)$, pour le point moyen : l'abscisse de $G$, 5, est pourtant la moyenne des abscisses."
+      },
+      {
+        "key": "d",
+        "text": "Les deux coordonnées de $G$ sont fausses.",
+        "misconception": "L'élève mélange abscisses et ordonnées dans une seule moyenne, $55 \\div 10 = 5{,}5$ : chaque coordonnée a sa propre moyenne."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Sur la figure, on lit les coordonnées de $G$ : $(5 ; 5)$.",
+      "Moyenne des abscisses : $(1 + 3 + 4 + 6 + 11) \\div 5 = 25 \\div 5 = 5$. Moyenne des ordonnées : $(2 + 9 + 5 + 8 + 6) \\div 5 = 30 \\div 5 = 6$.",
+      "Le point moyen est $(5 ; 6)$, une unité au-dessus de $G$ : l'abscisse de $G$ est juste, son ordonnée est fausse."
+    ],
+    "hint": "Calcule la moyenne des abscisses et celle des ordonnées, puis compare-les aux coordonnées de $G$ lues sur la figure.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Séries statistiques à deux variables quantitatives, Capacités attendues : « Savoir calculer les coordonnées du point moyen. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-K053-D-02",
+    "skill_id": "K053",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "On a placé dans le repère un nuage de quatre points $A$, $B$, $C$ et $D$. Vrai ou faux : son point moyen est le point de coordonnées $(6{,}5 ; 9)$.",
+    "image": "figures/EX-K053-D-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On lit les coordonnées des points, l'axe vertical étant gradué de 2 en 2 : $A(2 ; 4)$, $B(3 ; 6)$, $C(4 ; 4)$ et $D(11 ; 14)$.",
+      "Moyenne des abscisses : $(2 + 3 + 4 + 11) \\div 4 = 20 \\div 4 = 5$. Moyenne des ordonnées : $(4 + 6 + 4 + 14) \\div 4 = 28 \\div 4 = 7$.",
+      "Le point moyen est $(5 ; 7)$ : c'est faux. $(6{,}5 ; 9)$ est le milieu des valeurs extrêmes, $\\frac{2 + 11}{2}$ et $\\frac{4 + 14}{2}$ : il ne tient compte que de deux valeurs sur quatre dans chaque série."
+    ],
+    "hint": "Lis les coordonnées des quatre points, puis calcule séparément la moyenne des abscisses et celle des ordonnées.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Analyse de l'information chiffrée, Capacités attendues : « Savoir calculer les coordonnées d’un point moyen. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-K053-E-01",
+    "skill_id": "K053",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Un nuage est formé de cinq points : $(2 ; 11)$, $(3 ; 8)$, $(5 ; 20)$, $(8 ; 26)$ et un cinquième point $M$. Son point moyen a pour coordonnées $(5 ; 18)$. Donne les coordonnées de $M$, sous la forme $(x ; y)$.",
+    "image": null,
+    "answer": {
+      "value": "(7 ; 25)",
+      "forme": "coordonnees"
+    },
+    "solution_steps": [
+      "Les cinq abscisses ont pour moyenne 5 : leur somme vaut $5 \\times 5 = 25$. Les quatre abscisses connues font $2 + 3 + 5 + 8 = 18$ : l'abscisse de $M$ est $25 - 18 = 7$.",
+      "Les cinq ordonnées ont pour moyenne 18 : leur somme vaut $5 \\times 18 = 90$. Les quatre ordonnées connues font $11 + 8 + 20 + 26 = 65$ : l'ordonnée de $M$ est $90 - 65 = 25$.",
+      "Donc $M$ a pour coordonnées $(7 ; 25)$. Vérification : $(18 + 7) \\div 5 = 5$ et $(65 + 25) \\div 5 = 18$."
+    ],
+    "hint": "Quelle doit être la somme des cinq abscisses ? Et celle des cinq ordonnées ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Séries statistiques à deux variables quantitatives, Capacités attendues : « Savoir calculer les coordonnées du point moyen. »"
+  },
+  {
+    "id": "EX-K053-E-02",
+    "skill_id": "K053",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Un nuage de 5 points a pour point moyen le point de coordonnées $(6 ; 14)$. L'un de ces 5 points est le point $(2 ; 18)$. On retire ce point. Vrai ou faux : les 4 points restants ont pour point moyen le point de coordonnées $(7 ; 13)$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Les 5 abscisses ont pour somme $5 \\times 6 = 30$. Sans le point $(2 ; 18)$, il reste $30 - 2 = 28$ pour 4 points, de moyenne $28 \\div 4 = 7$.",
+      "Les 5 ordonnées ont pour somme $5 \\times 14 = 70$ ; sans ce point, il reste $70 - 18 = 52$, de moyenne $52 \\div 4 = 13$.",
+      "Les 4 points restants ont pour point moyen $(7 ; 13)$ : c'est vrai. On divise par 4, le nouveau nombre de points, et non par 5."
+    ],
+    "hint": "Calcule la somme des abscisses et celle des ordonnées avant et après le retrait.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Analyse de l'information chiffrée, Capacités attendues : « Savoir calculer les coordonnées d’un point moyen. »"
+  },
+  {
+    "id": "EX-K053-M-01",
+    "skill_id": "K053",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Pour un nuage de 6 points, on a trouvé un point moyen de coordonnées $(8 ; 27)$. On s'aperçoit ensuite que le point $(14 ; 35)$ a été recopié avec ses coordonnées échangées, en $(35 ; 14)$. Donne les coordonnées correctes du point moyen, sous la forme $(x ; y)$.",
+    "image": null,
+    "answer": {
+      "value": "(4,5 ; 30,5)",
+      "forme": "coordonnees"
+    },
+    "solution_steps": [
+      "Avec l'erreur, la somme des 6 abscisses valait $6 \\times 8 = 48$ et celle des 6 ordonnées $6 \\times 27 = 162$.",
+      "On corrige le point : l'abscisse 35 devient 14, et la somme des abscisses devient $48 - 35 + 14 = 27$ ; l'ordonnée 14 devient 35, et la somme des ordonnées devient $162 - 14 + 35 = 183$.",
+      "Point moyen correct : $(27 \\div 6 ; 183 \\div 6) = (4{,}5 ; 30{,}5)$. Les deux coordonnées changent : l'abscisse baisse de 3,5 et l'ordonnée augmente de 3,5."
+    ],
+    "hint": "Retrouve d'abord la somme des abscisses et celle des ordonnées utilisées pour le premier calcul.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Analyse de l'information chiffrée, Capacités attendues : « Savoir calculer les coordonnées d’un point moyen. »"
+  },
+  {
+    "id": "EX-K053-M-02",
+    "skill_id": "K053",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Un premier nuage de 3 points a pour point moyen $(3 ; 4)$ ; un second nuage de 2 points a pour point moyen $(8 ; 14)$. On réunit les deux nuages en un seul nuage de 5 points. Donne les coordonnées de son point moyen, sous la forme $(x ; y)$.",
+    "image": null,
+    "answer": {
+      "value": "(5 ; 8)",
+      "forme": "coordonnees"
+    },
+    "solution_steps": [
+      "Premier nuage : somme des abscisses $3 \\times 3 = 9$, somme des ordonnées $3 \\times 4 = 12$. Second nuage : $2 \\times 8 = 16$ et $2 \\times 14 = 28$.",
+      "Nuage réuni : somme des abscisses $9 + 16 = 25$, somme des ordonnées $12 + 28 = 40$, pour 5 points.",
+      "Point moyen : $(25 \\div 5 ; 40 \\div 5)$, soit $(5 ; 8)$. Faire la moyenne des coordonnées des deux points moyens donnerait $(5{,}5 ; 9)$, à tort : le premier nuage compte plus de points."
+    ],
+    "hint": "Retrouve la somme des abscisses et celle des ordonnées de chaque nuage.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Analyse de l'information chiffrée, Capacités attendues : « Savoir calculer les coordonnées d’un point moyen. »"
+  }
+]

@@ -1,0 +1,154 @@
+[
+  {
+    "id": "EX-K055-D-01",
+    "skill_id": "K055",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le nuage de points ci-contre a été obtenu pour $x$ allant de 1 à 7, et la droite $d$ est un ajustement affine de ce nuage. Le point du nuage d'abscisse 4 a pour coordonnées $(4 ; 13)$. De combien sa valeur observée dépasse-t-elle l'estimation donnée par $d$ pour $x = 4$ ?",
+    "image": "figures/EX-K055-D-01",
+    "answer": {
+      "value": 3
+    },
+    "solution_steps": [
+      "On part de 4 sur l'axe des abscisses et on monte jusqu'à la droite $d$, pas jusqu'au point du nuage : on lit l'ordonnée 10 sur l'axe vertical, gradué de 2 en 2.",
+      "Pour $x = 4$, l'ajustement estime $y = 10$, alors que la valeur observée est 13.",
+      "La valeur observée dépasse l'estimation de $13 - 10 = 3$. L'estimation donnée par $d$ et la valeur observée ne coïncident pas : la droite passe au plus près des points, sans forcément passer par eux."
+    ],
+    "hint": "Lis sur la droite $d$, pas sur le nuage, l'estimation pour $x = 4$.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Séries statistiques à deux variables quantitatives, Capacités attendues : « Interpoler ou extrapoler des valeurs inconnues à l’aide d’un ajustement affine. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-K055-D-02",
+    "skill_id": "K055",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "On a tracé le nuage de points d'une série et une droite $d$ qui passe par le point moyen de ce nuage. Vrai ou faux : la droite $d$ donne un ajustement affine pertinent de ce nuage.",
+    "image": "figures/EX-K055-D-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Un ajustement affine n'est pertinent que si le nuage est allongé le long d'une droite.",
+      "Ici, le nuage descend puis remonte : les points sont au-dessus de $d$ aux deux bouts et en dessous au milieu, et le dernier point est à 5 unités au-dessus de $d$.",
+      "Passer par le point moyen ne suffit pas : aucune droite ne suit un nuage qui descend puis remonte. C'est faux."
+    ],
+    "hint": "Les points sont-ils répartis le long de la droite, ou suivent-ils une courbe ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Séries statistiques à deux variables quantitatives, Commentaires : « Les élèves sont entrainés à exercer leur esprit critique sur la pertinence, au regard des données et de la situation étudiée, d’une modélisation par ajustement affine et sur les limites des extrapolations faites dans ce cadre. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-K055-E-01",
+    "skill_id": "K055",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Pour une série relevée avec $x$ allant de 2 à 10, on a obtenu l'ajustement affine $y = 2x + 4$. Le tableau donne les valeurs observées. Pour ces cinq valeurs de $x$, quel est le plus grand écart entre la valeur observée et l'estimation donnée par l'ajustement ?$$\\begin{array}{|c|c|c|c|c|c|} \\hline x & 2 & 4 & 6 & 8 & 10 \\\\ \\hline y & 8{,}5 & 10{,}5 & 17 & 20{,}5 & 23 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 1.5,
+      "accepted": [
+        "-1,5",
+        "-1.5"
+      ]
+    },
+    "solution_steps": [
+      "Estimations de l'ajustement : pour $x = 2$, $2 \\times 2 + 4 = 8$ ; puis 12 pour $x = 4$, 16 pour $x = 6$, 20 pour $x = 8$ et 24 pour $x = 10$.",
+      "Écarts entre valeur observée et estimation : $8{,}5 - 8 = 0{,}5$ ; $12 - 10{,}5 = 1{,}5$ ; $17 - 16 = 1$ ; $20{,}5 - 20 = 0{,}5$ ; $24 - 23 = 1$.",
+      "Le plus grand écart vaut 1,5, pour $x = 4$ : la valeur observée y est 1,5 en dessous de l'estimation. Ce n'est pas le plus grand saut entre deux valeurs observées voisines, de 10,5 à 17 : on compare chaque valeur observée à l'estimation pour le même $x$."
+    ],
+    "hint": "Calcule l'estimation donnée par l'ajustement pour chaque valeur de $x$ du tableau.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Séries statistiques à deux variables quantitatives, Commentaires : « L’appréciation de leur qualité peut faire l’objet d’une discussion au sein de la classe. »"
+  },
+  {
+    "id": "EX-K055-E-02",
+    "skill_id": "K055",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "À partir de données relevées pour $x$ allant de 0 à 15, on a obtenu l'ajustement affine $y = 1{,}4x + 6$. Quelles valeurs de $y$ peut-on estimer par interpolation avec cet ajustement ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Les valeurs de $y$ entre 0 et 15",
+        "misconception": "L'élève confond $x$ et $y$ : 0 et 15 bornent les valeurs de $x$, pas celles de $y$."
+      },
+      {
+        "key": "b",
+        "text": "Toutes les valeurs de $y$ supérieures à 6",
+        "misconception": "L'élève oublie la borne $x = 15$ : au-delà de 27, ce serait une extrapolation."
+      },
+      {
+        "key": "c",
+        "text": "Les valeurs de $y$ entre 0 et 27",
+        "misconception": "L'élève part de 0 au lieu de l'estimation pour $x = 0$, qui vaut 6."
+      },
+      {
+        "key": "d",
+        "text": "Les valeurs de $y$ entre 6 et 27",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Interpoler, c'est estimer une valeur à l'intérieur du domaine des données : ici pour $x$ entre 0 et 15.",
+      "Pour $x = 0$, $y = 6$ ; pour $x = 15$, $y = 1{,}4 \\times 15 + 6 = 27$ ; la droite monte entre les deux.",
+      "Les valeurs de $y$ estimées par interpolation vont donc de 6 à 27."
+    ],
+    "hint": "Pour quelles valeurs de $x$ parle-t-on d'interpolation ? Calcule $y$ aux deux bouts.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Analyse de l'information chiffrée, Situations et contenus : « Interpolation, extrapolation. »"
+  },
+  {
+    "id": "EX-K055-M-01",
+    "skill_id": "K055",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour des données relevées avec $x$ allant de 0 à 8, on a obtenu la droite de Mayer $y = 1{,}8x + 19{,}2$, et un tableur donne la droite des moindres carrés $y = 2{,}2x + 17{,}6$. De combien les estimations de ces deux ajustements diffèrent-elles pour $x = 30$ ?",
+    "image": null,
+    "answer": {
+      "value": 10.4,
+      "accepted": [
+        "-10,4",
+        "-10.4"
+      ]
+    },
+    "solution_steps": [
+      "Droite de Mayer : $1{,}8 \\times 30 + 19{,}2 = 73{,}2$. Moindres carrés : $2{,}2 \\times 30 + 17{,}6 = 83{,}6$.",
+      "Les deux estimations diffèrent de $83{,}6 - 73{,}2 = 10{,}4$.",
+      "Pour $x = 4$, les deux donnent 26,4, et pour $x = 8$ elles ne diffèrent que de 1,6 : à l'intérieur des données, les deux ajustements s'accordent ; en extrapolant loin, ils s'écartent. Une extrapolation lointaine est hasardeuse."
+    ],
+    "hint": "Calcule les deux estimations, puis leur différence.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Séries statistiques à deux variables quantitatives, Commentaires : « Les élèves sont entrainés à exercer leur esprit critique sur la pertinence, au regard des données et de la situation étudiée, d’une modélisation par ajustement affine et sur les limites des extrapolations faites dans ce cadre. »"
+  },
+  {
+    "id": "EX-K055-M-02",
+    "skill_id": "K055",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Un tableur donne l'ajustement affine $y = 3{,}17x + 24$, obtenu à partir de données relevées pour $x$ allant de 0 à 15 ; Léa l'arrondit en $y = 3{,}2x + 24$. Vrai ou faux : pour toute estimation par interpolation, les deux écritures donnent des valeurs qui diffèrent de moins de 0,5.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Pour un même $x$, la différence des deux estimations vaut $(3{,}2x + 24) - (3{,}17x + 24) = 0{,}03x$.",
+      "Par interpolation, $x$ est entre 0 et 15 : la différence est entre 0 et $0{,}03 \\times 15 = 0{,}45$, donc moins de 0,5. C'est vrai.",
+      "En extrapolant, l'écart grandit : pour $x = 60$, il vaut $0{,}03 \\times 60 = 1{,}8$."
+    ],
+    "hint": "Écris la différence des deux estimations en fonction de $x$.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Analyse de l'information chiffrée, Capacités attendues : « Déterminer et utiliser un ajustement affine pour interpoler ou extrapoler des valeurs inconnues. »"
+  }
+]

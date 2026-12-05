@@ -1,0 +1,152 @@
+[
+  {
+    "id": "EX-K054-D-01",
+    "skill_id": "K054",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On a tracé un nuage de six points et trois droites $d_1$, $d_2$ et $d_3$. Laquelle de ces droites donne un ajustement affine convenable de ce nuage ?",
+    "image": "figures/EX-K054-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$d_1$",
+        "misconception": "L'élève regarde seulement si la droite traverse le nuage : $d_1$ descend alors que le nuage monte."
+      },
+      {
+        "key": "b",
+        "text": "$d_2$",
+        "misconception": "L'élève garde la bonne inclinaison sans regarder la position : $d_2$ laisse tous les points en dessous d'elle."
+      },
+      {
+        "key": "c",
+        "text": "$d_3$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Aucune des trois",
+        "misconception": "L'élève croit qu'un ajustement doit passer par les points : $d_3$ n'en touche aucun, mais passe au plus près de tous."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Un ajustement affine est une droite qui passe au plus près des points du nuage, avec des points de part et d'autre.",
+      "$d_1$ descend, alors que le nuage monte de gauche à droite : elle ne convient pas.",
+      "$d_2$ monte comme le nuage, mais tous les points sont en dessous d'elle : elle ne convient pas.",
+      "$d_3$ monte comme le nuage et laisse des points de chaque côté, tout près : c'est $d_3$."
+    ],
+    "hint": "La droite doit suivre la tendance du nuage et laisser des points de part et d'autre.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Séries statistiques à deux variables quantitatives, Capacités attendues : « Déterminer et utiliser un ajustement affine. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-K054-D-02",
+    "skill_id": "K054",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Pour tracer la droite de Mayer du nuage donné par ce tableau, on le partage en deux groupes de 3 points selon les abscisses. Vrai ou faux : le point moyen $G_1$ du groupe des plus petites abscisses est $(4 ; 17)$.$$\\begin{array}{|c|c|c|c|c|c|c|} \\hline x & 5 & 1 & 6 & 2 & 7 & 3 \\\\ \\hline y & 20 & 4 & 27 & 10 & 29 & 16 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le groupe des plus petites abscisses est formé des points d'abscisses 1, 2 et 3 : $(1 ; 4)$, $(2 ; 10)$ et $(3 ; 16)$, qui ne sont pas les trois premières colonnes du tableau.",
+      "$G_1 = \\left(\\frac{1 + 2 + 3}{3} ; \\frac{4 + 10 + 16}{3}\\right) = (2 ; 10)$.",
+      "$(4 ; 17)$ est le point moyen des trois premières colonnes : c'est faux."
+    ],
+    "hint": "Range d'abord les points selon leurs abscisses.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Analyse de l'information chiffrée, Capacités attendues : « Plusieurs ajustements sont proposés (au jugé, droite de Mayer, moindres carrés) mais aucune connaissance théorique n’est attendue. »"
+  },
+  {
+    "id": "EX-K054-E-01",
+    "skill_id": "K054",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un nuage est formé des points $(2 ; 28)$, $(4 ; 36)$, $(5 ; 39)$ et $(9 ; 49)$. On trace au jugé une droite d'ajustement de coefficient directeur 2,9 qui passe par le point moyen $G$ du nuage. Son équation réduite est $y = 2{,}9x + b$ : calcule $b$.",
+    "image": null,
+    "answer": {
+      "value": 23.5
+    },
+    "solution_steps": [
+      "$G = \\left(\\frac{2 + 4 + 5 + 9}{4} ; \\frac{28 + 36 + 39 + 49}{4}\\right) = \\left(\\frac{20}{4} ; \\frac{152}{4}\\right) = (5 ; 38)$.",
+      "La droite passe par $G$ : $38 = 2{,}9 \\times 5 + b$, soit $38 = 14{,}5 + b$.",
+      "Donc $b = 23{,}5$ : la droite a pour équation $y = 2{,}9x + 23{,}5$. Elle laisse deux points de chaque côté : $(4 ; 36)$ et $(5 ; 39)$ au-dessus, $(2 ; 28)$ et $(9 ; 49)$ en dessous."
+    ],
+    "hint": "Calcule le point moyen, puis remplace ses coordonnées dans l'équation.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Analyse de l'information chiffrée, Situations et contenus : « Ajustement affine, point moyen. »"
+  },
+  {
+    "id": "EX-K054-E-02",
+    "skill_id": "K054",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calculatrice permise. À l'aide de la calculatrice ou d'un tableur, on obtient la droite des moindres carrés $y = ax + b$ du nuage donné par ce tableau. Donne $b$ arrondi au centième.$$\\begin{array}{|c|c|c|c|c|c|} \\hline x & 1 & 2 & 4 & 5 & 8 \\\\ \\hline y & 3 & 6 & 7 & 9 & 13 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 2.27,
+      "tolerance": 0.005
+    },
+    "solution_steps": [
+      "On saisit les deux listes dans le menu statistique de la calculatrice (ou dans deux colonnes du tableur), puis on demande la régression linéaire : $a \\approx 1{,}3333$ et $b \\approx 2{,}2667$.",
+      "Arrondi au centième, $b \\approx 2{,}27$.",
+      "On arrondit le résultat affiché, pas un calcul fait avec $a$ déjà arrondi : $7{,}6 - 1{,}33 \\times 4 = 2{,}28$ serait faux. Contrôle : la droite passe par le point moyen $(4 ; 7{,}6)$, car $1{,}3333 \\times 4 + 2{,}2667 = 7{,}6$."
+    ],
+    "hint": "Utilise le menu de régression linéaire de ta calculatrice, puis arrondis $b$ seulement à la fin.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Séries statistiques à deux variables quantitatives, Commentaires : « Plusieurs ajustements sont proposés (au jugé, droite de Mayer, moindres carrés) mais aucune connaissance théorique n’est attendue. »"
+  },
+  {
+    "id": "EX-K054-M-01",
+    "skill_id": "K054",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un nuage de 6 points est partagé en deux groupes de 3 points selon les abscisses. Le second groupe est formé des points $(5 ; 13)$, $(7 ; a)$ et $(9 ; 28)$. La droite de Mayer du nuage a pour équation $y = 2x + 5$. Calcule $a$.",
+    "image": null,
+    "answer": {
+      "value": 16
+    },
+    "solution_steps": [
+      "La droite de Mayer passe par le point moyen $G_2$ du second groupe : $G_2 = \\left(\\frac{5 + 7 + 9}{3} ; \\frac{13 + a + 28}{3}\\right) = \\left(7 ; \\frac{41 + a}{3}\\right)$.",
+      "$G_2$ est sur la droite : son ordonnée vaut $2 \\times 7 + 5 = 19$.",
+      "$\\frac{41 + a}{3} = 19$, soit $41 + a = 57$ et $a = 16$. Ce n'est pas 19 : c'est $G_2$ qui est sur la droite, pas le point $(7 ; a)$."
+    ],
+    "hint": "Par quel point du second groupe la droite de Mayer passe-t-elle ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Analyse de l'information chiffrée, Capacités attendues : « Plusieurs ajustements sont proposés (au jugé, droite de Mayer, moindres carrés) mais aucune connaissance théorique n’est attendue. »"
+  },
+  {
+    "id": "EX-K054-M-02",
+    "skill_id": "K054",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Un nuage est formé des six points $(8 ; 25)$, $(3 ; 14)$, $(12 ; 37)$, $(2 ; 10)$, $(10 ; 28)$ et $(7 ; 21)$. On le partage en deux groupes de 3 points selon les abscisses pour tracer sa droite de Mayer. Donne l'équation réduite de cette droite : écris l'expression qui suit « $y =$ ».",
+    "image": null,
+    "answer": {
+      "value": "2,5x + 5",
+      "forme": "expression",
+      "variables": [
+        "x"
+      ]
+    },
+    "solution_steps": [
+      "On range les points selon leurs abscisses : $(2 ; 10)$, $(3 ; 14)$, $(7 ; 21)$, puis $(8 ; 25)$, $(10 ; 28)$ et $(12 ; 37)$. Le premier groupe est celui des trois plus petites abscisses.",
+      "$G_1 = \\left(\\frac{2 + 3 + 7}{3} ; \\frac{10 + 14 + 21}{3}\\right) = (4 ; 15)$ et $G_2 = \\left(\\frac{8 + 10 + 12}{3} ; \\frac{25 + 28 + 37}{3}\\right) = (10 ; 30)$.",
+      "Coefficient directeur : $a = \\frac{30 - 15}{10 - 4} = \\frac{15}{6} = 2{,}5$. La droite passe par $G_1$ : $15 = 2{,}5 \\times 4 + b$, donc $b = 5$.",
+      "La droite de Mayer a pour équation $y = 2{,}5x + 5$. Contrôle : $2{,}5 \\times 10 + 5 = 30$, $G_2$ est sur la droite. Prendre les trois premiers points de la liste au lieu des trois plus petites abscisses serait une erreur."
+    ],
+    "hint": "Range d'abord les points selon leurs abscisses, puis calcule les points moyens des deux groupes.",
+    "estimated_duration_s": 140,
+    "review_status": "relu_agent",
+    "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, Analyse de l'information chiffrée, Capacités attendues : « Plusieurs ajustements sont proposés (au jugé, droite de Mayer, moindres carrés) mais aucune connaissance théorique n’est attendue. »"
+  }
+]
