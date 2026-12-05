@@ -1,0 +1,217 @@
+[
+  {
+    "id": "EX-Q021-D-01",
+    "skill_id": "Q021",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "```python\nL = []\nfor k in range(1, 6):\n    L.append(k * k + 1)\n```\n\nQue vaut L à la fin de ce programme ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "[2, 5, 10, 17, 26, 37]",
+        "misconception": "L'élève fait aller k jusqu'à 6 : range(1, 6) s'arrête à 5."
+      },
+      {
+        "key": "b",
+        "text": "[2, 5, 10, 17, 26]",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "[1, 2, 5, 10, 17, 26]",
+        "misconception": "L'élève fait partir k de 0, comme dans range(6)."
+      },
+      {
+        "key": "d",
+        "text": "[37, 26, 17, 10, 5, 2]",
+        "misconception": "L'élève croit que append ajoute au début de la liste, et fait aussi aller k jusqu'à 6."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "`range(1, 6)` donne à k les valeurs 1, 2, 3, 4 et 5 : la boucle s'arrête à 5.",
+      "À chaque tour, `append` ajoute k × k + 1 à la fin de L : 2, puis 5, 10, 17 et 26.",
+      "À la fin, L vaut **[2, 5, 10, 17, 26]**.",
+      "Erreur à éviter : faire aller k jusqu'à 6, ou le faire partir de 0."
+    ],
+    "hint": "Quelles valeurs prend k ? Où `append` place-t-il chaque nombre ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algorithmique et programmation, Notion de liste : « Manipuler des éléments d’une liste (ajouter, supprimer, etc.) et leurs indices. »"
+  },
+  {
+    "id": "EX-Q021-D-02",
+    "skill_id": "Q021",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "```python\nT = [64, 5, 41, 8, 47]\nprint(T[-1] - T[3])\n```\n\nVrai ou faux : ce programme affiche 39.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Les positions commencent à 0 : T[0] vaut 64, T[1] vaut 5, T[2] vaut 41 et T[3] vaut 8.",
+      "T[-1] est le dernier élément : 47.",
+      "Le programme affiche 47 − 8 = 39 : l'affirmation est **vraie**.",
+      "Erreur à éviter : compter les positions à partir de 1 et lire 41 pour T[3], ce qui donnerait 6."
+    ],
+    "hint": "Quelle est la position du premier élément ? Que désigne T[-1] ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algorithmique et programmation, Notion de liste : « Manipuler des éléments d’une liste (ajouter, supprimer, etc.) et leurs indices. »"
+  },
+  {
+    "id": "EX-Q021-E-01",
+    "skill_id": "Q021",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "```python\nL = [6, 13, 4, 13, 9]\nL.remove(13)\ndel L[2]\n```\n\nQue vaut L à la fin de ce programme ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "[6, 13, 9]",
+        "misconception": "L'élève compte les positions à partir de 1 : del L[2] enlèverait alors 4, le deuxième élément."
+      },
+      {
+        "key": "b",
+        "text": "[6, 4]",
+        "misconception": "L'élève croit que remove(13) enlève toutes les valeurs 13 ; del L[2] enlève alors 9."
+      },
+      {
+        "key": "c",
+        "text": "[6, 4, 9]",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "[6, 9]",
+        "misconception": "L'élève enlève toutes les valeurs 13 et compte aussi les positions à partir de 1."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "`L.remove(13)` enlève la **première** valeur égale à 13 : L vaut [6, 4, 13, 9].",
+      "`del L[2]` enlève l'élément de position 2 ; les positions commencent à 0, c'est donc 13.",
+      "À la fin, L vaut **[6, 4, 9]**.",
+      "Erreur à éviter : croire que remove enlève toutes les valeurs 13, ou compter les positions à partir de 1."
+    ],
+    "hint": "Combien de valeurs 13 `remove` enlève-t-il ? Quel élément est à la position 2 ensuite ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Algorithmique et programmation : « Manipuler des éléments d’une liste (ajouter, supprimer, etc.) et leurs indices. »"
+  },
+  {
+    "id": "EX-Q021-E-02",
+    "skill_id": "Q021",
+    "level": "entrainement",
+    "type": "ordre",
+    "statement": "Au départ, `L = [6, 1]`. Remets ces quatre lignes dans l'ordre pour qu'à la fin, L vaille [1, 7, 3].",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`L.remove(6)`",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "`L[1] = 7`",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "`L.append(len(L))`",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "`L.append(L[0])`",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d,c,a,b"
+    },
+    "solution_steps": [
+      "`L.append(L[0])` ajoute le premier élément, 6 : L vaut [6, 1, 6].",
+      "`L.append(len(L))` ajoute la longueur, 3 : L vaut [6, 1, 6, 3].",
+      "`L.remove(6)` enlève le premier 6 : L vaut [1, 6, 3].",
+      "`L[1] = 7` remplace l'élément de position 1 : L vaut [1, 7, 3]. L'ordre est **d, c, a, b**.",
+      "Erreur à éviter : enlever 6 avant de l'avoir recopié, ou ajouter len(L) avant que la liste ait trois éléments."
+    ],
+    "hint": "Le 3 final est une longueur : à quel moment la liste a-t-elle trois éléments ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Algorithmique et programmation : « Manipuler des éléments d’une liste (ajouter, supprimer, etc.) et leurs indices. »"
+  },
+  {
+    "id": "EX-Q021-M-01",
+    "skill_id": "Q021",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "```python\nL = [4, 9, 7, 12, 3, 21]\nP = []\nfor i in range(len(L)):\n    if L[i] % 3 == 0:\n        P.append(i)\nprint(P[1] + P[-1])\n```\n\nQu'affiche ce programme ?",
+    "image": null,
+    "answer": {
+      "value": 8
+    },
+    "solution_steps": [
+      "La boucle parcourt les positions i = 0, 1, …, 5. `L[i] % 3 == 0` teste si L[i] est un multiple de 3.",
+      "Les multiples de 3 sont 9, 12, 3 et 21, aux positions 1, 3, 4 et 5 : P contient les **positions**, P = [1, 3, 4, 5].",
+      "P[1] vaut 3 et P[-1], le dernier élément, vaut 5 : le programme affiche 3 + 5 = **8**.",
+      "Erreur à éviter : ranger les éléments au lieu des positions (12 + 21 = 33), ou compter les positions à partir de 1 (4 + 6 = 10)."
+    ],
+    "hint": "Qu'ajoute-t-on à P : un élément de L ou une position ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algorithmique et programmation, Notion de liste : « Parcourir une liste. »"
+  },
+  {
+    "id": "EX-Q021-M-02",
+    "skill_id": "Q021",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "pos_max(L) doit renvoyer la position du plus grand élément d'une liste L non vide. Que mettre à la place de « ... » ?\n\n```python\ndef pos_max(L):\n    p = 0\n    for i in range(len(L)):\n        if L[i] > L[p]:\n            ...\n    return p\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`p = i`",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "`p = L[i]`",
+        "misconception": "L'élève confond l'élément et sa position : p recevrait la valeur du plus grand, puis L[p] n'aurait plus de sens."
+      },
+      {
+        "key": "c",
+        "text": "`p = i + 1`",
+        "misconception": "L'élève compte les positions à partir de 1."
+      },
+      {
+        "key": "d",
+        "text": "`p = p + 1`",
+        "misconception": "L'élève compte combien de fois il trouve un élément plus grand, au lieu de retenir sa position."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "p garde la position du plus grand élément rencontré ; on compare L[i] au plus grand déjà vu, L[p].",
+      "Quand L[i] est plus grand, la nouvelle position du plus grand est i : la ligne est `p = i`.",
+      "Exemple : pour L = [4, 7, 1, 9], p passe à 1 quand i = 1, puis à 3 quand i = 3 : la fonction renvoie 3, position de 9.",
+      "Erreur à éviter : ranger l'élément L[i] dans p, alors que p est une position."
+    ],
+    "hint": "p est-il une position ou un élément de la liste ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algorithmique et programmation, Notion de liste : « Itérer sur les éléments d’une liste. »"
+  }
+]

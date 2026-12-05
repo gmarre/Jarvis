@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 4974,
+    "total_exercises": 5016,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -123920,6 +123920,202 @@
       "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Contenus : « Linéarité de l’espérance. »"
     },
     {
+      "id": "EX-L049-D-01",
+      "skill_id": "L049",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Pour une expérience dont la probabilité de succès est 0,3, on a simulé 300 échantillons de taille 50, puis 300 de taille 800. Voici la moyenne et l'écart type des fréquences de chaque série.\n\n$$\\begin{array}{|c|c|c|} \\hline \\text{série} & \\text{moyenne} & \\text{écart type} \\\\ \\hline \\text{A} & 0{,}301 & 0{,}016 \\\\ \\hline \\text{B} & 0{,}298 & 0{,}065 \\\\ \\hline \\end{array}$$\n\nQuelle série correspond aux échantillons de taille 800 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "la série A",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "la série B",
+          "misconception": "L'élève croit que de plus grands échantillons donnent des fréquences plus dispersées."
+        },
+        {
+          "key": "c",
+          "text": "on ne peut pas le savoir, car les deux moyennes sont proches de 0,3",
+          "misconception": "L'élève ne regarde que les moyennes, et pas la dispersion."
+        },
+        {
+          "key": "d",
+          "text": "on ne peut pas le savoir, car les fréquences fluctuent au hasard",
+          "misconception": "L'élève croit que la fluctuation ne dépend pas de la taille des échantillons."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Les deux séries ont une moyenne proche de 0,3 : les fréquences fluctuent autour de la probabilité de succès.",
+        "Plus les échantillons sont grands, moins les fréquences observées sont dispersées.",
+        "L'écart type mesure cette dispersion : la série A, d'écart type 0,016, correspond à la taille 800."
+      ],
+      "hint": "Les fréquences de grands échantillons sont-elles plus ou moins dispersées ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Commentaires : « permet d’observer la fluctuation d’échantillonnage. »"
+    },
+    {
+      "id": "EX-L049-D-02",
+      "skill_id": "L049",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Pour une expérience dont la probabilité de succès est 0,4, on a simulé 200 échantillons de taille 100. Le tableau donne le nombre d'échantillons pour chaque classe de fréquence observée $f$.\n\n$$\\begin{array}{|c|c|} \\hline f & \\text{échantillons} \\\\ \\hline [0{,}25 \\,;\\, 0{,}30[ & 3 \\\\ \\hline [0{,}30 \\,;\\, 0{,}35[ & 27 \\\\ \\hline [0{,}35 \\,;\\, 0{,}40[ & 72 \\\\ \\hline [0{,}40 \\,;\\, 0{,}45[ & 65 \\\\ \\hline [0{,}45 \\,;\\, 0{,}50[ & 28 \\\\ \\hline [0{,}50 \\,;\\, 0{,}55[ & 5 \\\\ \\hline \\end{array}$$\n\nCombien d'échantillons ont une fréquence observée hors de l'intervalle $[0{,}35 \\,;\\, 0{,}45[$ ?",
+      "image": null,
+      "answer": {
+        "value": 63,
+        "accepted": [
+          "63 échantillons"
+        ]
+      },
+      "solution_steps": [
+        "L'intervalle $[0{,}35 \\,;\\, 0{,}45[$ réunit les classes $[0{,}35 \\,;\\, 0{,}40[$ et $[0{,}40 \\,;\\, 0{,}45[$ : 72 + 65 = 137 échantillons.",
+        "Les autres sont hors de l'intervalle : 3 + 27 + 28 + 5 = **63**, soit aussi 200 − 137.",
+        "Erreur à éviter : donner 137, le nombre d'échantillons dans l'intervalle."
+      ],
+      "hint": "Additionne les effectifs des classes situées hors de l'intervalle.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, présentation : « La simulation est une composante importante de l’apprentissage des probabilités au cycle terminal. »"
+    },
+    {
+      "id": "EX-L049-E-01",
+      "skill_id": "L049",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le gain $G$ d'un jeu, en euros, a la loi ci-dessous. On a simulé 500 parties : la moyenne des 500 gains vaut 0,76 €.\n\n$$\\begin{array}{|c|c|c|c|} \\hline a & -1 & 3 & 8 \\\\ \\hline P(G = a) & 0{,}7 & 0{,}2 & 0{,}1 \\\\ \\hline \\end{array}$$\n\nQuelle est la distance, en euros, entre cette moyenne et l'espérance de $G$ ?",
+      "image": null,
+      "answer": {
+        "value": 0.06,
+        "unit": "€",
+        "accepted": [
+          "6 centimes"
+        ]
+      },
+      "solution_steps": [
+        "$E(G) = -1 \\times 0{,}7 + 3 \\times 0{,}2 + 8 \\times 0{,}1 = -0{,}7 + 0{,}6 + 0{,}8 = 0{,}7$.",
+        "La distance entre la moyenne observée et l'espérance est $0{,}76 - 0{,}7 = 0{,}06$ : **0,06 €**.",
+        "La moyenne d'un échantillon fluctue autour de l'espérance ; ici, elle en est proche.",
+        "Erreur à éviter : faire la moyenne des valeurs sans les probabilités (10/3)."
+      ],
+      "hint": "Calcule d'abord l'espérance de G.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Expérimentations : « Étudier sur des exemples la distance entre la moyenne d’un échantillon simulé de taille n d’une variable aléatoire et l’espérance de cette variable aléatoire. »"
+    },
+    {
+      "id": "EX-L049-E-02",
+      "skill_id": "L049",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "On a simulé cinq échantillons de taille 2 000 d'une même variable aléatoire $X$. Les moyennes observées sont 3,47 ; 3,52 ; 3,49 ; 3,55 et 3,50. Pour laquelle de ces lois ces résultats sont-ils les plus plausibles ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$X$ prend les valeurs 1 et 6 avec les probabilités 0,6 et 0,4",
+          "misconception": "L'élève fait la moyenne des valeurs, 3,5, sans les probabilités : l'espérance vaut 3."
+        },
+        {
+          "key": "b",
+          "text": "$X$ prend les valeurs 2 et 7 avec les probabilités 0,3 et 0,7",
+          "misconception": "L'élève associe les probabilités aux mauvaises valeurs : l'espérance vaut 5,5."
+        },
+        {
+          "key": "c",
+          "text": "$X$ prend les valeurs 2 et 7 avec les probabilités 0,7 et 0,3",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$X$ prend les valeurs 1 et 6 avec les probabilités 0,4 et 0,6",
+          "misconception": "L'élève fait la moyenne des valeurs, 3,5, sans les probabilités : l'espérance vaut 4."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Pour de grands échantillons, la moyenne observée est proche de l'espérance : ici, l'espérance est sans doute proche de 3,5.",
+        "Espérances des quatre lois : $1 \\times 0{,}6 + 6 \\times 0{,}4 = 3$ ; $2 \\times 0{,}3 + 7 \\times 0{,}7 = 5{,}5$ ; $2 \\times 0{,}7 + 7 \\times 0{,}3 = 3{,}5$ ; $1 \\times 0{,}4 + 6 \\times 0{,}6 = 4$.",
+        "Seule la loi « 2 et 7, avec les probabilités 0,7 et 0,3 » a une espérance de 3,5.",
+        "Erreur à éviter : faire la moyenne des valeurs sans les probabilités ; (1 + 6)/2 = 3,5, mais l'espérance de cette loi vaut 3 ou 4."
+      ],
+      "hint": "Calcule l'espérance de chaque loi.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Expérimentations : « L’objectif est de faire percevoir le principe de l’estimation de l’espérance d’une variable aléatoire, ou de la moyenne d’une variable statistique dans une population, par une moyenne observée sur un échantillon. »"
+    },
+    {
+      "id": "EX-L049-M-01",
+      "skill_id": "L049",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Pour une pièce équilibrée, on a simulé 1 000 échantillons de 100 lancers : la fréquence de pile est toujours restée dans $[0{,}34 \\,;\\, 0{,}66]$. Léa lance 100 fois sa pièce : la fréquence de pile est 0,69. Que peut-on dire ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "La pièce est forcément truquée.",
+          "misconception": "L'élève conclut à une certitude : un résultat rare dans le modèle reste possible."
+        },
+        {
+          "key": "b",
+          "text": "Ce résultat est impossible avec une pièce équilibrée.",
+          "misconception": "L'élève confond rare et impossible."
+        },
+        {
+          "key": "c",
+          "text": "Ce résultat est normal : la fréquence fluctue toujours.",
+          "misconception": "L'élève oublie que 0,69 est hors de toutes les fréquences simulées."
+        },
+        {
+          "key": "d",
+          "text": "Ce résultat est rare si la pièce est équilibrée.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "0,69 est hors de l'intervalle où sont restées les 1 000 fréquences simulées : si la pièce est équilibrée, un tel résultat est rare.",
+        "Rare ne veut pas dire impossible : le résultat fait douter de l'équilibre de la pièce, sans le prouver.",
+        "Une simulation permet de dire si une observation est fréquente ou rare dans le modèle, jamais de conclure avec certitude."
+      ],
+      "hint": "0,69 est-il parmi les fréquences obtenues en simulant une pièce équilibrée ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Commentaires : « permet d’observer la fluctuation d’échantillonnage. »"
+    },
+    {
+      "id": "EX-L049-M-02",
+      "skill_id": "L049",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Pour une probabilité de succès de 0,5, on a simulé de nombreux échantillons de taille 100 : environ 90 % des fréquences observées sont dans $[0{,}42 \\,;\\, 0{,}58]$. Vrai ou faux : pour des échantillons de taille 400, environ 90 % des fréquences sont dans $[0{,}46 \\,;\\, 0{,}54]$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "La dispersion des fréquences est de l'ordre de $\\dfrac{1}{\\sqrt{n}}$ : quand la taille est multipliée par 4, elle est divisée par $\\sqrt{4} = 2$.",
+        "La demi-largeur 0,08 devient 0,04 : pour la taille 400, environ 90 % des fréquences sont dans $[0{,}46 \\,;\\, 0{,}54]$.",
+        "L'affirmation est **vraie**.",
+        "Erreur à éviter : diviser la dispersion par 4 ($[0{,}48 \\,;\\, 0{,}52]$), ou croire qu'elle ne change pas avec la taille ($[0{,}42 \\,;\\, 0{,}58]$)."
+      ],
+      "hint": "Quand la taille est multipliée par 4, par combien la dispersion est-elle divisée ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Commentaires : « permet d’observer la fluctuation d’échantillonnage. »"
+    },
+    {
       "id": "EX-M001-D-01",
       "skill_id": "M001",
       "level": "decouverte",
@@ -148275,6 +148471,1247 @@
       "estimated_duration_s": 80,
       "review_status": "relu_agent",
       "programme_ref": "Seconde, Statistiques et probabilités, Croisement de deux variables qualitatives, Exemples d'algorithme : « Dresser le tableau croisé de deux variables qualitatives à partir du fichier des individus et calculer des fréquences conditionnelles ou marginales. »"
+    },
+    {
+      "id": "EX-Q021-D-01",
+      "skill_id": "Q021",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "```python\nL = []\nfor k in range(1, 6):\n    L.append(k * k + 1)\n```\n\nQue vaut L à la fin de ce programme ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "[2, 5, 10, 17, 26, 37]",
+          "misconception": "L'élève fait aller k jusqu'à 6 : range(1, 6) s'arrête à 5."
+        },
+        {
+          "key": "b",
+          "text": "[2, 5, 10, 17, 26]",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "[1, 2, 5, 10, 17, 26]",
+          "misconception": "L'élève fait partir k de 0, comme dans range(6)."
+        },
+        {
+          "key": "d",
+          "text": "[37, 26, 17, 10, 5, 2]",
+          "misconception": "L'élève croit que append ajoute au début de la liste, et fait aussi aller k jusqu'à 6."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "`range(1, 6)` donne à k les valeurs 1, 2, 3, 4 et 5 : la boucle s'arrête à 5.",
+        "À chaque tour, `append` ajoute k × k + 1 à la fin de L : 2, puis 5, 10, 17 et 26.",
+        "À la fin, L vaut **[2, 5, 10, 17, 26]**.",
+        "Erreur à éviter : faire aller k jusqu'à 6, ou le faire partir de 0."
+      ],
+      "hint": "Quelles valeurs prend k ? Où `append` place-t-il chaque nombre ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algorithmique et programmation, Notion de liste : « Manipuler des éléments d’une liste (ajouter, supprimer, etc.) et leurs indices. »"
+    },
+    {
+      "id": "EX-Q021-D-02",
+      "skill_id": "Q021",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "```python\nT = [64, 5, 41, 8, 47]\nprint(T[-1] - T[3])\n```\n\nVrai ou faux : ce programme affiche 39.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Les positions commencent à 0 : T[0] vaut 64, T[1] vaut 5, T[2] vaut 41 et T[3] vaut 8.",
+        "T[-1] est le dernier élément : 47.",
+        "Le programme affiche 47 − 8 = 39 : l'affirmation est **vraie**.",
+        "Erreur à éviter : compter les positions à partir de 1 et lire 41 pour T[3], ce qui donnerait 6."
+      ],
+      "hint": "Quelle est la position du premier élément ? Que désigne T[-1] ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algorithmique et programmation, Notion de liste : « Manipuler des éléments d’une liste (ajouter, supprimer, etc.) et leurs indices. »"
+    },
+    {
+      "id": "EX-Q021-E-01",
+      "skill_id": "Q021",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "```python\nL = [6, 13, 4, 13, 9]\nL.remove(13)\ndel L[2]\n```\n\nQue vaut L à la fin de ce programme ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "[6, 13, 9]",
+          "misconception": "L'élève compte les positions à partir de 1 : del L[2] enlèverait alors 4, le deuxième élément."
+        },
+        {
+          "key": "b",
+          "text": "[6, 4]",
+          "misconception": "L'élève croit que remove(13) enlève toutes les valeurs 13 ; del L[2] enlève alors 9."
+        },
+        {
+          "key": "c",
+          "text": "[6, 4, 9]",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "[6, 9]",
+          "misconception": "L'élève enlève toutes les valeurs 13 et compte aussi les positions à partir de 1."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "`L.remove(13)` enlève la **première** valeur égale à 13 : L vaut [6, 4, 13, 9].",
+        "`del L[2]` enlève l'élément de position 2 ; les positions commencent à 0, c'est donc 13.",
+        "À la fin, L vaut **[6, 4, 9]**.",
+        "Erreur à éviter : croire que remove enlève toutes les valeurs 13, ou compter les positions à partir de 1."
+      ],
+      "hint": "Combien de valeurs 13 `remove` enlève-t-il ? Quel élément est à la position 2 ensuite ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Algorithmique et programmation : « Manipuler des éléments d’une liste (ajouter, supprimer, etc.) et leurs indices. »"
+    },
+    {
+      "id": "EX-Q021-E-02",
+      "skill_id": "Q021",
+      "level": "entrainement",
+      "type": "ordre",
+      "statement": "Au départ, `L = [6, 1]`. Remets ces quatre lignes dans l'ordre pour qu'à la fin, L vaille [1, 7, 3].",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`L.remove(6)`",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "`L[1] = 7`",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "`L.append(len(L))`",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "`L.append(L[0])`",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d,c,a,b"
+      },
+      "solution_steps": [
+        "`L.append(L[0])` ajoute le premier élément, 6 : L vaut [6, 1, 6].",
+        "`L.append(len(L))` ajoute la longueur, 3 : L vaut [6, 1, 6, 3].",
+        "`L.remove(6)` enlève le premier 6 : L vaut [1, 6, 3].",
+        "`L[1] = 7` remplace l'élément de position 1 : L vaut [1, 7, 3]. L'ordre est **d, c, a, b**.",
+        "Erreur à éviter : enlever 6 avant de l'avoir recopié, ou ajouter len(L) avant que la liste ait trois éléments."
+      ],
+      "hint": "Le 3 final est une longueur : à quel moment la liste a-t-elle trois éléments ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Algorithmique et programmation : « Manipuler des éléments d’une liste (ajouter, supprimer, etc.) et leurs indices. »"
+    },
+    {
+      "id": "EX-Q021-M-01",
+      "skill_id": "Q021",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "```python\nL = [4, 9, 7, 12, 3, 21]\nP = []\nfor i in range(len(L)):\n    if L[i] % 3 == 0:\n        P.append(i)\nprint(P[1] + P[-1])\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 8
+      },
+      "solution_steps": [
+        "La boucle parcourt les positions i = 0, 1, …, 5. `L[i] % 3 == 0` teste si L[i] est un multiple de 3.",
+        "Les multiples de 3 sont 9, 12, 3 et 21, aux positions 1, 3, 4 et 5 : P contient les **positions**, P = [1, 3, 4, 5].",
+        "P[1] vaut 3 et P[-1], le dernier élément, vaut 5 : le programme affiche 3 + 5 = **8**.",
+        "Erreur à éviter : ranger les éléments au lieu des positions (12 + 21 = 33), ou compter les positions à partir de 1 (4 + 6 = 10)."
+      ],
+      "hint": "Qu'ajoute-t-on à P : un élément de L ou une position ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algorithmique et programmation, Notion de liste : « Parcourir une liste. »"
+    },
+    {
+      "id": "EX-Q021-M-02",
+      "skill_id": "Q021",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "pos_max(L) doit renvoyer la position du plus grand élément d'une liste L non vide. Que mettre à la place de « ... » ?\n\n```python\ndef pos_max(L):\n    p = 0\n    for i in range(len(L)):\n        if L[i] > L[p]:\n            ...\n    return p\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`p = i`",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "`p = L[i]`",
+          "misconception": "L'élève confond l'élément et sa position : p recevrait la valeur du plus grand, puis L[p] n'aurait plus de sens."
+        },
+        {
+          "key": "c",
+          "text": "`p = i + 1`",
+          "misconception": "L'élève compte les positions à partir de 1."
+        },
+        {
+          "key": "d",
+          "text": "`p = p + 1`",
+          "misconception": "L'élève compte combien de fois il trouve un élément plus grand, au lieu de retenir sa position."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "p garde la position du plus grand élément rencontré ; on compare L[i] au plus grand déjà vu, L[p].",
+        "Quand L[i] est plus grand, la nouvelle position du plus grand est i : la ligne est `p = i`.",
+        "Exemple : pour L = [4, 7, 1, 9], p passe à 1 quand i = 1, puis à 3 quand i = 3 : la fonction renvoie 3, position de 9.",
+        "Erreur à éviter : ranger l'élément L[i] dans p, alors que p est une position."
+      ],
+      "hint": "p est-il une position ou un élément de la liste ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algorithmique et programmation, Notion de liste : « Itérer sur les éléments d’une liste. »"
+    },
+    {
+      "id": "EX-Q022-D-01",
+      "skill_id": "Q022",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Quelle liste a pour éléments les multiples de 8 de 8 à 88, dans l'ordre croissant ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`[8 * k for k in range(12)]`",
+          "misconception": "L'élève fait partir k de 0 : la liste commence par 0."
+        },
+        {
+          "key": "b",
+          "text": "`[8 * k for k in range(1, 11)]`",
+          "misconception": "L'élève oublie que range(1, 11) s'arrête à 10 : la liste s'arrête à 80."
+        },
+        {
+          "key": "c",
+          "text": "`[8 * k for k in range(8, 89)]`",
+          "misconception": "L'élève prend les bornes 8 et 88 pour les valeurs de k : la liste va de 64 à 704."
+        },
+        {
+          "key": "d",
+          "text": "`[8 * k for k in range(1, 12)]`",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Les multiples de 8 de 8 à 88 sont 8 × 1, 8 × 2, …, 8 × 11 : il y en a 11, de la forme 8 × k pour k de 1 à 11.",
+        "`[8 * k for k in range(1, 12)]` : range(1, 12) donne k = 1, 2, …, 11, donc 8 × k va de 8 à 88.",
+        "C'est la liste [8, 16, 24, …, 80, 88].",
+        "Erreur à éviter : `[8 * k for k in range(1, 11)]` s'arrête à 80, car range(1, 11) s'arrête à 10."
+      ],
+      "hint": "Pour chaque proposition, écris le premier et le dernier élément.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algorithmique et programmation, Notion de liste : « La génération des listes en compréhension et en extension est mise en lien avec la notion d’ensemble. Les conditions apparaissant dans les listes définies en compréhension permettent de travailler la logique. »"
+    },
+    {
+      "id": "EX-Q022-D-02",
+      "skill_id": "Q022",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "```python\nL = [17, 4, 23, 8, 6, 12]\nM = [i for i in range(6)\n     if L[i] > 10]\nprint(sum(M))\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 7
+      },
+      "solution_steps": [
+        "M contient, dans l'ordre, les **positions** i, de 0 à 5, pour lesquelles L[i] > 10.",
+        "L[0] = 17, L[2] = 23 et L[5] = 12 sont plus grands que 10 : M = [0, 2, 5].",
+        "sum(M) vaut 0 + 2 + 5 = **7**.",
+        "Erreur à éviter : ajouter les valeurs au lieu des positions (17 + 23 + 12 = 52), ou compter les positions à partir de 1 (1 + 3 + 6 = 10)."
+      ],
+      "hint": "M contient-elle des éléments de L, ou des positions ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Algorithmique et programmation : « Générer une liste (en extension, par ajouts successifs, en compréhension). »"
+    },
+    {
+      "id": "EX-Q022-E-01",
+      "skill_id": "Q022",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "```python\nA = [x for x in L\n     if not x > 4]\nB = [x for x in L if x < 4]\n```\n\nL est une liste d'entiers quelconque. Vrai ou faux : A et B sont toujours égales.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "`not x > 4` est vrai quand x n'est pas strictement plus grand que 4, c'est-à-dire quand x est inférieur ou égal à 4.",
+        "A garde donc les éléments inférieurs ou égaux à 4, B seulement ceux strictement inférieurs à 4.",
+        "Pour L = [4], A = [4] et B = [] : les deux listes sont différentes. L'affirmation est **fausse**.",
+        "Erreur à éviter : prendre « x < 4 » pour le contraire de « x > 4 » ; le contraire est « x <= 4 »."
+      ],
+      "hint": "Pour quels entiers x les conditions `not x > 4` et `x < 4` donnent-elles des réponses différentes ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Vocabulaire ensembliste et logique : « La construction de conditions logiques en algorithmique à l’aide des opérateurs ET, OU, NON et la création de filtres en analyse de données sont l’occasion de travailler la logique. »"
+    },
+    {
+      "id": "EX-Q022-E-02",
+      "skill_id": "Q022",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "```python\nR = []\nfor x in L:\n    if x % 3 == 0:\n        R.append(x * x)\n```\n\nQuelle liste en compréhension est égale à R, quelle que soit la liste L ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`[x for x in L if x % 3 == 0]`",
+          "misconception": "L'élève garde les éléments eux-mêmes, sans les élever au carré."
+        },
+        {
+          "key": "b",
+          "text": "`[x * x for x in L if x % 3 == 0]`",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "`[x * x for x in L if x % 3 != 0]`",
+          "misconception": "L'élève garde les éléments qui ne vérifient pas la condition."
+        },
+        {
+          "key": "d",
+          "text": "`[x for x in L if x % 3 != 0]`",
+          "misconception": "L'élève oublie le carré et garde les éléments qui ne vérifient pas la condition."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "La boucle parcourt les éléments x de L, dans l'ordre, et ne garde que ceux qui vérifient x % 3 == 0.",
+        "Pour chacun, elle ajoute x × x : l'expression est `x * x`, la condition `x % 3 == 0`.",
+        "La liste égale à R est `[x * x for x in L if x % 3 == 0]`.",
+        "Erreur à éviter : recopier x au lieu de l'expression ajoutée, ou garder les éléments qui ne vérifient pas la condition."
+      ],
+      "hint": "Que met-on avant for, et que met-on après if ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Algorithmique et programmation : « Générer une liste (en extension, par ajouts successifs, en compréhension). »"
+    },
+    {
+      "id": "EX-Q022-M-01",
+      "skill_id": "Q022",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "```python\nA = [n for n in range(1, 51)\n     if n % 6 == 0\n     or n % 10 == 0]\nprint(A[4])\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 20,
+        "accepted": [
+          "A[4] = 20",
+          "A[4]=20"
+        ]
+      },
+      "solution_steps": [
+        "A contient, dans l'ordre croissant, les entiers de 1 à 50 qui sont multiples de 6 **ou** de 10.",
+        "Ses premiers éléments sont 6, 10, 12, 18, 20, …",
+        "Les positions commencent à 0 : A[4] est le cinquième élément, **20**.",
+        "Erreur à éviter : lire A[4] comme le quatrième élément (18), ou lire or comme and (A ne contiendrait que 30)."
+      ],
+      "hint": "Écris les cinq premiers éléments de A, puis compte les positions à partir de 0.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algorithmique et programmation, Notion de liste : « La génération des listes en compréhension et en extension est mise en lien avec la notion d’ensemble. Les conditions apparaissant dans les listes définies en compréhension permettent de travailler la logique. »"
+    },
+    {
+      "id": "EX-Q022-M-02",
+      "skill_id": "Q022",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "```python\nA = [n for n in range(20)\n     if n % 2 == 0]\nB = [n for n in A\n     if n % 3 == 0]\n```\n\nVrai ou faux : B contient exactement les multiples de 6 compris entre 0 et 19, dans l'ordre croissant.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "A contient les entiers pairs de 0 à 18 : 0, 2, 4, …, 18.",
+        "B garde, dans A, les multiples de 3 : 0, 6, 12 et 18.",
+        "Ce sont exactement les multiples de 6 de 0 à 19 (le suivant dépasse 19) : l'affirmation est **vraie**.",
+        "Erreur à éviter : croire que B contient tous les multiples de 3 ; B ne prend ses éléments que dans A."
+      ],
+      "hint": "Écris A, puis garde ses éléments multiples de 3.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Vocabulaire ensembliste et logique : « La construction de conditions logiques en algorithmique à l’aide des opérateurs ET, OU, NON et la création de filtres en analyse de données sont l’occasion de travailler la logique. »"
+    },
+    {
+      "id": "EX-Q023-D-01",
+      "skill_id": "Q023",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "```python\nu = 1\ns = 0\nfor k in range(4):\n    s = s + u\n    u = 2 * u + 3\nprint(s)\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 48,
+        "accepted": [
+          "s = 48",
+          "s=48"
+        ]
+      },
+      "solution_steps": [
+        "La boucle fait 4 tours (k = 0, 1, 2, 3) : à chaque tour, on ajoute d'abord u à s, puis u est remplacé par 2 × u + 3.",
+        "Les valeurs de u ajoutées à s sont 1, 5, 13 et 29.",
+        "s vaut 1 + 5 + 13 + 29 = **48**.",
+        "Erreur à éviter : ajouter u après l'avoir remplacé (5 + 13 + 29 + 61 = 108), ou s'arrêter un tour trop tôt (19)."
+      ],
+      "hint": "Tiens un tableau de u et de s, tour après tour : l'ordre des deux lignes compte.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Situations algorithmiques : « Calculer un terme de rang donné d’une suite, une somme finie de termes. »"
+    },
+    {
+      "id": "EX-Q023-D-02",
+      "skill_id": "Q023",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Suite de Fibonacci : chaque terme est la somme des deux précédents. Que mettre à la place de « ... » pour que F contienne les 8 premiers termes ?\n\n```python\nF = [1, 1]\nfor k in range(6):\n    ...\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`F.append(F[k + 1] + 1)`",
+          "misconception": "L'élève ajoute 1 au dernier terme : F devient [1, 1, 2, 3, 4, 5, 6, 7]."
+        },
+        {
+          "key": "b",
+          "text": "`F.append(2 * F[k + 1])`",
+          "misconception": "L'élève double le dernier terme : F devient [1, 1, 2, 4, 8, 16, 32, 64]."
+        },
+        {
+          "key": "c",
+          "text": "`F.append(F[k] + F[k + 1])`",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "`F.append(F[k] + F[k - 1])`",
+          "misconception": "L'élève recule d'un indice de trop : au premier tour, F[k − 1] est F[−1], et F devient [1, 1, 2, 2, 3, 4, 5, 7]."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Au tour k, F contient déjà les termes F[0] à F[k + 1] : les deux derniers sont F[k] et F[k + 1].",
+        "Le terme suivant est leur somme : la ligne est `F.append(F[k] + F[k + 1])`.",
+        "F devient [1, 1, 2, 3, 5, 8, 13, 21].",
+        "Erreur à éviter : `F[k] + F[k - 1]` prend un terme de trop en arrière ; au premier tour, F[−1] est le dernier terme de la liste."
+      ],
+      "hint": "Au tour k, quels sont les deux derniers termes de F ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Exemples d'algorithme : « Liste des premiers termes d’une suite : suites de Syracuse, suite de Fibonacci. »"
+    },
+    {
+      "id": "EX-Q023-E-01",
+      "skill_id": "Q023",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "$u(0) = 1$ et $u(n + 1) = 2u(n)$ ; $v(0) = 2$ et $v(n + 1) = v(n) + 2$. Ce programme doit afficher le premier rang $n$ tel que $u(n) > v(n)$. Que mettre à la place de « ... » ?\n\n```python\nu = 1\nv = 2\nn = 0\nwhile ...:\n    u = 2 * u\n    v = v + 2\n    n = n + 1\nprint(n)\n```",
+      "image": null,
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "La boucle tourne tant que la condition est vraie : elle doit continuer tant que u(n) ne dépasse pas v(n), c'est-à-dire tant que u ⩽ v. La condition est `u <= v`.",
+        "u vaut 1, 2, 4, 8, 16 et v vaut 2, 4, 6, 8, 10 : au rang 3, u = v = 8 et la boucle continue ; au rang 4, 16 > 10 et elle s'arrête.",
+        "Le programme affiche alors 4, le premier rang où $u(n) > v(n)$.",
+        "Erreur à éviter : écrire `u < v`, qui arrête la boucle au rang 3, où $u(3) = v(3)$."
+      ],
+      "hint": "La boucle tourne tant que la condition est vraie : que faut-il avoir pour continuer ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Situations algorithmiques : « Déterminer le rang à partir duquel les termes d'une suite sont supérieurs ou inférieurs à un seuil donné, ou aux termes de même rang d'une autre suite. »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "`u < v`",
+          "misconception": "L'élève oublie le cas d'égalité : la boucle s'arrête au rang 3, où u(3) = v(3) = 8."
+        },
+        {
+          "key": "b",
+          "text": "`u > v`",
+          "misconception": "L'élève écrit la condition d'arrêt : la boucle ne fait aucun tour et affiche 0."
+        },
+        {
+          "key": "c",
+          "text": "`u != v`",
+          "misconception": "L'élève arrête la boucle dès que les termes sont égaux : elle affiche 3, où u(3) = v(3)."
+        },
+        {
+          "key": "d",
+          "text": "`u <= v`",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "id": "EX-Q023-E-02",
+      "skill_id": "Q023",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "On veut que la liste T contienne les termes $u(0)$ à $u(5)$ de la suite $u$ définie par $u(0) = 4$ et, pour tout entier naturel $n$, $u(n + 1) = 3u(n) - 5$. Que mettre à la place de « ... » ?\n\n```python\nT = [4]\nfor k in range(5):\n    ...\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`T.append(3 * T[-1] - 5)`",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "`T.append(3 * T[k + 1] - 5)`",
+          "misconception": "L'élève prend un terme qui n'est pas calculé : T[k + 1] n'est pas dans la liste."
+        },
+        {
+          "key": "c",
+          "text": "`T.append(3 * k - 5)`",
+          "misconception": "L'élève remplace le terme par son rang dans la relation."
+        },
+        {
+          "key": "d",
+          "text": "`T[k] = 3 * T[k] - 5`",
+          "misconception": "L'élève modifie un terme au lieu d'ajouter le suivant : la liste ne s'allonge pas, et T[1] n'existe pas."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "À chaque tour, on calcule le terme suivant à partir du dernier terme de la liste, T[-1], et on l'ajoute à la fin.",
+        "La ligne est `T.append(3 * T[-1] - 5)` : T devient [4, 7, 16, 43, 124, 367].",
+        "Les 5 tours ajoutent $u(1)$ à $u(5)$ au premier terme $u(0)$ déjà présent.",
+        "Erreur à éviter : remplacer le terme par son rang k dans la relation."
+      ],
+      "hint": "Quel élément de T est le dernier terme calculé ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Exemples d'algorithme : « Liste des premiers termes d’une suite : suites de Syracuse, suite de Fibonacci. »"
+    },
+    {
+      "id": "EX-Q023-M-01",
+      "skill_id": "Q023",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "```python\ndef rang(s):\n    n = 0\n    u = 3\n    while u <= s:\n        u = 4 * u - 5\n        n = n + 1\n    return n\n```\n\nVrai ou faux : rang(23) renvoie 2.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "u vaut 3, puis 7 (n = 1) et 23 (n = 2).",
+        "La condition est u ⩽ 23 : pour u = 23, elle est vraie, et la boucle fait un tour de plus : u = 87 et n = 3.",
+        "87 > 23 : la boucle s'arrête et rang(23) renvoie 3. L'affirmation est **fausse**.",
+        "Erreur à éviter : s'arrêter dès que u atteint 23 ; la boucle continue tant que u ⩽ 23."
+      ],
+      "hint": "Écris les valeurs de u et de n, et teste la condition avant chaque tour.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Situations algorithmiques : « Déterminer le rang à partir duquel les termes d'une suite sont supérieurs ou inférieurs à un seuil donné, ou aux termes de même rang d'une autre suite. »"
+    },
+    {
+      "id": "EX-Q023-M-02",
+      "skill_id": "Q023",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Syracuse : tant que l'entier u ne vaut pas 1, on le divise par 2 s'il est pair, et on le remplace par 3u + 1 s'il est impair.\n\n```python\ndef vol(u):\n    n = 0\n    while u != 1:\n        if u % 2 == 0:\n            u = u / 2\n        else:\n            u = 3 * u + 1\n        n = n + 1\n    return n\n```\n\nQue renvoie vol(6) ?",
+      "image": null,
+      "answer": {
+        "value": 8,
+        "accepted": [
+          "vol(6) = 8",
+          "vol(6)=8",
+          "8 tours"
+        ]
+      },
+      "solution_steps": [
+        "n compte les tours de boucle, c'est-à-dire les transformations jusqu'à obtenir 1.",
+        "Depuis 6 : 3, 10, 5, 16, 8, 4, 2, 1. Cela fait 8 transformations.",
+        "La boucle s'arrête quand u vaut 1 : vol(6) renvoie **8**.",
+        "Erreur à éviter : compter les nombres de la liste, 6 compris (9), ou renvoyer le dernier terme (1)."
+      ],
+      "hint": "Écris les valeurs successives de u à partir de 6, et compte les tours.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Exemples d'algorithme : « Liste des premiers termes d’une suite : suites de Syracuse, suite de Fibonacci. »"
+    },
+    {
+      "id": "EX-Q024-D-01",
+      "skill_id": "Q024",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "```python\nfrom random import random\n\ndef b():\n    if random() < 0.7:\n        return 1\n    return 0\n\ndef s(n):\n    c = 0\n    for k in range(n):\n        c = c + b()\n    return c\n```\n\nQue renvoie s(n) ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "la fréquence des succès sur n épreuves de Bernoulli de paramètre 0,7",
+          "misconception": "L'élève croit que la fonction divise par n : elle renvoie c, sans division."
+        },
+        {
+          "key": "b",
+          "text": "le nombre de succès sur n épreuves de Bernoulli de paramètre 0,7",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "le nombre n d'épreuves, quel que soit le résultat de chacune",
+          "misconception": "L'élève croit que c augmente de 1 à chaque tour : il augmente de b(), qui vaut 0 ou 1."
+        },
+        {
+          "key": "d",
+          "text": "le nombre d'échecs sur n épreuves de Bernoulli de paramètre 0,7",
+          "misconception": "L'élève lit random() < 0.7 comme un échec : b() renvoie 1 pour un succès."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "b() renvoie 1 avec la probabilité 0,7 et 0 sinon : c'est une épreuve de Bernoulli de paramètre 0,7.",
+        "s(n) ajoute à c la valeur de b() à chaque tour : c augmente de 1 à chaque succès, et de 0 à chaque échec.",
+        "s(n) renvoie donc le nombre de succès sur n épreuves, sans diviser par n.",
+        "Erreur à éviter : croire que s(n) renvoie la fréquence ; il faudrait pour cela renvoyer c / n."
+      ],
+      "hint": "De combien c augmente-t-il quand b() renvoie 0 ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Expérimentations : « Simuler une variable aléatoire avec Python ou un tableur. »"
+    },
+    {
+      "id": "EX-Q024-D-02",
+      "skill_id": "Q024",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "```python\nfrom random import random\n\ndef X():\n    r = random()\n    if r < 0.14:\n        return 4\n    if r < 0.5:\n        return 1\n    return 0\n```\n\nVrai ou faux : X() renvoie 1 avec la probabilité 0,5.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "r est un nombre au hasard entre 0 et 1 : r < a est vrai avec la probabilité a.",
+        "Si r < 0,14, la fonction renvoie 4 et s'arrête : le second test n'est atteint que lorsque r ⩾ 0,14.",
+        "X() renvoie donc 1 quand 0,14 ⩽ r < 0,5, avec la probabilité 0,5 − 0,14 = 0,36. L'affirmation est **fausse**.",
+        "Erreur à éviter : lire la probabilité sur le seul test r < 0.5, en oubliant que return a déjà arrêté la fonction quand r < 0,14."
+      ],
+      "hint": "Pour quelles valeurs de r le second test est-il atteint ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Expérimentations : « Simuler une variable aléatoire avec Python ou un tableur. »"
+    },
+    {
+      "id": "EX-Q024-E-01",
+      "skill_id": "Q024",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "```python\nfrom random import randint\n\ndef gain():\n    d = randint(1, 10)\n    if d <= 3:\n        return 10\n    if d <= 7:\n        return 3\n    return -1\n```\n\n$G$ est la valeur renvoyée par gain(). Quelle est la loi de $G$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$P(G = 10) = 0{,}3$ ; $P(G = 3) = 0{,}7$ ; $P(G = -1) = 0{,}3$",
+          "misconception": "L'élève oublie que return met fin à la fonction : il compte d de 1 à 7 pour la valeur 3, et la somme dépasse 1."
+        },
+        {
+          "key": "b",
+          "text": "$P(G = 10) = 0{,}3$ ; $P(G = 3) = 0{,}4$ ; $P(G = -1) = 0{,}3$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$P(G = 10) = 0{,}2$ ; $P(G = 3) = 0{,}4$ ; $P(G = -1) = 0{,}4$",
+          "misconception": "L'élève lit d <= 3 et d <= 7 comme des inégalités strictes."
+        },
+        {
+          "key": "d",
+          "text": "$P(G = 10) = P(G = 3) = P(G = -1) = \\dfrac{1}{3}$",
+          "misconception": "L'élève croit les trois valeurs équiprobables."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "randint(1, 10) renvoie l'un des entiers de 1 à 10, chacun avec la probabilité 0,1.",
+        "Pour $d$ = 1, 2 ou 3, la fonction renvoie 10 et s'arrête : $P(G = 10) = 0{,}3$.",
+        "Pour $d$ de 4 à 7, elle renvoie 3 : $P(G = 3) = 0{,}4$ ; pour $d$ de 8 à 10, elle renvoie −1 : $P(G = -1) = 0{,}3$.",
+        "Erreur à éviter : oublier que return met fin à la fonction, et compter aussi d = 1, 2 et 3 pour la valeur 3."
+      ],
+      "hint": "Pour quelles valeurs de d la fonction renvoie-t-elle 3 ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Expérimentations : « Simuler une variable aléatoire avec Python ou un tableur. »"
+    },
+    {
+      "id": "EX-Q024-E-02",
+      "skill_id": "Q024",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "gain() renvoie le gain, en euros, d'une partie : −2, 0, 1 ou 5. freq_pos(n) doit renvoyer, sur n parties, la fréquence des parties où le joueur gagne de l'argent. Que mettre à la place de « ... » ?\n\n```python\ndef freq_pos(n):\n    c = 0\n    for k in range(n):\n        ...\n            c = c + 1\n    return c / n\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`if gain() > 0:`",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "`if gain() >= 0:`",
+          "misconception": "L'élève compte aussi les parties de gain nul, où le joueur ne gagne rien."
+        },
+        {
+          "key": "c",
+          "text": "`if gain() != 0:`",
+          "misconception": "L'élève compte toutes les parties de gain non nul, y compris celles où il perd 2 €."
+        },
+        {
+          "key": "d",
+          "text": "`if gain() == 5:`",
+          "misconception": "L'élève ne compte que le plus grand gain et oublie les parties où le gain vaut 1."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Le joueur gagne de l'argent quand le gain est strictement positif, c'est-à-dire 1 ou 5 €.",
+        "Pour chaque nouvelle partie, la ligne teste cette condition : `if gain() > 0:` ; c compte alors ces parties.",
+        "freq_pos(n) renvoie c / n, la fréquence observée de l'événement « le gain est strictement positif » sur n parties.",
+        "Erreur à éviter : compter aussi les parties de gain nul, où le joueur ne gagne rien."
+      ],
+      "hint": "Pour quelles valeurs du gain le joueur gagne-t-il de l'argent ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re technologique, mathématiques du tronc commun, Algorithmique et programmation : « Utiliser la notion de compteur. »"
+    },
+    {
+      "id": "EX-Q024-M-01",
+      "skill_id": "Q024",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "```python\nfrom random import random\n\ndef tir():\n    if random() < 0.68:\n        return 1\n    return 0\n\ndef double():\n    return tir() + tir()\n```\n\nAvec quelle probabilité double() renvoie-t-elle 1 ? Donne-la en écriture décimale.",
+      "image": null,
+      "answer": {
+        "value": 0.4352,
+        "accepted": [
+          "43,52 %",
+          "43,52%"
+        ]
+      },
+      "solution_steps": [
+        "Chaque appel de tir() est une épreuve de Bernoulli de paramètre 0,68, et les deux appels sont indépendants.",
+        "double() renvoie 1 quand un seul des deux tirs est un succès : succès puis échec, ou échec puis succès.",
+        "Chaque chemin a pour probabilité 0,68 × 0,32 = 0,2176 : la probabilité cherchée est 2 × 0,2176 = **0,4352**.",
+        "Erreur à éviter : compter un seul chemin (0,2176)."
+      ],
+      "hint": "Combien de chemins de l'arbre des deux tirs donnent exactement un succès ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Expérimentations : « Simuler une variable aléatoire avec Python ou un tableur. »"
+    },
+    {
+      "id": "EX-Q024-M-02",
+      "skill_id": "Q024",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "```python\nfrom random import random\n\ndef partie():\n    if random() < 0.6:\n        return 1\n    if random() < 0.5:\n        return 1\n    return 0\n```\n\nOn appelle partie() un grand nombre de fois. De quel nombre la fréquence des appels qui renvoient 1 se rapproche-t-elle ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "0,3",
+          "misconception": "L'élève multiplie 0,6 et 0,5, comme s'il fallait réussir les deux tests pour obtenir 1."
+        },
+        {
+          "key": "b",
+          "text": "0,5",
+          "misconception": "L'élève ne regarde que le dernier test."
+        },
+        {
+          "key": "c",
+          "text": "0,8",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "0,6",
+          "misconception": "L'élève ne regarde que le premier test et oublie la seconde chance."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Le premier test réussit avec la probabilité 0,6 : partie() renvoie alors 1, et return met fin à la fonction.",
+        "Sinon, avec la probabilité 0,4, un second tirage, indépendant du premier, donne 1 avec la probabilité 0,5.",
+        "La probabilité d'obtenir 1 est $0{,}6 + 0{,}4 \\times 0{,}5 = 0{,}8$ : la fréquence des 1 se rapproche de **0,8** quand le nombre d'appels grandit.",
+        "Erreur à éviter : multiplier 0,6 et 0,5, comme s'il fallait réussir les deux tests."
+      ],
+      "hint": "Dans quel cas le second test est-il exécuté ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Expérimentations : « Simuler une variable aléatoire avec Python ou un tableur. »"
+    },
+    {
+      "id": "EX-Q025-D-01",
+      "skill_id": "Q025",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "variance(X, P) doit renvoyer la variance de la variable aléatoire qui prend les valeurs X[i] avec les probabilités P[i] ; sqrt est importée. Que mettre à la place de « ... » ?\n\n```python\ndef variance(X, P):\n    e = 0\n    m = 0\n    for i in range(len(X)):\n        e = e + X[i] * P[i]\n        c = X[i] ** 2\n        m = m + P[i] * c\n    ...\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`return m - e ** 2`",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "`return e ** 2 - m`",
+          "misconception": "L'élève inverse la différence : le résultat serait négatif ou nul."
+        },
+        {
+          "key": "c",
+          "text": "`return (m - e) ** 2`",
+          "misconception": "L'élève élève au carré la différence, au lieu de l'espérance seule."
+        },
+        {
+          "key": "d",
+          "text": "`return sqrt(m) - e`",
+          "misconception": "L'élève prend des racines carrées : sqrt(m) − e n'est pas la variance."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Après la boucle, e est l'espérance $E(X)$, et m la somme des P[i] × X[i]², c'est-à-dire $E(X^2)$.",
+        "Formule de König-Huygens : $V(X) = E(X^2) - (E(X))^2$. La ligne est `return m - e ** 2`.",
+        "Par exemple, X = [1, 5] et P = [0.5, 0.5] donnent e = 3, m = 13, et la variance 13 − 9 = 4.",
+        "Erreur à éviter : écrire `(m - e) ** 2`, qui élève au carré la différence."
+      ],
+      "hint": "Que valent e et m après la boucle ? Pense à la formule de König-Huygens.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Exemples d'algorithmes : « Algorithme renvoyant l’espérance, la variance ou l‘écart type d’une variable aléatoire. »"
+    },
+    {
+      "id": "EX-Q025-D-02",
+      "skill_id": "Q025",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Les listes X et P donnent la loi d'une variable aléatoire $Y$ : $Y$ prend la valeur X[i] avec la probabilité P[i].\n\n```python\ndef m2(X, P):\n    s = 0\n    for i in range(len(X)):\n        c = X[i] ** 2\n        s = s + P[i] * c\n    return s\n```\n\nQue renvoie m2(X, P) ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Pour chaque i, la fonction ajoute P[i] × X[i]², la probabilité multipliée par le carré de la valeur.",
+        "C'est la somme des $P(Y = a) \\times a^2$ : l'espérance de $Y^2$, notée $E(Y^2)$.",
+        "Par exemple, X = [−2, 1, 6] et P = [0.25, 0.5, 0.25] donnent 1 + 0,5 + 9 = 10,5.",
+        "Erreur à éviter : confondre $E(Y^2)$, moyenne des carrés, et $(E(Y))^2$, carré de la moyenne ; ici $E(Y) = 1{,}5$."
+      ],
+      "hint": "Que fait la fonction à chaque valeur X[i] avant de la multiplier par P[i] ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Exemples d'algorithmes : « Algorithme renvoyant l’espérance, la variance ou l‘écart type d’une variable aléatoire. »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$V(Y)$",
+          "misconception": "L'élève voit des carrés et pense à la variance ; la variance porte sur les carrés des écarts à l'espérance."
+        },
+        {
+          "key": "b",
+          "text": "$(E(Y))^2$",
+          "misconception": "L'élève élève au carré après la somme ; ici, chaque valeur est élevée au carré avant d'être multipliée par sa probabilité."
+        },
+        {
+          "key": "c",
+          "text": "$E(Y^2)$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$E(Y)$",
+          "misconception": "L'élève ne voit pas le carré : la somme des P[i] × X[i] serait l'espérance."
+        }
+      ]
+    },
+    {
+      "id": "EX-Q025-E-01",
+      "skill_id": "Q025",
+      "level": "entrainement",
+      "type": "ordre",
+      "statement": "Les fonctions esperance(X, P) et variance(X, P, e) sont déjà écrites, sqrt est importée, et les listes X et P décrivent une loi. Remets ces lignes dans l'ordre pour que le programme affiche l'écart type de cette loi.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`v = variance(X, P, e)`",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "`s = sqrt(v)`",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "`e = esperance(X, P)`",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "`print(s)`",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c,a,b,d"
+      },
+      "solution_steps": [
+        "L'écart type est la racine carrée de la variance, et la variance se calcule à partir de l'espérance e.",
+        "On calcule donc d'abord `e = esperance(X, P)`, puis `v = variance(X, P, e)`.",
+        "Ensuite `s = sqrt(v)`, et enfin `print(s)` : l'ordre est **c, a, b, d**.",
+        "Erreur à éviter : utiliser e ou v avant de les avoir calculées."
+      ],
+      "hint": "De quoi chaque ligne a-t-elle besoin pour s'exécuter ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Exemples d'algorithmes : « Algorithme renvoyant l’espérance, la variance ou l‘écart type d’une variable aléatoire. »"
+    },
+    {
+      "id": "EX-Q025-E-02",
+      "skill_id": "Q025",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Cette fonction doit renvoyer la variance de la loi donnée par les listes X (valeurs) et P (probabilités). Une seule ligne est fausse : laquelle ?\n\n```python\ndef variance(X, P):\n    e = 0\n    for i in range(len(X)):\n        e = X[i] * P[i]\n    v = 0\n    for i in range(len(X)):\n        d = X[i] - e\n        v = v + P[i] * d ** 2\n    return v\n```",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`d = X[i] - e`",
+          "misconception": "L'élève croit cette ligne fausse ; d est bien l'écart entre la valeur et l'espérance."
+        },
+        {
+          "key": "b",
+          "text": "`v = v + P[i] * d ** 2`",
+          "misconception": "L'élève croit cette ligne fausse ; elle ajoute bien la probabilité multipliée par le carré de l'écart."
+        },
+        {
+          "key": "c",
+          "text": "`return v`",
+          "misconception": "L'élève voudrait diviser v par le nombre de valeurs ; les probabilités pondèrent déjà les carrés des écarts."
+        },
+        {
+          "key": "d",
+          "text": "`e = X[i] * P[i]`",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Dans la première boucle, e doit accumuler la somme des X[i] × P[i], l'espérance.",
+        "La ligne `e = X[i] * P[i]` remplace e à chaque tour : à la fin, e ne vaut que le dernier produit, et non l'espérance.",
+        "La ligne fausse est `e = X[i] * P[i]` ; il faut `e = e + X[i] * P[i]`.",
+        "Erreur à éviter : chercher l'erreur dans la seconde boucle, qui est juste quand e est l'espérance."
+      ],
+      "hint": "Que vaut e après la première boucle ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Exemples d'algorithmes : « Algorithme renvoyant l’espérance, la variance ou l‘écart type d’une variable aléatoire. »"
+    },
+    {
+      "id": "EX-Q025-M-01",
+      "skill_id": "Q025",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Cette fonction contient une erreur d'indice.\n\n```python\ndef esp(X, P):\n    e = 0\n    for i in range(len(X)):\n        x = X[i - 1]\n        e = e + x * P[i]\n    return e\n\nX = [2, 6, 10]\nP = [0.5, 0.25, 0.25]\nprint(esp(X, P))\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 7
+      },
+      "solution_steps": [
+        "Pour i = 0, X[i − 1] est X[-1], le dernier élément, 10 ; pour i = 1, c'est X[0] = 2 ; pour i = 2, X[1] = 6.",
+        "La fonction calcule donc 10 × 0,5 + 2 × 0,25 + 6 × 0,25 = 5 + 0,5 + 1,5.",
+        "Le programme affiche **7.0**, et non l'espérance 1 + 1,5 + 2,5 = 5.",
+        "Erreur à éviter : oublier que X[-1] désigne le dernier élément."
+      ],
+      "hint": "Que désigne X[i - 1] quand i vaut 0 ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Exemples d'algorithmes : « Algorithme renvoyant l’espérance, la variance ou l‘écart type d’une variable aléatoire. »"
+    },
+    {
+      "id": "EX-Q025-M-02",
+      "skill_id": "Q025",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "var(X, P) devait renvoyer la variance de la loi donnée par les listes X (valeurs) et P (probabilités), mais l'espérance et la variance sont calculées dans la même boucle.\n\n```python\ndef var(X, P):\n    e = 0\n    v = 0\n    for i in range(len(X)):\n        e = e + X[i] * P[i]\n        d = X[i] - e\n        v = v + P[i] * d ** 2\n    return v\n```\n\nQue renvoie var([4, 12], [0.5, 0.5]) ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "16",
+          "misconception": "L'élève donne la variance de la loi sans suivre le programme : au premier tour, e ne vaut pas encore l'espérance."
+        },
+        {
+          "key": "b",
+          "text": "10",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "2",
+          "misconception": "L'élève s'arrête après le premier tour de boucle."
+        },
+        {
+          "key": "d",
+          "text": "20",
+          "misconception": "L'élève oublie de multiplier les carrés des écarts par les probabilités : 2² + 4²."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Dans la boucle, e n'est complète qu'après le dernier tour : chaque écart d est calculé avec la valeur de e du moment.",
+        "i = 0 : e = 4 × 0,5 = 2, d = 4 − 2 = 2, v = 0,5 × 2² = 2.",
+        "i = 1 : e = 2 + 12 × 0,5 = 8, d = 12 − 8 = 4, v = 2 + 0,5 × 4² = 10. La fonction renvoie **10**.",
+        "Erreur à éviter : donner la vraie variance, 0,5 × 4² + 0,5 × 4² = 16 ; le premier écart est calculé avec e = 2 au lieu de 8."
+      ],
+      "hint": "Suis la boucle tour par tour : que vaut e quand on calcule le premier écart ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Exemples d'algorithmes : « Algorithme renvoyant l’espérance, la variance ou l‘écart type d’une variable aléatoire. »"
+    },
+    {
+      "id": "EX-Q026-D-01",
+      "skill_id": "Q026",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "```python\ndef f(x):\n    return x ** 2 + x\n\nP = []\nfor h in [1, 0.5]:\n    t = (f(1 + h) - f(1)) / h\n    P.append(t)\n```\n\nQue vaut P à la fin de ce programme ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "[6.0, 3.75]",
+          "misconception": "L'élève range les valeurs f(1 + h) au lieu des pentes."
+        },
+        {
+          "key": "b",
+          "text": "[4.0, 1.75]",
+          "misconception": "L'élève oublie de diviser par h."
+        },
+        {
+          "key": "c",
+          "text": "[4.0, 3.5]",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "[3.0, 3.0]",
+          "misconception": "L'élève donne le nombre dérivé f'(1) = 3 au lieu des pentes des sécantes."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Pour chaque h de la liste, t est la pente de la sécante entre 1 et 1 + h : (f(1 + h) − f(1)) / h.",
+        "f(1) = 2. Pour h = 1, f(2) = 6 et t = 4 / 1 = 4.0 ; pour h = 0.5, f(1,5) = 3,75 et t = 1,75 / 0,5 = 3.5.",
+        "P vaut [4.0, 3.5].",
+        "Erreur à éviter : oublier de diviser par h (on trouverait [4.0, 1.75])."
+      ],
+      "hint": "Calcule f(1), puis f(1 + h) pour chaque valeur de h.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Exemple d'algorithme : « Écrire la liste des coefficients directeurs des sécantes pour un pas donné. »"
+    },
+    {
+      "id": "EX-Q026-D-02",
+      "skill_id": "Q026",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "```python\nh = 0.01\ny = 1\nfor k in range(50):\n    y = y + h * y\n```\n\nVrai ou faux : à la fin, y est une valeur approchée de e = exp(1).",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "C'est la méthode d'Euler pour la fonction exponentielle : exp' = exp et exp(0) = 1 ; chaque tour avance x de h et ajoute h × y à y.",
+        "50 pas de 0,01 mènent de x = 0 à x = 0,5 : y approche exp(0,5), environ 1,65, et non e ≈ 2,718.",
+        "L'affirmation est **fausse**.",
+        "Erreur à éviter : croire que la méthode d'Euler approche toujours e ; elle approche exp au point atteint, nombre de pas × h."
+      ],
+      "hint": "Jusqu'à quelle abscisse mènent ces pas ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Exemple d'algorithme : « Construction de l’exponentielle par la méthode d’Euler. »"
+    },
+    {
+      "id": "EX-Q026-E-01",
+      "skill_id": "Q026",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "```python\ndef f(x):\n    return x ** 3 + x\n\nP = []\nfor k in range(1, 6):\n    h = 10 ** -k\n    t = (f(3 + h) - f(3)) / h\n    P.append(t)\n```\n\nDe quel nombre les éléments de P se rapprochent-ils ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "30",
+          "misconception": "L'élève lit f(3) au lieu de f'(3)."
+        },
+        {
+          "key": "b",
+          "text": "0",
+          "misconception": "L'élève croit que les pentes se rapprochent de 0 comme h."
+        },
+        {
+          "key": "c",
+          "text": "27",
+          "misconception": "L'élève dérive x³ + x en 3x², en oubliant le terme x."
+        },
+        {
+          "key": "d",
+          "text": "28",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "t est le taux de variation de f entre 3 et 3 + h, la pente de la sécante ; h vaut 0,1, puis 0,01, …, puis 0,00001.",
+        "Quand h se rapproche de 0, ce taux se rapproche du nombre dérivé f'(3).",
+        "$f'(x) = 3x^2 + 1$, donc $f'(3) = 27 + 1 = 28$."
+      ],
+      "hint": "Vers quoi tend la pente d'une sécante quand h se rapproche de 0 ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Exemple d'algorithme : « Écrire la liste des coefficients directeurs des sécantes pour un pas donné. »"
+    },
+    {
+      "id": "EX-Q026-E-02",
+      "skill_id": "Q026",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "```python\nx = 0\ny = 1\nh = 0.25\nwhile y < 4:\n    y = y + h * y\n    x = x + h\nprint(x)\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 1.75,
+        "accepted": [
+          "x = 1,75"
+        ]
+      },
+      "solution_steps": [
+        "À chaque tour, y est multiplié par 1 + 0,25 = 1,25 et x augmente de 0,25.",
+        "y vaut 1,25, puis 1,5625, 1,953…, 2,441… (x = 1), 3,051…, 3,814… (x = 1,5), puis 4,768…",
+        "Après ce septième tour, y ⩾ 4 et la boucle s'arrête : x vaut 7 × 0,25 = **1.75**.",
+        "Erreur à éviter : s'arrêter au dernier y inférieur à 4 (x = 1,5), ou afficher le nombre de tours."
+      ],
+      "hint": "Tiens un tableau de x et de y ; y est multiplié par 1,25 à chaque tour.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Exemple d'algorithme : « Construction de l’exponentielle par la méthode d’Euler. »"
+    },
+    {
+      "id": "EX-Q026-M-01",
+      "skill_id": "Q026",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "```python\ndef f(x):\n    return x ** 2 - 6\n\nx = 3\nn = 0\nwhile f(x) > 0.01:\n    x = x - f(x) / (2 * x)\n    n = n + 1\nprint(n)\n```\n\nQu'affiche ce programme ?",
+      "image": null,
+      "answer": {
+        "value": 2,
+        "accepted": [
+          "n = 2"
+        ]
+      },
+      "solution_steps": [
+        "La boucle applique la méthode de Newton : $f'(x) = 2x$, et $x$ est remplacé par $x - \\dfrac{f(x)}{2x}$.",
+        "Au départ, f(3) = 3 > 0,01 : x devient 3 − 3/6 = 2,5 et n = 1.",
+        "f(2,5) = 6,25 − 6 = 0,25 > 0,01 : x devient 2,5 − 0,25/5 = 2,45 et n = 2.",
+        "f(2,45) = 6,0025 − 6 = 0,0025 ⩽ 0,01 : la boucle s'arrête et le programme affiche **2**.",
+        "Erreur à éviter : faire un tour de plus, ou afficher x au lieu de n."
+      ],
+      "hint": "Calcule f(x) avant chaque tour : la condition est-elle vraie ?",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Exemple d'algorithme : « Méthode de Newton, en se limitant à des cas favorables. »"
+    },
+    {
+      "id": "EX-Q026-M-02",
+      "skill_id": "Q026",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "```python\ndef euler(n):\n    h = 2 / n\n    y = 1\n    for k in range(n):\n        y = y + h * y\n    return y\n```\n\nPour tout entier $n \\geqslant 1$, euler(n) renvoie la même valeur, aux arrondis près, que :",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "`1 + n * (2 / n)`",
+          "misconception": "L'élève croit que chaque tour ajoute h à y : il obtient 1 + n × h = 3."
+        },
+        {
+          "key": "b",
+          "text": "`(1 + 2 / n) ** n`",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "`(1 + 2 / n) ** (n - 1)`",
+          "misconception": "L'élève compte un tour de moins."
+        },
+        {
+          "key": "d",
+          "text": "`(2 / n) ** n`",
+          "misconception": "L'élève oublie le 1 : chaque tour multiplierait y par h."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "y = y + h × y s'écrit y = (1 + h) × y : chaque tour multiplie y par 1 + h, avec h = 2/n.",
+        "Après n tours, y vaut 1 × (1 + 2/n) × … × (1 + 2/n), soit (1 + 2/n) à la puissance n.",
+        "euler(n) renvoie donc la même valeur que `(1 + 2 / n) ** n`."
+      ],
+      "hint": "Par combien chaque tour multiplie-t-il y ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Exemple d'algorithme : « Construction de l’exponentielle par la méthode d’Euler. »"
     }
   ]
 }

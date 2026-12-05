@@ -1,0 +1,203 @@
+[
+  {
+    "id": "EX-Q023-D-01",
+    "skill_id": "Q023",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "```python\nu = 1\ns = 0\nfor k in range(4):\n    s = s + u\n    u = 2 * u + 3\nprint(s)\n```\n\nQu'affiche ce programme ?",
+    "image": null,
+    "answer": {
+      "value": 48,
+      "accepted": [
+        "s = 48",
+        "s=48"
+      ]
+    },
+    "solution_steps": [
+      "La boucle fait 4 tours (k = 0, 1, 2, 3) : à chaque tour, on ajoute d'abord u à s, puis u est remplacé par 2 × u + 3.",
+      "Les valeurs de u ajoutées à s sont 1, 5, 13 et 29.",
+      "s vaut 1 + 5 + 13 + 29 = **48**.",
+      "Erreur à éviter : ajouter u après l'avoir remplacé (5 + 13 + 29 + 61 = 108), ou s'arrêter un tour trop tôt (19)."
+    ],
+    "hint": "Tiens un tableau de u et de s, tour après tour : l'ordre des deux lignes compte.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Situations algorithmiques : « Calculer un terme de rang donné d’une suite, une somme finie de termes. »"
+  },
+  {
+    "id": "EX-Q023-D-02",
+    "skill_id": "Q023",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Suite de Fibonacci : chaque terme est la somme des deux précédents. Que mettre à la place de « ... » pour que F contienne les 8 premiers termes ?\n\n```python\nF = [1, 1]\nfor k in range(6):\n    ...\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`F.append(F[k + 1] + 1)`",
+        "misconception": "L'élève ajoute 1 au dernier terme : F devient [1, 1, 2, 3, 4, 5, 6, 7]."
+      },
+      {
+        "key": "b",
+        "text": "`F.append(2 * F[k + 1])`",
+        "misconception": "L'élève double le dernier terme : F devient [1, 1, 2, 4, 8, 16, 32, 64]."
+      },
+      {
+        "key": "c",
+        "text": "`F.append(F[k] + F[k + 1])`",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "`F.append(F[k] + F[k - 1])`",
+        "misconception": "L'élève recule d'un indice de trop : au premier tour, F[k − 1] est F[−1], et F devient [1, 1, 2, 2, 3, 4, 5, 7]."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Au tour k, F contient déjà les termes F[0] à F[k + 1] : les deux derniers sont F[k] et F[k + 1].",
+      "Le terme suivant est leur somme : la ligne est `F.append(F[k] + F[k + 1])`.",
+      "F devient [1, 1, 2, 3, 5, 8, 13, 21].",
+      "Erreur à éviter : `F[k] + F[k - 1]` prend un terme de trop en arrière ; au premier tour, F[−1] est le dernier terme de la liste."
+    ],
+    "hint": "Au tour k, quels sont les deux derniers termes de F ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Exemples d'algorithme : « Liste des premiers termes d’une suite : suites de Syracuse, suite de Fibonacci. »"
+  },
+  {
+    "id": "EX-Q023-E-01",
+    "skill_id": "Q023",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "$u(0) = 1$ et $u(n + 1) = 2u(n)$ ; $v(0) = 2$ et $v(n + 1) = v(n) + 2$. Ce programme doit afficher le premier rang $n$ tel que $u(n) > v(n)$. Que mettre à la place de « ... » ?\n\n```python\nu = 1\nv = 2\nn = 0\nwhile ...:\n    u = 2 * u\n    v = v + 2\n    n = n + 1\nprint(n)\n```",
+    "image": null,
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "La boucle tourne tant que la condition est vraie : elle doit continuer tant que u(n) ne dépasse pas v(n), c'est-à-dire tant que u ⩽ v. La condition est `u <= v`.",
+      "u vaut 1, 2, 4, 8, 16 et v vaut 2, 4, 6, 8, 10 : au rang 3, u = v = 8 et la boucle continue ; au rang 4, 16 > 10 et elle s'arrête.",
+      "Le programme affiche alors 4, le premier rang où $u(n) > v(n)$.",
+      "Erreur à éviter : écrire `u < v`, qui arrête la boucle au rang 3, où $u(3) = v(3)$."
+    ],
+    "hint": "La boucle tourne tant que la condition est vraie : que faut-il avoir pour continuer ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Situations algorithmiques : « Déterminer le rang à partir duquel les termes d'une suite sont supérieurs ou inférieurs à un seuil donné, ou aux termes de même rang d'une autre suite. »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "`u < v`",
+        "misconception": "L'élève oublie le cas d'égalité : la boucle s'arrête au rang 3, où u(3) = v(3) = 8."
+      },
+      {
+        "key": "b",
+        "text": "`u > v`",
+        "misconception": "L'élève écrit la condition d'arrêt : la boucle ne fait aucun tour et affiche 0."
+      },
+      {
+        "key": "c",
+        "text": "`u != v`",
+        "misconception": "L'élève arrête la boucle dès que les termes sont égaux : elle affiche 3, où u(3) = v(3)."
+      },
+      {
+        "key": "d",
+        "text": "`u <= v`",
+        "misconception": null
+      }
+    ]
+  },
+  {
+    "id": "EX-Q023-E-02",
+    "skill_id": "Q023",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On veut que la liste T contienne les termes $u(0)$ à $u(5)$ de la suite $u$ définie par $u(0) = 4$ et, pour tout entier naturel $n$, $u(n + 1) = 3u(n) - 5$. Que mettre à la place de « ... » ?\n\n```python\nT = [4]\nfor k in range(5):\n    ...\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`T.append(3 * T[-1] - 5)`",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "`T.append(3 * T[k + 1] - 5)`",
+        "misconception": "L'élève prend un terme qui n'est pas calculé : T[k + 1] n'est pas dans la liste."
+      },
+      {
+        "key": "c",
+        "text": "`T.append(3 * k - 5)`",
+        "misconception": "L'élève remplace le terme par son rang dans la relation."
+      },
+      {
+        "key": "d",
+        "text": "`T[k] = 3 * T[k] - 5`",
+        "misconception": "L'élève modifie un terme au lieu d'ajouter le suivant : la liste ne s'allonge pas, et T[1] n'existe pas."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "À chaque tour, on calcule le terme suivant à partir du dernier terme de la liste, T[-1], et on l'ajoute à la fin.",
+      "La ligne est `T.append(3 * T[-1] - 5)` : T devient [4, 7, 16, 43, 124, 367].",
+      "Les 5 tours ajoutent $u(1)$ à $u(5)$ au premier terme $u(0)$ déjà présent.",
+      "Erreur à éviter : remplacer le terme par son rang k dans la relation."
+    ],
+    "hint": "Quel élément de T est le dernier terme calculé ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Exemples d'algorithme : « Liste des premiers termes d’une suite : suites de Syracuse, suite de Fibonacci. »"
+  },
+  {
+    "id": "EX-Q023-M-01",
+    "skill_id": "Q023",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "```python\ndef rang(s):\n    n = 0\n    u = 3\n    while u <= s:\n        u = 4 * u - 5\n        n = n + 1\n    return n\n```\n\nVrai ou faux : rang(23) renvoie 2.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "u vaut 3, puis 7 (n = 1) et 23 (n = 2).",
+      "La condition est u ⩽ 23 : pour u = 23, elle est vraie, et la boucle fait un tour de plus : u = 87 et n = 3.",
+      "87 > 23 : la boucle s'arrête et rang(23) renvoie 3. L'affirmation est **fausse**.",
+      "Erreur à éviter : s'arrêter dès que u atteint 23 ; la boucle continue tant que u ⩽ 23."
+    ],
+    "hint": "Écris les valeurs de u et de n, et teste la condition avant chaque tour.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Analyse, Suites numériques, Situations algorithmiques : « Déterminer le rang à partir duquel les termes d'une suite sont supérieurs ou inférieurs à un seuil donné, ou aux termes de même rang d'une autre suite. »"
+  },
+  {
+    "id": "EX-Q023-M-02",
+    "skill_id": "Q023",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Syracuse : tant que l'entier u ne vaut pas 1, on le divise par 2 s'il est pair, et on le remplace par 3u + 1 s'il est impair.\n\n```python\ndef vol(u):\n    n = 0\n    while u != 1:\n        if u % 2 == 0:\n            u = u / 2\n        else:\n            u = 3 * u + 1\n        n = n + 1\n    return n\n```\n\nQue renvoie vol(6) ?",
+    "image": null,
+    "answer": {
+      "value": 8,
+      "accepted": [
+        "vol(6) = 8",
+        "vol(6)=8",
+        "8 tours"
+      ]
+    },
+    "solution_steps": [
+      "n compte les tours de boucle, c'est-à-dire les transformations jusqu'à obtenir 1.",
+      "Depuis 6 : 3, 10, 5, 16, 8, 4, 2, 1. Cela fait 8 transformations.",
+      "La boucle s'arrête quand u vaut 1 : vol(6) renvoie **8**.",
+      "Erreur à éviter : compter les nombres de la liste, 6 compris (9), ou renvoyer le dernier terme (1)."
+    ],
+    "hint": "Écris les valeurs successives de u à partir de 6, et compte les tours.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algèbre, Suites numériques, modèles discrets, Exemples d'algorithme : « Liste des premiers termes d’une suite : suites de Syracuse, suite de Fibonacci. »"
+  }
+]

@@ -1,0 +1,176 @@
+[
+  {
+    "id": "EX-Q022-D-01",
+    "skill_id": "Q022",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quelle liste a pour éléments les multiples de 8 de 8 à 88, dans l'ordre croissant ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`[8 * k for k in range(12)]`",
+        "misconception": "L'élève fait partir k de 0 : la liste commence par 0."
+      },
+      {
+        "key": "b",
+        "text": "`[8 * k for k in range(1, 11)]`",
+        "misconception": "L'élève oublie que range(1, 11) s'arrête à 10 : la liste s'arrête à 80."
+      },
+      {
+        "key": "c",
+        "text": "`[8 * k for k in range(8, 89)]`",
+        "misconception": "L'élève prend les bornes 8 et 88 pour les valeurs de k : la liste va de 64 à 704."
+      },
+      {
+        "key": "d",
+        "text": "`[8 * k for k in range(1, 12)]`",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Les multiples de 8 de 8 à 88 sont 8 × 1, 8 × 2, …, 8 × 11 : il y en a 11, de la forme 8 × k pour k de 1 à 11.",
+      "`[8 * k for k in range(1, 12)]` : range(1, 12) donne k = 1, 2, …, 11, donc 8 × k va de 8 à 88.",
+      "C'est la liste [8, 16, 24, …, 80, 88].",
+      "Erreur à éviter : `[8 * k for k in range(1, 11)]` s'arrête à 80, car range(1, 11) s'arrête à 10."
+    ],
+    "hint": "Pour chaque proposition, écris le premier et le dernier élément.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algorithmique et programmation, Notion de liste : « La génération des listes en compréhension et en extension est mise en lien avec la notion d’ensemble. Les conditions apparaissant dans les listes définies en compréhension permettent de travailler la logique. »"
+  },
+  {
+    "id": "EX-Q022-D-02",
+    "skill_id": "Q022",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "```python\nL = [17, 4, 23, 8, 6, 12]\nM = [i for i in range(6)\n     if L[i] > 10]\nprint(sum(M))\n```\n\nQu'affiche ce programme ?",
+    "image": null,
+    "answer": {
+      "value": 7
+    },
+    "solution_steps": [
+      "M contient, dans l'ordre, les **positions** i, de 0 à 5, pour lesquelles L[i] > 10.",
+      "L[0] = 17, L[2] = 23 et L[5] = 12 sont plus grands que 10 : M = [0, 2, 5].",
+      "sum(M) vaut 0 + 2 + 5 = **7**.",
+      "Erreur à éviter : ajouter les valeurs au lieu des positions (17 + 23 + 12 = 52), ou compter les positions à partir de 1 (1 + 3 + 6 = 10)."
+    ],
+    "hint": "M contient-elle des éléments de L, ou des positions ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Algorithmique et programmation : « Générer une liste (en extension, par ajouts successifs, en compréhension). »"
+  },
+  {
+    "id": "EX-Q022-E-01",
+    "skill_id": "Q022",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "```python\nA = [x for x in L\n     if not x > 4]\nB = [x for x in L if x < 4]\n```\n\nL est une liste d'entiers quelconque. Vrai ou faux : A et B sont toujours égales.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "`not x > 4` est vrai quand x n'est pas strictement plus grand que 4, c'est-à-dire quand x est inférieur ou égal à 4.",
+      "A garde donc les éléments inférieurs ou égaux à 4, B seulement ceux strictement inférieurs à 4.",
+      "Pour L = [4], A = [4] et B = [] : les deux listes sont différentes. L'affirmation est **fausse**.",
+      "Erreur à éviter : prendre « x < 4 » pour le contraire de « x > 4 » ; le contraire est « x <= 4 »."
+    ],
+    "hint": "Pour quels entiers x les conditions `not x > 4` et `x < 4` donnent-elles des réponses différentes ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Vocabulaire ensembliste et logique : « La construction de conditions logiques en algorithmique à l’aide des opérateurs ET, OU, NON et la création de filtres en analyse de données sont l’occasion de travailler la logique. »"
+  },
+  {
+    "id": "EX-Q022-E-02",
+    "skill_id": "Q022",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "```python\nR = []\nfor x in L:\n    if x % 3 == 0:\n        R.append(x * x)\n```\n\nQuelle liste en compréhension est égale à R, quelle que soit la liste L ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`[x for x in L if x % 3 == 0]`",
+        "misconception": "L'élève garde les éléments eux-mêmes, sans les élever au carré."
+      },
+      {
+        "key": "b",
+        "text": "`[x * x for x in L if x % 3 == 0]`",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "`[x * x for x in L if x % 3 != 0]`",
+        "misconception": "L'élève garde les éléments qui ne vérifient pas la condition."
+      },
+      {
+        "key": "d",
+        "text": "`[x for x in L if x % 3 != 0]`",
+        "misconception": "L'élève oublie le carré et garde les éléments qui ne vérifient pas la condition."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "La boucle parcourt les éléments x de L, dans l'ordre, et ne garde que ceux qui vérifient x % 3 == 0.",
+      "Pour chacun, elle ajoute x × x : l'expression est `x * x`, la condition `x % 3 == 0`.",
+      "La liste égale à R est `[x * x for x in L if x % 3 == 0]`.",
+      "Erreur à éviter : recopier x au lieu de l'expression ajoutée, ou garder les éléments qui ne vérifient pas la condition."
+    ],
+    "hint": "Que met-on avant for, et que met-on après if ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Algorithmique et programmation : « Générer une liste (en extension, par ajouts successifs, en compréhension). »"
+  },
+  {
+    "id": "EX-Q022-M-01",
+    "skill_id": "Q022",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "```python\nA = [n for n in range(1, 51)\n     if n % 6 == 0\n     or n % 10 == 0]\nprint(A[4])\n```\n\nQu'affiche ce programme ?",
+    "image": null,
+    "answer": {
+      "value": 20,
+      "accepted": [
+        "A[4] = 20",
+        "A[4]=20"
+      ]
+    },
+    "solution_steps": [
+      "A contient, dans l'ordre croissant, les entiers de 1 à 50 qui sont multiples de 6 **ou** de 10.",
+      "Ses premiers éléments sont 6, 10, 12, 18, 20, …",
+      "Les positions commencent à 0 : A[4] est le cinquième élément, **20**.",
+      "Erreur à éviter : lire A[4] comme le quatrième élément (18), ou lire or comme and (A ne contiendrait que 30)."
+    ],
+    "hint": "Écris les cinq premiers éléments de A, puis compte les positions à partir de 0.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Algorithmique et programmation, Notion de liste : « La génération des listes en compréhension et en extension est mise en lien avec la notion d’ensemble. Les conditions apparaissant dans les listes définies en compréhension permettent de travailler la logique. »"
+  },
+  {
+    "id": "EX-Q022-M-02",
+    "skill_id": "Q022",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "```python\nA = [n for n in range(20)\n     if n % 2 == 0]\nB = [n for n in A\n     if n % 3 == 0]\n```\n\nVrai ou faux : B contient exactement les multiples de 6 compris entre 0 et 19, dans l'ordre croissant.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "A contient les entiers pairs de 0 à 18 : 0, 2, 4, …, 18.",
+      "B garde, dans A, les multiples de 3 : 0, 6, 12 et 18.",
+      "Ce sont exactement les multiples de 6 de 0 à 19 (le suivant dépasse 19) : l'affirmation est **vraie**.",
+      "Erreur à éviter : croire que B contient tous les multiples de 3 ; B ne prend ses éléments que dans A."
+    ],
+    "hint": "Écris A, puis garde ses éléments multiples de 3.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Vocabulaire ensembliste et logique : « La construction de conditions logiques en algorithmique à l’aide des opérateurs ET, OU, NON et la création de filtres en analyse de données sont l’occasion de travailler la logique. »"
+  }
+]

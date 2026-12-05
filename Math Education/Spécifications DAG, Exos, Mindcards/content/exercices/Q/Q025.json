@@ -1,0 +1,238 @@
+[
+  {
+    "id": "EX-Q025-D-01",
+    "skill_id": "Q025",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "variance(X, P) doit renvoyer la variance de la variable aléatoire qui prend les valeurs X[i] avec les probabilités P[i] ; sqrt est importée. Que mettre à la place de « ... » ?\n\n```python\ndef variance(X, P):\n    e = 0\n    m = 0\n    for i in range(len(X)):\n        e = e + X[i] * P[i]\n        c = X[i] ** 2\n        m = m + P[i] * c\n    ...\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`return m - e ** 2`",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "`return e ** 2 - m`",
+        "misconception": "L'élève inverse la différence : le résultat serait négatif ou nul."
+      },
+      {
+        "key": "c",
+        "text": "`return (m - e) ** 2`",
+        "misconception": "L'élève élève au carré la différence, au lieu de l'espérance seule."
+      },
+      {
+        "key": "d",
+        "text": "`return sqrt(m) - e`",
+        "misconception": "L'élève prend des racines carrées : sqrt(m) − e n'est pas la variance."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Après la boucle, e est l'espérance $E(X)$, et m la somme des P[i] × X[i]², c'est-à-dire $E(X^2)$.",
+      "Formule de König-Huygens : $V(X) = E(X^2) - (E(X))^2$. La ligne est `return m - e ** 2`.",
+      "Par exemple, X = [1, 5] et P = [0.5, 0.5] donnent e = 3, m = 13, et la variance 13 − 9 = 4.",
+      "Erreur à éviter : écrire `(m - e) ** 2`, qui élève au carré la différence."
+    ],
+    "hint": "Que valent e et m après la boucle ? Pense à la formule de König-Huygens.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Exemples d'algorithmes : « Algorithme renvoyant l’espérance, la variance ou l‘écart type d’une variable aléatoire. »"
+  },
+  {
+    "id": "EX-Q025-D-02",
+    "skill_id": "Q025",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Les listes X et P donnent la loi d'une variable aléatoire $Y$ : $Y$ prend la valeur X[i] avec la probabilité P[i].\n\n```python\ndef m2(X, P):\n    s = 0\n    for i in range(len(X)):\n        c = X[i] ** 2\n        s = s + P[i] * c\n    return s\n```\n\nQue renvoie m2(X, P) ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Pour chaque i, la fonction ajoute P[i] × X[i]², la probabilité multipliée par le carré de la valeur.",
+      "C'est la somme des $P(Y = a) \\times a^2$ : l'espérance de $Y^2$, notée $E(Y^2)$.",
+      "Par exemple, X = [−2, 1, 6] et P = [0.25, 0.5, 0.25] donnent 1 + 0,5 + 9 = 10,5.",
+      "Erreur à éviter : confondre $E(Y^2)$, moyenne des carrés, et $(E(Y))^2$, carré de la moyenne ; ici $E(Y) = 1{,}5$."
+    ],
+    "hint": "Que fait la fonction à chaque valeur X[i] avant de la multiplier par P[i] ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Exemples d'algorithmes : « Algorithme renvoyant l’espérance, la variance ou l‘écart type d’une variable aléatoire. »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$V(Y)$",
+        "misconception": "L'élève voit des carrés et pense à la variance ; la variance porte sur les carrés des écarts à l'espérance."
+      },
+      {
+        "key": "b",
+        "text": "$(E(Y))^2$",
+        "misconception": "L'élève élève au carré après la somme ; ici, chaque valeur est élevée au carré avant d'être multipliée par sa probabilité."
+      },
+      {
+        "key": "c",
+        "text": "$E(Y^2)$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$E(Y)$",
+        "misconception": "L'élève ne voit pas le carré : la somme des P[i] × X[i] serait l'espérance."
+      }
+    ]
+  },
+  {
+    "id": "EX-Q025-E-01",
+    "skill_id": "Q025",
+    "level": "entrainement",
+    "type": "ordre",
+    "statement": "Les fonctions esperance(X, P) et variance(X, P, e) sont déjà écrites, sqrt est importée, et les listes X et P décrivent une loi. Remets ces lignes dans l'ordre pour que le programme affiche l'écart type de cette loi.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`v = variance(X, P, e)`",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "`s = sqrt(v)`",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "`e = esperance(X, P)`",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "`print(s)`",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c,a,b,d"
+    },
+    "solution_steps": [
+      "L'écart type est la racine carrée de la variance, et la variance se calcule à partir de l'espérance e.",
+      "On calcule donc d'abord `e = esperance(X, P)`, puis `v = variance(X, P, e)`.",
+      "Ensuite `s = sqrt(v)`, et enfin `print(s)` : l'ordre est **c, a, b, d**.",
+      "Erreur à éviter : utiliser e ou v avant de les avoir calculées."
+    ],
+    "hint": "De quoi chaque ligne a-t-elle besoin pour s'exécuter ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Exemples d'algorithmes : « Algorithme renvoyant l’espérance, la variance ou l‘écart type d’une variable aléatoire. »"
+  },
+  {
+    "id": "EX-Q025-E-02",
+    "skill_id": "Q025",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Cette fonction doit renvoyer la variance de la loi donnée par les listes X (valeurs) et P (probabilités). Une seule ligne est fausse : laquelle ?\n\n```python\ndef variance(X, P):\n    e = 0\n    for i in range(len(X)):\n        e = X[i] * P[i]\n    v = 0\n    for i in range(len(X)):\n        d = X[i] - e\n        v = v + P[i] * d ** 2\n    return v\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`d = X[i] - e`",
+        "misconception": "L'élève croit cette ligne fausse ; d est bien l'écart entre la valeur et l'espérance."
+      },
+      {
+        "key": "b",
+        "text": "`v = v + P[i] * d ** 2`",
+        "misconception": "L'élève croit cette ligne fausse ; elle ajoute bien la probabilité multipliée par le carré de l'écart."
+      },
+      {
+        "key": "c",
+        "text": "`return v`",
+        "misconception": "L'élève voudrait diviser v par le nombre de valeurs ; les probabilités pondèrent déjà les carrés des écarts."
+      },
+      {
+        "key": "d",
+        "text": "`e = X[i] * P[i]`",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Dans la première boucle, e doit accumuler la somme des X[i] × P[i], l'espérance.",
+      "La ligne `e = X[i] * P[i]` remplace e à chaque tour : à la fin, e ne vaut que le dernier produit, et non l'espérance.",
+      "La ligne fausse est `e = X[i] * P[i]` ; il faut `e = e + X[i] * P[i]`.",
+      "Erreur à éviter : chercher l'erreur dans la seconde boucle, qui est juste quand e est l'espérance."
+    ],
+    "hint": "Que vaut e après la première boucle ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Exemples d'algorithmes : « Algorithme renvoyant l’espérance, la variance ou l‘écart type d’une variable aléatoire. »"
+  },
+  {
+    "id": "EX-Q025-M-01",
+    "skill_id": "Q025",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Cette fonction contient une erreur d'indice.\n\n```python\ndef esp(X, P):\n    e = 0\n    for i in range(len(X)):\n        x = X[i - 1]\n        e = e + x * P[i]\n    return e\n\nX = [2, 6, 10]\nP = [0.5, 0.25, 0.25]\nprint(esp(X, P))\n```\n\nQu'affiche ce programme ?",
+    "image": null,
+    "answer": {
+      "value": 7
+    },
+    "solution_steps": [
+      "Pour i = 0, X[i − 1] est X[-1], le dernier élément, 10 ; pour i = 1, c'est X[0] = 2 ; pour i = 2, X[1] = 6.",
+      "La fonction calcule donc 10 × 0,5 + 2 × 0,25 + 6 × 0,25 = 5 + 0,5 + 1,5.",
+      "Le programme affiche **7.0**, et non l'espérance 1 + 1,5 + 2,5 = 5.",
+      "Erreur à éviter : oublier que X[-1] désigne le dernier élément."
+    ],
+    "hint": "Que désigne X[i - 1] quand i vaut 0 ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Exemples d'algorithmes : « Algorithme renvoyant l’espérance, la variance ou l‘écart type d’une variable aléatoire. »"
+  },
+  {
+    "id": "EX-Q025-M-02",
+    "skill_id": "Q025",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "var(X, P) devait renvoyer la variance de la loi donnée par les listes X (valeurs) et P (probabilités), mais l'espérance et la variance sont calculées dans la même boucle.\n\n```python\ndef var(X, P):\n    e = 0\n    v = 0\n    for i in range(len(X)):\n        e = e + X[i] * P[i]\n        d = X[i] - e\n        v = v + P[i] * d ** 2\n    return v\n```\n\nQue renvoie var([4, 12], [0.5, 0.5]) ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "16",
+        "misconception": "L'élève donne la variance de la loi sans suivre le programme : au premier tour, e ne vaut pas encore l'espérance."
+      },
+      {
+        "key": "b",
+        "text": "10",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "2",
+        "misconception": "L'élève s'arrête après le premier tour de boucle."
+      },
+      {
+        "key": "d",
+        "text": "20",
+        "misconception": "L'élève oublie de multiplier les carrés des écarts par les probabilités : 2² + 4²."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Dans la boucle, e n'est complète qu'après le dernier tour : chaque écart d est calculé avec la valeur de e du moment.",
+      "i = 0 : e = 4 × 0,5 = 2, d = 4 − 2 = 2, v = 0,5 × 2² = 2.",
+      "i = 1 : e = 2 + 12 × 0,5 = 8, d = 12 − 8 = 4, v = 2 + 0,5 × 4² = 10. La fonction renvoie **10**.",
+      "Erreur à éviter : donner la vraie variance, 0,5 × 4² + 0,5 × 4² = 16 ; le premier écart est calculé avec e = 2 au lieu de 8."
+    ],
+    "hint": "Suis la boucle tour par tour : que vaut e quand on calcule le premier écart ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Variables aléatoires réelles, Exemples d'algorithmes : « Algorithme renvoyant l’espérance, la variance ou l‘écart type d’une variable aléatoire. »"
+  }
+]

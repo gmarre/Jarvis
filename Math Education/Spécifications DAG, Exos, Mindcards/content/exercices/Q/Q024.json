@@ -1,0 +1,220 @@
+[
+  {
+    "id": "EX-Q024-D-01",
+    "skill_id": "Q024",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "```python\nfrom random import random\n\ndef b():\n    if random() < 0.7:\n        return 1\n    return 0\n\ndef s(n):\n    c = 0\n    for k in range(n):\n        c = c + b()\n    return c\n```\n\nQue renvoie s(n) ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "la fréquence des succès sur n épreuves de Bernoulli de paramètre 0,7",
+        "misconception": "L'élève croit que la fonction divise par n : elle renvoie c, sans division."
+      },
+      {
+        "key": "b",
+        "text": "le nombre de succès sur n épreuves de Bernoulli de paramètre 0,7",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "le nombre n d'épreuves, quel que soit le résultat de chacune",
+        "misconception": "L'élève croit que c augmente de 1 à chaque tour : il augmente de b(), qui vaut 0 ou 1."
+      },
+      {
+        "key": "d",
+        "text": "le nombre d'échecs sur n épreuves de Bernoulli de paramètre 0,7",
+        "misconception": "L'élève lit random() < 0.7 comme un échec : b() renvoie 1 pour un succès."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "b() renvoie 1 avec la probabilité 0,7 et 0 sinon : c'est une épreuve de Bernoulli de paramètre 0,7.",
+      "s(n) ajoute à c la valeur de b() à chaque tour : c augmente de 1 à chaque succès, et de 0 à chaque échec.",
+      "s(n) renvoie donc le nombre de succès sur n épreuves, sans diviser par n.",
+      "Erreur à éviter : croire que s(n) renvoie la fréquence ; il faudrait pour cela renvoyer c / n."
+    ],
+    "hint": "De combien c augmente-t-il quand b() renvoie 0 ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Expérimentations : « Simuler une variable aléatoire avec Python ou un tableur. »"
+  },
+  {
+    "id": "EX-Q024-D-02",
+    "skill_id": "Q024",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "```python\nfrom random import random\n\ndef X():\n    r = random()\n    if r < 0.14:\n        return 4\n    if r < 0.5:\n        return 1\n    return 0\n```\n\nVrai ou faux : X() renvoie 1 avec la probabilité 0,5.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "r est un nombre au hasard entre 0 et 1 : r < a est vrai avec la probabilité a.",
+      "Si r < 0,14, la fonction renvoie 4 et s'arrête : le second test n'est atteint que lorsque r ⩾ 0,14.",
+      "X() renvoie donc 1 quand 0,14 ⩽ r < 0,5, avec la probabilité 0,5 − 0,14 = 0,36. L'affirmation est **fausse**.",
+      "Erreur à éviter : lire la probabilité sur le seul test r < 0.5, en oubliant que return a déjà arrêté la fonction quand r < 0,14."
+    ],
+    "hint": "Pour quelles valeurs de r le second test est-il atteint ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Expérimentations : « Simuler une variable aléatoire avec Python ou un tableur. »"
+  },
+  {
+    "id": "EX-Q024-E-01",
+    "skill_id": "Q024",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "```python\nfrom random import randint\n\ndef gain():\n    d = randint(1, 10)\n    if d <= 3:\n        return 10\n    if d <= 7:\n        return 3\n    return -1\n```\n\n$G$ est la valeur renvoyée par gain(). Quelle est la loi de $G$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$P(G = 10) = 0{,}3$ ; $P(G = 3) = 0{,}7$ ; $P(G = -1) = 0{,}3$",
+        "misconception": "L'élève oublie que return met fin à la fonction : il compte d de 1 à 7 pour la valeur 3, et la somme dépasse 1."
+      },
+      {
+        "key": "b",
+        "text": "$P(G = 10) = 0{,}3$ ; $P(G = 3) = 0{,}4$ ; $P(G = -1) = 0{,}3$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$P(G = 10) = 0{,}2$ ; $P(G = 3) = 0{,}4$ ; $P(G = -1) = 0{,}4$",
+        "misconception": "L'élève lit d <= 3 et d <= 7 comme des inégalités strictes."
+      },
+      {
+        "key": "d",
+        "text": "$P(G = 10) = P(G = 3) = P(G = -1) = \\dfrac{1}{3}$",
+        "misconception": "L'élève croit les trois valeurs équiprobables."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "randint(1, 10) renvoie l'un des entiers de 1 à 10, chacun avec la probabilité 0,1.",
+      "Pour $d$ = 1, 2 ou 3, la fonction renvoie 10 et s'arrête : $P(G = 10) = 0{,}3$.",
+      "Pour $d$ de 4 à 7, elle renvoie 3 : $P(G = 3) = 0{,}4$ ; pour $d$ de 8 à 10, elle renvoie −1 : $P(G = -1) = 0{,}3$.",
+      "Erreur à éviter : oublier que return met fin à la fonction, et compter aussi d = 1, 2 et 3 pour la valeur 3."
+    ],
+    "hint": "Pour quelles valeurs de d la fonction renvoie-t-elle 3 ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Expérimentations : « Simuler une variable aléatoire avec Python ou un tableur. »"
+  },
+  {
+    "id": "EX-Q024-E-02",
+    "skill_id": "Q024",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "gain() renvoie le gain, en euros, d'une partie : −2, 0, 1 ou 5. freq_pos(n) doit renvoyer, sur n parties, la fréquence des parties où le joueur gagne de l'argent. Que mettre à la place de « ... » ?\n\n```python\ndef freq_pos(n):\n    c = 0\n    for k in range(n):\n        ...\n            c = c + 1\n    return c / n\n```",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`if gain() > 0:`",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "`if gain() >= 0:`",
+        "misconception": "L'élève compte aussi les parties de gain nul, où le joueur ne gagne rien."
+      },
+      {
+        "key": "c",
+        "text": "`if gain() != 0:`",
+        "misconception": "L'élève compte toutes les parties de gain non nul, y compris celles où il perd 2 €."
+      },
+      {
+        "key": "d",
+        "text": "`if gain() == 5:`",
+        "misconception": "L'élève ne compte que le plus grand gain et oublie les parties où le gain vaut 1."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Le joueur gagne de l'argent quand le gain est strictement positif, c'est-à-dire 1 ou 5 €.",
+      "Pour chaque nouvelle partie, la ligne teste cette condition : `if gain() > 0:` ; c compte alors ces parties.",
+      "freq_pos(n) renvoie c / n, la fréquence observée de l'événement « le gain est strictement positif » sur n parties.",
+      "Erreur à éviter : compter aussi les parties de gain nul, où le joueur ne gagne rien."
+    ],
+    "hint": "Pour quelles valeurs du gain le joueur gagne-t-il de l'argent ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Algorithmique et programmation : « Utiliser la notion de compteur. »"
+  },
+  {
+    "id": "EX-Q024-M-01",
+    "skill_id": "Q024",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "```python\nfrom random import random\n\ndef tir():\n    if random() < 0.68:\n        return 1\n    return 0\n\ndef double():\n    return tir() + tir()\n```\n\nAvec quelle probabilité double() renvoie-t-elle 1 ? Donne-la en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.4352,
+      "accepted": [
+        "43,52 %",
+        "43,52%"
+      ]
+    },
+    "solution_steps": [
+      "Chaque appel de tir() est une épreuve de Bernoulli de paramètre 0,68, et les deux appels sont indépendants.",
+      "double() renvoie 1 quand un seul des deux tirs est un succès : succès puis échec, ou échec puis succès.",
+      "Chaque chemin a pour probabilité 0,68 × 0,32 = 0,2176 : la probabilité cherchée est 2 × 0,2176 = **0,4352**.",
+      "Erreur à éviter : compter un seul chemin (0,2176)."
+    ],
+    "hint": "Combien de chemins de l'arbre des deux tirs donnent exactement un succès ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Expérimentations : « Simuler une variable aléatoire avec Python ou un tableur. »"
+  },
+  {
+    "id": "EX-Q024-M-02",
+    "skill_id": "Q024",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "```python\nfrom random import random\n\ndef partie():\n    if random() < 0.6:\n        return 1\n    if random() < 0.5:\n        return 1\n    return 0\n```\n\nOn appelle partie() un grand nombre de fois. De quel nombre la fréquence des appels qui renvoient 1 se rapproche-t-elle ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "0,3",
+        "misconception": "L'élève multiplie 0,6 et 0,5, comme s'il fallait réussir les deux tests pour obtenir 1."
+      },
+      {
+        "key": "b",
+        "text": "0,5",
+        "misconception": "L'élève ne regarde que le dernier test."
+      },
+      {
+        "key": "c",
+        "text": "0,8",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "0,6",
+        "misconception": "L'élève ne regarde que le premier test et oublie la seconde chance."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le premier test réussit avec la probabilité 0,6 : partie() renvoie alors 1, et return met fin à la fonction.",
+      "Sinon, avec la probabilité 0,4, un second tirage, indépendant du premier, donne 1 avec la probabilité 0,5.",
+      "La probabilité d'obtenir 1 est $0{,}6 + 0{,}4 \\times 0{,}5 = 0{,}8$ : la fréquence des 1 se rapproche de **0,8** quand le nombre d'appels grandit.",
+      "Erreur à éviter : multiplier 0,6 et 0,5, comme s'il fallait réussir les deux tests."
+    ],
+    "hint": "Dans quel cas le second test est-il exécuté ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Expérimentations : « Simuler une variable aléatoire avec Python ou un tableur. »"
+  }
+]

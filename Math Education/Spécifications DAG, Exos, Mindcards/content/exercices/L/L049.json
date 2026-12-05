@@ -1,0 +1,198 @@
+[
+  {
+    "id": "EX-L049-D-01",
+    "skill_id": "L049",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Pour une expérience dont la probabilité de succès est 0,3, on a simulé 300 échantillons de taille 50, puis 300 de taille 800. Voici la moyenne et l'écart type des fréquences de chaque série.\n\n$$\\begin{array}{|c|c|c|} \\hline \\text{série} & \\text{moyenne} & \\text{écart type} \\\\ \\hline \\text{A} & 0{,}301 & 0{,}016 \\\\ \\hline \\text{B} & 0{,}298 & 0{,}065 \\\\ \\hline \\end{array}$$\n\nQuelle série correspond aux échantillons de taille 800 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "la série A",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "la série B",
+        "misconception": "L'élève croit que de plus grands échantillons donnent des fréquences plus dispersées."
+      },
+      {
+        "key": "c",
+        "text": "on ne peut pas le savoir, car les deux moyennes sont proches de 0,3",
+        "misconception": "L'élève ne regarde que les moyennes, et pas la dispersion."
+      },
+      {
+        "key": "d",
+        "text": "on ne peut pas le savoir, car les fréquences fluctuent au hasard",
+        "misconception": "L'élève croit que la fluctuation ne dépend pas de la taille des échantillons."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Les deux séries ont une moyenne proche de 0,3 : les fréquences fluctuent autour de la probabilité de succès.",
+      "Plus les échantillons sont grands, moins les fréquences observées sont dispersées.",
+      "L'écart type mesure cette dispersion : la série A, d'écart type 0,016, correspond à la taille 800."
+    ],
+    "hint": "Les fréquences de grands échantillons sont-elles plus ou moins dispersées ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Commentaires : « permet d’observer la fluctuation d’échantillonnage. »"
+  },
+  {
+    "id": "EX-L049-D-02",
+    "skill_id": "L049",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Pour une expérience dont la probabilité de succès est 0,4, on a simulé 200 échantillons de taille 100. Le tableau donne le nombre d'échantillons pour chaque classe de fréquence observée $f$.\n\n$$\\begin{array}{|c|c|} \\hline f & \\text{échantillons} \\\\ \\hline [0{,}25 \\,;\\, 0{,}30[ & 3 \\\\ \\hline [0{,}30 \\,;\\, 0{,}35[ & 27 \\\\ \\hline [0{,}35 \\,;\\, 0{,}40[ & 72 \\\\ \\hline [0{,}40 \\,;\\, 0{,}45[ & 65 \\\\ \\hline [0{,}45 \\,;\\, 0{,}50[ & 28 \\\\ \\hline [0{,}50 \\,;\\, 0{,}55[ & 5 \\\\ \\hline \\end{array}$$\n\nCombien d'échantillons ont une fréquence observée hors de l'intervalle $[0{,}35 \\,;\\, 0{,}45[$ ?",
+    "image": null,
+    "answer": {
+      "value": 63,
+      "accepted": [
+        "63 échantillons"
+      ]
+    },
+    "solution_steps": [
+      "L'intervalle $[0{,}35 \\,;\\, 0{,}45[$ réunit les classes $[0{,}35 \\,;\\, 0{,}40[$ et $[0{,}40 \\,;\\, 0{,}45[$ : 72 + 65 = 137 échantillons.",
+      "Les autres sont hors de l'intervalle : 3 + 27 + 28 + 5 = **63**, soit aussi 200 − 137.",
+      "Erreur à éviter : donner 137, le nombre d'échantillons dans l'intervalle."
+    ],
+    "hint": "Additionne les effectifs des classes situées hors de l'intervalle.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, présentation : « La simulation est une composante importante de l’apprentissage des probabilités au cycle terminal. »"
+  },
+  {
+    "id": "EX-L049-E-01",
+    "skill_id": "L049",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le gain $G$ d'un jeu, en euros, a la loi ci-dessous. On a simulé 500 parties : la moyenne des 500 gains vaut 0,76 €.\n\n$$\\begin{array}{|c|c|c|c|} \\hline a & -1 & 3 & 8 \\\\ \\hline P(G = a) & 0{,}7 & 0{,}2 & 0{,}1 \\\\ \\hline \\end{array}$$\n\nQuelle est la distance, en euros, entre cette moyenne et l'espérance de $G$ ?",
+    "image": null,
+    "answer": {
+      "value": 0.06,
+      "unit": "€",
+      "accepted": [
+        "6 centimes"
+      ]
+    },
+    "solution_steps": [
+      "$E(G) = -1 \\times 0{,}7 + 3 \\times 0{,}2 + 8 \\times 0{,}1 = -0{,}7 + 0{,}6 + 0{,}8 = 0{,}7$.",
+      "La distance entre la moyenne observée et l'espérance est $0{,}76 - 0{,}7 = 0{,}06$ : **0,06 €**.",
+      "La moyenne d'un échantillon fluctue autour de l'espérance ; ici, elle en est proche.",
+      "Erreur à éviter : faire la moyenne des valeurs sans les probabilités (10/3)."
+    ],
+    "hint": "Calcule d'abord l'espérance de G.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Expérimentations : « Étudier sur des exemples la distance entre la moyenne d’un échantillon simulé de taille n d’une variable aléatoire et l’espérance de cette variable aléatoire. »"
+  },
+  {
+    "id": "EX-L049-E-02",
+    "skill_id": "L049",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On a simulé cinq échantillons de taille 2 000 d'une même variable aléatoire $X$. Les moyennes observées sont 3,47 ; 3,52 ; 3,49 ; 3,55 et 3,50. Pour laquelle de ces lois ces résultats sont-ils les plus plausibles ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$X$ prend les valeurs 1 et 6 avec les probabilités 0,6 et 0,4",
+        "misconception": "L'élève fait la moyenne des valeurs, 3,5, sans les probabilités : l'espérance vaut 3."
+      },
+      {
+        "key": "b",
+        "text": "$X$ prend les valeurs 2 et 7 avec les probabilités 0,3 et 0,7",
+        "misconception": "L'élève associe les probabilités aux mauvaises valeurs : l'espérance vaut 5,5."
+      },
+      {
+        "key": "c",
+        "text": "$X$ prend les valeurs 2 et 7 avec les probabilités 0,7 et 0,3",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$X$ prend les valeurs 1 et 6 avec les probabilités 0,4 et 0,6",
+        "misconception": "L'élève fait la moyenne des valeurs, 3,5, sans les probabilités : l'espérance vaut 4."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Pour de grands échantillons, la moyenne observée est proche de l'espérance : ici, l'espérance est sans doute proche de 3,5.",
+      "Espérances des quatre lois : $1 \\times 0{,}6 + 6 \\times 0{,}4 = 3$ ; $2 \\times 0{,}3 + 7 \\times 0{,}7 = 5{,}5$ ; $2 \\times 0{,}7 + 7 \\times 0{,}3 = 3{,}5$ ; $1 \\times 0{,}4 + 6 \\times 0{,}6 = 4$.",
+      "Seule la loi « 2 et 7, avec les probabilités 0,7 et 0,3 » a une espérance de 3,5.",
+      "Erreur à éviter : faire la moyenne des valeurs sans les probabilités ; (1 + 6)/2 = 3,5, mais l'espérance de cette loi vaut 3 ou 4."
+    ],
+    "hint": "Calcule l'espérance de chaque loi.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Probabilités et statistiques, Expérimentations : « L’objectif est de faire percevoir le principe de l’estimation de l’espérance d’une variable aléatoire, ou de la moyenne d’une variable statistique dans une population, par une moyenne observée sur un échantillon. »"
+  },
+  {
+    "id": "EX-L049-M-01",
+    "skill_id": "L049",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Pour une pièce équilibrée, on a simulé 1 000 échantillons de 100 lancers : la fréquence de pile est toujours restée dans $[0{,}34 \\,;\\, 0{,}66]$. Léa lance 100 fois sa pièce : la fréquence de pile est 0,69. Que peut-on dire ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "La pièce est forcément truquée.",
+        "misconception": "L'élève conclut à une certitude : un résultat rare dans le modèle reste possible."
+      },
+      {
+        "key": "b",
+        "text": "Ce résultat est impossible avec une pièce équilibrée.",
+        "misconception": "L'élève confond rare et impossible."
+      },
+      {
+        "key": "c",
+        "text": "Ce résultat est normal : la fréquence fluctue toujours.",
+        "misconception": "L'élève oublie que 0,69 est hors de toutes les fréquences simulées."
+      },
+      {
+        "key": "d",
+        "text": "Ce résultat est rare si la pièce est équilibrée.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "0,69 est hors de l'intervalle où sont restées les 1 000 fréquences simulées : si la pièce est équilibrée, un tel résultat est rare.",
+      "Rare ne veut pas dire impossible : le résultat fait douter de l'équilibre de la pièce, sans le prouver.",
+      "Une simulation permet de dire si une observation est fréquente ou rare dans le modèle, jamais de conclure avec certitude."
+    ],
+    "hint": "0,69 est-il parmi les fréquences obtenues en simulant une pièce équilibrée ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Commentaires : « permet d’observer la fluctuation d’échantillonnage. »"
+  },
+  {
+    "id": "EX-L049-M-02",
+    "skill_id": "L049",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Pour une probabilité de succès de 0,5, on a simulé de nombreux échantillons de taille 100 : environ 90 % des fréquences observées sont dans $[0{,}42 \\,;\\, 0{,}58]$. Vrai ou faux : pour des échantillons de taille 400, environ 90 % des fréquences sont dans $[0{,}46 \\,;\\, 0{,}54]$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La dispersion des fréquences est de l'ordre de $\\dfrac{1}{\\sqrt{n}}$ : quand la taille est multipliée par 4, elle est divisée par $\\sqrt{4} = 2$.",
+      "La demi-largeur 0,08 devient 0,04 : pour la taille 400, environ 90 % des fréquences sont dans $[0{,}46 \\,;\\, 0{,}54]$.",
+      "L'affirmation est **vraie**.",
+      "Erreur à éviter : diviser la dispersion par 4 ($[0{,}48 \\,;\\, 0{,}52]$), ou croire qu'elle ne change pas avec la taille ($[0{,}42 \\,;\\, 0{,}58]$)."
+    ],
+    "hint": "Quand la taille est multipliée par 4, par combien la dispersion est-elle divisée ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "1re technologique, mathématiques du tronc commun, Statistiques et probabilités, Variables aléatoires, Commentaires : « permet d’observer la fluctuation d’échantillonnage. »"
+  }
+]

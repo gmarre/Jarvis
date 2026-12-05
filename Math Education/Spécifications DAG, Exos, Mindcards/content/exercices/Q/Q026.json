@@ -1,0 +1,199 @@
+[
+  {
+    "id": "EX-Q026-D-01",
+    "skill_id": "Q026",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "```python\ndef f(x):\n    return x ** 2 + x\n\nP = []\nfor h in [1, 0.5]:\n    t = (f(1 + h) - f(1)) / h\n    P.append(t)\n```\n\nQue vaut P à la fin de ce programme ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "[6.0, 3.75]",
+        "misconception": "L'élève range les valeurs f(1 + h) au lieu des pentes."
+      },
+      {
+        "key": "b",
+        "text": "[4.0, 1.75]",
+        "misconception": "L'élève oublie de diviser par h."
+      },
+      {
+        "key": "c",
+        "text": "[4.0, 3.5]",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "[3.0, 3.0]",
+        "misconception": "L'élève donne le nombre dérivé f'(1) = 3 au lieu des pentes des sécantes."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Pour chaque h de la liste, t est la pente de la sécante entre 1 et 1 + h : (f(1 + h) − f(1)) / h.",
+      "f(1) = 2. Pour h = 1, f(2) = 6 et t = 4 / 1 = 4.0 ; pour h = 0.5, f(1,5) = 3,75 et t = 1,75 / 0,5 = 3.5.",
+      "P vaut [4.0, 3.5].",
+      "Erreur à éviter : oublier de diviser par h (on trouverait [4.0, 1.75])."
+    ],
+    "hint": "Calcule f(1), puis f(1 + h) pour chaque valeur de h.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Exemple d'algorithme : « Écrire la liste des coefficients directeurs des sécantes pour un pas donné. »"
+  },
+  {
+    "id": "EX-Q026-D-02",
+    "skill_id": "Q026",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "```python\nh = 0.01\ny = 1\nfor k in range(50):\n    y = y + h * y\n```\n\nVrai ou faux : à la fin, y est une valeur approchée de e = exp(1).",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "C'est la méthode d'Euler pour la fonction exponentielle : exp' = exp et exp(0) = 1 ; chaque tour avance x de h et ajoute h × y à y.",
+      "50 pas de 0,01 mènent de x = 0 à x = 0,5 : y approche exp(0,5), environ 1,65, et non e ≈ 2,718.",
+      "L'affirmation est **fausse**.",
+      "Erreur à éviter : croire que la méthode d'Euler approche toujours e ; elle approche exp au point atteint, nombre de pas × h."
+    ],
+    "hint": "Jusqu'à quelle abscisse mènent ces pas ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Exemple d'algorithme : « Construction de l’exponentielle par la méthode d’Euler. »"
+  },
+  {
+    "id": "EX-Q026-E-01",
+    "skill_id": "Q026",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "```python\ndef f(x):\n    return x ** 3 + x\n\nP = []\nfor k in range(1, 6):\n    h = 10 ** -k\n    t = (f(3 + h) - f(3)) / h\n    P.append(t)\n```\n\nDe quel nombre les éléments de P se rapprochent-ils ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "30",
+        "misconception": "L'élève lit f(3) au lieu de f'(3)."
+      },
+      {
+        "key": "b",
+        "text": "0",
+        "misconception": "L'élève croit que les pentes se rapprochent de 0 comme h."
+      },
+      {
+        "key": "c",
+        "text": "27",
+        "misconception": "L'élève dérive x³ + x en 3x², en oubliant le terme x."
+      },
+      {
+        "key": "d",
+        "text": "28",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "t est le taux de variation de f entre 3 et 3 + h, la pente de la sécante ; h vaut 0,1, puis 0,01, …, puis 0,00001.",
+      "Quand h se rapproche de 0, ce taux se rapproche du nombre dérivé f'(3).",
+      "$f'(x) = 3x^2 + 1$, donc $f'(3) = 27 + 1 = 28$."
+    ],
+    "hint": "Vers quoi tend la pente d'une sécante quand h se rapproche de 0 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Dérivation, Exemple d'algorithme : « Écrire la liste des coefficients directeurs des sécantes pour un pas donné. »"
+  },
+  {
+    "id": "EX-Q026-E-02",
+    "skill_id": "Q026",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "```python\nx = 0\ny = 1\nh = 0.25\nwhile y < 4:\n    y = y + h * y\n    x = x + h\nprint(x)\n```\n\nQu'affiche ce programme ?",
+    "image": null,
+    "answer": {
+      "value": 1.75,
+      "accepted": [
+        "x = 1,75"
+      ]
+    },
+    "solution_steps": [
+      "À chaque tour, y est multiplié par 1 + 0,25 = 1,25 et x augmente de 0,25.",
+      "y vaut 1,25, puis 1,5625, 1,953…, 2,441… (x = 1), 3,051…, 3,814… (x = 1,5), puis 4,768…",
+      "Après ce septième tour, y ⩾ 4 et la boucle s'arrête : x vaut 7 × 0,25 = **1.75**.",
+      "Erreur à éviter : s'arrêter au dernier y inférieur à 4 (x = 1,5), ou afficher le nombre de tours."
+    ],
+    "hint": "Tiens un tableau de x et de y ; y est multiplié par 1,25 à chaque tour.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Exemple d'algorithme : « Construction de l’exponentielle par la méthode d’Euler. »"
+  },
+  {
+    "id": "EX-Q026-M-01",
+    "skill_id": "Q026",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "```python\ndef f(x):\n    return x ** 2 - 6\n\nx = 3\nn = 0\nwhile f(x) > 0.01:\n    x = x - f(x) / (2 * x)\n    n = n + 1\nprint(n)\n```\n\nQu'affiche ce programme ?",
+    "image": null,
+    "answer": {
+      "value": 2,
+      "accepted": [
+        "n = 2"
+      ]
+    },
+    "solution_steps": [
+      "La boucle applique la méthode de Newton : $f'(x) = 2x$, et $x$ est remplacé par $x - \\dfrac{f(x)}{2x}$.",
+      "Au départ, f(3) = 3 > 0,01 : x devient 3 − 3/6 = 2,5 et n = 1.",
+      "f(2,5) = 6,25 − 6 = 0,25 > 0,01 : x devient 2,5 − 0,25/5 = 2,45 et n = 2.",
+      "f(2,45) = 6,0025 − 6 = 0,0025 ⩽ 0,01 : la boucle s'arrête et le programme affiche **2**.",
+      "Erreur à éviter : faire un tour de plus, ou afficher x au lieu de n."
+    ],
+    "hint": "Calcule f(x) avant chaque tour : la condition est-elle vraie ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Variations et courbes représentatives des fonctions, Exemple d'algorithme : « Méthode de Newton, en se limitant à des cas favorables. »"
+  },
+  {
+    "id": "EX-Q026-M-02",
+    "skill_id": "Q026",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "```python\ndef euler(n):\n    h = 2 / n\n    y = 1\n    for k in range(n):\n        y = y + h * y\n    return y\n```\n\nPour tout entier $n \\geqslant 1$, euler(n) renvoie la même valeur, aux arrondis près, que :",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "`1 + n * (2 / n)`",
+        "misconception": "L'élève croit que chaque tour ajoute h à y : il obtient 1 + n × h = 3."
+      },
+      {
+        "key": "b",
+        "text": "`(1 + 2 / n) ** n`",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "`(1 + 2 / n) ** (n - 1)`",
+        "misconception": "L'élève compte un tour de moins."
+      },
+      {
+        "key": "d",
+        "text": "`(2 / n) ** n`",
+        "misconception": "L'élève oublie le 1 : chaque tour multiplierait y par h."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "y = y + h × y s'écrit y = (1 + h) × y : chaque tour multiplie y par 1 + h, avec h = 2/n.",
+      "Après n tours, y vaut 1 × (1 + 2/n) × … × (1 + 2/n), soit (1 + 2/n) à la puissance n.",
+      "euler(n) renvoie donc la même valeur que `(1 + 2 / n) ** n`."
+    ],
+    "hint": "Par combien chaque tour multiplie-t-il y ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "1re, spécialité mathématiques, Analyse, Fonction exponentielle, Exemple d'algorithme : « Construction de l’exponentielle par la méthode d’Euler. »"
+  }
+]
