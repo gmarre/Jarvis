@@ -39,6 +39,13 @@ describe('parcours du lycee', () => {
   it('dit honnetement ce que Racine suit', () => {
     expect(ceQueRacineSuit('Terminale', parcoursDuChoix('gen-spe', null))).toBe('Racine suit le programme de la spécialité maths.')
     expect(ceQueRacineSuit('Terminale', parcoursDuChoix('gen-comp', null))).toMatch(/^Les maths complémentaires viendront plus tard\. En attendant, Racine/)
+    // 1re publiee (5 decembre 2026) : le parcours suivi est dit tel quel.
+    expect(ceQueRacineSuit('1ere', parcoursDuChoix('gen-sans', null))).toMatch(/^Racine suit les maths de l’enseignement scientifique/)
+    expect(ceQueRacineSuit('1ere', parcoursDuChoix('techno', 'STMG'))).toMatch(/^Racine suit les maths de la voie technologique/)
+    expect(ceQueRacineSuit('Terminale', parcoursDuChoix('techno', 'STMG'))).toMatch(/celles de terminale viendront plus tard\.$/)
+    for (const c of ['gen-sans', 'techno'] as const) {
+      expect(ceQueRacineSuit('1ere', parcoursDuChoix(c, 'STMG'))).not.toMatch(/spécialité/)
+    }
     expect(parcoursEnClair(parcoursDuChoix('techno', 'STMG'))).toBe('série STMG')
     expect(parcoursEnClair(parcoursDuChoix('gen-spe-exp', null))).toBe('spécialité maths et maths expertes')
   })

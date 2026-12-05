@@ -543,7 +543,7 @@ test('eleve de terminale : specialite annoncee, test d entree, clavier de maths'
   await page.getByRole('button', { name: 'Continuer' }).click()
   await expect(page.getByText('Choisis ta série.')).toBeVisible()
   await page.getByLabel('Ta série').selectOption('STMG')
-  await expect(page.getByText(/^Les maths de la voie technologique viendront plus tard/)).toBeVisible()
+  await expect(page.getByText(/^Racine suit les maths de 1re de la voie technologique/)).toBeVisible()
   await page.getByLabel('Niveau scolaire').selectOption({ label: '1re' })
   await expect(page.getByLabel('Ta voie et tes maths').locator('option', { hasText: 'expertes' })).toHaveCount(0)
   await page.getByLabel('Niveau scolaire').selectOption({ label: 'Terminale' })

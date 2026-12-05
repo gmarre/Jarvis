@@ -4,9 +4,8 @@
 //
 // La 2nde est commune a tous (2nde generale et technologique) : rien a
 // demander. En 1re et en terminale, l'eleve dit sa voie et ses maths en un
-// seul choix ; en voie technologique, sa serie. Le contenu ne suit encore que
-// la specialite : chaque phrase dit honnetement ce que Racine fait pour lui
-// aujourd'hui (regle « jamais de texte mensonger »).
+// seul choix ; en voie technologique, sa serie. Chaque phrase dit honnetement
+// ce que Racine fait pour lui aujourd'hui (regle « jamais de texte mensonger »).
 
 import type { ParcoursActif } from '@/content'
 
@@ -103,18 +102,27 @@ export function parcoursEnClair(p: ParcoursLycee): string {
 export function ceQueRacineSuit(classe: string | null | undefined, p: ParcoursLycee): string | undefined {
   if (!demandeLeParcours(classe)) return undefined
   const choix = choixDuParcours(parcoursPourLaClasse(classe, p))
-  const enAttendant = 'En attendant, Racine suit le programme de la spécialité maths, et remonte au collège s’il le faut.'
+  // Depuis la publication de la 1re (5 decembre 2026), le contenu est masque par
+  // parcours (parcoursContenuDe) : la phrase dit le parcours vraiment suivi.
+  // La terminale n'est pas encore ecrite : on dit qu'on suit celui de 1re.
+  const enTerminale = classe === 'Terminale'
+  const enCours = 'certains exercices sont encore en cours d’écriture.'
+  const tronc = 'les maths de l’enseignement scientifique (tronc commun)'
   switch (choix) {
     case 'gen-spe':
       return 'Racine suit le programme de la spécialité maths.'
     case 'gen-spe-exp':
       return 'Racine suit le programme de la spécialité maths ; les maths expertes viendront plus tard.'
     case 'gen-comp':
-      return `Les maths complémentaires viendront plus tard. ${enAttendant}`
+      return `Les maths complémentaires viendront plus tard. En attendant, Racine suit ${tronc} de 1re.`
     case 'gen-sans':
-      return `Les maths du tronc commun viendront plus tard. ${enAttendant}`
+      return enTerminale
+        ? `Racine suit ${tronc} de 1re ; celles de terminale viendront plus tard.`
+        : `Racine suit ${tronc} ; ${enCours}`
     case 'techno':
-      return `Les maths de la voie technologique viendront plus tard. ${enAttendant}`
+      return enTerminale
+        ? 'Racine suit les maths de 1re de la voie technologique ; celles de terminale viendront plus tard.'
+        : `Racine suit les maths de la voie technologique ; ${enCours}`
     default:
       return 'Racine suit le programme de la spécialité maths. Les autres options viendront plus tard.'
   }
