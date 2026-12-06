@@ -1,0 +1,110 @@
+{
+  "id": "MM-H-04",
+  "title": "Produit scalaire : définitions, calculs, Al-Kashi (1re)",
+  "domain": "H",
+  "skill_ids": [
+    "H013",
+    "H030",
+    "H031",
+    "H032",
+    "H033"
+  ],
+  "school_levels": [
+    "1ere"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Calcul vectoriel et produit scalaire, Contenus : « Produit scalaire à partir de la projection orthogonale et de la formule avec le cosinus. Caractérisation de l’orthogonalité. » ; « En base orthonormée, expression du produit scalaire et de la norme, critère d’orthogonalité. Expression des coordonnées dans une base orthonormée en termes de produits scalaires avec les vecteurs de la base. » ; « Bilinéarité, symétrie. » ; « Formule d’Al-Kashi. » ; « Transformation de l’expression ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Calcul vectoriel et produit scalaire, Capacités attendues : « Utiliser le produit scalaire pour démontrer une orthogonalité, pour calculer un angle, une longueur dans le plan. » ; « (en utilisant la projection orthogonale, à l’aide des coordonnées, à l’aide des normes et d’un angle, à l’aide de normes). » ; « Utiliser le produit scalaire pour résoudre un problème géométrique. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Calcul vectoriel et produit scalaire, Démonstrations : « Formule d’Al-Kashi (démonstration avec le produit scalaire). » ; « Ensemble des points M tels que ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Objectifs : « La caractérisation du cercle de diamètre AB comme ensemble des points M tels que le triangle AMB soit rectangle en M semble remonter à Thalès. ».",
+  "markdown": "# Produit scalaire : définitions, calculs, Al-Kashi\n## Produit scalaire : projeté orthogonal et cosinus (1re)\n### Définition : pour deux vecteurs non nuls $\\vec{u} = \\overrightarrow{AB}$ et $\\vec{v} = \\overrightarrow{AC}$, le **produit scalaire** $\\vec{u} \\cdot \\vec{v}$ est le nombre réel $AB \\times AH$ si le **projeté orthogonal** $H$ de $C$ sur la droite $(AB)$ est sur la demi-droite $[AB)$, et $-AB \\times AH$ sinon ; si l'un des deux vecteurs est nul, le produit scalaire vaut 0\n### Propriété : si $\\theta$ est une mesure de l'angle entre deux vecteurs non nuls $\\vec{u}$ et $\\vec{v}$, $\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\| \\times \\|\\vec{v}\\| \\times \\cos \\theta$\n### Propriété : $\\vec{u} \\cdot \\vec{u} = \\|\\vec{u}\\|^2$ ; pour des vecteurs non nuls $\\vec{u}$ et $\\vec{v}$ qui forment un angle $\\theta$, le signe de $\\vec{u} \\cdot \\vec{v}$ est celui de $\\cos \\theta$ : positif si l'angle est aigu, nul s'il est droit, négatif s'il est obtus\n### Propriété : deux vecteurs sont **orthogonaux** si et seulement si leur produit scalaire est nul ; le vecteur nul est orthogonal à tout vecteur\n### Méthode : calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ avec un projeté orthogonal\n#### 1. Trace la perpendiculaire à $(AB)$ qui passe par $C$ : elle coupe $(AB)$ en $H$\n#### 2. Regarde si $H$ est du même côté de $A$ que $B$, ou de l'autre côté\n#### 3. Multiplie $AB$ par $AH$, puis mets un signe moins si $H$ est de l'autre côté\n### Exemple résolu : dans un triangle $ABC$, $AB = 6$ et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 19$. Où se trouve le projeté orthogonal $H$ de $C$ sur la droite $(AB)$ ?\n#### le produit scalaire est positif : $H$ est sur la demi-droite $[AB)$, et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AH$\n#### donc $6 \\times AH = 19$, soit $AH = \\frac{19}{6}$\n#### $\\frac{19}{6} < 6$, car $19 < 36$ : $H$ est sur le segment $[AB]$, à $\\frac{19}{6}$ de $A$\n### Erreur à éviter : croire que $\\vec{v} \\cdot \\vec{u}$ est l'opposé de $\\vec{u} \\cdot \\vec{v}$, comme pour une différence ; c'est **faux**, les normes et l'angle restent les mêmes quand on échange les deux vecteurs : $\\vec{v} \\cdot \\vec{u} = \\vec{u} \\cdot \\vec{v}$\n## Produit scalaire en base orthonormée (1re)\n### Définition : une base $(\\vec{i}, \\vec{j})$ est **orthonormée** quand $\\vec{i}$ et $\\vec{j}$ sont orthogonaux et de norme 1 ; dans cette base, $\\vec{u}$ a pour coordonnées $(x ; y)$ quand $\\vec{u} = x\\vec{i} + y\\vec{j}$\n### Propriété : dans une base orthonormée, si $\\vec{u}(x ; y)$ et $\\vec{v}(x' ; y')$, alors $\\vec{u} \\cdot \\vec{v} = xx' + yy'$\n### Propriété : en particulier, dans une base orthonormée, $\\|\\vec{u}\\|^2 = \\vec{u} \\cdot \\vec{u} = x^2 + y^2$, et $\\vec{u}(x ; y)$ et $\\vec{v}(x' ; y')$ sont orthogonaux si et seulement si $xx' + yy' = 0$\n### Propriété : avec des points, on calcule d'abord les coordonnées des vecteurs : $\\overrightarrow{AB}$ a pour coordonnées $(x_B - x_A ; y_B - y_A)$\n### Méthode : démontrer que deux droites $(AB)$ et $(CD)$ sont perpendiculaires\n#### 1. Calcule les coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{CD}$\n#### 2. Calcule leur produit scalaire, abscisse par abscisse et ordonnée par ordonnée\n#### 3. Conclus : les droites sont perpendiculaires si et seulement si ce nombre est nul\n### Exemple résolu : dans un repère orthonormé, on donne $A(1 ; 6)$, $B(5 ; 7)$, $C(10 ; 4)$ et $D(9 ; 8)$. Les droites $(AB)$ et $(CD)$ sont-elles perpendiculaires ?\n#### $\\overrightarrow{AB}(4 ; 1)$ et $\\overrightarrow{CD}(-1 ; 4)$\n#### $\\overrightarrow{AB} \\cdot \\overrightarrow{CD} = 4 \\times (-1) + 1 \\times 4 = -4 + 4 = 0$\n#### le produit scalaire est nul : les vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ sont orthogonaux, donc les droites $(AB)$ et $(CD)$ sont perpendiculaires\n### Erreur à éviter : pour $A(3 ; -4)$, $B(11 ; -1)$ et $C(5 ; 7)$, calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ avec les coordonnées des points $B$ et $C$, $11 \\times 5 + (-1) \\times 7 = 48$ ; c'est **faux**, on calcule d'abord les coordonnées des vecteurs, $\\overrightarrow{AB}(8 ; 3)$ et $\\overrightarrow{AC}(2 ; 11)$, puis $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 8 \\times 2 + 3 \\times 11 = 49$\n## Bilinéarité et normes (1re)\n### Définition : le **carré scalaire** d'un vecteur $\\vec{u}$ est le produit scalaire $\\vec{u} \\cdot \\vec{u}$ ; il est égal à $\\|\\vec{u}\\|^2$\n### Propriété : pour tous vecteurs $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ et tout réel $k$ : $\\vec{u} \\cdot \\vec{v} = \\vec{v} \\cdot \\vec{u}$ (symétrie), $(k\\vec{u}) \\cdot \\vec{v} = k(\\vec{u} \\cdot \\vec{v})$ et $\\vec{u} \\cdot (\\vec{v} + \\vec{w}) = \\vec{u} \\cdot \\vec{v} + \\vec{u} \\cdot \\vec{w}$ (bilinéarité)\n### Propriété : pour tous vecteurs $\\vec{u}$ et $\\vec{v}$, $\\|\\vec{u} + \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 + 2\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2$ et $\\|\\vec{u} - \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 - 2\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2$\n### Propriété : on en déduit, pour tous vecteurs $\\vec{u}$ et $\\vec{v}$, le produit scalaire à partir des seules normes : $\\vec{u} \\cdot \\vec{v} = \\frac{1}{2}\\left(\\|\\vec{u} + \\vec{v}\\|^2 - \\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2\\right)$\n### Méthode : calculer le produit scalaire de deux sommes\n#### 1. Développe comme un produit de deux sommes, par bilinéarité\n#### 2. Regroupe $\\vec{u} \\cdot \\vec{v}$ et $\\vec{v} \\cdot \\vec{u}$, qui sont égaux par symétrie\n#### 3. Remplace chaque $\\vec{u} \\cdot \\vec{u}$ par $\\|\\vec{u}\\|^2$, puis remplace par les données\n### Exemple résolu : dans un triangle $ABC$, $AB = 6$ et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 10$. Calculer $\\overrightarrow{BA} \\cdot \\overrightarrow{BC}$\n#### relation de Chasles : $\\overrightarrow{BC} = \\overrightarrow{BA} + \\overrightarrow{AC}$, donc $\\overrightarrow{BA} \\cdot \\overrightarrow{BC} = \\overrightarrow{BA} \\cdot \\overrightarrow{BA} + \\overrightarrow{BA} \\cdot \\overrightarrow{AC}$\n#### $\\overrightarrow{BA} \\cdot \\overrightarrow{BA} = BA^2 = 36$, et $\\overrightarrow{BA} \\cdot \\overrightarrow{AC} = -\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -10$\n#### donc $\\overrightarrow{BA} \\cdot \\overrightarrow{BC} = 36 - 10 = 26$\n### Erreur à éviter : croire que la norme d'une somme est la somme des normes, et écrire $\\|\\vec{u} + \\vec{v}\\| = 5$ quand $\\|\\vec{u}\\| = 2$, $\\|\\vec{v}\\| = 3$ et $\\vec{u} \\cdot \\vec{v} = 1{,}5$ ; c'est **faux**, $\\|\\vec{u} + \\vec{v}\\|^2 = 4 + 2 \\times 1{,}5 + 9 = 16$, donc $\\|\\vec{u} + \\vec{v}\\| = 4$\n## Al-Kashi ; longueurs et angles (1re)\n### Définition : dans un triangle $ABC$, l'angle $\\widehat{BAC}$ est l'angle entre les vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$, issus du même sommet $A$\n### Propriété : **formule d'Al-Kashi** : dans un triangle $ABC$, $BC^2 = AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos \\widehat{BAC}$ ; elle relie le côté $[BC]$ à l'angle qui lui fait face\n### Propriété : dans un triangle $ABC$, sous forme vectorielle, $BC^2 = AB^2 + AC^2 - 2\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ ; si l'angle $\\widehat{BAC}$ est droit, $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 0$ et on retrouve le théorème de Pythagore\n### Propriété : l'angle $\\theta$ entre deux vecteurs non nuls vérifie $\\cos \\theta = \\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\| \\times \\|\\vec{v}\\|}$ ; la calculatrice donne ensuite une mesure de $\\theta$\n### Méthode : calculer une longueur avec la formule d'Al-Kashi\n#### 1. Repère l'angle connu et les deux côtés qui le forment\n#### 2. Le côté cherché est celui qui fait face à cet angle\n#### 3. Écris la formule, calcule le carré de ce côté, puis prends sa racine carrée\n### Exemple résolu : dans un triangle $ABC$, $AB = 9$, $AC = 2$ et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -3$. Calculer $BC$, puis $\\cos \\widehat{BAC}$\n#### $BC^2 = AB^2 + AC^2 - 2\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 81 + 4 - 2 \\times (-3) = 91$, donc $BC = \\sqrt{91} \\approx 9{,}5$\n#### $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AC \\times \\cos \\widehat{BAC}$, donc $\\cos \\widehat{BAC} = \\frac{-3}{9 \\times 2} = -\\frac{1}{6}$\n#### ce cosinus est négatif : l'angle $\\widehat{BAC}$ est obtus\n### Erreur à éviter : avec $AB = 4$, $AC = 10$ et $\\cos \\widehat{BAC} = -0{,}4$, écrire $BC^2 = 16 + 100 - 2 \\times 4 \\times 10 \\times 0{,}4 = 84$ ; c'est **faux**, le cosinus est négatif : $-2 \\times 4 \\times 10 \\times (-0{,}4) = 32$, et $BC^2 = 16 + 100 + 32 = 148$\n## Produit scalaire et milieu ; cercle de diamètre [AB] (1re)\n### Définition : le **cercle de diamètre** $[AB]$ est le cercle dont $[AB]$ est un diamètre : son centre est le milieu $I$ de $[AB]$, et son rayon est $\\frac{AB}{2}$\n### Propriété : si $I$ est le milieu de $[AB]$, pour tout point $M$, $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - IA^2 = MI^2 - \\frac{AB^2}{4}$\n### Propriété : l'ensemble des points $M$ tels que $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 0$ est le cercle de diamètre $[AB]$\n### Propriété : pour un point $M$ distinct de $A$ et de $B$, le triangle $AMB$ est rectangle en $M$ si et seulement si $M$ est sur le cercle de diamètre $[AB]$\n### Méthode : reconnaître l'ensemble des points $M$ tels que $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = k$\n#### 1. Avec $I$ milieu de $[AB]$, écris $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - \\frac{AB^2}{4}$\n#### 2. Isole $MI^2 = k + \\frac{AB^2}{4}$\n#### 3. Si ce nombre est strictement positif, l'ensemble est le cercle de centre $I$ dont le rayon est sa racine carrée ; s'il est nul, c'est le point $I$ seul ; s'il est négatif, aucun point ne convient\n### Exemple résolu : $A$ et $B$ sont deux points tels que $AB = 28$. Déterminer l'ensemble des points $M$ tels que $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 60$\n#### avec $I$ milieu de $[AB]$, $IA = 14$, et $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - 196$\n#### $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 60$ équivaut à $MI^2 = 60 + 196 = 256$, soit $MI = 16$, car $MI$ est positif\n#### l'ensemble cherché est le cercle de centre $I$ et de rayon 16\n### Erreur à éviter : pour $AB = 20$ et $MI = 13$, écrire $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - IA = 169 - 10 = 159$, en oubliant d'élever $IA$ au carré ; c'est **faux**, $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - IA^2 = 169 - 100 = 69$\n## Erreurs à éviter\n### Calculer $xx' + yy'$ dans un repère dont les axes ne sont pas perpendiculaires ou n'ont pas la même unité ; c'est **faux**, cette formule du produit scalaire ne vaut que dans une base orthonormée\n### Écrire $\\overrightarrow{AB} \\cdot \\overrightarrow{AB} = AB$ ; c'est **faux**, le produit scalaire d'un vecteur par lui-même est le carré de sa norme : $\\overrightarrow{AB} \\cdot \\overrightarrow{AB} = AB^2$\n### Arrondir $BC = \\sqrt{91}$ à $9{,}54$, puis reprendre $9{,}54^2 = 91{,}0116$ comme valeur de $BC^2$ dans un autre calcul ; c'est **faux**, $BC^2 = 91$ exactement : on garde $\\sqrt{91}$ jusqu'au bout et on n'arrondit qu'à la fin",
+  "autrement": [
+    {
+      "id": "MM-H-04-A01",
+      "idee": "Définition : pour deux vecteurs non nuls $\\vec{u} = \\overrightarrow{AB}$",
+      "methode": "image",
+      "titre": "L'ombre de [AC] sur (AB)",
+      "texte": "Regarde la figure : la lumière tombe perpendiculairement à la droite $(AB)$, et l'ombre du segment $[AC]$ sur cette droite est $[AH]$. Le produit scalaire multiplie la longueur $AB$ par la longueur de cette ombre. Si l'ombre part de l'autre côté de $A$, tu mets un signe moins.",
+      "image": "figures/MM-H-04-A01",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-04-A02",
+      "idee": "Exemple résolu : dans un triangle $ABC$, $AB = 6$ et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 19$",
+      "methode": "autocontrole",
+      "titre": "Remonter à la donnée",
+      "texte": "Vérifie en sens inverse. Avec $AH = \\frac{19}{6}$ et $H$ sur la demi-droite $[AB)$, on trouve $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 6 \\times \\frac{19}{6} = 19$ : c'est bien la donnée de départ.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-04-A03",
+      "idee": "Propriété : dans une base orthonormée, si $\\vec{u}(x ; y)$",
+      "methode": "concret",
+      "titre": "Le ticket de caisse",
+      "texte": "Pense à un ticket de caisse : 3 kg de pommes à 4 € le kilo et 2 kg de poires à 1,75 € le kilo coûtent $3 \\times 4 + 2 \\times 1{,}75 = 15{,}5$ €. Tu multiplies chaque quantité par son prix, puis tu ajoutes. Le produit scalaire $xx' + yy'$ se calcule de la même façon.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-04-A04",
+      "idee": "Exemple résolu : dans un repère orthonormé, on donne $A(1 ; 6)$",
+      "methode": "image",
+      "titre": "Deux droites, un angle droit",
+      "texte": "Sur la figure, tu vois $A(1 ; 6)$, $B(5 ; 7)$, $C(10 ; 4)$ et $D(9 ; 8)$. La droite $(AB)$ est prolongée en tirets jusqu'au point $D$, et le segment $[CD]$ la rejoint en ce point. Le petit carré marque l'angle droit en $D$ : c'est le produit scalaire nul, $\\overrightarrow{AB} \\cdot \\overrightarrow{CD} = 0$, qui le prouve ; une figure seule ne suffit pas à conclure.",
+      "image": "figures/MM-H-04-A04",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-04-A05",
+      "idee": "Exemple résolu : dans un triangle $ABC$, $AB = 6$ et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 10$",
+      "methode": "variation",
+      "titre": "Quand le produit vaut AB²",
+      "texte": "Change la donnée et garde $AB = 6$. Avec $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 36$, tu trouves $\\overrightarrow{BA} \\cdot \\overrightarrow{BC} = 36 - 36 = 0$ : l'angle en $B$ est droit. Plus $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ grandit, plus $\\overrightarrow{BA} \\cdot \\overrightarrow{BC}$ diminue.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-04-A06",
+      "idee": "Propriété : **formule d'Al-Kashi** : dans un triangle $ABC$",
+      "methode": "mots",
+      "titre": "Pythagore corrigé",
+      "texte": "Lis la formule d'Al-Kashi comme le théorème de Pythagore avec une correction. Le terme $-2 \\times AB \\times AC \\times \\cos \\widehat{BAC}$ mesure l'écart à l'angle droit. Si l'angle en $A$ est droit, son cosinus vaut 0 et la correction disparaît.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-04-A07",
+      "idee": "Exemple résolu : dans un triangle $ABC$, $AB = 9$, $AC = 2$ et",
+      "methode": "autocontrole",
+      "titre": "Les deux écritures d'Al-Kashi",
+      "texte": "Contrôle avec la formule d'Al-Kashi écrite avec le cosinus. Avec $\\cos \\widehat{BAC} = -\\frac{1}{6}$, $BC^2 = 81 + 4 - 2 \\times 9 \\times 2 \\times \\left(-\\frac{1}{6}\\right) = 85 + 6 = 91$ : on retrouve la même valeur.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-04-A08",
+      "idee": "Propriété : pour un point $M$ distinct de $A$ et de $B$, le triangle $AMB$",
+      "methode": "concret",
+      "titre": "L'équerre qui glisse",
+      "texte": "Pense à une équerre dont les deux bords passent toujours par deux clous plantés en $A$ et en $B$. Quand tu la fais glisser, son coin décrit le cercle de diamètre $[AB]$, privé des points $A$ et $B$. En chaque position, l'angle en ce coin est droit.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-04-A09",
+      "idee": "Exemple résolu : $A$ et $B$ sont deux points tels que $AB = 28$",
+      "methode": "autocontrole",
+      "titre": "Par le projeté orthogonal",
+      "texte": "Contrôle avec un point de cet ensemble. Sur la demi-droite $[IB)$, le point $M$ tel que $IM = 16$ est au-delà de $B$ : $MA = 30$ et $MB = 2$. Le projeté orthogonal de $B$ sur la droite $(MA)$ est $B$ lui-même, sur la demi-droite $[MA)$ : $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 30 \\times 2 = 60$, la valeur voulue.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-04-A10",
+      "idee": "Calculer $xx' + yy'$ dans un repère dont les axes",
+      "methode": "mots",
+      "titre": "Regarder le repère d'abord",
+      "texte": "Avant d'écrire $xx' + yy'$, regarde le repère : il faut des axes perpendiculaires et la même unité sur les deux. Sinon, reviens à la définition par le projeté orthogonal ou à la formule avec le cosinus.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
+}

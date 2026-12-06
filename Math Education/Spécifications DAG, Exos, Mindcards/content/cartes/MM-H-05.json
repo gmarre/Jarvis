@@ -1,0 +1,100 @@
+{
+  "id": "MM-H-05",
+  "title": "Géométrie repérée : vecteur normal, projeté, cercles (1re)",
+  "domain": "H",
+  "skill_ids": [
+    "H020",
+    "H015",
+    "H016",
+    "H034"
+  ],
+  "school_levels": [
+    "1ere"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Géométrie repérée, Contenus : « Vecteur normal à une droite. » ; « Projection orthogonale d’un point sur une droite. » ; « Équation de cercle. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Géométrie repérée, Capacités attendues : « Déterminer une équation cartésienne d’une droite connaissant un point et un vecteur normal. » ; « Déterminer les coordonnées du projeté orthogonal d’un point sur une droite. » ; « Déterminer et utiliser l’équation d’un cercle donné par son centre et son rayon. » ; « Reconnaitre une équation de cercle, déterminer centre et rayon. » ; « Utiliser un repère pour étudier une configuration. ».",
+  "markdown": "# Géométrie repérée : vecteur normal, projeté, cercles\n## Vecteur normal et équation de droite (1re)\n### Définition : un **vecteur normal** à une droite $d$ est un vecteur non nul orthogonal à un vecteur directeur de $d$\n### Propriété : la droite qui passe par un point $A$ et qui a pour vecteur normal $\\vec{n}$ est l'ensemble des points $M$ tels que $\\overrightarrow{AM} \\cdot \\vec{n} = 0$\n### Propriété : dans un repère orthonormé, le vecteur $\\vec{n}(a ; b)$ est normal à la droite d'équation $ax + by + c = 0$, et $\\vec{u}(-b ; a)$ en est un vecteur directeur\n### Propriété : deux droites sont perpendiculaires si et seulement si un vecteur normal de l'une est orthogonal à un vecteur normal de l'autre\n### Méthode : trouver une équation de la droite qui passe par $A(x_A ; y_A)$ et qui a pour vecteur normal $\\vec{n}(a ; b)$\n#### 1. Pour un point $M(x ; y)$, calcule les coordonnées de $\\overrightarrow{AM}$ : $(x - x_A ; y - y_A)$\n#### 2. Écris $\\overrightarrow{AM} \\cdot \\vec{n} = 0$, soit $a(x - x_A) + b(y - y_A) = 0$\n#### 3. Développe pour obtenir une équation de la forme $ax + by + c = 0$\n### Exemple résolu : dans un repère orthonormé, trouver une équation de la droite $\\Delta$ qui passe par $P(-8 ; 5)$ et qui est perpendiculaire à la droite $d$ d'équation $2x - 9y + 1 = 0$\n#### $\\vec{u}(9 ; 2)$ est un vecteur directeur de $d$ ; comme $\\Delta$ est perpendiculaire à $d$, $\\vec{u}$ est un vecteur normal à $\\Delta$\n#### un point $M(x ; y)$ est sur $\\Delta$ si et seulement si $\\overrightarrow{PM} \\cdot \\vec{u} = 0$, soit $9(x + 8) + 2(y - 5) = 0$\n#### en développant : $9x + 72 + 2y - 10 = 0$, soit $9x + 2y + 62 = 0$\n### Erreur à éviter : pour la droite qui passe par $K(-6 ; -7)$ et qui a pour vecteur normal $\\vec{n}(9 ; 8)$, écrire $9(x - 6) + 8(y - 7) = 0$ ; c'est **faux**, $\\overrightarrow{KM}$ a pour coordonnées $(x + 6 ; y + 7)$ : l'équation est $9(x + 6) + 8(y + 7) = 0$, soit $9x + 8y + 110 = 0$\n## Projeté orthogonal d'un point sur une droite (1re)\n### Définition : le **projeté orthogonal** d'un point $A$ sur une droite $d$ est le point $H$ de $d$ tel que la droite $(AH)$ soit perpendiculaire à $d$ ; si $A$ est sur $d$, c'est le point $A$ lui-même\n### Propriété : le projeté orthogonal $H$ de $A$ sur $d$ est le point de $d$ le plus proche de $A$ : la **distance** du point $A$ à la droite $d$ est la longueur $AH$\n### Propriété : si $\\vec{n}$ est un vecteur normal à $d$, le projeté orthogonal $H$ de $A$ est le point de $d$ tel que $\\overrightarrow{AH} = k\\vec{n}$ pour un réel $k$\n### Méthode : calculer le projeté orthogonal $H$ de $A$ sur la droite $d$ d'équation $ax + by + c = 0$\n#### 1. Prends le vecteur normal $\\vec{n}(a ; b)$ et écris $\\overrightarrow{AH} = k\\vec{n}$ : $H$ a pour coordonnées $(x_A + ka ; y_A + kb)$\n#### 2. Remplace ces coordonnées dans l'équation de $d$ : tu obtiens une équation du premier degré en $k$\n#### 3. Résous-la, puis calcule les coordonnées de $H$ et, si on la demande, la distance $AH$\n### Exemple résolu : dans un repère orthonormé, $d$ est la droite d'équation $6x + 7y + 10 = 0$, et $A(8 ; 16)$. Trouver le projeté orthogonal $H$ de $A$ sur $d$\n#### $\\vec{n}(6 ; 7)$ est normal à $d$ ; le projeté orthogonal $H$ de $A$ sur $d$ vérifie $\\overrightarrow{AH} = k\\vec{n}$, donc $H(8 + 6k ; 16 + 7k)$\n#### $H$ est sur $d$ : $6(8 + 6k) + 7(16 + 7k) + 10 = 0$, soit $85k + 170 = 0$, donc $k = -2$\n#### $H(8 - 12 ; 16 - 14)$, soit $H(-4 ; 2)$\n### Erreur à éviter : donner pour distance de $A(8 ; 16)$ à la droite $d$ d'équation $6x + 7y + 10 = 0$ la distance de $A$ au point $(-11 ; 8)$ de $d$, $\\sqrt{425}$ ; c'est **faux**, la distance à une droite est la plus courte, celle qui va au projeté orthogonal $H(-4 ; 2)$ : $AH = \\sqrt{340}$\n## Équation d'un cercle (1re)\n### Définition : le cercle de centre $\\Omega$ et de rayon $r$ est l'ensemble des points $M$ du plan tels que $\\Omega M = r$\n### Propriété : dans un repère orthonormé, le cercle de centre $\\Omega(a ; b)$ et de rayon $r$ a pour équation $(x - a)^2 + (y - b)^2 = r^2$ : le point $M(x ; y)$ est sur ce cercle si et seulement si ses coordonnées vérifient cette équation\n#### $\\Omega M = r$ équivaut à $\\Omega M^2 = r^2$, car $\\Omega M$ et $r$ sont positifs\n#### la formule de la distance donne $\\Omega M^2 = (x - a)^2 + (y - b)^2$\n### Propriété : dans un repère orthonormé, le point $M(x ; y)$ est à l'intérieur du cercle de centre $\\Omega(a ; b)$ et de rayon $r$ si $(x - a)^2 + (y - b)^2 < r^2$, et à l'extérieur si $(x - a)^2 + (y - b)^2 > r^2$\n### Méthode : écrire une équation de cercle\n#### 1. Lis les coordonnées $(a ; b)$ du centre\n#### 2. Calcule $r^2$ ; si le cercle passe par un point $P$ donné, $r^2 = \\Omega P^2$, par la formule de la distance\n#### 3. Écris $(x - a)^2 + (y - b)^2 = r^2$, en remplaçant $a$ et $b$ avec leurs signes\n### Exemple résolu : dans un repère orthonormé, donner le centre et le rayon du cercle d'équation $(x - 8)^2 + (y + 9)^2 = 11$\n#### on écrit l'équation sous la forme de la propriété : $a = 8$, et $(y + 9)^2 = (y - (-9))^2$, donc $b = -9$\n#### le nombre de droite est le carré du rayon : $r^2 = 11$, et $r$ est positif, donc $r = \\sqrt{11}$\n#### c'est le cercle de centre $\\Omega(8 ; -9)$ et de rayon $\\sqrt{11}$\n### Erreur à éviter : pour le cercle de centre $(-3 ; -7)$ et de diamètre $12$, écrire $(x + 3)^2 + (y + 7)^2 = 144$ ; c'est **faux**, le rayon est la moitié du diamètre, $6$, et l'équation est $(x + 3)^2 + (y + 7)^2 = 36$\n## Reconnaître une équation de cercle (1re)\n### Définition : en développant $(x - a)^2 + (y - b)^2 = r^2$, on obtient une équation de la forme $x^2 + y^2 - 2ax - 2by + c = 0$, avec $c = a^2 + b^2 - r^2$ : c'est une **équation développée** du cercle\n### Propriété : en complétant les carrés, $x^2 - 2ax = (x - a)^2 - a^2$ et $y^2 - 2by = (y - b)^2 - b^2$ : une équation $x^2 + y^2 - 2ax - 2by + c = 0$ s'écrit $(x - a)^2 + (y - b)^2 = a^2 + b^2 - c$\n### Propriété : dans un repère orthonormé, si $a^2 + b^2 - c > 0$, l'équation $x^2 + y^2 - 2ax - 2by + c = 0$ est celle du cercle de centre $(a ; b)$ et de rayon $\\sqrt{a^2 + b^2 - c}$ ; si $a^2 + b^2 - c = 0$, c'est le seul point $(a ; b)$ ; si $a^2 + b^2 - c < 0$, aucun point ne la vérifie\n### Méthode : trouver le centre et le rayon d'un cercle donné par une équation développée\n#### 1. Regroupe les termes en $x$ et ceux en $y$\n#### 2. Écris chaque groupe comme un carré moins une constante, par exemple $x^2 + 42x = (x + 21)^2 - 441$\n#### 3. Fais passer les constantes à droite, contrôle le signe du nombre obtenu, puis lis le centre et le rayon\n### Exemple résolu : pour quelles valeurs du réel $m$ l'équation $x^2 + y^2 - 32x + m = 0$ est-elle celle d'un cercle ?\n#### $x^2 - 32x = (x - 16)^2 - 256$\n#### l'équation s'écrit $(x - 16)^2 - 256 + y^2 + m = 0$, soit $(x - 16)^2 + y^2 = 256 - m$\n#### c'est un cercle, de centre $(16 ; 0)$, si et seulement si $256 - m > 0$, soit $m < 256$ ; pour $m = 256$, l'équation ne décrit que le point $(16 ; 0)$\n### Erreur à éviter : écrire $x^2 + 8x = (x + 8)^2 - 64$, en gardant le coefficient $8$ au lieu de sa moitié ; c'est **faux**, $(x + 8)^2 - 64 = x^2 + 16x$ ; on prend la moitié de $8$ : $x^2 + 8x = (x + 4)^2 - 16$\n## Erreurs à éviter\n### Croire que toute équation où figurent $x^2$ et $y^2$ est celle d'un cercle ; c'est **faux**, il faut le même coefficient devant $x^2$ et $y^2$, puis un nombre strictement positif à droite une fois les carrés complétés : $x^2 + 2y^2 = 4$ ne décrit pas un cercle\n### Écrire $(x - a)^2 + (y - b)^2 = r^2$ dans un repère qui n'est pas orthonormé ; c'est **faux**, la formule de la distance, et donc cette équation, ne vaut que dans un repère orthonormé",
+  "autrement": [
+    {
+      "id": "MM-H-05-A01",
+      "idee": "Définition : un **vecteur normal** à une droite $d$",
+      "methode": "image",
+      "titre": "Un angle droit avec la droite",
+      "texte": "Regarde la figure : le vecteur $\\vec{n}$ part d'un point de la droite $d$ et forme un angle droit avec elle. Tout vecteur non nul colinéaire à $\\vec{n}$, plus long, plus court ou de sens contraire, est aussi normal à $d$. Une droite a donc une infinité de vecteurs normaux.",
+      "image": "figures/MM-H-05-A01",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-05-A02",
+      "idee": "Exemple résolu : dans un repère orthonormé, trouver une équation de la droite $\\Delta$",
+      "methode": "variation",
+      "titre": "Des droites toutes parallèles",
+      "texte": "Change le point par lequel passe $\\Delta$. Toutes les droites perpendiculaires à $d$ ont le vecteur normal $\\vec{u}(9 ; 2)$, donc une équation $9x + 2y + c = 0$ : seul le nombre $c$ change. Par l'origine, $c = 0$ ; par $P(-8 ; 5)$, $9 \\times (-8) + 2 \\times 5 + c = 0$ donne $c = 62$. Ces droites sont toutes parallèles entre elles.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-05-A03",
+      "idee": "Définition : le **projeté orthogonal** d'un point $A$ sur une droite $d$",
+      "methode": "concret",
+      "titre": "L'ombre à midi",
+      "texte": "Pense au soleil à midi, quand la lumière tombe à la verticale : l'ombre d'une balle sur un sol plat est juste en dessous d'elle. Le projeté orthogonal d'un point sur une droite, c'est cette ombre, portée perpendiculairement à la droite. C'est aussi le point de la droite le plus proche.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-05-A04",
+      "idee": "Exemple résolu : dans un repère orthonormé, $d$ est la droite d'équation $6x + 7y + 10 = 0$",
+      "methode": "autocontrole",
+      "titre": "Le point le plus proche",
+      "texte": "Contrôle que $H$ est bien le point de $d$ le plus proche de $A$. Prends un autre point de $d$, par exemple $C(10 ; -10)$ : $CA^2 = 2^2 + 26^2 = 680$, alors que $AH^2 = 12^2 + 14^2 = 340$. Le point $C$ est plus loin de $A$ que $H$, comme prévu.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-05-A05",
+      "idee": "Propriété : dans un repère orthonormé, le cercle de centre $\\Omega(a ; b)$",
+      "methode": "mots",
+      "titre": "Une phrase sur les distances",
+      "texte": "Lis l'équation comme une phrase : « le carré de la distance de $M$ au centre est égal au carré du rayon ». Les nombres $x - a$ et $y - b$ sont les écarts d'abscisse et d'ordonnée entre $M$ et le centre. Tu retrouves le théorème de Pythagore.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-05-A06",
+      "idee": "Exemple résolu : dans un repère orthonormé, donner le centre et le rayon du cercle",
+      "methode": "variation",
+      "titre": "Un nombre change, un seul effet",
+      "texte": "Change un seul nombre de l'équation à la fois. Avec $(x + 8)^2 + (y + 9)^2 = 11$, le centre passe en $(-8 ; -9)$ et le rayon reste $\\sqrt{11}$. Avec $(x - 8)^2 + (y + 9)^2 = 19$, le centre reste $(8 ; -9)$ et le rayon devient $\\sqrt{19}$, plus grand que $\\sqrt{11}$. Les parenthèses donnent le centre, le nombre de droite est le carré du rayon.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-05-A07",
+      "idee": "Propriété : en complétant les carrés, $x^2 - 2ax",
+      "methode": "concret",
+      "titre": "Le coin qui manque",
+      "texte": "Dessine un carré de côté $x$ et colle deux bandes de largeur 16 sur deux de ses côtés : tu obtiens l'aire $x^2 + 32x$. Pour obtenir un carré de côté $x + 16$, il manque un petit carré de côté 16 dans le coin. D'où $x^2 + 32x = (x + 16)^2 - 256$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-05-A08",
+      "idee": "Exemple résolu : pour quelles valeurs du réel $m$",
+      "methode": "variation",
+      "titre": "Le rayon dépend de m",
+      "texte": "Fais varier $m$. Pour $m = 156$, le carré du rayon vaut $256 - 156 = 100$ : cercle de rayon 10. Pour $m = 256$, il vaut 0 et le cercle se réduit à son centre. Pour $m = 300$, $256 - 300 = -44$ est négatif : aucun point.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-05-A09",
+      "idee": "Croire que toute équation où figurent $x^2$ et $y^2$",
+      "methode": "mots",
+      "titre": "Deux contrôles avant de conclure",
+      "texte": "Avant d'écrire « c'est un cercle », fais deux contrôles. Les coefficients de $x^2$ et de $y^2$ sont-ils égaux ? Une fois les carrés complétés, le nombre de droite est-il strictement positif ? Si l'une des réponses est non, ce n'est pas un cercle.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
+}

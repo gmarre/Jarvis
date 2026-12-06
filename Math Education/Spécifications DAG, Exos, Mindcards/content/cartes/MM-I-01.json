@@ -1,0 +1,109 @@
+{
+  "id": "MM-I-01",
+  "title": "Trigonométrie : radian, cercle trigonométrique, cosinus et sinus (1re)",
+  "domain": "I",
+  "skill_ids": [
+    "I002",
+    "I003",
+    "I004",
+    "I007",
+    "I021"
+  ],
+  "school_levels": [
+    "1ere"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Trigonométrie, Contenus : « Cercle trigonométrique. Longueur d’arc. Radian. » ; « Enroulement de la droite sur le cercle trigonométrique. Image d’un nombre réel. » ; « Cosinus et sinus d’un nombre réel. Lien avec le sinus et le cosinus dans un triangle rectangle. » ; « Valeurs remarquables. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Trigonométrie, Capacités attendues : « Placer un point sur le cercle trigonométrique. » ; « Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Trigonométrie, Démonstration : « Calcul de cos ».",
+  "markdown": "# Trigonométrie : radian, cercle trigonométrique, cosinus et sinus\n## Radian et longueur d'arc (1re)\n### Définition : un angle au centre d'un cercle mesure **1 radian** quand l'arc qu'il intercepte a la même longueur que le rayon du cercle\n### Propriété : sur un cercle de rayon $r$, un angle au centre de $\\alpha$ radians intercepte un arc de longueur $\\ell = r\\alpha$ : la longueur de l'arc est proportionnelle à l'angle\n### Propriété : un tour complet mesure $2\\pi$ radians, soit 360° ; un demi-tour mesure $\\pi$ radians, soit 180°\n### Propriété : les mesures d'un angle en degrés et en radians sont proportionnelles : on passe des degrés aux radians en multipliant par $\\frac{\\pi}{180}$, et des radians aux degrés en multipliant par $\\frac{180}{\\pi}$\n### Méthode : convertir une mesure d'angle\n#### 1. Pars de la correspondance : $\\pi$ radians pour 180°\n#### 2. Des degrés vers les radians, multiplie par $\\frac{\\pi}{180}$ et simplifie la fraction ; des radians vers les degrés, multiplie par $\\frac{180}{\\pi}$\n#### 3. Contrôle l'ordre de grandeur : un angle aigu mesure moins de $\\frac{\\pi}{2}$ radian, et $\\frac{\\pi}{2} \\approx 1{,}57$\n### Méthode : trouver l'angle au centre qui intercepte un arc donné\n#### 1. Exprime la longueur de l'arc et le rayon dans la même unité\n#### 2. Divise la longueur de l'arc par le rayon : $\\alpha = \\frac{\\ell}{r}$, en radians\n### Exemple résolu : un cycliste roule sur une piste circulaire de rayon 60 m et parcourt 84 m. De quel angle, en radians, a-t-il tourné autour du centre de la piste ? Est-ce plus ou moins qu'un quart de tour ?\n#### l'arc parcouru mesure 84 m et le rayon 60 m : l'angle vaut $\\alpha = \\frac{84}{60} = 1{,}4$ radian\n#### un quart de tour mesure $\\frac{2\\pi}{4} = \\frac{\\pi}{2}$ radian, et $\\frac{\\pi}{2} \\approx 1{,}57$\n#### $1{,}4 < 1{,}57$ : le cycliste a tourné de moins d'un quart de tour\n### Erreur à éviter : calculer l'arc intercepté par un angle de 30° sur un cercle de rayon 18 m par $\\ell = 18 \\times 30 = 540$ m ; c'est **faux**, la formule $\\ell = r\\alpha$ demande l'angle en radians : 30° valent $\\frac{\\pi}{6}$ radian, et $\\ell = 18 \\times \\frac{\\pi}{6} = 3\\pi$ m, environ 9,4 m\n## Cercle trigonométrique (1re)\n### Définition : dans un repère orthonormé $(O ; I, J)$, le **cercle trigonométrique** est le cercle de centre $O$ et de rayon 1, parcouru dans le sens direct, contraire des aiguilles d'une montre\n### Propriété : on enroule la droite des réels sur ce cercle à partir du point $I$ : à tout réel $x$ correspond un unique point $M$ du cercle, l'**image** de $x$ ; pour $x$ positif, on tourne dans le sens direct sur une longueur $x$ ; pour $x$ négatif, dans l'autre sens, sur une longueur $-x$\n### Propriété : le cercle a pour longueur $2\\pi$ : les réels $x$ et $x + 2k\\pi$, pour tout entier $k$, ont la même image ; deux réels ont la même image si et seulement si leur différence est un multiple entier de $2\\pi$\n### Propriété : $\\frac{\\pi}{6}$ est le douzième du tour et $\\frac{\\pi}{4}$ en est le huitième : on place l'image d'un multiple de $\\frac{\\pi}{6}$ ou de $\\frac{\\pi}{4}$ en comptant ces parts à partir de $I$\n### Méthode : placer l'image d'un réel écrit comme un multiple de $\\frac{\\pi}{6}$ ou de $\\frac{\\pi}{4}$\n#### 1. Retire ou ajoute des tours complets, $2\\pi$, pour te ramener à un réel de $]-\\pi ; \\pi]$, qui a la même image\n#### 2. Repère le signe : positif, tu tournes dans le sens direct à partir de $I$ ; négatif, dans le sens des aiguilles d'une montre\n#### 3. Compte les douzièmes ou les huitièmes de tour, puis marque le point\n### Exemple résolu : quels réels ont pour image le point $A(-1 ; 0)$ du cercle trigonométrique ? Donner ceux de l'intervalle $[-2\\pi ; 4\\pi]$\n#### $A$ est atteint après un demi-tour depuis $I$, dans le sens direct : c'est l'image de $\\pi$\n#### les réels qui ont pour image $A$ sont les $\\pi + 2k\\pi$, avec $k$ entier : $\\ldots$, $-3\\pi$, $-\\pi$, $\\pi$, $3\\pi$, $5\\pi$, $\\ldots$\n#### dans $[-2\\pi ; 4\\pi]$, il y en a trois : $-\\pi$, $\\pi$ et $3\\pi$ ; $-3\\pi$ est trop petit et $5\\pi$ trop grand\n### Erreur à éviter : placer au point de coordonnées $(-1 ; 0)$ l'image du réel $3$, en confondant $3$ et $\\pi$ ; c'est **faux**, $(-1 ; 0)$ est l'image de $\\pi$, et $\\pi \\approx 3{,}14$ : l'image du réel $3$ est atteinte un peu avant, à $\\pi - 3 \\approx 0{,}14$ de $(-1 ; 0)$ le long du cercle\n## Cosinus et sinus d'un réel (1re)\n### Définition : si $M$ est l'image du réel $x$ sur le cercle trigonométrique, le **cosinus** de $x$, noté $\\cos x$, est l'abscisse de $M$, et le **sinus** de $x$, noté $\\sin x$, est son ordonnée : $M$ a pour coordonnées $(\\cos x ; \\sin x)$\n### Propriété : pour tout réel $x$, $-1 \\leqslant \\cos x \\leqslant 1$ et $-1 \\leqslant \\sin x \\leqslant 1$ ; de plus $\\cos(x + 2\\pi) = \\cos x$ et $\\sin(x + 2\\pi) = \\sin x$, car $x$ et $x + 2\\pi$ ont la même image\n### Propriété : pour tout réel $x$, $\\cos^2 x + \\sin^2 x = 1$\n#### si $M$ n'est pas sur un axe, le point $H$ de l'axe des abscisses qui a la même abscisse que $M$ forme avec $O$ et $M$ un triangle rectangle en $H$ ; les longueurs $OH$ et $HM$ sont égales à $\\cos x$ et $\\sin x$ au signe près, et $OM = 1$\n#### le théorème de Pythagore donne $OH^2 + HM^2 = OM^2$, soit $\\cos^2 x + \\sin^2 x = 1$ ; si $M$ est sur un axe, l'un des deux nombres vaut 0 et l'autre 1 ou $-1$\n### Propriété : si $M$ est l'image du réel $x$, $\\cos x$ a le signe de l'abscisse de $M$, positive à droite de l'axe des ordonnées ; $\\sin x$ a le signe de son ordonnée, positive au-dessus de l'axe des abscisses\n### Propriété : pour $0 < x < \\frac{\\pi}{2}$, si $M$ est l'image de $x$ et $H$ le point de l'axe des abscisses de même abscisse que $M$, $\\cos x$ et $\\sin x$ sont le cosinus et le sinus de l'angle aigu $\\widehat{IOM}$ dans le triangle rectangle $OHM$, dont l'hypoténuse $[OM]$ mesure 1\n### Méthode : calculer $\\sin x$ connaissant $\\cos x$ et le quart de cercle de l'image\n#### 1. Calcule $\\sin^2 x = 1 - \\cos^2 x$\n#### 2. Écris les deux nombres opposés dont le carré vaut $\\sin^2 x$\n#### 3. Garde celui qui a le signe de l'ordonnée de l'image de $x$, lu sur le quart de cercle\n### Exemple résolu : on sait que $\\cos x = \\frac{51}{149}$ et que $-\\frac{\\pi}{2} < x < 0$ ; calculer $\\sin x$\n#### $\\sin^2 x = 1 - \\cos^2 x = 1 - \\frac{2601}{22\\,201} = \\frac{19\\,600}{22\\,201}$\n#### les deux nombres dont le carré vaut $\\frac{19\\,600}{22\\,201}$ sont $\\frac{140}{149}$ et $-\\frac{140}{149}$, car $140^2 = 19\\,600$ et $149^2 = 22\\,201$\n#### pour $-\\frac{\\pi}{2} < x < 0$, l'image de $x$ est dans le quart de cercle en bas à droite, sous l'axe des abscisses : $\\sin x < 0$, donc $\\sin x = -\\frac{140}{149}$\n### Erreur à éviter : lire $\\cos^2 x$ comme le cosinus du nombre $x^2$ ; c'est **faux**, $\\cos^2 x$ est le carré du nombre $\\cos x$ : $\\cos^2 x = (\\cos x)^2$, par exemple $\\cos^2 \\pi = (-1)^2 = 1$\n## Valeurs remarquables (1re)\n### Définition : on appelle **valeurs remarquables** les cosinus et les sinus des réels 0, $\\frac{\\pi}{6}$, $\\frac{\\pi}{4}$, $\\frac{\\pi}{3}$ et $\\frac{\\pi}{2}$, dont on connaît la valeur exacte\n### Propriété : cosinus et sinus des réels remarquables de $[0 ; \\frac{\\pi}{2}]$ : $\\begin{array}{c|c|c|c|c|c} x & 0 & \\frac{\\pi}{6} & \\frac{\\pi}{4} & \\frac{\\pi}{3} & \\frac{\\pi}{2} \\\\ \\hline \\cos x & 1 & \\frac{\\sqrt{3}}{2} & \\frac{\\sqrt{2}}{2} & \\frac{1}{2} & 0 \\\\ \\sin x & 0 & \\frac{1}{2} & \\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{3}}{2} & 1 \\end{array}$\n### Propriété : l'image de $\\pi$ est le point $(-1 ; 0)$ : $\\cos \\pi = -1$ et $\\sin \\pi = 0$\n### Propriété : $\\cos \\frac{\\pi}{4} = \\sin \\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$\n#### l'image $M$ de $\\frac{\\pi}{4}$ est sur la bissectrice de l'angle $\\widehat{IOJ}$ : elle est à égale distance des deux axes, donc $\\cos \\frac{\\pi}{4} = \\sin \\frac{\\pi}{4}$\n#### avec $\\cos^2 x + \\sin^2 x = 1$, on obtient $2\\cos^2 \\frac{\\pi}{4} = 1$, soit $\\cos^2 \\frac{\\pi}{4} = \\frac{1}{2}$\n#### le cosinus est positif dans ce quart de cercle, et $\\frac{\\sqrt{2}}{2}$ est le nombre positif dont le carré vaut $\\frac{2}{4} = \\frac{1}{2}$ : $\\cos \\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$\n### Méthode : retrouver une valeur remarquable sur le cercle\n#### 1. Place l'image $M$ du réel dans le quart de cercle en haut à droite : $\\frac{\\pi}{6}$ près de $I$, $\\frac{\\pi}{3}$ près de $J$, $\\frac{\\pi}{4}$ au milieu\n#### 2. Le cosinus est l'abscisse de $M$, le sinus son ordonnée : pour $\\frac{\\pi}{6}$ et $\\frac{\\pi}{3}$, la plus grande des deux coordonnées vaut $\\frac{\\sqrt{3}}{2}$ et la plus petite $\\frac{1}{2}$\n#### 3. Contrôle avec $\\cos^2 x + \\sin^2 x = 1$ : $\\left(\\frac{\\sqrt{3}}{2}\\right)^2 + \\left(\\frac{1}{2}\\right)^2 = \\frac{3}{4} + \\frac{1}{4} = 1$\n### Exemple résolu : calculer la valeur exacte de $\\left(\\cos \\frac{\\pi}{4} + \\sin \\frac{\\pi}{4}\\right)^2$\n#### $\\cos \\frac{\\pi}{4} = \\sin \\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$, donc leur somme vaut $2 \\times \\frac{\\sqrt{2}}{2} = \\sqrt{2}$\n#### son carré vaut $(\\sqrt{2})^2 = 2$ : le résultat est exact, sans aucun arrondi\n### Erreur à éviter : croire que le sinus est proportionnel au réel, et écrire, comme $\\frac{\\pi}{6}$ est le tiers de $\\frac{\\pi}{2}$, $\\sin \\frac{\\pi}{6} = \\frac{1}{3} \\times \\sin \\frac{\\pi}{2} = \\frac{1}{3}$ ; c'est **faux**, $\\sin \\frac{\\pi}{6} = \\frac{1}{2}$ : l'image de $\\frac{\\pi}{6}$ est à mi-hauteur entre l'axe des abscisses et $J$\n## Angles associés (1re)\n### Définition : les réels $-x$, $\\pi - x$ et $\\pi + x$ sont **associés** à $x$ : si $M$ est l'image de $x$, leurs images sont les symétriques de $M$ par rapport à l'axe des abscisses, à l'axe des ordonnées et au point $O$\n### Propriété : pour tout réel $x$, $\\cos(-x) = \\cos x$ et $\\sin(-x) = -\\sin x$ ; $\\cos(\\pi - x) = -\\cos x$ et $\\sin(\\pi - x) = \\sin x$ ; $\\cos(\\pi + x) = -\\cos x$ et $\\sin(\\pi + x) = -\\sin x$\n### Propriété : pour tout réel $x$, $\\cos\\left(\\frac{\\pi}{2} - x\\right) = \\sin x$ et $\\sin\\left(\\frac{\\pi}{2} - x\\right) = \\cos x$ : l'image de $\\frac{\\pi}{2} - x$ est le symétrique de $M$ par rapport à la droite qui porte la bissectrice de l'angle $\\widehat{IOJ}$, symétrie qui échange abscisse et ordonnée\n### Méthode : calculer le cosinus ou le sinus d'un multiple de $\\frac{\\pi}{6}$ ou de $\\frac{\\pi}{4}$\n#### 1. Ramène-toi à un réel de $]-\\pi ; \\pi]$ qui a la même image, en retirant ou en ajoutant des tours complets\n#### 2. Écris ce réel sous la forme $a$, $-a$, $\\pi - a$ ou $-\\pi + a$, avec $a$ égal à $\\frac{\\pi}{6}$, $\\frac{\\pi}{4}$ ou $\\frac{\\pi}{3}$\n#### 3. Applique la symétrie qui correspond, puis la valeur remarquable de $a$, avec le signe lu sur le quart de cercle\n### Exemple résolu : trouver les réels $x$ de $]-\\pi ; \\pi]$ tels que $\\cos x = -\\frac{1}{2}$\n#### dans le quart de cercle en haut à droite, $\\cos \\frac{\\pi}{3} = \\frac{1}{2}$ ; un cosinus négatif place l'image à gauche de l'axe des ordonnées\n#### $\\cos\\left(\\pi - \\frac{\\pi}{3}\\right) = -\\cos \\frac{\\pi}{3} = -\\frac{1}{2}$, et $\\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}$\n#### $\\cos\\left(-\\frac{2\\pi}{3}\\right) = \\cos \\frac{2\\pi}{3} = -\\frac{1}{2}$ : les solutions sont $\\frac{2\\pi}{3}$ et $-\\frac{2\\pi}{3}$, dont les images sont les deux points du cercle d'abscisse $-\\frac{1}{2}$\n### Erreur à éviter : distribuer le cosinus et écrire $\\cos\\left(\\frac{\\pi}{2} - x\\right) = \\cos \\frac{\\pi}{2} - \\cos x$ ; c'est **faux**, le cosinus d'une différence n'est pas la différence des cosinus : pour $x = 0$, le membre de droite vaut $0 - 1 = -1$, alors que $\\cos \\frac{\\pi}{2} = 0$ ; la bonne formule est $\\cos\\left(\\frac{\\pi}{2} - x\\right) = \\sin x$\n## Erreurs à éviter\n### Taper $\\cos \\frac{\\pi}{3}$ sur une calculatrice réglée en degrés ; c'est **faux**, $\\frac{\\pi}{3}$ est une mesure en radians : règle la calculatrice en radians, ou mieux, emploie la valeur exacte du tableau\n### Mélanger degrés et radians dans un même calcul, par exemple écrire $\\pi + 90$ pour un demi-tour suivi d'un quart de tour ; c'est **faux**, on convertit d'abord : 90° valent $\\frac{\\pi}{2}$ radian, et l'angle mesure $\\pi + \\frac{\\pi}{2} = \\frac{3\\pi}{2}$ radians\n### Remplacer $\\frac{\\sqrt{2}}{2}$ par $0{,}71$ avant d'élever au carré, et trouver $0{,}71^2 = 0{,}5041$ ; c'est **faux**, on garde la valeur exacte jusqu'au bout : $\\left(\\frac{\\sqrt{2}}{2}\\right)^2 = \\frac{2}{4} = \\frac{1}{2}$",
+  "autrement": [
+    {
+      "id": "MM-I-01-A01",
+      "idee": "Définition : un angle au centre d'un cercle mesure **1 radian**",
+      "methode": "concret",
+      "titre": "Une ficelle comme rayon",
+      "texte": "Prends une ficelle de la longueur du rayon et pose-la le long du cercle : l'angle au centre que tu obtiens mesure 1 radian. La longueur du cercle vaut $2\\pi$ fois le rayon : la ficelle se pose exactement $2\\pi$ fois sur le tour complet. C'est pour cela qu'un tour mesure $2\\pi$ radians.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-I-01-A02",
+      "idee": "Propriété : le cercle a pour longueur $2\\pi$ : les réels",
+      "methode": "image",
+      "titre": "Un tour de plus, même point",
+      "texte": "Regarde la figure : le point $M$ est l'image de $\\pi$, atteint en tournant dans le sens direct depuis $I$. Fais un tour complet de plus : tu reviens en $M$, qui est aussi l'image de $\\pi + 2\\pi = 3\\pi$. Recule d'un tour : $\\pi - 2\\pi = -\\pi$ a encore $M$ pour image.",
+      "image": "figures/MM-I-01-A02",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-I-01-A03",
+      "idee": "Exemple résolu : quels réels ont pour image le point $A(-1 ; 0)$",
+      "methode": "autocontrole",
+      "titre": "Compter les demi-tours",
+      "texte": "Contrôle chaque réel en comptant les demi-tours depuis $I$. $3\\pi$, ce sont trois demi-tours : un nombre impair de demi-tours mène toujours au point $A(-1 ; 0)$. $2\\pi$, ce sont deux demi-tours : ils ramènent en $I$, donc $2\\pi$ n'est pas dans la liste.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-I-01-A04",
+      "idee": "Définition : si $M$ est l'image du réel $x$ sur le cercle trigonométrique, le **cosinus**",
+      "methode": "image",
+      "titre": "Deux pointillés, deux nombres",
+      "texte": "Regarde le point $M$ et ses pointillés vers les axes. Le pointillé vertical tombe sur l'axe des abscisses : il y marque $\\cos x$. Le pointillé horizontal tombe sur l'axe des ordonnées : il y marque $\\sin x$. Ici $M$ est à droite de l'axe des ordonnées et sous l'axe des abscisses : $\\cos x$ est positif, $\\sin x$ négatif.",
+      "image": "figures/MM-I-01-A04",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-I-01-A05",
+      "idee": "Exemple résolu : on sait que $\\cos x = \\frac{51}{149}$",
+      "methode": "variation",
+      "titre": "Le quart décide du signe",
+      "texte": "Change seulement l'intervalle. Avec $\\cos x = \\frac{51}{149}$ et $0 < x < \\frac{\\pi}{2}$, le calcul de $\\sin^2 x$ ne bouge pas, mais l'image de $x$ passe au-dessus de l'axe des abscisses : $\\sin x = \\frac{140}{149}$. Le cosinus seul donne le carré du sinus ; c'est le quart de cercle qui en fixe le signe.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-I-01-A06",
+      "idee": "Propriété : cosinus et sinus des réels remarquables",
+      "methode": "mots",
+      "titre": "La suite des racines",
+      "texte": "Retiens la suite des sinus de 0 à $\\frac{\\pi}{2}$ : $\\frac{\\sqrt{0}}{2}$, $\\frac{\\sqrt{1}}{2}$, $\\frac{\\sqrt{2}}{2}$, $\\frac{\\sqrt{3}}{2}$, $\\frac{\\sqrt{4}}{2}$. Simplifie les deux bouts : $\\frac{\\sqrt{0}}{2} = 0$ et $\\frac{\\sqrt{4}}{2} = 1$. Les cosinus sont la même suite, lue à l'envers.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-I-01-A07",
+      "idee": "Exemple résolu : calculer la valeur exacte de",
+      "methode": "autocontrole",
+      "titre": "Contrôle à la calculatrice",
+      "texte": "Contrôle avec la calculatrice réglée en radians : $\\cos \\frac{\\pi}{4} + \\sin \\frac{\\pi}{4}$ affiche environ 1,414, et $1{,}414^2 \\approx 1{,}999$, très proche de 2. La calculatrice ne donne qu'une valeur approchée : c'est le calcul exact qui prouve que le résultat vaut exactement 2.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-I-01-A08",
+      "idee": "Définition : les réels $-x$, $\\pi - x$ et $\\pi + x$ sont **associés**",
+      "methode": "concret",
+      "titre": "Plier, puis tourner",
+      "texte": "Dessine le cercle trigonométrique sur une feuille et place un point $M$, image d'un réel $x$. Plie la feuille le long de l'axe des abscisses : $M$ vient sur l'image de $-x$, même abscisse et ordonnée opposée. Plie-la le long de l'axe des ordonnées : $M$ vient sur l'image de $\\pi - x$. Fais tourner la feuille d'un demi-tour autour de $O$ : $M$ vient sur l'image de $\\pi + x$.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-I-01-A09",
+      "idee": "Exemple résolu : trouver les réels $x$ de $]-\\pi ; \\pi]$ tels que",
+      "methode": "autocontrole",
+      "titre": "Deux points, une abscisse",
+      "texte": "Contrôle tes deux solutions avec les angles associés. $\\frac{2\\pi}{3}$ et $-\\frac{2\\pi}{3}$ sont opposés : leurs images sont symétriques par rapport à l'axe des abscisses, donc elles ont la même abscisse. Et $\\cos\\left(\\frac{2\\pi}{3}\\right) = -\\cos\\left(\\frac{\\pi}{3}\\right) = -\\frac{1}{2}$ : le compte est bon.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-I-01-A10",
+      "idee": "Mélanger degrés et radians dans un même calcul",
+      "methode": "mots",
+      "titre": "Une seule unité à la fois",
+      "texte": "Retiens la correspondance : $\\pi$ radians, c'est 180°. Dans un même calcul, garde une seule unité : un demi-tour suivi d'un quart de tour, c'est $\\pi + \\frac{\\pi}{2} = \\frac{3\\pi}{2}$ radians, ou $180 + 90 = 270$ degrés. Les deux résultats désignent le même angle.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
+}
