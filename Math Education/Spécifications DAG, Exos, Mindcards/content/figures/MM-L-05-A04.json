@@ -1,0 +1,86 @@
+{
+  "type": "arbre",
+  "params": {
+    "grand_texte": true,
+    "issues": true,
+    "branches": [
+      {
+        "nom": "S",
+        "proba": "0,9",
+        "chemin": true,
+        "branches": [
+          {
+            "nom": "S",
+            "proba": "0,9",
+            "chemin": true,
+            "branches": [
+              {
+                "nom": "S",
+                "proba": "0,9"
+              },
+              {
+                "nom": "E",
+                "proba": "0,1",
+                "chemin": true
+              }
+            ]
+          },
+          {
+            "nom": "E",
+            "proba": "0,1",
+            "chemin": true,
+            "branches": [
+              {
+                "nom": "S",
+                "proba": "0,9",
+                "chemin": true
+              },
+              {
+                "nom": "E",
+                "proba": "0,1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nom": "E",
+        "proba": "0,1",
+        "chemin": true,
+        "branches": [
+          {
+            "nom": "S",
+            "proba": "0,9",
+            "chemin": true,
+            "branches": [
+              {
+                "nom": "S",
+                "proba": "0,9",
+                "chemin": true
+              },
+              {
+                "nom": "E",
+                "proba": "0,1"
+              }
+            ]
+          },
+          {
+            "nom": "E",
+            "proba": "0,1",
+            "branches": [
+              {
+                "nom": "S",
+                "proba": "0,9"
+              },
+              {
+                "nom": "E",
+                "proba": "0,1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "alt": "Arbre de trois graines semées, germe S ou non E, avec les trois chemins à deux succès en couleur"
+}

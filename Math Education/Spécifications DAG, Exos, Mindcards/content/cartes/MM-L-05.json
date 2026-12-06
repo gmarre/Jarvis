@@ -1,0 +1,100 @@
+{
+  "id": "MM-L-05",
+  "title": "Probabilités : indépendance, épreuves répétées, probabilités totales (1re)",
+  "domain": "L",
+  "skill_ids": [
+    "L015",
+    "L045",
+    "L044",
+    "L046"
+  ],
+  "school_levels": [
+    "1ere"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Probabilités conditionnelles et indépendance, Contenus : « Indépendance de deux évènements. » ; « Pour 𝑛 ⩽ 4, répétition de 𝑛 épreuves de Bernoulli indépendantes et identiques. » ; « Partition de l’univers (systèmes complets d’évènements). Formule des probabilités totales. » ; « Succession de deux épreuves indépendantes. Représentation par un arbre ou un tableau. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Probabilités conditionnelles et indépendance, Capacités attendues : « Savoir utiliser ou justifier l’indépendance de deux évènements. » ; « Dans des cas simples, calculer une probabilité à l’aide de la formule des probabilités totales. » ; « Représenter la succession de deux épreuves indépendantes par un arbre ou un tableau. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Objectifs : « deux évènements A et B sont dits indépendants si la probabilité conditionnelle de A sachant B est égale à la probabilité de A (sous réserve de la non-nullité de celle de B). ». 1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Phénomènes aléatoires, Situations et contenus : « Indépendance de deux évènements. » ; « Probabilité associée à la répétition d’épreuves aléatoires identiques et indépendantes de Bernoulli. ». 1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Phénomènes aléatoires, Capacités attendues : « Savoir utiliser ou justifier l’indépendance de deux évènements. » ; « Représenter par un arbre de probabilités la répétition de n épreuves aléatoires identiques et indépendantes de Bernoulli avec n ⩽ 4 afin de calculer des probabilités. ». 1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités conditionnelles : indépendance, Contenus : « Indépendance de deux évènements. » ; « Formule des probabilités totales. ». 1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Probabilités conditionnelles : indépendance, Capacités attendues : « Savoir utiliser ou justifier l’indépendance de deux évènements. » ; « Dans les cas simples, calculer une probabilité à l’aide de la formule des probabilités totales. ». 1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Modèle associé à une expérience aléatoire à plusieurs épreuves indépendantes : « Probabilité associée à la répétition d’épreuves aléatoires identiques et indépendantes de Bernoulli. ». 1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, présentation : « modéliser des cas simples d’expériences aléatoires à plusieurs épreuves indépendantes ; ».",
+  "markdown": "# Probabilités : indépendance, épreuves répétées, probabilités totales\n## Évènements indépendants (1re)\n### Définition : deux évènements A et B sont **indépendants** si $P(A \\cap B) = P(A) \\times P(B)$ ; cette définition est symétrique en A et B\n### Propriété : si $P(A) \\neq 0$, A et B sont indépendants si et seulement si $P_A(B) = P(B)$ : savoir que A est réalisé ne change pas la probabilité de B\n#### pour $P(A) \\neq 0$, la probabilité d'un chemin donne $P(A \\cap B) = P(A) \\times P_A(B)$\n#### l'égalité $P(A) \\times P_A(B) = P(A) \\times P(B)$ équivaut donc à $P_A(B) = P(B)$, en divisant par $P(A)$, non nul\n### Propriété : si A et B sont indépendants, alors A et $\\overline{B}$ sont indépendants\n#### les évènements $A \\cap B$ et $A \\cap \\overline{B}$ sont incompatibles, et leur réunion est A : $P(A) = P(A \\cap B) + P(A \\cap \\overline{B})$\n#### donc $P(A \\cap \\overline{B}) = P(A) - P(A) \\times P(B) = P(A) \\times (1 - P(B)) = P(A) \\times P(\\overline{B})$\n### Propriété : quand l'énoncé pose que A et B sont indépendants, c'est une hypothèse du modèle : on calcule alors $P(A \\cap B)$ par le produit $P(A) \\times P(B)$ ; sans cette indépendance, le produit n'est pas justifié\n### Propriété : deux évènements **incompatibles** de probabilités non nulles ne sont pas indépendants : $P(A \\cap B) = 0$, alors que $P(A) \\times P(B) \\neq 0$\n### Méthode : vérifier ou réfuter l'indépendance de deux évènements A et B\n#### 1. Calcule P(A), P(B) et $P(A \\cap B)$, au besoin à partir d'un tableau croisé d'effectifs\n#### 2. Calcule le produit $P(A) \\times P(B)$\n#### 3. Compare : si ce produit est égal à $P(A \\cap B)$, A et B sont indépendants ; sinon, ils ne le sont pas\n### Exemple résolu : une salle de sport compte 2 000 inscrits ; 550 font du yoga (Y), 360 de la natation (N), et 99 font les deux ; on tire un inscrit au hasard ; montrer que Y et N sont indépendants\n#### $P(Y) = \\frac{550}{2\\,000} = 0{,}275$, $P(N) = \\frac{360}{2\\,000} = 0{,}18$ et $P(Y \\cap N) = \\frac{99}{2\\,000} = 0{,}0495$\n#### $P(Y) \\times P(N) = 0{,}275 \\times 0{,}18 = 0{,}0495$ : le produit est égal à $P(Y \\cap N)$, Y et N sont indépendants\n### Erreur à éviter : pour deux évènements A et B incompatibles, avec $P(A) = 0{,}3$ et $P(B) = 0{,}5$, conclure qu'ils sont indépendants parce qu'ils n'ont aucune issue commune ; c'est **faux**, $P(A \\cap B) = 0$ alors que $P(A) \\times P(B) = 0{,}15$ : ils ne sont pas indépendants\n## Répéter une épreuve de Bernoulli (1re)\n### Définition : une **épreuve de Bernoulli** est une expérience aléatoire à deux issues : le succès, de probabilité p, et l'échec, de probabilité 1 − p\n### Définition : répéter n fois une épreuve de Bernoulli de façon **identique et indépendante**, c'est la refaire n fois dans les mêmes conditions, sans que le résultat d'une épreuve change les probabilités des suivantes ; l'arbre pondéré porte p et 1 − p sur les branches de chaque niveau\n### Propriété : la probabilité d'une issue est le **produit** des probabilités des branches de son chemin : pour n = 3, l'issue « échec, échec, succès » a pour probabilité $(1 - p) \\times (1 - p) \\times p$\n### Propriété : tous les chemins qui comportent k succès et n − k échecs ont la même probabilité $p^k (1 - p)^{n - k}$ ; la probabilité d'obtenir exactement k succès est le **nombre de ces chemins**, compté sur l'arbre, multiplié par $p^k (1 - p)^{n - k}$\n### Propriété : « au moins un succès » est l'évènement contraire de « aucun succès », réalisé par le seul chemin des n échecs : sa probabilité est $1 - (1 - p)^n$\n### Méthode : calculer la probabilité d'obtenir exactement k succès\n#### 1. Vérifie que les épreuves sont identiques et indépendantes, et repère la probabilité p du succès\n#### 2. Compte sur l'arbre, ou en les listant, les chemins qui comportent exactement k succès\n#### 3. Multiplie ce nombre de chemins par $p^k (1 - p)^{n - k}$\n### Exemple résolu : une graine germe avec la probabilité 0,9, indépendamment des autres graines ; on sème 4 graines ; quelle est la probabilité qu'exactement 3 graines germent ?\n#### un succès est « la graine germe », avec p = 0,9 : on répète 4 fois cette épreuve de Bernoulli, de façon identique et indépendante\n#### les chemins à 3 succès ont un seul échec, à la 1re, à la 2e, à la 3e ou à la 4e graine : il y en a 4\n#### $P = 4 \\times 0{,}9^3 \\times 0{,}1 = 4 \\times 0{,}0729 = 0{,}2916$\n### Erreur à éviter : pour 4 épreuves de Bernoulli identiques et indépendantes de probabilité de succès 0,3, calculer la probabilité d'au moins un succès par $0{,}3 + 0{,}3 + 0{,}3 + 0{,}3 = 1{,}2$ ; c'est **faux**, une probabilité ne dépasse pas 1 : on passe par le contraire, $1 - 0{,}7 \\times 0{,}7 \\times 0{,}7 \\times 0{,}7 = 1 - 0{,}2401 = 0{,}7599$\n## Partition de l'univers, probabilités totales (1re)\n### Définition : des évènements $A_1$, …, $A_n$ forment une **partition de l'univers** s'ils sont deux à deux incompatibles et si leur réunion est l'univers : chaque issue réalise un et un seul d'entre eux ; un évènement A et son contraire $\\overline{A}$ en forment une\n### Propriété : formule des **probabilités totales** : si $A_1$, …, $A_n$ forment une partition de l'univers, alors, pour tout évènement B, $P(B) = P(A_1 \\cap B) + \\dots + P(A_n \\cap B)$\n### Propriété : si $A_1$, …, $A_n$ forment une partition de l'univers en évènements de probabilités non nulles, chaque $P(A_i \\cap B)$ vaut $P(A_i) \\times P_{A_i}(B)$ : sur l'arbre pondéré, P(B) est la somme des probabilités des chemins qui mènent à B\n### Propriété : si $P(A) \\neq 0$ et $P(B) \\neq 0$, on inverse le conditionnement : $P_B(A) = \\frac{P(A \\cap B)}{P(B)} = \\frac{P(A) \\times P_A(B)}{P(B)}$, où P(B) s'obtient souvent par la formule des probabilités totales\n### Méthode : calculer P(B) par la formule des probabilités totales\n#### 1. Repère une partition de l'univers en évènements de probabilités non nulles, souvent les branches du premier niveau de l'arbre\n#### 2. Calcule la probabilité de chaque chemin qui mène à B, produit des probabilités de ses branches\n#### 3. Additionne ces probabilités : c'est P(B)\n### Exemple résolu : un cinéma vend ses billets en caisse, sur son site ou à une borne : 29 % des billets sont vendus en caisse, 67 % sur le site et 4 % à la borne ; 42 % des billets de la caisse, 58 % de ceux du site et 42 % de ceux de la borne sont à tarif réduit ; on tire un billet au hasard ; quelle est la probabilité qu'il soit à tarif réduit (R) ?\n#### les évènements « caisse », « site » et « borne » forment une partition de l'univers, de probabilités 0,29, 0,67 et 0,04, non nulles\n#### $P(R) = 0{,}29 \\times 0{,}42 + 0{,}67 \\times 0{,}58 + 0{,}04 \\times 0{,}42 = 0{,}1218 + 0{,}3886 + 0{,}0168 = 0{,}5272$\n### Erreur à éviter : avec $P(A) = 0{,}7$, $P_A(B) = 0{,}17$ et $P_{\\overline{A}}(B) = 0{,}61$, calculer P(B) par $0{,}17 + 0{,}61 = 0{,}78$ ; c'est **faux**, chaque probabilité conditionnelle est multipliée par la probabilité de sa condition : $P(B) = 0{,}7 \\times 0{,}17 + 0{,}3 \\times 0{,}61 = 0{,}119 + 0{,}183 = 0{,}302$\n## Deux épreuves indépendantes successives (1re)\n### Définition : deux épreuves successives sont **indépendantes** quand les probabilités des issues de la seconde ne dépendent pas du résultat de la première : un dé lancé puis une pièce lancée, deux tirages avec remise dans une urne\n### Propriété : pour deux épreuves indépendantes, la probabilité du couple d'issues (a ; b) est le **produit** de la probabilité de a par celle de b ; sur l'arbre pondéré, chaque groupe de branches de la seconde épreuve porte les mêmes probabilités\n### Propriété : pour deux épreuves indépendantes, la probabilité d'un évènement est la **somme** des probabilités des couples d'issues qui le réalisent ; un même résultat peut venir des deux ordres, (a ; b) et (b ; a), à compter tous les deux\n### Propriété : si les issues de chacune des deux épreuves indépendantes sont équiprobables, les cases du tableau à double entrée des couples d'issues sont équiprobables : la probabilité d'un évènement est le nombre de cases qui le réalisent divisé par le nombre de cases\n### Méthode : calculer une probabilité pour deux épreuves indépendantes\n#### 1. Vérifie que les probabilités de la seconde épreuve ne dépendent pas du résultat de la première : tirage avec remise, objets distincts\n#### 2. Dresse l'arbre, avec les mêmes probabilités sur chaque groupe de branches du second niveau, ou le tableau des couples\n#### 3. Liste les couples qui réalisent l'évènement, calcule la probabilité de chacun par un produit, puis additionne\n### Exemple résolu : un sac contient 13 jetons : 2 marqués 1, 4 marqués 2 et 7 marqués 3 ; on tire un jeton, on note son nombre, on le remet, puis on en tire un second ; quelle est la probabilité que la somme des deux nombres soit 4 ?\n#### avec remise, le second tirage a les mêmes probabilités que le premier : $\\frac{2}{13}$ pour 1, $\\frac{4}{13}$ pour 2 et $\\frac{7}{13}$ pour 3\n#### la somme vaut 4 pour les couples (1 ; 3), (3 ; 1) et (2 ; 2)\n#### $P = \\frac{2}{13} \\times \\frac{7}{13} + \\frac{7}{13} \\times \\frac{2}{13} + \\frac{4}{13} \\times \\frac{4}{13} = \\frac{14}{169} + \\frac{14}{169} + \\frac{16}{169} = \\frac{44}{169}$\n### Erreur à éviter : pour une carte tirée au hasard parmi 11 cartes numérotées de 1 à 11, puis une pièce équilibrée lancée, calculer la probabilité de « 11 et face » par $\\frac{1}{11} + \\frac{1}{2}$ ; c'est **faux**, les deux épreuves sont indépendantes, et le couple a pour probabilité le **produit** : $\\frac{1}{11} \\times \\frac{1}{2} = \\frac{1}{22}$",
+  "autrement": [
+    {
+      "id": "MM-L-05-A01",
+      "idee": "Propriété : si $P(A) \\neq 0$, A et B sont indépendants si et seulement si",
+      "methode": "concret",
+      "titre": "Le dé ignore la météo",
+      "texte": "Lance un dé le matin, puis regarde s'il pleut le soir. Appelle A « il a plu » et B « obtenir 6 ». Savoir qu'il a plu ne change pas la probabilité d'avoir obtenu un 6 : elle reste $\\frac{1}{6}$. C'est le sens de $P_A(B) = P(B)$ : A et B sont **indépendants**, le dé et la pluie ne se parlent pas.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-05-A02",
+      "idee": "Exemple résolu : une salle de sport compte 2 000 inscrits",
+      "methode": "plusieurs_methodes",
+      "titre": "Produit ou sachant",
+      "texte": "Tu as deux chemins pour les 2 000 inscrits. Par le produit : $0{,}275 \\times 0{,}18 = 0{,}0495$, égal à $P(Y \\cap N)$. Par la condition : parmi les 550 inscrits au yoga, 99 nagent, et $P_Y(N) = \\frac{99}{550} = 0{,}18$, égal à $P(N)$. Même arrivée : Y et N sont **indépendants**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-05-A03",
+      "idee": "Erreur à éviter : pour deux évènements A et B incompatibles",
+      "methode": "autocontrole",
+      "titre": "Une issue commune ?",
+      "texte": "Avant de conclure, demande-toi si A et B peuvent se produire ensemble. S'ils sont incompatibles, $P(A \\cap B) = 0$, alors que le produit de deux probabilités non nulles n'est pas nul. Avec un dé, « obtenir 1 » et « obtenir 2 » : $\\frac{1}{6} \\times \\frac{1}{6} = \\frac{1}{36}$, pas 0. Incompatibles, donc **pas indépendants**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-05-A04",
+      "idee": "Propriété : tous les chemins qui comportent k succès",
+      "methode": "image",
+      "titre": "Trois chemins, même produit",
+      "texte": "Regarde l'arbre : 3 graines semées, avec 0,9 sur chaque branche de succès S, la graine germe, et 0,1 sur chaque branche d'échec E. Les chemins en couleur ont exactement 2 succès : SSE, SES et ESS. Chacun a pour probabilité $0{,}9 \\times 0{,}9 \\times 0{,}1$, dans un ordre différent. La probabilité de 2 succès est donc 3 fois cette probabilité commune.",
+      "image": "figures/MM-L-05-A04",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-05-A05",
+      "idee": "Propriété : « au moins un succès » est l'évènement contraire",
+      "methode": "mots",
+      "titre": "Au moins un, c'est « pas aucun »",
+      "texte": "Dis « au moins un succès » autrement : « pas aucun succès ». « Aucun succès » est un seul chemin de l'arbre, celui où chaque épreuve est un échec, de probabilité $(1 - p)^n$. Tous les autres chemins réalisent « au moins un succès ». Retirer de 1 la probabilité de ce seul chemin est bien plus court que d'additionner celles de tous les autres.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-05-A06",
+      "idee": "Exemple résolu : un cinéma vend ses billets",
+      "methode": "image",
+      "titre": "Trois chemins mènent à R",
+      "texte": "Regarde l'arbre du cinéma : au premier niveau, caisse, site et borne, une partition de l'univers ; au second, tarif réduit R ou non, avec 0,58, 0,42 et 0,58 sur les branches $\\overline{R}$, compléments à 1 de 0,42, 0,58 et 0,42. Les trois chemins en couleur finissent par R, avec les probabilités $0{,}1218$, $0{,}3886$ et $0{,}0168$. P(R) est leur **somme** : aucun autre chemin ne finit par R.",
+      "image": "figures/MM-L-05-A06",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-05-A07",
+      "idee": "Erreur à éviter : avec $P(A) = 0{,}7$, $P_A(B)",
+      "methode": "variation",
+      "titre": "P(B) bouge, la somme non",
+      "texte": "Garde $P_A(B) = 0{,}17$ et $P_{\\overline{A}}(B) = 0{,}61$, et fais varier P(A). Pour P(A) = 0,2, P(B) = 0,522 ; pour 0,7, P(B) = 0,302 ; pour 0,9, P(B) = 0,214. P(B) **change** avec P(A), alors que la somme $0{,}17 + 0{,}61 = 0{,}78$ ne bouge pas : elle ne peut pas être P(B).",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-05-A08",
+      "idee": "Définition : deux épreuves successives sont **indépendantes**",
+      "methode": "concret",
+      "titre": "Le sac n'a rien vu",
+      "texte": "Pense au sac : après remise, il contient de nouveau tous ses jetons : il ne garde aucune trace du premier tirage. Le second tirage a donc les mêmes probabilités que le premier, quel que soit le jeton sorti.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-05-A09",
+      "idee": "Exemple résolu : un sac contient 13 jetons",
+      "methode": "plusieurs_methodes",
+      "titre": "Arbre ou tableau",
+      "texte": "Tu as deux chemins pour la somme 4. Par l'arbre : $\\frac{14}{169} + \\frac{14}{169} + \\frac{16}{169} = \\frac{44}{169}$. Par le tableau : numérote les 13 jetons ; les $13 \\times 13 = 169$ couples de jetons sont équiprobables, et la somme 4 vient de $2 \\times 7 + 7 \\times 2 + 4 \\times 4 = 44$ couples. Même arrivée : $\\frac{44}{169}$.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
+}

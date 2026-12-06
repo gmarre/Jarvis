@@ -1,0 +1,102 @@
+{
+  "id": "MM-Q-06",
+  "title": "Python : listes, suites, simulations, algorithmes de 1re",
+  "domain": "Q",
+  "skill_ids": [
+    "Q021",
+    "Q022",
+    "Q023",
+    "Q024",
+    "Q025",
+    "Q026"
+  ],
+  "school_levels": [
+    "1ere"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation, Notion de liste : « Générer une liste (en extension, par ajouts successifs ou en compréhension). » ; « Manipuler des éléments d’une liste (ajouter, supprimer, etc.) et leurs indices. » ; « Parcourir une liste. » ; « Itérer sur les éléments d’une liste. » ; « La génération des listes en compréhension et en extension est mise en lien avec la notion d’ensemble. Les conditions apparaissant dans les listes définies en compréhension permettent de travailler la logique. ». 1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Algorithmique et programmation : « Manipuler des éléments d’une liste (ajouter, supprimer, etc.) et leurs indices. » ; « Itérer sur les éléments d’une liste. » ; « Générer une liste (en extension, par ajouts successifs, en compréhension). » ; « Réaliser un tableau croisé de données sur deux critères à partir de données brutes. » ; « Utiliser le principe d’accumulateur pour calculer une somme, un produit. » ; « Utiliser un générateur de nombres aléatoires entre 0 et 1 pour simuler une loi de Bernoulli de paramètre p. » ; « Utiliser la notion de compteur. ». 1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « La construction de conditions logiques en algorithmique à l’aide des opérateurs ET, OU, NON et la création de filtres en analyse de données sont l’occasion de travailler la logique. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Suites numériques, modèles discrets, Exemples d'algorithme : « Calcul de termes d’une suite, de sommes de termes, de seuil. » ; « Calcul de factorielle. » ; « Liste des premiers termes d’une suite : suites de Syracuse, suite de Fibonacci. ». 1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Suites numériques, Situations algorithmiques : « Calculer un terme de rang donné d’une suite, une somme finie de termes. » ; « Déterminer le rang à partir duquel les termes d'une suite sont supérieurs ou inférieurs à un seuil donné, ou aux termes de même rang d'une autre suite. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Expérimentations : « Simuler une variable aléatoire avec Python ou un tableur. » ; « Lire, comprendre et écrire une fonction Python renvoyant la moyenne d’un échantillon de taille n d’une variable aléatoire. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Probabilités conditionnelles et indépendance, Exemple d'algorithme : « Méthode de Monte-Carlo : estimation de l’aire sous la parabole, estimation du nombre π. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Probabilités et statistiques, Variables aléatoires réelles, Exemples d'algorithmes : « Algorithme renvoyant l’espérance, la variance ou l‘écart type d’une variable aléatoire. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Exemple d'algorithme : « Écrire la liste des coefficients directeurs des sécantes pour un pas donné. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Variations et courbes représentatives des fonctions, Exemple d'algorithme : « Méthode de Newton, en se limitant à des cas favorables. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Fonction exponentielle, Exemple d'algorithme : « Construction de l’exponentielle par la méthode d’Euler. ».",
+  "markdown": "# Python : listes, suites, simulations, algorithmes de 1re\n## Listes (1re)\n### Définition : une **liste** est une suite ordonnée de valeurs, écrite entre crochets, comme `L = [3, 7, 4]` ; `len(L)` est son nombre d'éléments\n### Définition : `L[i]` est l'élément d'**indice** i ; les indices commencent à 0 : le premier élément est `L[0]`, le dernier est `L[len(L) - 1]`, aussi noté `L[-1]`\n### Propriété : `L.append(x)` ajoute x à la fin de L ; `L[i] = x` remplace l'élément d'indice i par x ; `L.remove(x)` retire la première valeur égale à x ; `del L[i]` retire l'élément d'indice i\n### Propriété : `for x in L:` parcourt les éléments de L, dans l'ordre ; `for i in range(len(L)):` parcourt ses indices, de 0 à len(L) − 1\n### Méthode : prévoir le contenu d'une liste à la fin d'un programme\n#### 1. Écris la liste après chaque ligne exécutée\n#### 2. Dans une boucle, écris-la à la fin de chaque tour, avec la valeur de la variable de boucle\n#### 3. Compte les indices à partir de 0\n### Exemple résolu : que vaut L à la fin de ce programme ?\n#### `L = [3, 8, 5, 1]`\n#### `for i in range(len(L)):`\n#### `L[i] = L[i] + i` (dans la boucle)\n#### chaque tour ajoute son indice i à l'élément d'indice i, pour i = 0, 1, 2 puis 3\n#### au premier tour, L ne change pas ; puis L devient [3, 9, 5, 1], [3, 9, 7, 1] et enfin [3, 9, 7, 4]\n### Erreur à éviter : avec `M = [11, 14, 10]`, croire que `M[1]` vaut 11 ; c'est **faux**, les indices commencent à 0 : `M[0]` vaut 11 et `M[1]` vaut 14\n## Listes en compréhension (1re)\n### Définition : la liste **en compréhension** `[e for x in L if c]` contient, dans l'ordre de L, la valeur de l'expression e pour chaque élément x de L qui vérifie la condition c ; sans `if c`, elle les prend tous\n### Propriété : une liste en compréhension se lit comme un ensemble défini par une propriété : `[x for x in L if x % 2 == 0]` est « la liste des éléments x de L tels que x est pair », dans l'ordre de L\n### Propriété : la condition peut combiner plusieurs tests avec `and`, `or` et `not` ; `len` compte les éléments d'une liste, et `sum` les additionne\n### Méthode : calculer une liste en compréhension\n#### 1. Parcours les éléments de la liste de départ, dans l'ordre\n#### 2. Pour chacun, teste la condition ; s'il la vérifie, calcule l'expression\n#### 3. Écris les résultats dans l'ordre, sans en changer la place\n### Exemple résolu : avec `A = [7, 12, 5, 20, 9]`, que vaut la liste `[x - 9 for x in A if x > 9]` ?\n#### les éléments de A plus grands que 9 sont 12 et 20, dans cet ordre\n#### chacun est diminué de 9 : la liste vaut [12 − 9, 20 − 9] = [3, 11]\n### Erreur à éviter : avec `D = [9, 3, 8]`, croire que `[x for x in D if x > 5]` vaut [8, 9] ; c'est **faux**, l'ordre de D est conservé : cette liste vaut [9, 8]\n## Suites : terme, somme, seuil (1re)\n### Définition : pour une suite définie par $u_0$ et la relation de récurrence $u_{n+1} = f(u_n)$, la boucle `for k in range(n):`, qui applique `u = f(u)` à chaque tour à partir de la valeur $u_0$, laisse dans u le terme $u_n$\n### Propriété : pour une somme de termes, l'accumulateur part de 0 et reçoit un terme de plus à chaque tour ; pour un produit, il part de 1 et il est multiplié par un facteur à chaque tour\n### Propriété : partant de n = 0 et de la valeur $u_0$, la boucle `while u < s:`, qui calcule le terme suivant et ajoute 1 à n à chaque tour, s'arrête au premier rang n tel que $u_n \\geqslant s$, si ce rang existe : n contient ce rang et u le terme $u_n$\n### Méthode : prévoir la valeur que donne un programme de suite\n#### 1. Dresse un tableau, avec une colonne par variable et une ligne par tour de boucle\n#### 2. À chaque tour, calcule les nouvelles valeurs dans l'ordre des lignes du programme\n#### 3. Pour une boucle `while`, teste la condition avant chaque tour, et arrête-toi dès qu'elle est fausse\n### Exemple résolu : la suite u est définie par $u_0 = 3$ et $u_{n+1} = u_n^2 - 4$ ; que vaut n à la fin de ce programme ?\n#### `u = 3`\n#### `n = 0`\n#### `while u < 100:`\n#### `u = u * u - 4` (dans la boucle)\n#### `n = n + 1` (dans la boucle)\n#### tours : u = 5 et n = 1, puis u = 21 et n = 2, puis u = 437 et n = 3\n#### 437 n'est pas inférieur à 100 : la boucle s'arrête avec n = 3, premier rang tel que $u_n \\geqslant 100$\n### Erreur à éviter : pour le programme de cet exemple, répondre 437 ; c'est **faux**, 437 est la valeur finale de u, le terme $u_3$ ; la question porte sur n, le rang : n vaut 3\n## Simuler une variable aléatoire (1re)\n### Définition : avec `from random import random`, l'expression `1 if random() < p else 0` vaut 1 avec la probabilité p et 0 sinon : elle simule une épreuve de Bernoulli de probabilité de succès p\n### Définition : avec `from random import randint`, `randint(a, b)` renvoie un entier au hasard de a à b, a et b compris, tous équiprobables : des tests sur cet entier simulent un gain\n### Propriété : une fonction qui répète n fois une expérience, ajoute à s le résultat de chacune, puis renvoie `s / n`, renvoie la moyenne de l'échantillon ; si le résultat vaut 1 en cas de succès et 0 sinon, c'est la fréquence des succès\n### Propriété : la valeur renvoyée par une fonction de simulation change d'un appel à l'autre ; quand n grandit, elle se rapproche, le plus souvent, de l'espérance du résultat, ou de p pour une fréquence\n### Méthode : prévoir de quoi se rapproche une fonction de simulation\n#### 1. Repère l'expérience simulée et la valeur obtenue pour chaque résultat\n#### 2. Calcule la loi de cette valeur, puis son espérance\n#### 3. La moyenne renvoyée sur n répétitions fluctue autour de cette espérance, sans lui être égale en général\n### Exemple résolu : g() renvoie 5 si `randint(1, 8)` donne 7 ou 8, et −1 sinon ; de quel nombre se rapproche moyenne(n) pour n grand ?\n#### `def moyenne(n):`\n#### `s = 0`\n#### `for k in range(n):`\n#### `s = s + g()` (dans la boucle)\n#### `return s / n`\n#### g() vaut 5 avec la probabilité $\\frac{2}{8} = 0{,}25$, et −1 avec la probabilité 0,75\n#### espérance de g() : $0{,}25 \\times 5 + 0{,}75 \\times (-1) = 1{,}25 - 0{,}75 = 0{,}5$ ; moyenne(n) se rapproche de 0,5, sans valeur exacte prévisible\n### Erreur à éviter : pour la moyenne des gains de n parties, diviser la somme s des gains par le nombre de parties gagnantes ; c'est **faux**, la moyenne d'un échantillon de n résultats divise s par n, le nombre de toutes les parties : `return s / n`\n## Espérance et variance en Python (1re)\n### Définition : la loi d'une variable aléatoire est donnée par deux listes de même longueur : X, les valeurs, et P, les probabilités ; la variable prend la valeur `X[i]` avec la probabilité `P[i]`\n### Propriété : l'espérance e est la somme des `X[i] * P[i]`, pour i de 0 à len(X) − 1 ; la variance est la somme des `P[i] * (X[i] - e) ** 2` ; l'écart type est `sqrt(v)`, où v est la variance, après `from math import sqrt`\n### Méthode : prévoir la valeur renvoyée sur une petite loi\n#### 1. Écris le couple (X[i] ; P[i]) pour chaque indice i\n#### 2. Calcule le terme ajouté à l'accumulateur à chaque tour, puis leur somme\n#### 3. Contrôle le résultat : une variance est positive, une espérance est entre la plus petite et la plus grande valeur\n### Exemple résolu : avec `X = [1, 5, 7]`, `P = [0.25, 0.25, 0.5]` et `e = 5`, espérance de cette loi, que renvoie var(X, P, e) ?\n#### `def var(X, P, e):`\n#### `v = 0`\n#### `for i in range(len(X)):`\n#### `d = X[i] - e` (dans la boucle)\n#### `v = v + P[i] * d * d` (dans la boucle)\n#### `return v`\n#### e = 5 est bien l'espérance : $1 \\times 0{,}25 + 5 \\times 0{,}25 + 7 \\times 0{,}5 = 5$\n#### d vaut −4, 0 puis 2 : var(X, P, e) renvoie $0{,}25 \\times 16 + 0{,}25 \\times 0 + 0{,}5 \\times 4 = 6$, écrit `6.0` par Python\n### Erreur à éviter : dans la boucle de var, écrire `v = v + P[i] * d`, sans le carré ; c'est **faux**, pour la loi de l'exemple, on obtiendrait $0{,}25 \\times (-4) + 0{,}25 \\times 0 + 0{,}5 \\times 2 = 0$ au lieu de 6 : les écarts à l'espérance se compensent toujours, seuls leurs carrés mesurent la dispersion\n## Algorithmes d'analyse (1re)\n### Définition : la **méthode de Newton** approche une solution de l'équation f(x) = 0 : partant d'un nombre x, elle le remplace à chaque tour par $x - \\frac{f(x)}{f'(x)}$, tant que $f'(x) \\neq 0$\n### Propriété : pour $f'(a) \\neq 0$, $a - \\frac{f(a)}{f'(a)}$ est l'abscisse du point où la tangente à la courbe de f au point d'abscisse a coupe l'axe des abscisses\n#### la tangente a pour équation $y = f(a) + f'(a)(x - a)$ ; elle coupe l'axe des abscisses quand $f(a) + f'(a)(x - a) = 0$\n#### pour $f'(a) \\neq 0$, cette équation donne $x - a = -\\frac{f(a)}{f'(a)}$, soit $x = a - \\frac{f(a)}{f'(a)}$\n### Propriété : les pentes des sécantes $\\frac{f(a + h) - f(a)}{h}$, calculées pour des pas h de plus en plus petits, comme `h = 10 ** -k`, se rapprochent du nombre dérivé f'(a)\n### Propriété : la méthode d'Euler construit des valeurs approchées de la fonction exponentielle : partant de y = 1 en x = 0, chaque tour de `y = y + h * y` avance x de h ; après n tours, y est une valeur approchée de $e^{nh}$, d'autant meilleure que h est petit\n### Propriété : $\\left(1 + \\frac{1}{n}\\right)^n$ se rapproche du nombre e quand l'entier n devient grand\n### Méthode : faire un ou deux tours d'un programme d'analyse à la main\n#### 1. Écris la valeur de départ de chaque variable\n#### 2. Calcule la nouvelle valeur ligne après ligne, avec les valeurs du tour en cours\n#### 3. Compare le résultat au nombre approché : il doit s'en rapprocher de tour en tour\n### Exemple résolu : f est définie par $f(x) = x^3 - 10$, de dérivée $f'(x) = 3x^2$, programmées par les fonctions f et d ; quelles valeurs prend x dans ce programme, et de quel nombre se rapprochent-elles ?\n#### `x = 3`\n#### `for k in range(2):`\n#### `x = x - f(x) / d(x)` (dans la boucle)\n#### tour 1 : $f(3) = 17$ et $f'(3) = 27$, donc x devient $3 - \\frac{17}{27} = \\frac{64}{27} \\approx 2{,}3704$\n#### tour 2 : x devient environ 2,1735 ; ces valeurs approchent le nombre dont le cube vaut 10, solution de f(x) = 0\n### Erreur à éviter : pour $f(x) = x^2 - 11$, de dérivée $f'(x) = 2x$, écrire `x = x + f(x) / d(x)` ; c'est **faux**, depuis x = 4, on obtiendrait $4 + \\frac{5}{8} = 4{,}625$, qui s'éloigne de la solution $\\sqrt{11} \\approx 3{,}32$ ; la bonne ligne donne $4 - \\frac{5}{8} = 3{,}375$",
+  "autrement": [
+    {
+      "id": "MM-Q-06-A01",
+      "idee": "Définition : `L[i]` est l'élément d'**indice** i",
+      "methode": "mots",
+      "titre": "Un indice, un décalage",
+      "texte": "Lis l'indice comme un décalage depuis le début de la liste. `L[0]` est à 0 pas du début : c'est le premier élément ; `L[2]` est à 2 pas : c'est le troisième. Une liste de 5 éléments a pour indices 0, 1, 2, 3 et 4 : le dernier indice est un de moins que la longueur.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-06-A02",
+      "idee": "Exemple résolu : que vaut L à la fin de ce programme ?",
+      "methode": "autocontrole",
+      "titre": "Compte les éléments",
+      "texte": "Contrôle deux éléments sans refaire tous les tours. Au premier tour, i vaut 0 : `L[0]` ne change pas, et ta liste doit commencer par 3. Au dernier tour, i vaut 3 : `L[3]` devient 1 + 3 = 4, le dernier élément. La boucle remplace des éléments sans en ajouter : L garde 4 éléments.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-06-A03",
+      "idee": "Propriété : une liste en compréhension se lit comme un ensemble",
+      "methode": "mots",
+      "titre": "Lis « tels que »",
+      "texte": "Lis à voix haute `[x for x in A if x > 9]` : « la liste des éléments x de A tels que x > 9 ». C'est l'écriture d'un ensemble défini par une propriété, avec deux différences : la liste garde l'ordre de A, et elle garde aussi les répétitions.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-06-A04",
+      "idee": "Propriété : partant de n = 0 et de la valeur $u_0$",
+      "methode": "variation",
+      "titre": "Seuil plus haut, rang plus loin",
+      "texte": "Garde la suite $u_0 = 3$, $u_{n+1} = u_n^2 - 4$, et change seulement le seuil s de `while u < s:`. Pour s = 10, la boucle s'arrête avec n = 2, car $u_2 = 21$ ; pour s = 400, avec n = 3, car $u_3 = 437$ ; pour s = 500, avec n = 4, car $u_4 = 190\\,965$. Le compteur n donne toujours le **premier rang** où u atteint ou dépasse s.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-06-A05",
+      "idee": "Propriété : la valeur renvoyée par une fonction de simulation",
+      "methode": "concret",
+      "titre": "Un vrai dé à huit faces",
+      "texte": "Lance vraiment un dé à 8 faces 20 fois : compte 5 points pour un 7 ou un 8, et −1 point sinon. Ta moyenne sera peut-être 0,2, ou 1,1 : sur 20 lancers, elle fluctue beaucoup. Sur des milliers de lancers, comme moyenne(n) pour n grand, elle se rapproche de l'espérance, 0,5.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-06-A06",
+      "idee": "Propriété : l'espérance e est la somme des",
+      "methode": "autocontrole",
+      "titre": "Une variance négative ?",
+      "texte": "Contrôle chaque variance que tu obtiens. C'est une somme de termes `P[i] * d * d`, tous positifs ou nuls : elle est positive. Si toutes les valeurs de X sont égales à e, elle vaut 0, aucune dispersion. Un résultat négatif signale une ligne fausse, par exemple un signe moins à la place d'un plus.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-06-A07",
+      "idee": "Exemple résolu : avec `X = [1, 5, 7]`",
+      "methode": "plusieurs_methodes",
+      "titre": "Boucle ou König",
+      "texte": "Tu as deux chemins pour cette loi, d'espérance 5. Par la fonction var : $4 + 0 + 2 = 6$. Par König-Huygens : $E(X^2) = 0{,}25 + 6{,}25 + 24{,}5 = 31$, et $31 - 5^2 = 6$. Même arrivée : la variance vaut 6.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-06-A08",
+      "idee": "Propriété : pour $f'(a) \\neq 0$, $a - \\frac{f(a)}{f'(a)}$",
+      "methode": "mots",
+      "titre": "Suivre la tangente",
+      "texte": "Regarde ce que fait Newton : à chaque tour, il remplace la courbe de f par sa tangente au point d'abscisse x, et prend le point où cette droite coupe l'axe des abscisses. Près de la solution, la courbe et sa tangente se ressemblent : ce point est en général bien plus proche de la solution que x. C'est pourquoi quelques tours suffisent souvent.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-06-A09",
+      "idee": "Propriété : les pentes des sécantes",
+      "methode": "variation",
+      "titre": "Un pas de plus en plus petit",
+      "texte": "Prends $f(x) = x^2$ en a = 5 : la pente de la sécante vaut $\\frac{(5 + h)^2 - 25}{h} = 10 + h$. Pour h = 0,1, 0,01 puis 0,001, elle vaut 10,1, 10,01 puis 10,001. Quand h diminue, les pentes se rapprochent de 10, le nombre dérivé $f'(5) = 2 \\times 5$.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
+}
