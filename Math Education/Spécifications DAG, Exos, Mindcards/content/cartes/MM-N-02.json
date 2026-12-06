@@ -1,0 +1,110 @@
+{
+  "id": "MM-N-02",
+  "title": "Dérivation : par le calcul, dérivées usuelles, parité (1re)",
+  "domain": "N",
+  "skill_ids": [
+    "N036",
+    "N037",
+    "N010",
+    "N016",
+    "N044"
+  ],
+  "school_levels": [
+    "1ere"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Objectifs : « le calcul algébrique du taux de variation dans des cas qui s’y prêtent : fonctions du second degré, fonction inverse ; ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Démonstrations : « La fonction racine carrée n’est pas dérivable en 0. » ; « Fonction dérivée de la fonction carrée, de la fonction inverse. » ; « Fonction dérivée d’un produit. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Contenus : « Fonction valeur absolue : étude de la dérivabilité en 0. » ; « Approximation linéaire : fonction affine tangente » ; « Fonction dérivée des fonctions carré, cube, inverse, racine carrée. » ; « Opérations sur les fonctions dérivables : somme, produit, inverse, quotient. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Dérivation, Capacités attendues : « Calculer une valeur approchée de ƒ (a + h). ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Variations et courbes représentatives des fonctions, Contenus : « Représentation algébrique et graphique de fonctions paires, impaires. Traduction géométrique. ».",
+  "markdown": "# Dérivation : par le calcul, dérivées usuelles, parité\n## Nombre dérivé par la limite du taux (1re)\n### Définition : le nombre dérivé $f'(a)$ est la limite, quand $h$ tend vers 0, du taux de variation $\\frac{f(a + h) - f(a)}{h}$ calculé pour $h$ non nul, si cette limite existe\n### Propriété : pour $f(x) = x^2$ et $h$ non nul, le taux de variation entre $a$ et $a + h$ vaut $2a + h$, donc $f'(a) = 2a$\n#### $(a + h)^2 - a^2 = a^2 + 2ah + h^2 - a^2 = 2ah + h^2$\n#### on divise par $h$, non nul : $2a + h$, qui tend vers $2a$ quand $h$ tend vers 0\n### Propriété : pour $f(x) = \\frac{1}{x}$, $a$ non nul et $h$ non nul tel que $a + h \\neq 0$, le taux de variation entre $a$ et $a + h$ vaut $-\\frac{1}{a(a + h)}$, qui tend vers $-\\frac{1}{a^2}$ : $f'(a) = -\\frac{1}{a^2}$\n### Propriété : la fonction $x \\mapsto \\sqrt{x}$ n'a pas de nombre dérivé en 0 : son taux de variation entre 0 et $h$, pour $h > 0$, devient aussi grand qu'on veut quand $h$ tend vers 0\n### Méthode : calculer $f'(a)$ par la limite du taux\n#### 1. Calcule $f(a + h) - f(a)$, développe et réduis\n#### 2. Divise par $h$, non nul, et simplifie\n#### 3. Fais tendre $h$ vers 0 dans le résultat simplifié\n### Exemple résolu : $f(x) = 3x^2 - x$ ; calculer le taux de variation de $f$ entre 2 et $2 + h$, en déduire $f'(2)$, puis comparer avec les taux pour $h = 0{,}1$ et pour $h = 0{,}01$\n#### $f(2 + h) - f(2) = 3(4 + 4h + h^2) - (2 + h) - 10 = 11h + 3h^2$\n#### pour $h$ non nul, le taux vaut $\\frac{11h + 3h^2}{h} = 11 + 3h$, qui tend vers 11 quand $h$ tend vers 0 : $f'(2) = 11$\n#### pour $h = 0{,}1$, le taux vaut $11 + 3 \\times 0{,}1 = 11{,}3$ ; pour $h = 0{,}01$, il vaut $11 + 3 \\times 0{,}01 = 11{,}03$ : il se rapproche de 11\n### Erreur à éviter : pour $f(x) = 3x^2 - x$, remplacer $h$ par 0 dans le taux $\\frac{11h + 3h^2}{h}$ avant de simplifier ; c'est **faux**, on obtiendrait $\\frac{0}{0}$, qui n'a pas de sens : on simplifie d'abord par $h$, non nul, puis on fait tendre $h$ vers 0\n## Approximation affine (1re)\n### Définition : la **fonction affine tangente** à $f$ en $a$ est $x \\mapsto f(a) + f'(a)(x - a)$ : sa courbe est la tangente à la courbe de $f$ au point d'abscisse $a$\n### Propriété : près de $a$, la courbe de $f$ est proche de sa tangente : pour $h$ proche de 0, $f(a + h) \\approx f(a) + f'(a)h$ ; c'est l'**approximation affine** de $f$ en $a$\n### Méthode : calculer une valeur approchée de $f(a + h)$\n#### 1. Repère $a$, puis $h = x - a$, positif ou négatif\n#### 2. Calcule $f(a) + f'(a) \\times h$\n#### 3. Écris le résultat avec le signe $\\approx$ et, si tu connais la valeur exacte, compare\n### Exemple résolu : on sait que $f(-6) = 2$ et $f'(-6) = 7$ ; donner une valeur approchée de $f(-6{,}04)$\n#### $-6{,}04 = -6 + h$ avec $h = -0{,}04$ : le réel est à gauche de $-6$, et $h$ est négatif\n#### $f(-6{,}04) \\approx f(-6) + f'(-6) \\times (-0{,}04) = 2 - 0{,}28 = 1{,}72$\n#### on écrit le résultat avec le signe $\\approx$ : $1{,}72$ est une valeur approchée de $f(-6{,}04)$, pas sa valeur exacte\n### Erreur à éviter : quand on connaît seulement $f(-6) = 2$ et $f'(-6) = 7$, affirmer que $f(-4)$ vaut environ $2 + 7 \\times 2 = 16$ ; c'est **faux** de conclure ainsi, l'approximation affine ne vaut que pour $h$ proche de 0, et ici $h = 2$ : on ne peut rien dire de $f(-4)$\n## Dérivées usuelles (1re)\n### Définition : pour un entier naturel $n$ non nul et un réel $x$ non nul, $x^{-n} = \\frac{1}{x^n}$\n### Propriété : la fonction inverse $x \\mapsto \\frac{1}{x}$ est dérivable sur $]-\\infty ; 0[$ et sur $]0 ; +\\infty[$, de dérivée $x \\mapsto -\\frac{1}{x^2}$\n### Propriété : la fonction racine carrée est dérivable sur $]0 ; +\\infty[$ seulement, de dérivée $x \\mapsto \\frac{1}{2\\sqrt{x}}$\n### Propriété : pour un entier relatif $n$ non nul, $x \\mapsto x^n$ a pour dérivée $x \\mapsto nx^{n - 1}$, sur $\\mathbb{R}$ si $n \\geqslant 1$, sur $]-\\infty ; 0[$ et sur $]0 ; +\\infty[$ si $n \\leqslant -1$\n### Méthode : dériver une somme de puissances, d'inverses et de racines\n#### 1. Écris chaque terme sous la forme $kx^n$ : par exemple $\\frac{7}{x^6} = 7x^{-6}$\n#### 2. Dérive chaque terme : $kx^n$ donne $knx^{n - 1}$, et $k\\sqrt{x}$ donne $\\frac{k}{2\\sqrt{x}}$\n#### 3. Réécris le résultat avec des fractions, sans exposant négatif\n### Exemple résolu : $f(x) = 4\\sqrt{x} - x$ pour $x > 0$ ; montrer que la tangente au point d'abscisse 4 est horizontale\n#### $f'(x) = \\frac{4}{2\\sqrt{x}} - 1 = \\frac{2}{\\sqrt{x}} - 1$\n#### $f'(4) = \\frac{2}{2} - 1 = 0$ : la tangente au point d'abscisse 4 a pour pente 0, elle est horizontale\n#### $f(4) = 4 \\times 2 - 4 = 4$ : c'est le point $(4 ; 4)$\n### Erreur à éviter : écrire que la dérivée de $\\frac{1}{x^4}$ est $\\frac{1}{4x^3}$ ; c'est **faux**, on n'inverse pas la dérivée de $x^4$ : $\\frac{1}{x^4} = x^{-4}$ a pour dérivée $-4x^{-5} = -\\frac{4}{x^5}$\n## Dérivée d'un produit, d'un quotient (1re)\n### Définition : pour deux fonctions $u$ et $v$, le **produit** $uv$ associe à $x$ le nombre $u(x) \\times v(x)$, et le **quotient** $\\frac{u}{v}$ associe à $x$ le nombre $\\frac{u(x)}{v(x)}$, là où $v(x)$ n'est pas nul\n### Propriété : si $u$ et $v$ sont dérivables, $(uv)' = u'v + uv'$\n### Propriété : si $u$ et $v$ sont dérivables, là où $v$ ne s'annule pas, $\\left(\\frac{1}{v}\\right)' = -\\frac{v'}{v^2}$ et $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$\n### Méthode : dériver un produit ou un quotient\n#### 1. Écris $u(x)$ et $v(x)$, puis calcule $u'(x)$ et $v'(x)$\n#### 2. Applique la formule du produit ou celle du quotient, en gardant l'ordre des termes\n#### 3. Réduis le numérateur, et garde le carré $v(x)^2$ au dénominateur\n### Exemple résolu : pour $x \\neq 4$, $g(x) = \\frac{x^2 + 33}{x - 4}$ ; calculer $g'(x)$, puis montrer que la tangente est horizontale aux points d'abscisses 11 et $-3$\n#### $u(x) = x^2 + 33$ et $u'(x) = 2x$ ; $v(x) = x - 4$ et $v'(x) = 1$\n#### $g'(x) = \\frac{2x(x - 4) - (x^2 + 33) \\times 1}{(x - 4)^2} = \\frac{x^2 - 8x - 33}{(x - 4)^2}$\n#### en 11, le numérateur vaut $121 - 88 - 33 = 0$, et en $-3$, il vaut $9 + 24 - 33 = 0$ : $g'(11) = g'(-3) = 0$\n#### $g(11) = \\frac{154}{7} = 22$ et $g(-3) = \\frac{42}{-7} = -6$ : la tangente est horizontale aux points $(11 ; 22)$ et $(-3 ; -6)$\n### Erreur à éviter : pour $g(x) = \\frac{x^2 + 33}{x - 4}$, écrire au numérateur de $g'(x)$ le calcul $2x(x - 4) - x^2 + 33$ ; c'est **faux**, on retranche tout le produit $uv'$ : $2x(x - 4) - (x^2 + 33) = x^2 - 8x - 33$, et non $x^2 - 8x + 33$\n## Fonctions paires, fonctions impaires (1re)\n### Définition : une fonction $f$, définie sur un ensemble $D$ symétrique par rapport à 0 (si $x$ est dans $D$, $-x$ aussi), est **paire** si $f(-x) = f(x)$ pour tout $x$ de $D$, et **impaire** si $f(-x) = -f(x)$ pour tout $x$ de $D$\n### Propriété : $f$ est paire si et seulement si sa courbe est symétrique par rapport à l'axe des ordonnées, et impaire si et seulement si sa courbe est symétrique par rapport à l'origine du repère\n### Propriété : une seule valeur $a$ telle que $f(-a) \\neq f(a)$ suffit à prouver que $f$ n'est pas paire ; une seule valeur telle que $f(-a) \\neq -f(a)$ suffit à prouver qu'elle n'est pas impaire\n### Méthode : étudier la parité d'une fonction\n#### 1. Vérifie que l'ensemble des réels où $f$ est définie est symétrique par rapport à 0\n#### 2. Calcule $f(-x)$ et simplifie les puissances de $-x$\n#### 3. Compare à $f(x)$ et à $-f(x)$ ; si aucune égalité ne vaut pour tout $x$, cherche une valeur qui le prouve\n### Exemple résolu : $f$ est une fonction paire définie pour tout réel $x$, et $f(x) = x^2 - 6x + 3$ pour $x$ positif ou nul ; donner $f(x)$ pour $x < 0$\n#### pour $x < 0$, le réel $-x$ est positif, donc $f(-x) = (-x)^2 - 6(-x) + 3 = x^2 + 6x + 3$\n#### $f$ est paire, donc $f(x) = f(-x) = x^2 + 6x + 3$ pour $x < 0$\n#### contrôle : par cette formule, $f(-1) = 1 - 6 + 3 = -2$, et par la première, $f(1) = 1 - 6 + 3 = -2$ aussi\n### Erreur à éviter : conclure que $f(x) = x^3 + 2x^2 - 9x$ est paire parce que $f(-3) = f(3) = 18$ ; c'est **faux**, l'égalité doit valoir pour tout $x$ : $f(1) = -6$ et $f(-1) = 10$, donc $f$ n'est pas paire\n## Erreurs à éviter\n### Prendre le taux de variation entre $a$ et $a + 0{,}01$ pour le nombre dérivé en $a$ ; c'est **faux**, ce taux n'en est qu'une valeur approchée : $f'(a)$ est la limite du taux quand $h$ tend vers 0\n### Écrire $(-x)^2 = -x^2$ en calculant $f(-x)$ ; c'est **faux**, $(-x)^2 = (-x) \\times (-x) = x^2$ : le carré d'un nombre est positif ou nul",
+  "autrement": [
+    {
+      "id": "MM-N-02-A01",
+      "idee": "Propriété : pour $f(x) = x^2$ et $h$ non nul",
+      "methode": "variation",
+      "titre": "Changer le point a",
+      "texte": "Fais varier le point. Pour $f(x) = x^2$ en $a = 1$, le taux vaut $2 + h$ et tend vers 2 ; en $a = 3$, il vaut $6 + h$ et tend vers 6 ; en $a = -2$, il vaut $-4 + h$ et tend vers $-4$. Le nombre dérivé suit toujours la même règle : il vaut le **double** de $a$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-02-A02",
+      "idee": "Exemple résolu : $f(x) = 3x^2 - x$",
+      "methode": "autocontrole",
+      "titre": "Un taux calculé à la main",
+      "texte": "Contrôle le taux pour $h = 0{,}1$ sans la formule : $f(2{,}1) = 3 \\times 4{,}41 - 2{,}1 = 11{,}13$ et $f(2) = 10$. Le taux vaut $\\frac{11{,}13 - 10}{0{,}1} = 11{,}3$, comme $11 + 3 \\times 0{,}1$. Les deux chemins donnent le même nombre : ta simplification est juste.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-02-A03",
+      "idee": "Propriété : près de $a$, la courbe de $f$",
+      "methode": "image",
+      "titre": "La tangente de près, de loin",
+      "texte": "Regarde la courbe de $f(x) = 0{,}5x^2$ et sa tangente au point $A(2 ; 2)$, qui passe aussi par le point $(3 ; 4)$. Près de $A$, les deux traits se confondent presque : pour $x = 2{,}1$, la tangente donne $2{,}2$ et la courbe $0{,}5 \\times 2{,}1^2 = 2{,}205$. Plus loin, en $x = 4$, la tangente donne 6 et la courbe 8 : l'approximation **se dégrade**.",
+      "image": "figures/MM-N-02-A03",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-02-A04",
+      "idee": "Exemple résolu : on sait que $f(-6) = 2$",
+      "methode": "autocontrole",
+      "titre": "L'ordre de grandeur",
+      "texte": "Contrôle l'ordre de grandeur. $h = -0{,}04$ est petit, donc la correction $7 \\times (-0{,}04) = -0{,}28$ doit rester petite devant $f(-6) = 2$. Si tu trouves un écart de $2{,}8$ ou de 28, tu as mal placé la virgule de $h$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-02-A05",
+      "idee": "Propriété : pour un entier relatif $n$ non nul",
+      "methode": "variation",
+      "titre": "Le même motif",
+      "texte": "Suis le motif d'une puissance à l'autre : $x^3$ donne $3x^2$, $x^2$ donne $2x$, $x^1$ donne $1$, et $x^{-1}$ donne $-x^{-2}$. À chaque fois, l'exposant descend devant et diminue de 1, même quand il est négatif. La dernière ligne, $-x^{-2} = -\\frac{1}{x^2}$, est la dérivée de l'inverse.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-02-A06",
+      "idee": "Exemple résolu : $f(x) = 4\\sqrt{x} - x$",
+      "methode": "autocontrole",
+      "titre": "Un carré caché",
+      "texte": "Contrôle autrement : pour $x > 0$, $(\\sqrt{x} - 2)^2 = x - 4\\sqrt{x} + 4$, donc $f(x) = 4 - (\\sqrt{x} - 2)^2$. Un carré est positif ou nul : $f(x) \\leqslant 4$ pour tout $x > 0$, et $f(4) = 4$. La courbe ne passe jamais au-dessus du point $(4 ; 4)$, là où sa tangente est horizontale.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-02-A07",
+      "idee": "Propriété : si $u$ et $v$ sont dérivables, $(uv)' = u'v + uv'$",
+      "methode": "concret",
+      "titre": "Le rectangle qui grandit",
+      "texte": "Pense à un rectangle de côtés $u$ et $v$, qui grandissent tous les deux. Pendant un court instant, $u$ gagne un peu de longueur et $v$ aussi : l'aire gagne une bande le long du côté $v$ et une bande le long du côté $u$. C'est pourquoi $(uv)'$ a **deux** termes, $u'v + uv'$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-02-A08",
+      "idee": "Erreur à éviter : pour $g(x) = \\frac{x^2 + 33}{x - 4}$",
+      "methode": "autocontrole",
+      "titre": "Un essai en x = 0",
+      "texte": "Contrôle le numérateur en une valeur simple, $x = 0$ : $u'v - uv'$ vaut $0 \\times (-4) - 33 \\times 1 = -33$, comme $x^2 - 8x - 33$ en 0. Avec le calcul faux $2x(x - 4) - x^2 + 33$, tu trouverais $0 - 0 + 33 = 33$ : l'essai **trahit** la parenthèse oubliée.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-02-A09",
+      "idee": "Propriété : $f$ est paire si et seulement si",
+      "methode": "image",
+      "titre": "Le reflet dans l'axe",
+      "texte": "Regarde la courbe : le point $(2 ; -1)$ a pour reflet $(-2 ; -1)$ de l'autre côté de l'axe des ordonnées, et $(4 ; 3)$ a pour reflet $(-4 ; 3)$. Plie la figure le long de cet axe : les deux moitiés se superposent. C'est la courbe d'une fonction **paire**.",
+      "image": "figures/MM-N-02-A09",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-02-A10",
+      "idee": "Prendre le taux de variation entre $a$ et",
+      "methode": "mots",
+      "titre": "Environ ou exactement",
+      "texte": "Distingue « environ » et « exactement ». Le taux entre $a$ et $a + 0{,}01$ est la pente d'une sécante très proche de la tangente : il donne le nombre dérivé **environ**. Le nombre dérivé est la pente de la tangente elle-même, la limite du taux quand $h$ tend vers 0.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
+}

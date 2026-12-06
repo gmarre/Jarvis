@@ -1,0 +1,100 @@
+{
+  "id": "MM-N-03",
+  "title": "Fonction exponentielle ; inégalités par les variations (1re)",
+  "domain": "N",
+  "skill_ids": [
+    "N038",
+    "N039",
+    "N040",
+    "N011"
+  ],
+  "school_levels": [
+    "1ere"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Variations et courbes représentatives des fonctions, Capacités attendues : « Exploiter les variations d’une fonction pour établir une inégalité. Étudier la position relative de deux courbes représentatives. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Fonction exponentielle, Contenus : « L’existence et l’unicité sont admises. » ; « Nombre e. » ; « Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Fonction exponentielle, Capacités attendues : « Transformer une expression en utilisant les propriétés algébriques de la fonction exponentielle. » ; « Pour a réel, dérivée de la fonction t ↦ eat. » ; « Modéliser une situation par une croissance, une décroissance exponentielle (par exemple évolution d’un capital à taux fixe, décroissance radioactive). » ; « Pour une valeur numérique strictement positive de k, représenter graphiquement les fonctions t ↦ e–kt et t ↦ ekt. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Analyse, Objectifs : « En liaison avec les suites géométriques, c’est aussi l’occasion de proposer des modélisations discrètes ou continues de phénomènes d’évolution. ».",
+  "markdown": "# Fonction exponentielle ; inégalités par les variations\n## Inégalités et position de deux courbes (1re)\n### Définition : pour comparer deux fonctions $f$ et $g$ sur un intervalle $I$, on étudie leur **différence** $d(x) = f(x) - g(x)$ : $f(x) \\geqslant g(x)$ équivaut à $d(x) \\geqslant 0$\n### Propriété : si le minimum de $d$ sur $I$ est positif ou nul, alors $f(x) \\geqslant g(x)$ pour tout $x$ de $I$ : la courbe de $f$ n'est jamais au-dessous de celle de $g$, et elle la touche là où $d(x) = 0$\n### Propriété : si le minimum de $d$ sur $I$ est strictement positif, alors $f(x) > g(x)$ pour tout $x$ de $I$ : la courbe de $f$ est strictement au-dessus de celle de $g$, sans point commun\n### Méthode : établir une inégalité par les variations\n#### 1. Pose $d(x) = f(x) - g(x)$ sur l'intervalle $I$\n#### 2. Calcule $d'(x)$, étudie son signe et dresse le tableau de variations de $d$\n#### 3. Lis le minimum de $d$ sur $I$, en regardant aussi les bornes, et conclus selon son signe\n### Exemple résolu : montrer que $2x^3 + 130 > 15x^2$ pour tout $x \\geqslant 0$\n#### on pose $d(x) = 2x^3 - 15x^2 + 130$ pour $x \\geqslant 0$ ; alors $d'(x) = 6x^2 - 30x = 6x(x - 5)$\n#### pour $x \\geqslant 0$, $6x \\geqslant 0$ : $d'(x)$ a le signe de $x - 5$, négatif sur $[0 ; 5]$ et positif sur $[5 ; +\\infty[$ ; $d$ décroît, puis croît\n#### le minimum de $d$ sur $[0 ; +\\infty[$ est $d(5) = 250 - 375 + 130 = 5$, strictement positif : $d(x) > 0$, c'est-à-dire $2x^3 + 130 > 15x^2$, pour tout $x \\geqslant 0$\n### Erreur à éviter : pour comparer $f$ et $g$, étudier séparément les variations de $f$ et celles de $g$ ; c'est **faux**, deux fonctions croissantes peuvent se croiser : seul le signe de $d = f - g$ dit laquelle est au-dessus\n## Fonction exponentielle : définition et calculs (1re)\n### Définition : il existe une unique fonction $f$ dérivable sur $\\mathbb{R}$ telle que $f' = f$ et $f(0) = 1$ (admis) : c'est la **fonction exponentielle**, notée $\\exp$ ; on note $e = \\exp(1) \\approx 2{,}718$ et $\\exp(x) = e^x$, de sorte que $e^0 = 1$ et $(e^x)' = e^x$\n### Propriété : pour tous réels $x$ et $y$ et tout entier $n$, $e^{x + y} = e^x \\times e^y$, $e^{-x} = \\frac{1}{e^x}$, $e^{x - y} = \\frac{e^x}{e^y}$ et $e^{nx} = (e^x)^n$\n### Méthode : transformer une expression avec la fonction exponentielle\n#### 1. Écris chaque produit, quotient ou puissance de puissances de $e$ comme une seule puissance de $e$\n#### 2. Réduis l'exposant, comme pour les puissances d'un nombre\n#### 3. Laisse le résultat en valeur exacte, sans remplacer $e$ par une valeur approchée\n### Exemple résolu : montrer que la fonction $g$ définie sur $\\mathbb{R}$ par $g(x) = (e^x)^3 \\times e^{-2x}$ est la fonction exponentielle\n#### $(e^x)^3 = e^{3x}$, donc $g(x) = e^{3x} \\times e^{-2x} = e^{3x - 2x} = e^x$\n#### pour tout réel $x$, $g(x) = e^x$ : $g$ est la fonction exponentielle, et l'on retrouve $g' = g$ et $g(0) = e^0 = 1$\n### Erreur à éviter : pour $f(x) = 2e^x - x$, remplacer $e^0$ par 0 et écrire $f(0) = 0$ ; c'est **faux**, $e^0 = 1$ : $f(0) = 2 \\times 1 - 0 = 2$\n## Exponentielle : signe, sens de variation, équations (1re)\n### Définition : la courbe de la fonction exponentielle est formée des points $(x ; e^x)$ ; elle passe par le point $(0 ; 1)$, car $e^0 = 1$, et sa tangente en ce point a pour pente $e^0 = 1$ : c'est la droite d'équation $y = x + 1$\n### Propriété : pour tout réel $x$, $e^x > 0$\n#### $e^x = e^{\\frac{x}{2} + \\frac{x}{2}} = \\left(e^{\\frac{x}{2}}\\right)^2$ est un carré, donc $e^x \\geqslant 0$\n#### et $e^x \\times e^{-x} = e^0 = 1$, donc $e^x$ n'est pas nul\n### Propriété : la fonction exponentielle est strictement croissante sur $\\mathbb{R}$, car sa dérivée, elle-même, est strictement positive ; pour tous réels $a$ et $b$, $e^a < e^b$ si et seulement si $a < b$, et $e^a = e^b$ si et seulement si $a = b$\n### Propriété : pour tout réel $a$, la suite définie pour tout entier naturel $n$ par $u_n = e^{na}$ est géométrique de raison $e^a$, car $u_{n + 1} = e^{na + a} = e^{na} \\times e^a$\n### Méthode : résoudre une équation ou une inéquation avec des exponentielles\n#### 1. Écris chaque membre comme une seule puissance de $e$, avec $1 = e^0$ si besoin\n#### 2. Compare les exposants, dans le même sens, car la fonction exponentielle est strictement croissante\n#### 3. Résous l'équation ou l'inéquation obtenue ; dans un produit, le facteur $e^x$ ne change pas le signe\n### Exemple résolu : résoudre l'inéquation $e^{3x} < e^{x + 9}$\n#### la fonction exponentielle est strictement croissante : elle équivaut à $3x < x + 9$, soit $2x < 9$, c'est-à-dire $x < 4{,}5$\n#### l'ensemble des solutions est l'intervalle $]-\\infty ; 4{,}5[$\n### Erreur à éviter : résoudre $e^{2x} > 1$ en écrivant $2x > 1$ ; c'est **faux**, $1 = e^0$ et non $e^1$ : l'inéquation équivaut à $e^{2x} > e^0$, soit $2x > 0$, c'est-à-dire $x > 0$\n## Croissance et décroissance exponentielles (1re)\n### Définition : pour deux réels $C > 0$ et $k$ non nul, la fonction $t \\mapsto Ce^{kt}$ modélise une **croissance exponentielle** si $k > 0$ et une **décroissance exponentielle** si $k < 0$\n### Propriété : pour tout réel $a$, la fonction $t \\mapsto e^{at}$ a pour dérivée $t \\mapsto ae^{at}$ (admis)\n### Propriété : comme $e^{at} > 0$, la dérivée $ae^{at}$ a le signe de $a$ : $t \\mapsto e^{at}$ est strictement croissante si $a > 0$, strictement décroissante si $a < 0$\n### Méthode : dériver et étudier une fonction comme $t \\mapsto Ce^{kt} + mt$\n#### 1. Dérive $Ce^{kt}$ en $Cke^{kt}$, sans oublier le facteur $k$\n#### 2. Dérive les autres termes, puis ajoute\n#### 3. Étudie le signe de la dérivée, en te servant de $e^{kt} > 0$\n### Exemple résolu : deux populations de bactéries sont modélisées par $A(t) = 2e^{0{,}6t}$ et $B(t) = 9e^{0{,}1t}$, en milliers, au bout de $t$ heures. Laquelle augmente le plus vite à l'instant $t = 0$ ?\n#### $A'(t) = 2 \\times 0{,}6e^{0{,}6t} = 1{,}2e^{0{,}6t}$ et $B'(t) = 9 \\times 0{,}1e^{0{,}1t} = 0{,}9e^{0{,}1t}$\n#### $A'(0) = 1{,}2$ et $B'(0) = 0{,}9$, car $e^0 = 1$\n#### à l'instant 0, $A$ augmente le plus vite, de 1,2 millier de bactéries par heure, contre 0,9 millier pour $B$\n### Erreur à éviter : dériver $e^{4t}$ en $4te^{4t}$, comme une puissance de $t$ ; c'est **faux**, seul le nombre 4 vient en facteur : la dérivée de $t \\mapsto e^{4t}$ est $t \\mapsto 4e^{4t}$\n## Erreurs à éviter\n### Remplacer $e^3$ par $20{,}09$ dans un résultat demandé en valeur exacte ; c'est **faux**, $e^3 \\approx 20{,}09$ n'est qu'une valeur approchée : la valeur exacte s'écrit $e^3$\n### Écrire $\\frac{e^a}{e^b} = e^{\\frac{a}{b}}$ ; c'est **faux**, on soustrait les exposants : $\\frac{e^a}{e^b} = e^{a - b}$",
+  "autrement": [
+    {
+      "id": "MM-N-03-A01",
+      "idee": "Propriété : si le minimum de $d$ sur $I$ est positif ou nul",
+      "methode": "concret",
+      "titre": "La route et la rivière",
+      "texte": "Pense à une route qui longe une rivière. Pour savoir si elle reste au-dessus de l'eau, inutile de comparer deux profils : mesure l'écart entre la route et l'eau en chaque point. Si le plus petit écart est positif ou nul, la route n'est jamais sous l'eau ; là où il vaut 0, elle touche l'eau.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-03-A02",
+      "idee": "Exemple résolu : montrer que $2x^3 + 130 > 15x^2$",
+      "methode": "autocontrole",
+      "titre": "L'écart au point clé",
+      "texte": "Contrôle au point où $d$ est minimale, $x = 5$ : $2 \\times 125 + 130 = 380$ et $15 \\times 25 = 375$. L'écart vaut $380 - 375 = 5$, c'est bien $d(5)$. Teste aussi $x = 0$ : $130 > 0$. Ailleurs, l'écart est plus grand encore, puisque 5 est le minimum.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-03-A03",
+      "idee": "Propriété : pour tous réels $x$ et $y$ et tout entier $n$",
+      "methode": "mots",
+      "titre": "Des règles déjà connues",
+      "texte": "Retiens une seule phrase : $e^x$ se calcule comme une puissance. Multiplier deux puissances de $e$, c'est **additionner** les exposants ; diviser, c'est les soustraire ; élever à la puissance $n$, c'est multiplier l'exposant par $n$. Ce sont les règles des puissances entières, valables ici pour tous les exposants réels.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-03-A04",
+      "idee": "Erreur à éviter : pour $f(x) = 2e^x - x$",
+      "methode": "autocontrole",
+      "titre": "Retrouver la valeur en 0",
+      "texte": "Si tu doutes de $e^0$, retrouve-le par les règles : $e^x \\times e^{-x} = e^{x - x} = e^0$, et aussi $e^x \\times e^{-x} = e^x \\times \\frac{1}{e^x} = 1$. Donc $e^0 = 1$, jamais 0. Contrôle ensuite : $f(0) = 2 \\times 1 - 0 = 2$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-03-A05",
+      "idee": "Propriété : la fonction exponentielle est strictement croissante",
+      "methode": "image",
+      "titre": "Plus haut, plus loin",
+      "texte": "Regarde la courbe de la fonction exponentielle : elle monte de gauche à droite, de plus en plus vite, et passe par le point $(0 ; 1)$. Plus l'abscisse d'un point est grande, plus ce point est haut : comparer $e^a$ et $e^b$, c'est donc comparer $a$ et $b$.",
+      "image": "figures/MM-N-03-A05",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-03-A06",
+      "idee": "Exemple résolu : résoudre l'inéquation $e^{3x} < e^{x + 9}$",
+      "methode": "autocontrole",
+      "titre": "Un essai dedans, un dehors",
+      "texte": "Teste une valeur dedans et une dehors. Pour $x = 0$, dans $]-\\infty ; 4{,}5[$, on compare $e^0$ et $e^9$ : $0 < 9$, donc $e^0 < e^9$. Pour $x = 5$, hors de l'intervalle, on compare $e^{15}$ et $e^{14}$ : $15 > 14$, donc $e^{15} > e^{14}$, et l'inégalité est fausse, comme prévu.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-03-A07",
+      "idee": "Propriété : pour tout réel $a$, la fonction $t \\mapsto e^{at}$",
+      "methode": "variation",
+      "titre": "Le facteur qui descend",
+      "texte": "Change le nombre $a$ et regarde la dérivée. Pour $a = 8$, la dérivée de $e^{8t}$ est $8e^{8t}$ ; pour $a = -1{,}5$, celle de $e^{-1{,}5t}$ est $-1{,}5e^{-1{,}5t}$ ; pour $a = 1$, on retrouve $(e^t)' = e^t$. Le nombre $a$ vient toujours en facteur, avec son signe : c'est lui qui décide du sens de variation.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-03-A08",
+      "idee": "Exemple résolu : deux populations de bactéries",
+      "methode": "concret",
+      "titre": "Qui va le plus vite ?",
+      "texte": "Pense à deux coureurs : la position dit qui est devant, la vitesse dit qui gagne du terrain. Pour deux populations, la vitesse d'augmentation est la dérivée. Ici, $A'(0) = 1{,}2$ dépasse $B'(0) = 0{,}9$ : à l'instant 0, $A$ gagne du terrain sur $B$, quelle que soit la population de départ.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-N-03-A09",
+      "idee": "Écrire $\\frac{e^a}{e^b} = e^{\\frac{a}{b}}$",
+      "methode": "autocontrole",
+      "titre": "Remultiplier pour vérifier",
+      "texte": "Contrôle un quotient en remultipliant. Si $\\frac{e^7}{e^2} = e^5$, alors $e^2 \\times e^5$ doit redonner $e^7$ : c'est le cas, car $2 + 5 = 7$. Avec la règle fausse, tu trouverais $e^{3{,}5}$, et $e^2 \\times e^{3{,}5} = e^{5{,}5}$ ne redonne pas $e^7$.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
+}
