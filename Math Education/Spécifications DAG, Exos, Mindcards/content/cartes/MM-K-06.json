@@ -1,0 +1,81 @@
+{
+  "id": "MM-K-06",
+  "title": "Statistiques à deux variables : nuage, point moyen, ajustement (1re)",
+  "domain": "K",
+  "skill_ids": [
+    "K053",
+    "K054",
+    "K055"
+  ],
+  "school_levels": [
+    "1ere"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Analyse de l'information chiffrée, Situations et contenus : « Analyse statistique de deux caractères quantitatifs. Représentation par un nuage de points. » ; « Ajustement affine, point moyen. » ; « Interpolation, extrapolation. ». 1re générale, mathématiques intégrées à l'enseignement scientifique, programme 2026 (BO n° 14 du 2 avril 2026), Analyse de l'information chiffrée, Capacités attendues : « Savoir calculer les coordonnées d’un point moyen. » ; « Plusieurs ajustements sont proposés (au jugé, droite de Mayer, moindres carrés) mais aucune connaissance théorique n’est attendue. » ; « Déterminer et utiliser un ajustement affine pour interpoler ou extrapoler des valeurs inconnues. ». 1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Séries statistiques à deux variables quantitatives, Contenus : « Nuage de points associé à une série statistique à deux variables quantitatives. ». 1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Séries statistiques à deux variables quantitatives, Capacités attendues : « Savoir calculer les coordonnées du point moyen. » ; « Déterminer et utiliser un ajustement affine. » ; « Interpoler ou extrapoler des valeurs inconnues à l’aide d’un ajustement affine. ». 1re technologique, mathématiques du tronc commun, programme 2026 (BO n° 14 du 2 avril 2026), Statistiques et probabilités, Séries statistiques à deux variables quantitatives, Commentaires : « Plusieurs ajustements sont proposés (au jugé, droite de Mayer, moindres carrés) mais aucune connaissance théorique n’est attendue. » ; « Les élèves sont entrainés à exercer leur esprit critique sur la pertinence, au regard des données et de la situation étudiée, d’une modélisation par ajustement affine et sur les limites des extrapolations faites dans ce cadre. ».",
+  "markdown": "# Statistiques à deux variables : nuage, point moyen, ajustement\n## Nuage de points et point moyen (1re)\n### Définition : une **série statistique à deux variables** associe à chaque individu deux nombres $x$ et $y$ ; son **nuage de points** est formé des points de coordonnées $(x ; y)$ dans un repère\n### Définition : le **point moyen** du nuage est le point $G(\\bar{x} ; \\bar{y})$, où $\\bar{x}$ est la moyenne des abscisses et $\\bar{y}$ la moyenne des ordonnées\n### Propriété : le nuage a une tendance croissante quand $y$ augmente en général avec $x$, décroissante quand $y$ diminue en général ; ses points peuvent être presque alignés ou dessiner une courbe\n### Méthode : représenter une série et calculer son point moyen\n#### 1. Choisis sur chaque axe une unité et une origine adaptées aux valeurs extrêmes de $x$ et de $y$\n#### 2. Place un point par individu, sans relier les points\n#### 3. Additionne les abscisses et divise par le nombre de points pour obtenir $\\bar{x}$ ; fais de même avec les ordonnées pour $\\bar{y}$\n### Exemple résolu : la masse $y$, en grammes, d'un fruit est mesurée chaque semaine $x$ : $(1 ; 38)$, $(2 ; 61)$, $(3 ; 85)$, $(4 ; 104)$ et $(5 ; 131)$ ; choisir des unités pour le nuage, puis dire si ses points sont presque alignés\n#### en abscisse, $x$ va de 1 à 5 : 1 cm par semaine suffit ; en ordonnée, $y$ va de 38 à 131 : 1 cm pour 20 g, de 0 à 140 g\n#### d'une semaine à la suivante, la masse augmente de 23, 24, 19 puis 27 g : des hausses voisines\n#### les points montent à peu près de la même hauteur à chaque pas : ils sont presque alignés, et le nuage est allongé le long d'une droite\n### Erreur à éviter : dire que la tendance de ce nuage devient décroissante entre les semaines 3 et 4, parce que la hausse passe de 24 à 19 g ; c'est **faux**, la masse continue d'augmenter : la hausse est seulement plus faible, et la tendance reste croissante\n## Ajustement affine : droite de Mayer, moindres carrés (1re)\n### Définition : un **ajustement affine** d'un nuage de points est une droite qui passe au plus près de ses points ; son équation $y = ax + b$ sert de modèle\n### Propriété : pour la **droite de Mayer**, on range les points par abscisses croissantes et on partage le nuage en deux groupes de même effectif, à un point près si le nombre de points est impair ; la droite passe par les points moyens $G_1$ et $G_2$ des deux groupes\n### Propriété : la droite des **moindres carrés** est donnée par la calculatrice ou par le tableur ; elle passe par le point moyen $G$\n### Méthode : écrire l'équation réduite de la droite qui passe par deux points $A(x_A ; y_A)$ et $B(x_B ; y_B)$, avec $x_A \\neq x_B$\n#### 1. Calcule le coefficient directeur $a = \\frac{y_B - y_A}{x_B - x_A}$\n#### 2. Calcule $b$ en écrivant que $A$ est sur la droite : $y_A = a \\times x_A + b$\n#### 3. Contrôle avec $B$ : $a \\times x_B + b$ doit redonner $y_B$\n### Exemple résolu : pour un nuage de point moyen $G(4 ; 15{,}6)$, la calculatrice donne la droite des moindres carrés $y = 2{,}4x + b$, mais l'affichage du nombre $b$ est effacé ; retrouver $b$\n#### la droite des moindres carrés passe par $G$ : les coordonnées de $G$ vérifient son équation\n#### $15{,}6 = 2{,}4 \\times 4 + b = 9{,}6 + b$, donc $b = 6$\n#### l'ajustement est $y = 2{,}4x + 6$ ; contrôle, $2{,}4 \\times 4 + 6 = 15{,}6$\n### Erreur à éviter : pour la droite de Mayer, tracer la droite qui joint le premier et le dernier point du nuage ; c'est **faux**, elle passe par les points moyens $G_1$ et $G_2$ des deux groupes, qui tiennent compte de tous les points, et non de deux mesures seulement\n## Interpoler, extrapoler ; limites du modèle (1re)\n### Définition : avec un ajustement $y = ax + b$ établi pour des $x$ relevés dans un intervalle, estimer $y$ pour un $x$ de cet intervalle, c'est **interpoler** ; pour un $x$ en dehors, c'est **extrapoler**\n### Propriété : un ajustement affine n'est pertinent que si le nuage est allongé le long d'une droite ; une extrapolation lointaine est hasardeuse, car rien ne dit que la tendance continue\n### Méthode : utiliser un ajustement $y = ax + b$\n#### 1. Pour estimer $y$ à partir de $x$, remplace $x$ dans l'équation\n#### 2. Pour estimer $x$ à partir de $y$, résous l'équation $ax + b = k$\n#### 3. Dis si $x$ est dans l'intervalle des données, et garde une réserve si tu extrapoles loin\n### Exemple résolu : pour $x$ de 1 à 12, un ajustement donne $y = 2{,}6x + 9$ ; en $x = 3$, la mesure vaut $17{,}9$ ; calculer l'écart entre le modèle et la mesure, puis dire si une estimation de $y$ pour $x = 40$ est raisonnable\n#### le modèle donne, en $x = 3$, $y = 2{,}6 \\times 3 + 9 = 16{,}8$ ; l'écart avec la mesure est $17{,}9 - 16{,}8 = 1{,}1$\n#### $x = 40$ est très loin au-delà de l'intervalle de 1 à 12 : ce serait une extrapolation lointaine\n#### le modèle donnerait $2{,}6 \\times 40 + 9 = 113$, mais rien ne garantit que la tendance relevée de 1 à 12 continue jusque-là : l'estimation n'est pas fiable\n### Erreur à éviter : appeler extrapolation toute estimation faite pour un $x$ absent du tableau ; c'est **faux**, seule compte la place de $x$ : avec des $x$ relevés 0, 2, 4 et 6, estimer $y$ pour $x = 5$ est une interpolation\n## Erreurs à éviter\n### Arrondir les coordonnées des points moyens avant de calculer le coefficient directeur ; c'est **faux**, l'arrondi se propage dans $a$ puis dans $b$ : on garde les valeurs exactes, et on arrondit seulement l'équation finale\n### Croire qu'on n'extrapole qu'au-delà du plus grand $x$ relevé ; c'est **faux**, estimer $y$ pour un $x$ plus petit que le plus petit $x$ relevé est aussi une extrapolation : avec des $x$ relevés de 3 à 9, estimer $y$ pour $x = 1$ en est une",
+  "autrement": [
+    {
+      "id": "MM-K-06-A01",
+      "idee": "Définition : le **point moyen**",
+      "methode": "image",
+      "titre": "Le point isolé tire G vers lui",
+      "texte": "Regarde le nuage : quatre points serrés en bas à gauche, et un point isolé, $(12 ; 7)$. Les moyennes valent $\\bar{x} = \\frac{1 + 2 + 2 + 3 + 12}{5} = 4$ et $\\bar{y} = \\frac{2 + 1 + 4 + 1 + 7}{5} = 3$. Le point moyen, de coordonnées $(4 ; 3)$, n'est pas au centre du paquet : le point isolé le **tire** vers lui.",
+      "image": "figures/MM-K-06-A01",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-K-06-A02",
+      "idee": "Exemple résolu : la masse $y$, en grammes, d'un fruit",
+      "methode": "mots",
+      "titre": "Allongé, pas aligné",
+      "texte": "Distingue deux mots. Des points **alignés** sont exactement sur une droite. Un nuage **allongé** le long d'une droite a des points proches d'une droite, sans être dessus. Les mesures du fruit forment un nuage allongé : une droite les résume bien, sans passer par tous.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-K-06-A03",
+      "idee": "Définition : un **ajustement affine**",
+      "methode": "concret",
+      "titre": "La règle posée sur le nuage",
+      "texte": "Pose une règle transparente sur un nuage tracé sur papier. Tourne-la jusqu'à laisser à peu près autant de points au-dessus qu'en dessous, et jamais très loin. Le trait que tu tires est un ajustement **au jugé**. La droite de Mayer et celle de la calculatrice cherchent aussi une droite proche de tous les points, mais par un calcul que tout le monde refait à l'identique.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-K-06-A04",
+      "idee": "Exemple résolu : pour un nuage de point moyen $G(4 ; 15{,}6)$",
+      "methode": "autocontrole",
+      "titre": "G sur la droite",
+      "texte": "Contrôle l'équation de la droite des moindres carrés en y plaçant le point moyen. Avec $y = 2{,}4x + 6$ et $x = 4$, tu dois retrouver $15{,}6$ : $9{,}6 + 6 = 15{,}6$, c'est bon. Si tu avais trouvé $b = 25{,}2$, en ajoutant au lieu de retrancher, le contrôle donnerait $34{,}8$ et t'aurait **alerté**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-K-06-A05",
+      "idee": "Définition : avec un ajustement $y = ax + b$",
+      "methode": "mots",
+      "titre": "Entre et au-delà",
+      "texte": "Écoute les préfixes. « Inter » veut dire **entre**, comme dans intervalle : tu estimes entre deux valeurs relevées. « Extra » veut dire **en dehors**, comme dans extraordinaire : tu sors des valeurs relevées. Avant d'estimer, situe toujours ton $x$ par rapport au plus petit et au plus grand $x$ du tableau.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-K-06-A06",
+      "idee": "Exemple résolu : pour $x$ de 1 à 12, un ajustement",
+      "methode": "concret",
+      "titre": "La taille d'un enfant",
+      "texte": "Pense à la taille d'un enfant, relevée de 2 à 10 ans : elle monte presque en ligne droite. Prolonge la droite jusqu'à 40 ans, et tu lui prédirais plus de deux mètres et demi. La tendance s'arrête bien avant : c'est pourquoi on **se méfie** d'une extrapolation lointaine.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-K-06-A07",
+      "idee": "Arrondir les coordonnées des points moyens",
+      "methode": "autocontrole",
+      "titre": "Le test de l'arrondi",
+      "texte": "Fais l'essai avec $G_1\\left(1 ; \\frac{20}{3}\\right)$ et $G_2(4 ; 13)$. En valeurs exactes, $a = \\frac{13 - \\frac{20}{3}}{3} = \\frac{19}{9} \\approx 2{,}11$. Avec $\\frac{20}{3}$ arrondi à 6,7, tu trouves $a = 2{,}1$, puis un $b$ décalé lui aussi. Garde les fractions jusqu'au bout : tu n'arrondis qu'une fois.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
+}

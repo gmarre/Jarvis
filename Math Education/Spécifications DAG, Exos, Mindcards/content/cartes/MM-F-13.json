@@ -1,0 +1,100 @@
+{
+  "id": "MM-F-13",
+  "title": "Second degré : forme canonique, discriminant, signe (1re)",
+  "domain": "F",
+  "skill_ids": [
+    "F040",
+    "F041",
+    "F043",
+    "F044"
+  ],
+  "school_levels": [
+    "1ere"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Équations, fonctions polynômes du second degré, Contenus : « Forme canonique d’une fonction polynôme du second degré. » ; « Discriminant. Factorisation éventuelle. Résolution d’une équation du second degré. » ; « Résolution d’une équation du second degré. Signe. » ; « Racines, signe, expression de la somme et du produit des racines. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Objectifs : « Les élèves doivent savoir qu’une fonction polynôme du second degré admet une forme canonique, et être capables de la déterminer dans des cas simples à l’aide de l’identité » ; « Le calcul effectif de la forme canonique dans le cas général n’est pas un attendu du programme. » ; « racines entières détectées par calcul mental à partir de leur somme et de leur produit. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Équations, fonctions polynômes du second degré, Démonstration : « Résolution de l’équation du second degré. ». 1re générale, spécialité mathématiques, programme 2026 (BO n° 14 du 2 avril 2026), Algèbre, Équations, fonctions polynômes du second degré, Capacités attendues : « Choisir une forme adaptée (développée réduite, canonique, factorisée) d’une fonction polynôme du second degré dans le cadre de la résolution d’un problème (équation, inéquation, optimisation, variations). » ; « Déterminer les fonctions polynômes du second degré s’annulant en deux nombres réels distincts. ».",
+  "markdown": "# Second degré : forme canonique, discriminant, signe\n## Forme canonique (1re)\n### Définition : toute fonction polynôme du second degré $f(x) = ax^2 + bx + c$, avec $a \\neq 0$, s'écrit sous **forme canonique** $f(x) = a(x - \\alpha)^2 + \\beta$ ; sa parabole a pour sommet le point $(\\alpha ; \\beta)$\n### Propriété : pour tout nombre $k$, $x^2 + 2kx = (x + k)^2 - k^2$\n#### on développe $(x + k)^2 = x^2 + 2kx + k^2$, puis on retranche $k^2$ des deux côtés\n### Propriété : si $a > 0$, $f$ a pour minimum $\\beta$, atteint en $\\alpha$ ; si $a < 0$, $f$ a pour maximum $\\beta$, atteint en $\\alpha$\n#### $(x - \\alpha)^2 \\geqslant 0$, et ce carré est nul seulement en $x = \\alpha$ ; si $a > 0$, $a(x - \\alpha)^2 \\geqslant 0$, donc $f(x) \\geqslant \\beta = f(\\alpha)$\n### Méthode : écrire $ax^2 + bx + c$ sous forme canonique par la complétion du carré\n#### 1. Mets $a$ en facteur des termes en $x$ : $ax^2 + bx = a\\left(x^2 + \\frac{b}{a}x\\right)$\n#### 2. Complète le carré avec $x^2 + 2kx = (x + k)^2 - k^2$\n#### 3. Développe le crochet en multipliant le carré retranché par $a$, puis regroupe les nombres\n### Exemple résolu : une parabole a pour sommet le point $(2 ; 5)$ et passe par le point $(4 ; -3)$ ; donner la forme canonique, puis la forme développée de sa fonction $f$\n#### le sommet donne $\\alpha = 2$ et $\\beta = 5$ : $f(x) = a(x - 2)^2 + 5$\n#### le point $(4 ; -3)$ donne $f(4) = a \\times 2^2 + 5 = 4a + 5 = -3$, donc $a = -2$\n#### $f(x) = -2(x - 2)^2 + 5 = -2(x^2 - 4x + 4) + 5 = -2x^2 + 8x - 3$ ; contrôle, $f(4) = -32 + 32 - 3 = -3$\n### Erreur à éviter : écrire $2x^2 - 60x + 5 = 2(x - 15)^2 - 225 + 5$ ; c'est **faux**, le carré retranché est multiplié par $a$ : $2x^2 - 60x + 5 = 2\\left[(x - 15)^2 - 225\\right] + 5 = 2(x - 15)^2 - 445$\n## Discriminant : équation du second degré (1re)\n### Définition : le **discriminant** de $ax^2 + bx + c$, avec $a \\neq 0$, est le nombre $\\Delta = b^2 - 4ac$\n### Propriété : si $\\Delta > 0$, l'équation $ax^2 + bx + c = 0$ a deux solutions, $x_1 = \\frac{-b - \\sqrt{\\Delta}}{2a}$ et $x_2 = \\frac{-b + \\sqrt{\\Delta}}{2a}$, et $ax^2 + bx + c = a(x - x_1)(x - x_2)$\n### Propriété : si $\\Delta = 0$, l'équation a une seule solution, $x_0 = -\\frac{b}{2a}$, et $ax^2 + bx + c = a(x - x_0)^2$ ; si $\\Delta < 0$, elle n'a aucune solution, et $ax^2 + bx + c$ ne se factorise pas en produit de deux facteurs du premier degré\n#### la forme canonique s'écrit $ax^2 + bx + c = a\\left[\\left(x + \\frac{b}{2a}\\right)^2 - \\frac{\\Delta}{4a^2}\\right]$\n#### si $\\Delta < 0$, le crochet est la somme d'un carré et d'un nombre strictement positif : il ne s'annule jamais\n#### si $\\Delta \\geqslant 0$, $\\frac{\\Delta}{4a^2}$ est le carré de $\\frac{\\sqrt{\\Delta}}{2a}$, et le crochet se factorise par $A^2 - B^2 = (A - B)(A + B)$\n### Méthode : résoudre $ax^2 + bx + c = 0$\n#### 1. Repère $a$, $b$ et $c$, avec leurs signes, et calcule $\\Delta = b^2 - 4ac$\n#### 2. Compare $\\Delta$ à 0 : deux solutions, une seule, ou aucune\n#### 3. Calcule les solutions en valeurs exactes ; garde la factorisation directe quand elle est plus courte, par exemple si $c = 0$\n### Exemple résolu : selon la valeur du nombre $c$, combien de solutions l'équation $25x^2 + 70x + c = 0$ a-t-elle ?\n#### $\\Delta = 70^2 - 4 \\times 25 \\times c = 4\\,900 - 100c$\n#### $4\\,900 - 100c > 0$ équivaut à $c < 49$ : deux solutions ; pour $c = 49$, $\\Delta = 0$ : une seule ; pour $c > 49$, $\\Delta < 0$ : aucune\n#### pour $c = 49$, la solution est $x_0 = -\\frac{70}{2 \\times 25} = -1{,}4$, et $25x^2 + 70x + 49 = 25(x + 1{,}4)^2$\n### Erreur à éviter : pour $-3x^2 + 2x + 5 = 0$, calculer $\\Delta = 4 - 60 = -56$ et conclure qu'il n'y a pas de solution ; c'est **faux**, $-4ac = -4 \\times (-3) \\times 5 = 60$, donc $\\Delta = 4 + 60 = 64$ : deux solutions, $\\frac{-2 - 8}{-6} = \\frac{5}{3}$ et $\\frac{-2 + 8}{-6} = -1$\n## Signe d'un trinôme, inéquation (1re)\n### Définition : un **trinôme** du second degré est une expression $ax^2 + bx + c$, avec $a \\neq 0$ ; il en existe trois écritures utiles : développée, canonique et factorisée\n### Propriété : si $\\Delta > 0$, le trinôme est du signe de $a$ à l'extérieur de ses racines $x_1 < x_2$, et du signe contraire entre elles ; si $\\Delta = 0$, il est du signe de $a$ et s'annule en $x_0$ ; si $\\Delta < 0$, il est du signe de $a$ pour tout $x$\n### Méthode : résoudre une inéquation du second degré\n#### 1. Passe tout dans un membre, pour comparer un trinôme à 0\n#### 2. Cherche ses racines, par $\\Delta$ ou par une factorisation directe\n#### 3. Applique la règle des signes, et lis les $x$ qui conviennent, racines comprises seulement pour $\\leqslant$ ou $\\geqslant$\n### Exemple résolu : $f(x) = 2x^2 - 40x - 42 = 2(x - 10)^2 - 242$ ; résoudre $f(x) < 0$, puis $f(x) \\leqslant -242$, avec l'écriture la plus commode pour chacune\n#### pour $f(x) < 0$, la forme développée donne $\\Delta = (-40)^2 - 4 \\times 2 \\times (-42) = 1\\,600 + 336 = 1\\,936 = 44^2$, d'où les racines $\\frac{40 - 44}{4} = -1$ et $\\frac{40 + 44}{4} = 21$\n#### $a = 2 > 0$ : $f(x) < 0$ exactement entre les racines, pour $-1 < x < 21$\n#### pour $f(x) \\leqslant -242$, la forme canonique donne $2(x - 10)^2 - 242 \\leqslant -242$, soit $2(x - 10)^2 \\leqslant 0$ ; un carré est positif ou nul, et $2(x - 10)^2$ n'est nul qu'en 10 : la seule solution est $x = 10$\n### Erreur à éviter : résoudre $x^2 > 7$ en écrivant $x > \\sqrt{7}$ ; c'est **faux**, $x^2 - 7 = (x - \\sqrt{7})(x + \\sqrt{7})$ est positif à l'extérieur de ses racines : les solutions sont $x < -\\sqrt{7}$ ou $x > \\sqrt{7}$\n## Somme et produit des racines (1re)\n### Définition : si $ax^2 + bx + c$ a deux racines $x_1$ et $x_2$, leur **somme** est $x_1 + x_2$ et leur **produit** $x_1 \\times x_2$\n### Propriété : si $ax^2 + bx + c$ a deux racines $x_1$ et $x_2$, alors $x_1 + x_2 = -\\frac{b}{a}$ et $x_1 \\times x_2 = \\frac{c}{a}$\n#### $ax^2 + bx + c = a(x - x_1)(x - x_2) = ax^2 - a(x_1 + x_2)x + a x_1 x_2$\n#### on identifie les coefficients : $b = -a(x_1 + x_2)$ et $c = a x_1 x_2$, puis on divise par $a$, non nul\n### Propriété : les fonctions polynômes du second degré qui s'annulent en deux réels distincts $x_1$ et $x_2$ sont les fonctions $x \\mapsto a(x - x_1)(x - x_2)$, avec $a$ non nul quelconque\n### Méthode : trouver de tête des racines entières\n#### 1. Calcule la somme $-\\frac{b}{a}$ et le produit $\\frac{c}{a}$ des racines\n#### 2. Cherche deux entiers qui ont ce produit, puis garde ceux qui ont aussi cette somme\n#### 3. Vérifie chaque racine en calculant son image\n### Exemple résolu : trouver deux nombres dont la somme vaut 2 et le produit $-63$\n#### si deux nombres $u$ et $v$ ont pour somme 2 et pour produit $-63$, alors $(x - u)(x - v) = x^2 - (u + v)x + uv = x^2 - 2x - 63$ : ce sont les racines de $x^2 - 2x - 63$\n#### le produit $-63$ est négatif : les deux nombres sont de signes contraires ; parmi les écritures de $-63$, $9 \\times (-7)$ donne la somme $9 + (-7) = 2$\n#### contrôle : $9 + (-7) = 2$ et $9 \\times (-7) = -63$ ; les deux nombres sont 9 et $-7$\n### Erreur à éviter : écrire que les racines de $x^2 + 10$ ont pour somme 0 et pour produit 10 ; c'est **faux**, $x^2 \\geqslant 0$ donne $x^2 + 10 \\geqslant 10$ : ce polynôme n'a pas de racine, et la somme et le produit supposent deux racines\n## Erreurs à éviter\n### Arrondir $\\sqrt{\\Delta}$ avant de finir le calcul des solutions ; c'est **faux**, l'arrondi se propage : on garde les valeurs exactes avec $\\sqrt{\\Delta}$, et on n'arrondit qu'à la fin si on le demande\n### Diviser par 2 au lieu de $2a$ dans la formule des solutions ; c'est **faux**, le dénominateur est $2a$ : il ne vaut 2 que si $a = 1$\n### Pour résoudre $A(x) < B(x)$, étudier séparément le signe de $A(x)$ et celui de $B(x)$ ; c'est **faux**, $A(x) < B(x)$ équivaut à $A(x) - B(x) < 0$ : on passe tout dans un membre, puis on étudie le signe de cette différence",
+  "autrement": [
+    {
+      "id": "MM-F-13-A01",
+      "idee": "Propriété : pour tout nombre $k$, $x^2 + 2kx = (x + k)^2 - k^2$",
+      "methode": "concret",
+      "titre": "Compléter un carré",
+      "texte": "Dessine un carré de côté $x$, et colle sur deux côtés voisins deux bandes de $x$ sur $k$. L'aire totale que tu obtiens vaut $x^2 + 2kx$. Il manque juste un petit carré de côté $k$, dans le coin, pour obtenir un grand carré de côté $x + k$. Donc $x^2 + 2kx$ vaut ce grand carré moins le petit : $(x + k)^2 - k^2$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-13-A02",
+      "idee": "Exemple résolu : une parabole a pour sommet le point $(2 ; 5)$",
+      "methode": "autocontrole",
+      "titre": "Le sommet en contrôle",
+      "texte": "Vérifie ta forme développée sur le sommet. Avec $f(x) = -2x^2 + 8x - 3$, $f(2) = -8 + 16 - 3 = 5$ : on retrouve bien $\\beta = 5$. Et $a = -2$ est négatif : le sommet est le point le plus haut, ce qui colle avec $f(4) = -3 < 5$. Deux contrôles d'une ligne valent mieux qu'une erreur de signe.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-13-A03",
+      "idee": "Définition : le **discriminant**",
+      "methode": "mots",
+      "titre": "Le nombre qui trie",
+      "texte": "« Discriminer » veut dire distinguer, trier. Le discriminant trie les équations du second degré en trois familles, selon son signe : deux solutions, une seule, ou aucune. Tu le calcules **avant** de chercher les solutions : il te dit d'abord combien il y en a.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-13-A04",
+      "idee": "Exemple résolu : selon la valeur du nombre $c$",
+      "methode": "variation",
+      "titre": "Changer seulement c",
+      "texte": "Garde $25x^2 + 70x$ et change seulement $c$. Avec $c = 48$, $\\Delta = 4\\,900 - 4\\,800 = 100$ : deux solutions. Avec $c = 49$, $\\Delta = 0$ : une seule. Avec $c = 50$, $\\Delta = 4\\,900 - 5\\,000 = -100$ : aucune. Augmenter $c$ fait monter la parabole, qui finit par **décoller** de l'axe des abscisses.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-13-A05",
+      "idee": "Erreur à éviter : pour $-3x^2 + 2x + 5 = 0$",
+      "methode": "autocontrole",
+      "titre": "Une racine qui se vérifie",
+      "texte": "Avant de conclure qu'il n'y a pas de solution, essaie un nombre simple. Pour $x = -1$ : $-3 \\times (-1)^2 + 2 \\times (-1) + 5 = -3 - 2 + 5 = 0$. Une solution existe donc, et $\\Delta$ ne peut pas être négatif : ton calcul cache une erreur de signe. Tu peux contrôler $\\frac{5}{3}$ de la même façon.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-13-A06",
+      "idee": "Exemple résolu : $f(x) = 2x^2 - 40x - 42 = 2(x - 10)",
+      "methode": "autocontrole",
+      "titre": "Une valeur test par réponse",
+      "texte": "Contrôle chaque réponse sur une valeur simple. $f(0) = -42$ est négatif, et 0 est bien entre $-1$ et 21. $f(10) = 200 - 400 - 42 = -242$ : 10 vérifie bien la seconde inéquation. $f(11) = 242 - 440 - 42 = -240$, plus grand que $-242$ : 11 n'en est pas solution. Si une valeur contredisait une réponse, un calcul serait **faux**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-13-A07",
+      "idee": "Erreur à éviter : résoudre $x^2 > 7$",
+      "methode": "exemple_resolu",
+      "titre": "Un nombre négatif qui convient",
+      "texte": "Teste $x = -3$ dans $x^2 > 7$ : $(-3)^2 = 9$, et $9 > 7$. Donc $-3$ est solution, alors qu'il n'est pas plus grand que $\\sqrt{7}$. Les nombres négatifs assez loin de 0 ont aussi un grand carré : il faut ajouter $x < -\\sqrt{7}$ à $x > \\sqrt{7}$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-13-A08",
+      "idee": "Méthode : trouver de tête des racines entières",
+      "methode": "mots",
+      "titre": "Deux contraintes à la fois",
+      "texte": "Lis la méthode comme une devinette : « je cherche deux nombres qui font $\\frac{c}{a}$ en se **multipliant** et $-\\frac{b}{a}$ en s'**ajoutant** ». Commence par le produit, qui laisse peu de choix parmi les entiers, puis garde le couple qui a la bonne somme. Le signe du produit te dit déjà si les deux nombres ont le même signe.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-13-A09",
+      "idee": "Arrondir $\\sqrt{\\Delta}$ avant de finir",
+      "methode": "autocontrole",
+      "titre": "La valeur exacte d'abord",
+      "texte": "Fais l'essai sur $x^2 - 6x - 1 = 0$, où $\\Delta = 40$. Si tu arrondis $\\sqrt{40}$ à 6,3 dès le début, tu trouves $\\frac{6 + 6{,}3}{2} = 6{,}15$. La valeur exacte $\\frac{6 + \\sqrt{40}}{2} = 3 + \\sqrt{10}$ vaut environ 6,162, soit 6,16 au centième. Garde $\\sqrt{\\Delta}$ jusqu'au bout et n'arrondis qu'**une** fois.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
+}
