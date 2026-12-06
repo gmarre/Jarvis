@@ -51,8 +51,17 @@ export const exercises: PublicExercise[] = []
 export const mindmaps: Mindmap[] = []
 /** Toutes les cartes installees, avant le masque du parcours. */
 const toutesLesCartes: Mindmap[] = []
+/**
+ * Cartes defi et super exercices des competences du parcours seulement : la
+ * recherche et l'index du cartable lisent ces listes en entier, et un eleve de
+ * la voie technologique ne doit pas y trouver une carte de specialite.
+ * `getFlashcardsForSkill` et `getSuper` connaissent tout (on n'y arrive que
+ * par une competence visible ou par un lien direct).
+ */
 export const flashcards: Flashcard[] = []
+const tousLesDefis: Flashcard[] = []
 export const superExercises: SuperExercise[] = []
+const tousLesSuper: SuperExercise[] = []
 /** Domaines reellement presents dans le contenu, dans l'ordre alphabetique. */
 export const domains: Domain[] = []
 
@@ -84,8 +93,8 @@ export function installerContenu(contenu: ContenuPedagogique) {
   remplacer(tousLesSkills, [...contenu.skills].sort((a, b) => a.id.localeCompare(b.id)))
   remplacer(exercises, contenu.exercises)
   remplacer(toutesLesCartes, contenu.mindmaps)
-  remplacer(flashcards, contenu.flashcards ?? [])
-  remplacer(superExercises, contenu.superExercises ?? [])
+  remplacer(tousLesDefis, contenu.flashcards ?? [])
+  remplacer(tousLesSuper, contenu.superExercises ?? [])
 
   skillById.clear()
   for (const skill of tousLesSkills) skillById.set(skill.id, skill)
@@ -93,14 +102,14 @@ export function installerContenu(contenu: ContenuPedagogique) {
   for (const exercise of exercises) exerciseById.set(exercise.id, exercise)
   superById.clear()
   superBySkill.clear()
-  for (const sx of [...superExercises].sort((a, b) => a.id.localeCompare(b.id))) {
+  for (const sx of [...tousLesSuper].sort((a, b) => a.id.localeCompare(b.id))) {
     superById.set(sx.id, sx)
     const liste = superBySkill.get(sx.skill_id)
     if (liste) liste.push(sx)
     else superBySkill.set(sx.skill_id, [sx])
   }
   flashcardsBySkill.clear()
-  for (const carte of [...flashcards].sort((a, b) => a.id.localeCompare(b.id))) {
+  for (const carte of [...tousLesDefis].sort((a, b) => a.id.localeCompare(b.id))) {
     const liste = flashcardsBySkill.get(carte.skill_id)
     if (liste) liste.push(carte)
     else flashcardsBySkill.set(carte.skill_id, [carte])
@@ -149,6 +158,8 @@ function indexerSkills() {
   )
   mindmapById.clear()
   for (const mindmap of mindmaps) mindmapById.set(mindmap.id, mindmap)
+  remplacer(flashcards, tousLesDefis.filter((f) => visible(f.skill_id)))
+  remplacer(superExercises, tousLesSuper.filter((sx) => visible(sx.skill_id)))
   dependentsBySkill.clear()
   for (const skill of skills) {
     for (const prereq of skill.prerequisites) {

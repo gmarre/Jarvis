@@ -1,6 +1,17 @@
 import { afterEach, describe, expect, it } from 'vitest'
 
-import { appliquerParcours, getMindmap, getSkill, installerContenu, mindmaps, skills, type ContenuPedagogique } from './index'
+import {
+  appliquerParcours,
+  flashcards,
+  getFlashcardsForSkill,
+  getMindmap,
+  getSkill,
+  installerContenu,
+  mindmaps,
+  skills,
+  superExercises,
+  type ContenuPedagogique,
+} from './index'
 import { parcoursContenuDe } from '@/lib/parcoursLycee'
 import type { Skill } from '@/types/content'
 
@@ -112,5 +123,25 @@ describe('cartes mentales et parcours', () => {
     appliquerParcours({ parcours: 'integree', std2a: false })
     expect(getMindmap('MM-N-99')).toBeUndefined()
     expect(mindmaps).toHaveLength(0)
+  })
+})
+
+describe('cartes defi, super exercices et parcours', () => {
+  const defi = (id: string, skill_id: string) => ({ id, skill_id, recto: 'r', verso: 'v', review_status: 'brouillon' })
+  const sup = (id: string, skill_id: string) => ({ id, skill_id, title: id, contexte: '', questions: [] })
+  const avecDefis = {
+    ...contenu,
+    flashcards: [defi('FC-N006-01', 'N006'), defi('FC-N039-01', 'N039')],
+    superExercises: [sup('SX-N006-01', 'N006'), sup('SX-N039-01', 'N039')],
+  } as unknown as ContenuPedagogique
+
+  it('la recherche ne lit que les cartes et super exercices des notions du parcours', () => {
+    installerContenu(avecDefis)
+    expect(flashcards.map((f) => f.id)).toEqual(['FC-N006-01', 'FC-N039-01'])
+    appliquerParcours({ parcours: 'techno', std2a: false })
+    expect(flashcards.map((f) => f.id)).toEqual(['FC-N006-01'])
+    expect(superExercises.map((sx) => sx.id)).toEqual(['SX-N006-01'])
+    // Par la competence, on garde l'acces direct (on n'y arrive que si elle est visible).
+    expect(getFlashcardsForSkill('N039')).toHaveLength(1)
   })
 })
