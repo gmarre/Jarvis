@@ -1,0 +1,104 @@
+{
+  "id": "SX-N041-01",
+  "skill_id": "N041",
+  "skill_ids": [
+    "N041",
+    "P036",
+    "E036"
+  ],
+  "school_level": "1ere",
+  "title": "Le café de Noé",
+  "contexte": "Le café contient de la caféine, qui peut empêcher de dormir. Après une boisson, la quantité de caféine dans le corps diminue peu à peu : chez Noé, elle est **divisée par 2 toutes les 5 heures**.\n\nOn modélise cette baisse par une fonction exponentielle : en $x$ périodes de 5 heures, la quantité est multipliée par $0{,}5^x$, même si $x$ n'est pas un entier. Quand on boit plusieurs boissons, les quantités qui restent s'ajoutent. On considère que la caféine passe dans le corps dès que l'on boit.\n\nÀ 7 h 30, Noé boit une tasse de 125 mL de café, qui contient 90 mg de caféine. Il n'avait plus de caféine dans le corps.\n\nSa tante Léa est enceinte de huit mois. Chez elle, la caféine part plus lentement : sa quantité est divisée par 2 toutes les 10 heures.\n\nPour un adolescent, il est conseillé de ne pas dépasser 3 mg de caféine par jour et par kilogramme de masse corporelle. Noé pèse 56 kg et mesure 1,72 m.\n\nUne boisson énergisante contient 32 mg de caféine pour 100 mL. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P036",
+      "statement": "Pour un même volume, combien de fois plus de caféine le café de Noé contient-il que la boisson énergisante ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2.25,
+        "accepted": [
+          "2,25 fois",
+          "2,25 fois plus",
+          "× 2,25",
+          "x 2,25",
+          "2,25 fois plus de caféine"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Café : 90 mg pour 125 mL, soit $90 \\div 125 = 0{,}72$ mg par mL.",
+        "Boisson énergisante : 32 mg pour 100 mL, soit 0,32 mg par mL.",
+        "$0{,}72 \\div 0{,}32 = 2{,}25$ : pour un même volume, le café contient **2,25 fois** plus de caféine."
+      ],
+      "hint": "La tasse et les 100 mL de boisson n'ont pas le même volume : que peut-on comparer ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E036",
+      "statement": "Quel pourcentage de la quantité conseillée au maximum pour une journée cette tasse de café représente-t-elle pour Noé ? Arrondis au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 53.6,
+        "tolerance": 0.05,
+        "unit": "%",
+        "accepted": [
+          "53,6 pour cent",
+          "0,536"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Quantité maximale conseillée pour Noé : $3 \\times 56 = 168$ mg par jour.",
+        "$\\dfrac{90}{168} \\approx 0{,}5357$ : la tasse représente environ **53,6 %** de cette quantité."
+      ],
+      "hint": "Quelle est la quantité maximale conseillée pour Noé ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N041",
+      "statement": "Léa boit la même tasse de café que Noé, à la même heure. Elle non plus n'avait plus de caféine dans le corps, et ils ne boivent rien d'autre. À 13 h, combien de milligrammes de caféine Léa a-t-elle dans le corps de plus que Noé ? Arrondis au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 19.5,
+        "unit": "mg",
+        "tolerance": 0.05
+      },
+      "points": 3,
+      "solution_steps": [
+        "De 7 h 30 à 13 h, il s'écoule 5 h 30 min, soit 5,5 h.",
+        "Pour Noé, une période dure 5 h : cela fait $5{,}5 \\div 5 = 1{,}1$ période. Il lui reste $90 \\times 0{,}5^{1{,}1} \\approx 41{,}99$ mg.",
+        "Pour Léa, une période dure 10 h : cela fait $5{,}5 \\div 10 = 0{,}55$ période. Il lui reste $90 \\times 0{,}5^{0{,}55} \\approx 61{,}47$ mg.",
+        "$61{,}47 - 41{,}99 = 19{,}48$ : Léa a environ **19,5 mg** de caféine de plus que Noé."
+      ],
+      "hint": "Combien de périodes se sont écoulées pour Noé ? Et pour Léa ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "N041",
+      "statement": "Finalement, Noé veut boire un thé à 16 h 30, et avoir au plus 35 mg de caféine en tout dans le corps à 23 h. Combien de milligrammes de caféine ce thé peut-il contenir au maximum ? Garde les valeurs de la calculatrice et donne le plus grand nombre entier possible.",
+      "type": "numerique",
+      "answer": {
+        "value": 60,
+        "unit": "mg",
+        "accepted": [
+          "au plus 60 mg",
+          "au maximum 60 mg",
+          "60 mg au maximum"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "À 23 h, le café date de 15 h 30 min, soit $15{,}5 \\div 5 = 3{,}1$ périodes. Il en reste $90 \\times 0{,}5^{3{,}1} \\approx 10{,}5$ mg.",
+        "Le thé peut donc laisser au plus $35 - 10{,}5 = 24{,}5$ mg à 23 h.",
+        "De 16 h 30 à 23 h, il s'écoule 6,5 h, soit $6{,}5 \\div 5 = 1{,}3$ période : si le thé contient $t$ mg, il en reste $t \\times 0{,}5^{1{,}3}$.",
+        "On veut $t \\times 0{,}5^{1{,}3} \\leqslant 24{,}5$, soit $t \\leqslant \\dfrac{24{,}5}{0{,}5^{1{,}3}}$, environ 60,3. Le thé peut contenir au maximum **60 mg** de caféine. Avec 61 mg, Noé dépasserait 35 mg."
+      ],
+      "hint": "À 23 h, la caféine du café a-t-elle disparu ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Les fonctions exponentielles sont présentées comme un prolongement des suites géométriques de raison positive à des valeurs non entières positives."
+}

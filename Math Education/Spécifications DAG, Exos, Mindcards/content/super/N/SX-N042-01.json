@@ -1,0 +1,103 @@
+{
+  "id": "SX-N042-01",
+  "skill_id": "N042",
+  "skill_ids": [
+    "N042",
+    "G040",
+    "E005"
+  ],
+  "school_level": "1ere",
+  "title": "L'herbier de posidonie",
+  "contexte": "La posidonie est une plante qui forme de grandes prairies sous la Méditerranée. Elle a besoin de lumière. Or l'eau absorbe la lumière : à $x$ mètres de profondeur, il reste une part $a^x$ de la lumière entrée dans l'eau, où $a$ dépend de la clarté de l'eau.\n\nDans une baie, l'eau est trouble aujourd'hui : $a = 0{,}9$. Avec une nouvelle station d'épuration, elle serait plus claire : $a = 0{,}925$.\n\nLa posidonie vit seulement là où il reste **au moins 11 %** de la lumière entrée dans l'eau.\n\nLe fond de la baie descend régulièrement : quand on s'éloigne de 20 m de la plage, la profondeur augmente de 1 m. La baie s'étend sur 1,8 km le long de la côte.\n\nLes bateaux de passage abîment la posidonie avec leur ancre. L'eau de la baie est à 24 °C en été. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G040",
+      "statement": "Un bateau jette l'ancre à un endroit du fond situé à 240 m de la plage (distance comptée à la surface). Sa chaîne de 25 m est tendue en ligne droite entre l'ancre et la surface. Le bateau fait un tour complet autour de l'ancre. Quelle est l'aire du disque qu'il entoure, à la surface de l'eau ? Arrondis à la dizaine de mètres carrés.",
+      "type": "numerique",
+      "answer": {
+        "value": 1510,
+        "tolerance": 5,
+        "unit": "m²"
+      },
+      "points": 2,
+      "solution_steps": [
+        "La profondeur augmente de 1 m tous les 20 m : à 240 m de la plage, elle est de $240 \\div 20 = 12$ m.",
+        "L'ancre, le point de la surface situé juste au-dessus et le bateau forment un triangle rectangle d'hypoténuse 25 m. Le rayon $r$ du disque vérifie $r^2 = 25^2 - 12^2 = 481$.",
+        "L'aire du disque est $\\pi \\times r^2 = 481\\pi$, environ 1 511,1 : à la dizaine près, **1 510 m²**."
+      ],
+      "hint": "Dessine le bateau, l'ancre et le point de la surface juste au-dessus de l'ancre."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E005",
+      "statement": "Dans cette baie, un hectare de posidonie stocke 0,7 tonne de carbone par an (1 ha = 10 000 m²). Quelle masse de carbone stocke en un an la partie de l'herbier située entre 5 m et 18 m de profondeur, sur toute la longueur de la baie ? On compte les distances à la surface.",
+      "type": "numerique",
+      "answer": {
+        "value": 32.76,
+        "unit": "t",
+        "accepted": [
+          "32,76 tonnes",
+          "32,76 tonnes par an",
+          "32,76 t/an",
+          "32,76 t par an",
+          "32,76 tonnes/an",
+          "32,76 tonnes de carbone",
+          "32 760 kg",
+          "32760 kg",
+          "32,76 t de carbone"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "De 5 m à 18 m, la profondeur augmente de 13 m. 1 m de profondeur correspond à 20 m de distance : la bande a une largeur de $13 \\times 20 = 260$ m.",
+        "1,8 km = 1 800 m : son aire est $260 \\times 1\\,800 = 468\\,000$ m², soit 46,8 ha.",
+        "$46{,}8 \\times 0{,}7 = 32{,}76$ : cette partie de l'herbier stocke **32,76 tonnes** de carbone par an."
+      ],
+      "hint": "Quelle est la largeur de la bande de posidonie ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N042",
+      "statement": "Aujourd'hui, un robot descend dans la baie et mesure la lumière à chaque mètre. La lumière vaut 1 250 unités au-dessus de l'eau, mais la surface en renvoie 8 % vers le ciel : le reste entre dans l'eau. Quelle est la première mesure inférieure à 250 unités ? Arrondis à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 237,
+        "tolerance": 0.5,
+        "accepted": [
+          "237 unités"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La lumière entrée dans l'eau vaut $0{,}92 \\times 1\\,250 = 1\\,150$ unités. À $x$ mètres, il en reste $1\\,150 \\times 0{,}9^x$.",
+        "$0 < 0{,}9 < 1$ : cette fonction est décroissante. On cherche le premier entier pour lequel elle passe sous 250.",
+        "À 14 m : environ 263,1. À 15 m : environ 236,8. La première mesure inférieure à 250 est d'environ **237 unités**."
+      ],
+      "hint": "Quelle quantité de lumière entre vraiment dans l'eau ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "N042",
+      "statement": "Aujourd'hui, la posidonie pousse jusqu'à la plus grande profondeur où elle peut vivre. De combien de mètres l'herbier pourrait-il s'étendre vers le large avec la station d'épuration ? On compte à la surface. Cherche les profondeurs au dixième de mètre, et arrondis le résultat à la dizaine de mètres.",
+      "type": "numerique",
+      "answer": {
+        "value": 150,
+        "tolerance": 5,
+        "unit": "m"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Aujourd'hui, la posidonie vit là où $0{,}9^x \\geqslant 0{,}11$. À la calculatrice : $0{,}9^{20{,}9} \\approx 0{,}1106$ et $0{,}9^{21} \\approx 0{,}1094$. La limite est à environ 20,9 m de profondeur.",
+        "Avec la station : $0{,}925^{28{,}3} \\approx 0{,}1101$ et $0{,}925^{28{,}4} \\approx 0{,}1093$. La limite est à environ 28,3 m.",
+        "L'herbier gagne environ $28{,}3 - 20{,}9 = 7{,}4$ m de profondeur. 1 m de profondeur correspond à 20 m de distance : $7{,}4 \\times 20 = 148$.",
+        "L'herbier pourrait s'étendre d'environ **150 m** vers le large."
+      ],
+      "hint": "Jusqu'à quelle profondeur la posidonie peut-elle vivre aujourd'hui ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Les professeurs peuvent mettre en parallèle le sens de variation des fonctions exponentielles et celui des suites géométriques."
+}

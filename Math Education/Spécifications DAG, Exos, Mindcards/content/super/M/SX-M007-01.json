@@ -1,0 +1,118 @@
+{
+  "id": "SX-M007-01",
+  "skill_id": "M007",
+  "skill_ids": [
+    "M007",
+    "P033",
+    "F075"
+  ],
+  "school_level": "1ere",
+  "title": "Le chapiteau de la troupe",
+  "contexte": "Une troupe achète un chapiteau d'occasion à 21 600 €. Vu de dessus, c'est un disque de 17 m de diamètre. Son mât central mesure 8 m.\n\nPour le payer, elle emprunte les 21 600 € et rembourse en 48 mois. À la fin de chaque mois, elle verse :\n- une part de la somme empruntée, la même chaque mois : 450 € ;\n- des intérêts : 0,4 % de la somme qu'elle doit encore juste avant ce versement.\n\nLe premier mois, les intérêts sont donc calculés sur 21 600 €.\n\nLa banque permet de tout rembourser plus tôt. Il faut alors payer des frais : 1 % de la somme remboursée en avance.\n\nQuand elle ne joue pas, la troupe loue le chapiteau 720 € par jour à d'autres associations. Chaque jour de location lui coûte 90 € de montage et de nettoyage. L'assurance coûte 1 140 € par an. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P033",
+      "statement": "Combien le chapiteau a-t-il coûté par mètre carré de surface au sol ? Arrondis au dixième d'euro.",
+      "type": "numerique",
+      "answer": {
+        "value": 95.2,
+        "tolerance": 0.05,
+        "unit": "€",
+        "accepted": [
+          "95,2 €/m²",
+          "95,20 €",
+          "95,2 € par m²",
+          "95,2 euros par m²",
+          "95,2 euros/m²",
+          "95,20 €/m²",
+          "95,20 € par m²",
+          "95,2 € par mètre carré",
+          "95,20"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le diamètre est 17 m, donc le rayon est 8,5 m.",
+        "Aire au sol : $\\pi \\times 8{,}5^2 = 72{,}25\\pi$ m², environ 227 m².",
+        "$\\dfrac{21\\,600}{72{,}25\\pi} \\approx 95{,}16$ : environ **95,2 € par m²**."
+      ],
+      "hint": "Quelle est l'aire du disque ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "F075",
+      "statement": "Combien de jours par an, au minimum, la troupe doit-elle louer le chapiteau pour payer l'assurance et les parts de 450 € de l'année, sans compter les intérêts ?",
+      "type": "numerique",
+      "answer": {
+        "value": 11,
+        "unit": "jours",
+        "accepted": [
+          "11 jours par an",
+          "11 jours/an",
+          "au moins 11 jours",
+          "au minimum 11 jours",
+          "11 jours minimum",
+          "11 jours au minimum"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "À payer en un an : $12 \\times 450 + 1\\,140 = 6\\,540$ €.",
+        "Un jour de location rapporte $720 - 90 = 630$ €. Avec $x$ jours, il faut $630x \\geqslant 6\\,540$, soit $x \\geqslant \\dfrac{6\\,540}{630}$, environ 10,4.",
+        "Il faut au moins **11 jours** de location. Avec 10 jours, il manquerait 240 €."
+      ],
+      "hint": "Écris ce que la troupe doit payer, et ce qu'elle gagne avec $x$ jours de location."
+    },
+    {
+      "key": "q3",
+      "skill_id": "M007",
+      "statement": "Quel est le total des intérêts versés pendant la deuxième année, du 13e au 24e mois ?",
+      "type": "numerique",
+      "answer": {
+        "value": 658.8,
+        "unit": "€",
+        "accepted": [
+          "658,80",
+          "658,80 €",
+          "658,80 euros"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Juste avant le 13e versement, la troupe a déjà remboursé 12 parts : elle doit $21\\,600 - 12 \\times 450 = 16\\,200$ €. Intérêts du 13e mois : $0{,}004 \\times 16\\,200 = 64{,}8$ €.",
+        "Chaque mois, elle doit 450 € de moins : les intérêts baissent de $0{,}004 \\times 450 = 1{,}8$ €. Ils forment une suite arithmétique de raison $-1{,}8$.",
+        "Du 13e au 24e mois, il y a 12 termes. Le dernier vaut $64{,}8 - 11 \\times 1{,}8 = 45$ €.",
+        "Total : $12 \\times \\dfrac{64{,}8 + 45}{2} = 658{,}8$, soit **658,80 €**."
+      ],
+      "hint": "De combien les intérêts changent-ils d'un mois au suivant ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "M007",
+      "statement": "Juste après le 30e versement, la troupe rembourse d'un coup tout ce qu'elle doit encore, et paie les frais. Combien économise-t-elle en tout, par rapport au prêt mené jusqu'au bout ?",
+      "type": "numerique",
+      "answer": {
+        "value": 226.8,
+        "unit": "€",
+        "accepted": [
+          "226,80",
+          "226,80 €",
+          "226,80 euros"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Après 30 versements, il reste 18 parts à rembourser : $18 \\times 450 = 8\\,100$ €. Les frais valent 1 % de cette somme, soit 81 €.",
+        "La troupe évite les intérêts des 18 derniers mois. Le 31e mois, ils auraient été de $0{,}004 \\times 8\\,100 = 32{,}4$ € ; le dernier mois, de $0{,}004 \\times 450 = 1{,}8$ €.",
+        "Intérêts évités : $18 \\times \\dfrac{32{,}4 + 1{,}8}{2} = 307{,}8$ €. On peut aussi écrire $1{,}8 \\times (1 + 2 + \\ldots + 18)$.",
+        "Économie : $307{,}8 - 81 = 226{,}8$, soit **226,80 €**."
+      ],
+      "hint": "Quels versements d'intérêts la troupe n'aura-t-elle plus à faire ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Calcul de 1 + 2 + … + 𝑛."
+}

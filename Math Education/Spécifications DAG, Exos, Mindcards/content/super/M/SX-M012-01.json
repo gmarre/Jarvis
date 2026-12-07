@@ -1,0 +1,112 @@
+{
+  "id": "SX-M012-01",
+  "skill_id": "M012",
+  "skill_ids": [
+    "M012",
+    "E039",
+    "P036"
+  ],
+  "school_level": "1ere",
+  "title": "Le robot de traite",
+  "contexte": "Un éleveur de 70 vaches achète un robot de traite. Une aide publique paie 36 % du prix du robot et sa coopérative paie 4 000 €. L'éleveur paie le reste : 120 000 €.\n\nIl compte garder le robot entre 1 et 15 ans. Plus le robot vieillit, plus son entretien coûte cher. Au bout de $n$ années, l'éleveur aura dépensé en tout, achat et entretien compris, $C(n) = 800n^2 + 2\\,650n + 120\\,000$ euros. Son **coût moyen par an** est alors $m_n = \\dfrac{C(n)}{n}$.\n\nChaque vache donne en moyenne 8 200 L de lait par an. L'éleveur peut agrandir son troupeau, de 30 vaches au plus. Mais le robot s'occuperait alors moins souvent de chaque vache : pour chaque vache ajoutée, **toutes les vaches** du troupeau, anciennes et nouvelles, donneraient 80 L de moins par an.\n\nLe robot pèse 1 900 kg. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E039",
+      "statement": "Quel est le montant de l'aide publique ?",
+      "type": "numerique",
+      "answer": {
+        "value": 69750,
+        "unit": "€"
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'aide paie 36 % du prix : la coopérative et l'éleveur paient les 64 % restants, soit $4\\,000 + 120\\,000 = 124\\,000$ €.",
+        "Le prix du robot est $\\dfrac{124\\,000}{0{,}64} = 193\\,750$ €.",
+        "L'aide vaut $0{,}36 \\times 193\\,750 = 69\\,750$, soit **69 750 €**."
+      ],
+      "hint": "Quel pourcentage du prix l'aide ne paie-t-elle pas ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P036",
+      "statement": "L'éleveur garde ses 70 vaches. Pendant les cinq premières années, combien le robot coûte-t-il à l'éleveur, achat compris, pour 1 000 L de lait ? Arrondis au dixième d'euro.",
+      "type": "numerique",
+      "answer": {
+        "value": 53.4,
+        "tolerance": 0.05,
+        "unit": "€",
+        "accepted": [
+          "53,40 €",
+          "53,4 € pour 1 000 L",
+          "53,4 €/1 000 L",
+          "53,4 euros pour 1 000 L",
+          "53,40"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Dépense en 5 ans : $C(5) = 800 \\times 25 + 2\\,650 \\times 5 + 120\\,000 = 153\\,250$ €.",
+        "Lait produit en 5 ans : $70 \\times 8\\,200 \\times 5 = 2\\,870\\,000$ L, soit 2 870 fois 1 000 L.",
+        "$\\dfrac{153\\,250}{2\\,870} \\approx 53{,}40$ : environ **53,4 € pour 1 000 L**."
+      ],
+      "hint": "Quelle quantité de lait le troupeau donne-t-il pendant ces années ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "M012",
+      "statement": "En choisissant bien le nombre de vaches à ajouter, quelle quantité de lait le troupeau peut-il donner au maximum en un an, en litres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 595120,
+        "unit": "L",
+        "accepted": [
+          "595 120 L par an",
+          "595 120 L/an",
+          "595 120 litres par an",
+          "595,12 m³"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Avec $k$ vaches de plus, il y a $70 + k$ vaches, et chacune donne $8\\,200 - 80k$ litres. Le troupeau donne $t_k = (70 + k)(8\\,200 - 80k) = -80k^2 + 2\\,600k + 574\\,000$ litres.",
+        "$t_{k+1} - t_k = -80(2k + 1) + 2\\,600 = 2\\,520 - 160k$. Cette différence est positive pour $k \\leqslant 15$ et négative pour $k \\geqslant 16$, car $2\\,520 \\div 160 = 15{,}75$.",
+        "La suite augmente jusqu'au rang 16, puis diminue. $t_{16} = 86 \\times 6\\,920 = 595\\,120$ : le troupeau peut donner au maximum **595 120 L** par an."
+      ],
+      "hint": "Écris la quantité de lait du troupeau avec $k$ vaches de plus."
+    },
+    {
+      "key": "q4",
+      "skill_id": "M012",
+      "statement": "L'éleveur changera de robot au bout du nombre entier d'années qui rend son coût moyen par an le plus bas. Quel sera ce coût moyen, en euros par an ?",
+      "type": "numerique",
+      "answer": {
+        "value": 22250,
+        "accepted": [
+          "22 250 €",
+          "22250 €",
+          "22 250 € par an",
+          "22250 € par an",
+          "22 250 €/an",
+          "22250 €/an",
+          "22 250 euros",
+          "22250 euros",
+          "22 250 euros par an",
+          "22 250,00 €"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "$m_n = 800n + 2\\,650 + \\dfrac{120\\,000}{n}$.",
+        "$m_{n+1} - m_n = 800 + \\dfrac{120\\,000}{n + 1} - \\dfrac{120\\,000}{n} = 800 - \\dfrac{120\\,000}{n(n + 1)}$.",
+        "Cette différence est positive quand $n(n + 1) > 150$. Or $11 \\times 12 = 132$ et $12 \\times 13 = 156$ : $m_{n+1} < m_n$ pour $n \\leqslant 11$, et $m_{n+1} > m_n$ pour $n \\geqslant 12$.",
+        "La suite diminue jusqu'au rang 12, puis augmente. $m_{12} = 9\\,600 + 2\\,650 + 10\\,000 = 22\\,250$ : le coût moyen le plus bas est **22 250 € par an**."
+      ],
+      "hint": "Le coût moyen baisse-t-il encore quand on garde le robot un an de plus ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Sens de variation d’une suite."
+}

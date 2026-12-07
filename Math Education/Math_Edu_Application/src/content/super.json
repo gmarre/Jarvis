@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 589
+    "total_super": 596
   },
   "super": [
     {
@@ -63926,6 +63926,124 @@
       "programme_ref": "Suites arithmétiques : exemples, définition, calcul du terme général. Lien avec l’étude d’évolutions successives à accroissements constants. Lien avec les fonctions affines."
     },
     {
+      "id": "SX-M007-01",
+      "skill_id": "M007",
+      "skill_ids": [
+        "M007",
+        "P033",
+        "F075"
+      ],
+      "school_level": "1ere",
+      "title": "Le chapiteau de la troupe",
+      "contexte": "Une troupe achète un chapiteau d'occasion à 21 600 €. Vu de dessus, c'est un disque de 17 m de diamètre. Son mât central mesure 8 m.\n\nPour le payer, elle emprunte les 21 600 € et rembourse en 48 mois. À la fin de chaque mois, elle verse :\n- une part de la somme empruntée, la même chaque mois : 450 € ;\n- des intérêts : 0,4 % de la somme qu'elle doit encore juste avant ce versement.\n\nLe premier mois, les intérêts sont donc calculés sur 21 600 €.\n\nLa banque permet de tout rembourser plus tôt. Il faut alors payer des frais : 1 % de la somme remboursée en avance.\n\nQuand elle ne joue pas, la troupe loue le chapiteau 720 € par jour à d'autres associations. Chaque jour de location lui coûte 90 € de montage et de nettoyage. L'assurance coûte 1 140 € par an. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P033",
+          "statement": "Combien le chapiteau a-t-il coûté par mètre carré de surface au sol ? Arrondis au dixième d'euro.",
+          "type": "numerique",
+          "answer": {
+            "value": 95.2,
+            "tolerance": 0.05,
+            "unit": "€",
+            "accepted": [
+              "95,2 €/m²",
+              "95,20 €",
+              "95,2 € par m²",
+              "95,2 euros par m²",
+              "95,2 euros/m²",
+              "95,20 €/m²",
+              "95,20 € par m²",
+              "95,2 € par mètre carré",
+              "95,20"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le diamètre est 17 m, donc le rayon est 8,5 m.",
+            "Aire au sol : $\\pi \\times 8{,}5^2 = 72{,}25\\pi$ m², environ 227 m².",
+            "$\\dfrac{21\\,600}{72{,}25\\pi} \\approx 95{,}16$ : environ **95,2 € par m²**."
+          ],
+          "hint": "Quelle est l'aire du disque ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "F075",
+          "statement": "Combien de jours par an, au minimum, la troupe doit-elle louer le chapiteau pour payer l'assurance et les parts de 450 € de l'année, sans compter les intérêts ?",
+          "type": "numerique",
+          "answer": {
+            "value": 11,
+            "unit": "jours",
+            "accepted": [
+              "11 jours par an",
+              "11 jours/an",
+              "au moins 11 jours",
+              "au minimum 11 jours",
+              "11 jours minimum",
+              "11 jours au minimum"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "À payer en un an : $12 \\times 450 + 1\\,140 = 6\\,540$ €.",
+            "Un jour de location rapporte $720 - 90 = 630$ €. Avec $x$ jours, il faut $630x \\geqslant 6\\,540$, soit $x \\geqslant \\dfrac{6\\,540}{630}$, environ 10,4.",
+            "Il faut au moins **11 jours** de location. Avec 10 jours, il manquerait 240 €."
+          ],
+          "hint": "Écris ce que la troupe doit payer, et ce qu'elle gagne avec $x$ jours de location."
+        },
+        {
+          "key": "q3",
+          "skill_id": "M007",
+          "statement": "Quel est le total des intérêts versés pendant la deuxième année, du 13e au 24e mois ?",
+          "type": "numerique",
+          "answer": {
+            "value": 658.8,
+            "unit": "€",
+            "accepted": [
+              "658,80",
+              "658,80 €",
+              "658,80 euros"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Juste avant le 13e versement, la troupe a déjà remboursé 12 parts : elle doit $21\\,600 - 12 \\times 450 = 16\\,200$ €. Intérêts du 13e mois : $0{,}004 \\times 16\\,200 = 64{,}8$ €.",
+            "Chaque mois, elle doit 450 € de moins : les intérêts baissent de $0{,}004 \\times 450 = 1{,}8$ €. Ils forment une suite arithmétique de raison $-1{,}8$.",
+            "Du 13e au 24e mois, il y a 12 termes. Le dernier vaut $64{,}8 - 11 \\times 1{,}8 = 45$ €.",
+            "Total : $12 \\times \\dfrac{64{,}8 + 45}{2} = 658{,}8$, soit **658,80 €**."
+          ],
+          "hint": "De combien les intérêts changent-ils d'un mois au suivant ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "M007",
+          "statement": "Juste après le 30e versement, la troupe rembourse d'un coup tout ce qu'elle doit encore, et paie les frais. Combien économise-t-elle en tout, par rapport au prêt mené jusqu'au bout ?",
+          "type": "numerique",
+          "answer": {
+            "value": 226.8,
+            "unit": "€",
+            "accepted": [
+              "226,80",
+              "226,80 €",
+              "226,80 euros"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Après 30 versements, il reste 18 parts à rembourser : $18 \\times 450 = 8\\,100$ €. Les frais valent 1 % de cette somme, soit 81 €.",
+            "La troupe évite les intérêts des 18 derniers mois. Le 31e mois, ils auraient été de $0{,}004 \\times 8\\,100 = 32{,}4$ € ; le dernier mois, de $0{,}004 \\times 450 = 1{,}8$ €.",
+            "Intérêts évités : $18 \\times \\dfrac{32{,}4 + 1{,}8}{2} = 307{,}8$ €. On peut aussi écrire $1{,}8 \\times (1 + 2 + \\ldots + 18)$.",
+            "Économie : $307{,}8 - 81 = 226{,}8$, soit **226,80 €**."
+          ],
+          "hint": "Quels versements d'intérêts la troupe n'aura-t-elle plus à faire ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Calcul de 1 + 2 + … + 𝑛."
+    },
+    {
       "id": "SX-M010-01",
       "skill_id": "M010",
       "skill_ids": [
@@ -64024,6 +64142,330 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Suites géométriques : exemples, définition, calcul du terme général. Lien avec l’étude d’évolutions successives à taux constant."
+    },
+    {
+      "id": "SX-M011-01",
+      "skill_id": "M011",
+      "skill_ids": [
+        "M011",
+        "E016",
+        "K048"
+      ],
+      "school_level": "1ere",
+      "title": "La cagnotte du refuge",
+      "contexte": "Un refuge pour animaux ouvre une cagnotte en ligne pendant 30 jours. Le premier jour, 250 dons arrivent, pour un total de 8 400 €. Parmi eux, deux dons viennent d'entreprises : l'un de 650 €, l'autre de 434 €.\n\nLe site garde 4 % des sommes données, plus 0,25 € par don. Il verse le reste au refuge.\n\nLe refuge étudie les sommes données chaque jour, avant ce que garde le site. Comme souvent, elles diminuent vite : chaque jour, la somme donnée baisse de 12 % par rapport à la veille.\n\nPour relancer les dons, le refuge prépare une vidéo. Il pense que, si elle est publiée le 15e jour, la somme donnée chaque jour, du 15e au 30e jour compris, sera le triple de ce qu'elle aurait été sans vidéo.\n\nLe refuge accueille 85 chiens. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E016",
+          "statement": "Combien le site verse-t-il au refuge pour les dons du premier jour ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8001.5,
+            "unit": "€",
+            "accepted": [
+              "8 001,50 €",
+              "8001,50 €",
+              "8 001,50",
+              "8001,50",
+              "8 001,50 euros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le site garde 4 % : il reste $0{,}96 \\times 8\\,400 = 8\\,064$ €.",
+            "Il garde aussi 0,25 € pour chacun des 250 dons : $250 \\times 0{,}25 = 62{,}5$ €.",
+            "$8\\,064 - 62{,}5 = 8\\,001{,}5$ : le site verse **8 001,50 €**."
+          ],
+          "hint": "Le site se paie de deux façons : lesquelles ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "K048",
+          "statement": "Le premier jour, quel a été le montant moyen d'un don, sans compter ceux des deux entreprises ?",
+          "type": "numerique",
+          "answer": {
+            "value": 29.5,
+            "unit": "€",
+            "accepted": [
+              "29,50 €",
+              "29,50",
+              "29,50 euros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les deux entreprises ont donné $650 + 434 = 1\\,084$ €.",
+            "Les autres dons font $8\\,400 - 1\\,084 = 7\\,316$ €, pour $250 - 2 = 248$ dons.",
+            "$\\dfrac{7\\,316}{248} = 29{,}5$ : un don était en moyenne de **29,50 €**."
+          ],
+          "hint": "Combien de dons reste-t-il quand on retire ceux des entreprises ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "M011",
+          "statement": "Sans vidéo, quel pourcentage de la somme donnée en 30 jours serait donné pendant les 7 premiers jours ? Arrondis au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 60.4,
+            "tolerance": 0.05,
+            "unit": "%",
+            "accepted": [
+              "60,4 pour cent",
+              "0,604"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Les sommes données chaque jour forment une suite géométrique de premier terme 8 400 et de raison $1 - 0{,}12 = 0{,}88$.",
+            "Les 7 premiers jours : $8\\,400 \\times \\dfrac{1 - 0{,}88^7}{1 - 0{,}88}$, environ 41 393 €. Les 30 jours : $8\\,400 \\times \\dfrac{1 - 0{,}88^{30}}{1 - 0{,}88}$, environ 68 488 €.",
+            "On divise la première somme par la seconde : $\\dfrac{1 - 0{,}88^7}{1 - 0{,}88^{30}} \\approx 0{,}6044$. Les 7 premiers jours apporteraient environ **60,4 %** de la somme."
+          ],
+          "hint": "Quelles sont les deux sommes à comparer ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "M011",
+          "statement": "Le refuge publie la vidéo le 15e jour, et tout se passe comme prévu. Quelle somme totale est donnée pendant les 30 jours ? Garde les valeurs de la calculatrice et arrondis seulement à la fin, à l'euro.",
+          "type": "numerique",
+          "answer": {
+            "value": 88846,
+            "tolerance": 0.5,
+            "unit": "€"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Du 1er au 14e jour, il y a 14 termes : $8\\,400 \\times \\dfrac{1 - 0{,}88^{14}}{1 - 0{,}88}$, environ 58 308,90 €.",
+            "Du 15e au 30e jour, il y a 16 termes. Sans vidéo, le premier serait $8\\,400 \\times 0{,}88^{14}$, et leur somme $8\\,400 \\times 0{,}88^{14} \\times \\dfrac{1 - 0{,}88^{16}}{1 - 0{,}88}$, environ 10 179,01 €.",
+            "La vidéo triple chacun de ces termes, donc leur somme : environ 30 537,03 €.",
+            "En tout : environ 88 845,93, soit **88 846 €**."
+          ],
+          "hint": "Que change la vidéo, et pour quels jours ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Calcul de 1 + 𝑞 + … + 𝑞𝑛."
+    },
+    {
+      "id": "SX-M012-01",
+      "skill_id": "M012",
+      "skill_ids": [
+        "M012",
+        "E039",
+        "P036"
+      ],
+      "school_level": "1ere",
+      "title": "Le robot de traite",
+      "contexte": "Un éleveur de 70 vaches achète un robot de traite. Une aide publique paie 36 % du prix du robot et sa coopérative paie 4 000 €. L'éleveur paie le reste : 120 000 €.\n\nIl compte garder le robot entre 1 et 15 ans. Plus le robot vieillit, plus son entretien coûte cher. Au bout de $n$ années, l'éleveur aura dépensé en tout, achat et entretien compris, $C(n) = 800n^2 + 2\\,650n + 120\\,000$ euros. Son **coût moyen par an** est alors $m_n = \\dfrac{C(n)}{n}$.\n\nChaque vache donne en moyenne 8 200 L de lait par an. L'éleveur peut agrandir son troupeau, de 30 vaches au plus. Mais le robot s'occuperait alors moins souvent de chaque vache : pour chaque vache ajoutée, **toutes les vaches** du troupeau, anciennes et nouvelles, donneraient 80 L de moins par an.\n\nLe robot pèse 1 900 kg. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E039",
+          "statement": "Quel est le montant de l'aide publique ?",
+          "type": "numerique",
+          "answer": {
+            "value": 69750,
+            "unit": "€"
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'aide paie 36 % du prix : la coopérative et l'éleveur paient les 64 % restants, soit $4\\,000 + 120\\,000 = 124\\,000$ €.",
+            "Le prix du robot est $\\dfrac{124\\,000}{0{,}64} = 193\\,750$ €.",
+            "L'aide vaut $0{,}36 \\times 193\\,750 = 69\\,750$, soit **69 750 €**."
+          ],
+          "hint": "Quel pourcentage du prix l'aide ne paie-t-elle pas ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "P036",
+          "statement": "L'éleveur garde ses 70 vaches. Pendant les cinq premières années, combien le robot coûte-t-il à l'éleveur, achat compris, pour 1 000 L de lait ? Arrondis au dixième d'euro.",
+          "type": "numerique",
+          "answer": {
+            "value": 53.4,
+            "tolerance": 0.05,
+            "unit": "€",
+            "accepted": [
+              "53,40 €",
+              "53,4 € pour 1 000 L",
+              "53,4 €/1 000 L",
+              "53,4 euros pour 1 000 L",
+              "53,40"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Dépense en 5 ans : $C(5) = 800 \\times 25 + 2\\,650 \\times 5 + 120\\,000 = 153\\,250$ €.",
+            "Lait produit en 5 ans : $70 \\times 8\\,200 \\times 5 = 2\\,870\\,000$ L, soit 2 870 fois 1 000 L.",
+            "$\\dfrac{153\\,250}{2\\,870} \\approx 53{,}40$ : environ **53,4 € pour 1 000 L**."
+          ],
+          "hint": "Quelle quantité de lait le troupeau donne-t-il pendant ces années ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "M012",
+          "statement": "En choisissant bien le nombre de vaches à ajouter, quelle quantité de lait le troupeau peut-il donner au maximum en un an, en litres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 595120,
+            "unit": "L",
+            "accepted": [
+              "595 120 L par an",
+              "595 120 L/an",
+              "595 120 litres par an",
+              "595,12 m³"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Avec $k$ vaches de plus, il y a $70 + k$ vaches, et chacune donne $8\\,200 - 80k$ litres. Le troupeau donne $t_k = (70 + k)(8\\,200 - 80k) = -80k^2 + 2\\,600k + 574\\,000$ litres.",
+            "$t_{k+1} - t_k = -80(2k + 1) + 2\\,600 = 2\\,520 - 160k$. Cette différence est positive pour $k \\leqslant 15$ et négative pour $k \\geqslant 16$, car $2\\,520 \\div 160 = 15{,}75$.",
+            "La suite augmente jusqu'au rang 16, puis diminue. $t_{16} = 86 \\times 6\\,920 = 595\\,120$ : le troupeau peut donner au maximum **595 120 L** par an."
+          ],
+          "hint": "Écris la quantité de lait du troupeau avec $k$ vaches de plus."
+        },
+        {
+          "key": "q4",
+          "skill_id": "M012",
+          "statement": "L'éleveur changera de robot au bout du nombre entier d'années qui rend son coût moyen par an le plus bas. Quel sera ce coût moyen, en euros par an ?",
+          "type": "numerique",
+          "answer": {
+            "value": 22250,
+            "accepted": [
+              "22 250 €",
+              "22250 €",
+              "22 250 € par an",
+              "22250 € par an",
+              "22 250 €/an",
+              "22250 €/an",
+              "22 250 euros",
+              "22250 euros",
+              "22 250 euros par an",
+              "22 250,00 €"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "$m_n = 800n + 2\\,650 + \\dfrac{120\\,000}{n}$.",
+            "$m_{n+1} - m_n = 800 + \\dfrac{120\\,000}{n + 1} - \\dfrac{120\\,000}{n} = 800 - \\dfrac{120\\,000}{n(n + 1)}$.",
+            "Cette différence est positive quand $n(n + 1) > 150$. Or $11 \\times 12 = 132$ et $12 \\times 13 = 156$ : $m_{n+1} < m_n$ pour $n \\leqslant 11$, et $m_{n+1} > m_n$ pour $n \\geqslant 12$.",
+            "La suite diminue jusqu'au rang 12, puis augmente. $m_{12} = 9\\,600 + 2\\,650 + 10\\,000 = 22\\,250$ : le coût moyen le plus bas est **22 250 € par an**."
+          ],
+          "hint": "Le coût moyen baisse-t-il encore quand on garde le robot un an de plus ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Sens de variation d’une suite."
+    },
+    {
+      "id": "SX-M014-01",
+      "skill_id": "M014",
+      "skill_ids": [
+        "M014",
+        "P030",
+        "E013"
+      ],
+      "school_level": "1ere",
+      "title": "Les voitures partagées",
+      "contexte": "Une ville propose des voitures partagées : on en réserve une quand on en a besoin. Le 1er janvier 2026, le parc compte 400 voitures. La ville vise un parc de 600 voitures.\n\nAu cours de chaque année, 22 % des voitures présentes le 1er janvier sont retirées du parc. Parmi les voitures retirées, 25 % sont accidentées et partent à la casse, sans rien rapporter. Les autres sont revendues 8 000 € chacune. Chaque 31 décembre, la ville ajoute des voitures neuves, toujours le même nombre. Une voiture neuve coûte 24 500 €.\n\nGrâce à chaque voiture partagée, 5 voitures personnelles quittent la ville. Chaque voiture, partagée ou personnelle, occupe une place de 11,5 m².\n\n**Tarif des habitants :** 34 € d'abonnement par mois, puis 0,46 € par kilomètre, avec une remise de 15 % sur ce prix au kilomètre. Une assurance de 0,07 € par kilomètre s'ajoute, sans remise. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P030",
+          "statement": "On compare la ville avec 600 voitures partagées et la même ville sans voiture partagée. De combien d'hectares la surface occupée par toutes les voitures, partagées et personnelles, diminue-t-elle (1 ha = 10 000 m²) ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2.76,
+            "unit": "ha"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Pour chaque voiture partagée, 5 places se libèrent et une est occupée : on gagne 4 places.",
+            "$600 \\times 4 \\times 11{,}5 = 27\\,600$ m².",
+            "$27\\,600 \\div 10\\,000 = 2{,}76$ : la surface occupée diminue de **2,76 ha**."
+          ],
+          "hint": "Combien de places chaque voiture partagée fait-elle gagner ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E013",
+          "statement": "Premier scénario : la ville ajoute 106 voitures neuves par an. Quel serait le taux d'évolution du nombre de voitures du parc entre le 1er janvier 2026 et le 1er janvier 2027 ? Donne-le en pourcentage, avec son signe.",
+          "type": "numerique",
+          "answer": {
+            "value": 4.5,
+            "unit": "%",
+            "accepted": [
+              "4,5 pour cent",
+              "+4,5 pour cent",
+              "hausse de 4,5 %",
+              "une hausse de 4,5 %"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "22 % des 400 voitures sont retirées : $0{,}22 \\times 400 = 88$ voitures.",
+            "Le 1er janvier 2027, le parc compterait $400 - 88 + 106 = 418$ voitures.",
+            "Il gagnerait 18 voitures : $\\dfrac{18}{400} = 0{,}045$, soit un taux d'évolution de **+4,5 %**."
+          ],
+          "hint": "Combien de voitures quittent le parc en 2026 ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "M014",
+          "statement": "Avec le tarif des habitants, on note $p_n$ le prix moyen d'un kilomètre quand on parcourt $n$ kilomètres dans le mois. De quel nombre, en euros, $p_n$ semble-t-il se rapprocher quand $n$ devient très grand ? Donne-le au millième.",
+          "type": "numerique",
+          "answer": {
+            "value": 0.461,
+            "unit": "€",
+            "accepted": [
+              "0,461 €/km",
+              "0,461 € par km",
+              "0,461 € par kilomètre",
+              "0,461 euros par km",
+              "0,461 euro par km"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Avec la remise, un kilomètre coûte $0{,}85 \\times 0{,}46 = 0{,}391$ €, puis $0{,}391 + 0{,}07 = 0{,}461$ € avec l'assurance. Pour $n$ kilomètres, on paie $34 + 0{,}461n$ euros.",
+            "Le prix moyen d'un kilomètre est $p_n = \\dfrac{34 + 0{,}461n}{n} = 0{,}461 + \\dfrac{34}{n}$.",
+            "Quand $n$ devient très grand, $\\dfrac{34}{n}$ se rapproche de 0 : $p_n$ semble se rapprocher de **0,461 €**. Contrôle : $p_{1\\,000} = 0{,}495$."
+          ],
+          "hint": "Calcule le prix moyen pour 100 km, puis pour 1 000 km."
+        },
+        {
+          "key": "q4",
+          "skill_id": "M014",
+          "statement": "Second scénario : la ville choisit le nombre de voitures neuves par an pour que le parc se rapproche de 600 voitures au fil des années. De quelle somme, en euros, se rapproche alors la dépense d'une année : achats moins reventes ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2442000,
+            "unit": "€",
+            "accepted": [
+              "2 442 000 € par an",
+              "2 442 000 €/an",
+              "2 442 000 euros par an",
+              "2442000 € par an"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On note $u_n$ le nombre de voitures le 1er janvier de l'année $2026 + n$ et $a$ le nombre de voitures ajoutées par an : $u_{n+1} = 0{,}78u_n + a$.",
+            "Si $u_n$ se rapproche de 600, les retraits se rapprochent de $0{,}22 \\times 600 = 132$ par an. Le parc se stabilise quand les ajouts compensent les retraits : $a = 132$. Contrôle avec $u_0 = 400$ : $u_1 = 444$, puis $u_{10} \\approx 583$ et $u_{20} \\approx 599$.",
+            "Chaque année, la ville achète 132 voitures : $132 \\times 24\\,500 = 3\\,234\\,000$ €.",
+            "Les reventes se rapprochent de $0{,}75 \\times 132 = 99$ voitures par an : $99 \\times 8\\,000 = 792\\,000$ €.",
+            "La dépense se rapproche de $3\\,234\\,000 - 792\\,000 = 2\\,442\\,000$, soit **2 442 000 €** par an."
+          ],
+          "hint": "Quand le parc ne change presque plus, que dire des ajouts et des retraits ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Sur des exemples, introduction intuitive de la notion de limite, finie ou infinie, ou l’absence de limite d’une suite."
     },
     {
       "id": "SX-M016-01",
@@ -64267,6 +64709,323 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Modéliser un phénomène discret à croissance linéaire par une suite arithmétique, un phénomène discret à croissance exponentielle par une suite géométrique."
+    },
+    {
+      "id": "SX-N041-01",
+      "skill_id": "N041",
+      "skill_ids": [
+        "N041",
+        "P036",
+        "E036"
+      ],
+      "school_level": "1ere",
+      "title": "Le café de Noé",
+      "contexte": "Le café contient de la caféine, qui peut empêcher de dormir. Après une boisson, la quantité de caféine dans le corps diminue peu à peu : chez Noé, elle est **divisée par 2 toutes les 5 heures**.\n\nOn modélise cette baisse par une fonction exponentielle : en $x$ périodes de 5 heures, la quantité est multipliée par $0{,}5^x$, même si $x$ n'est pas un entier. Quand on boit plusieurs boissons, les quantités qui restent s'ajoutent. On considère que la caféine passe dans le corps dès que l'on boit.\n\nÀ 7 h 30, Noé boit une tasse de 125 mL de café, qui contient 90 mg de caféine. Il n'avait plus de caféine dans le corps.\n\nSa tante Léa est enceinte de huit mois. Chez elle, la caféine part plus lentement : sa quantité est divisée par 2 toutes les 10 heures.\n\nPour un adolescent, il est conseillé de ne pas dépasser 3 mg de caféine par jour et par kilogramme de masse corporelle. Noé pèse 56 kg et mesure 1,72 m.\n\nUne boisson énergisante contient 32 mg de caféine pour 100 mL. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P036",
+          "statement": "Pour un même volume, combien de fois plus de caféine le café de Noé contient-il que la boisson énergisante ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2.25,
+            "accepted": [
+              "2,25 fois",
+              "2,25 fois plus",
+              "× 2,25",
+              "x 2,25",
+              "2,25 fois plus de caféine"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Café : 90 mg pour 125 mL, soit $90 \\div 125 = 0{,}72$ mg par mL.",
+            "Boisson énergisante : 32 mg pour 100 mL, soit 0,32 mg par mL.",
+            "$0{,}72 \\div 0{,}32 = 2{,}25$ : pour un même volume, le café contient **2,25 fois** plus de caféine."
+          ],
+          "hint": "La tasse et les 100 mL de boisson n'ont pas le même volume : que peut-on comparer ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E036",
+          "statement": "Quel pourcentage de la quantité conseillée au maximum pour une journée cette tasse de café représente-t-elle pour Noé ? Arrondis au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 53.6,
+            "tolerance": 0.05,
+            "unit": "%",
+            "accepted": [
+              "53,6 pour cent",
+              "0,536"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Quantité maximale conseillée pour Noé : $3 \\times 56 = 168$ mg par jour.",
+            "$\\dfrac{90}{168} \\approx 0{,}5357$ : la tasse représente environ **53,6 %** de cette quantité."
+          ],
+          "hint": "Quelle est la quantité maximale conseillée pour Noé ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "N041",
+          "statement": "Léa boit la même tasse de café que Noé, à la même heure. Elle non plus n'avait plus de caféine dans le corps, et ils ne boivent rien d'autre. À 13 h, combien de milligrammes de caféine Léa a-t-elle dans le corps de plus que Noé ? Arrondis au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 19.5,
+            "unit": "mg",
+            "tolerance": 0.05
+          },
+          "points": 3,
+          "solution_steps": [
+            "De 7 h 30 à 13 h, il s'écoule 5 h 30 min, soit 5,5 h.",
+            "Pour Noé, une période dure 5 h : cela fait $5{,}5 \\div 5 = 1{,}1$ période. Il lui reste $90 \\times 0{,}5^{1{,}1} \\approx 41{,}99$ mg.",
+            "Pour Léa, une période dure 10 h : cela fait $5{,}5 \\div 10 = 0{,}55$ période. Il lui reste $90 \\times 0{,}5^{0{,}55} \\approx 61{,}47$ mg.",
+            "$61{,}47 - 41{,}99 = 19{,}48$ : Léa a environ **19,5 mg** de caféine de plus que Noé."
+          ],
+          "hint": "Combien de périodes se sont écoulées pour Noé ? Et pour Léa ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "N041",
+          "statement": "Finalement, Noé veut boire un thé à 16 h 30, et avoir au plus 35 mg de caféine en tout dans le corps à 23 h. Combien de milligrammes de caféine ce thé peut-il contenir au maximum ? Garde les valeurs de la calculatrice et donne le plus grand nombre entier possible.",
+          "type": "numerique",
+          "answer": {
+            "value": 60,
+            "unit": "mg",
+            "accepted": [
+              "au plus 60 mg",
+              "au maximum 60 mg",
+              "60 mg au maximum"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "À 23 h, le café date de 15 h 30 min, soit $15{,}5 \\div 5 = 3{,}1$ périodes. Il en reste $90 \\times 0{,}5^{3{,}1} \\approx 10{,}5$ mg.",
+            "Le thé peut donc laisser au plus $35 - 10{,}5 = 24{,}5$ mg à 23 h.",
+            "De 16 h 30 à 23 h, il s'écoule 6,5 h, soit $6{,}5 \\div 5 = 1{,}3$ période : si le thé contient $t$ mg, il en reste $t \\times 0{,}5^{1{,}3}$.",
+            "On veut $t \\times 0{,}5^{1{,}3} \\leqslant 24{,}5$, soit $t \\leqslant \\dfrac{24{,}5}{0{,}5^{1{,}3}}$, environ 60,3. Le thé peut contenir au maximum **60 mg** de caféine. Avec 61 mg, Noé dépasserait 35 mg."
+          ],
+          "hint": "À 23 h, la caféine du café a-t-elle disparu ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Les fonctions exponentielles sont présentées comme un prolongement des suites géométriques de raison positive à des valeurs non entières positives."
+    },
+    {
+      "id": "SX-N042-01",
+      "skill_id": "N042",
+      "skill_ids": [
+        "N042",
+        "G040",
+        "E005"
+      ],
+      "school_level": "1ere",
+      "title": "L'herbier de posidonie",
+      "contexte": "La posidonie est une plante qui forme de grandes prairies sous la Méditerranée. Elle a besoin de lumière. Or l'eau absorbe la lumière : à $x$ mètres de profondeur, il reste une part $a^x$ de la lumière entrée dans l'eau, où $a$ dépend de la clarté de l'eau.\n\nDans une baie, l'eau est trouble aujourd'hui : $a = 0{,}9$. Avec une nouvelle station d'épuration, elle serait plus claire : $a = 0{,}925$.\n\nLa posidonie vit seulement là où il reste **au moins 11 %** de la lumière entrée dans l'eau.\n\nLe fond de la baie descend régulièrement : quand on s'éloigne de 20 m de la plage, la profondeur augmente de 1 m. La baie s'étend sur 1,8 km le long de la côte.\n\nLes bateaux de passage abîment la posidonie avec leur ancre. L'eau de la baie est à 24 °C en été. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G040",
+          "statement": "Un bateau jette l'ancre à un endroit du fond situé à 240 m de la plage (distance comptée à la surface). Sa chaîne de 25 m est tendue en ligne droite entre l'ancre et la surface. Le bateau fait un tour complet autour de l'ancre. Quelle est l'aire du disque qu'il entoure, à la surface de l'eau ? Arrondis à la dizaine de mètres carrés.",
+          "type": "numerique",
+          "answer": {
+            "value": 1510,
+            "tolerance": 5,
+            "unit": "m²"
+          },
+          "points": 2,
+          "solution_steps": [
+            "La profondeur augmente de 1 m tous les 20 m : à 240 m de la plage, elle est de $240 \\div 20 = 12$ m.",
+            "L'ancre, le point de la surface situé juste au-dessus et le bateau forment un triangle rectangle d'hypoténuse 25 m. Le rayon $r$ du disque vérifie $r^2 = 25^2 - 12^2 = 481$.",
+            "L'aire du disque est $\\pi \\times r^2 = 481\\pi$, environ 1 511,1 : à la dizaine près, **1 510 m²**."
+          ],
+          "hint": "Dessine le bateau, l'ancre et le point de la surface juste au-dessus de l'ancre."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E005",
+          "statement": "Dans cette baie, un hectare de posidonie stocke 0,7 tonne de carbone par an (1 ha = 10 000 m²). Quelle masse de carbone stocke en un an la partie de l'herbier située entre 5 m et 18 m de profondeur, sur toute la longueur de la baie ? On compte les distances à la surface.",
+          "type": "numerique",
+          "answer": {
+            "value": 32.76,
+            "unit": "t",
+            "accepted": [
+              "32,76 tonnes",
+              "32,76 tonnes par an",
+              "32,76 t/an",
+              "32,76 t par an",
+              "32,76 tonnes/an",
+              "32,76 tonnes de carbone",
+              "32 760 kg",
+              "32760 kg",
+              "32,76 t de carbone"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "De 5 m à 18 m, la profondeur augmente de 13 m. 1 m de profondeur correspond à 20 m de distance : la bande a une largeur de $13 \\times 20 = 260$ m.",
+            "1,8 km = 1 800 m : son aire est $260 \\times 1\\,800 = 468\\,000$ m², soit 46,8 ha.",
+            "$46{,}8 \\times 0{,}7 = 32{,}76$ : cette partie de l'herbier stocke **32,76 tonnes** de carbone par an."
+          ],
+          "hint": "Quelle est la largeur de la bande de posidonie ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "N042",
+          "statement": "Aujourd'hui, un robot descend dans la baie et mesure la lumière à chaque mètre. La lumière vaut 1 250 unités au-dessus de l'eau, mais la surface en renvoie 8 % vers le ciel : le reste entre dans l'eau. Quelle est la première mesure inférieure à 250 unités ? Arrondis à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 237,
+            "tolerance": 0.5,
+            "accepted": [
+              "237 unités"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La lumière entrée dans l'eau vaut $0{,}92 \\times 1\\,250 = 1\\,150$ unités. À $x$ mètres, il en reste $1\\,150 \\times 0{,}9^x$.",
+            "$0 < 0{,}9 < 1$ : cette fonction est décroissante. On cherche le premier entier pour lequel elle passe sous 250.",
+            "À 14 m : environ 263,1. À 15 m : environ 236,8. La première mesure inférieure à 250 est d'environ **237 unités**."
+          ],
+          "hint": "Quelle quantité de lumière entre vraiment dans l'eau ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "N042",
+          "statement": "Aujourd'hui, la posidonie pousse jusqu'à la plus grande profondeur où elle peut vivre. De combien de mètres l'herbier pourrait-il s'étendre vers le large avec la station d'épuration ? On compte à la surface. Cherche les profondeurs au dixième de mètre, et arrondis le résultat à la dizaine de mètres.",
+          "type": "numerique",
+          "answer": {
+            "value": 150,
+            "tolerance": 5,
+            "unit": "m"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Aujourd'hui, la posidonie vit là où $0{,}9^x \\geqslant 0{,}11$. À la calculatrice : $0{,}9^{20{,}9} \\approx 0{,}1106$ et $0{,}9^{21} \\approx 0{,}1094$. La limite est à environ 20,9 m de profondeur.",
+            "Avec la station : $0{,}925^{28{,}3} \\approx 0{,}1101$ et $0{,}925^{28{,}4} \\approx 0{,}1093$. La limite est à environ 28,3 m.",
+            "L'herbier gagne environ $28{,}3 - 20{,}9 = 7{,}4$ m de profondeur. 1 m de profondeur correspond à 20 m de distance : $7{,}4 \\times 20 = 148$.",
+            "L'herbier pourrait s'étendre d'environ **150 m** vers le large."
+          ],
+          "hint": "Jusqu'à quelle profondeur la posidonie peut-elle vivre aujourd'hui ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Les professeurs peuvent mettre en parallèle le sens de variation des fonctions exponentielles et celui des suites géométriques."
+    },
+    {
+      "id": "SX-N043-01",
+      "skill_id": "N043",
+      "skill_ids": [
+        "N043",
+        "P037",
+        "K012"
+      ],
+      "school_level": "1ere",
+      "title": "Le plan climat",
+      "contexte": "Une ville veut réduire ses émissions de gaz à effet de serre. Elles se mesurent en tonnes de CO₂ par an.\n\nEn 2019, la ville a émis 640 000 tonnes. Le diagramme circulaire de son rapport donnait la part de chaque secteur, avec ces angles :\n- transports : 129,6° ;\n- bâtiments : 97,2° ;\n- industrie : 81° ;\n- agriculture : le reste du disque.\n\nEn 2023, la ville comptait 112 000 habitants, et ses émissions étaient de 5,1 tonnes par habitant.\n\n**Objectif :** en 2030, la ville veut émettre en tout 40 % de moins qu'en 2019. Elle prévoit 118 000 habitants en 2030.\n\nMila habite la ville. En 2023, elle est allée au travail en voiture 220 jours, à 15 km de chez elle, et en est revenue chaque soir. Sa voiture émet 160 g de CO₂ par kilomètre et a 5 places. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P037",
+          "statement": "En 2023, quel pourcentage des émissions d'un habitant moyen de la ville les trajets de Mila vers son travail, aller et retour, représentaient-ils ? Arrondis au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 20.7,
+            "tolerance": 0.05,
+            "unit": "%",
+            "accepted": [
+              "20,7 pour cent",
+              "0,207"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Distance : $220 \\times 2 \\times 15 = 6\\,600$ km.",
+            "160 g par kilomètre, c'est 0,16 kg par kilomètre : $6\\,600 \\times 0{,}16 = 1\\,056$ kg, soit 1,056 tonne.",
+            "$\\dfrac{1{,}056}{5{,}1} \\approx 0{,}2071$ : environ **20,7 %** des 5,1 tonnes."
+          ],
+          "hint": "Écris les deux masses dans la même unité."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K012",
+          "statement": "Si, en 2019, les bâtiments avaient émis 50 000 tonnes de moins, sans changement dans les autres secteurs, quel angle les transports auraient-ils occupé dans le diagramme ? Arrondis au dixième de degré.",
+          "type": "numerique",
+          "answer": {
+            "value": 140.6,
+            "tolerance": 0.05,
+            "unit": "°",
+            "accepted": [
+              "140,6 degrés"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "360° représentent 640 000 tonnes. Les transports occupent 129,6° : $\\dfrac{129{,}6}{360} = 0{,}36$, et $0{,}36 \\times 640\\,000 = 230\\,400$ tonnes.",
+            "Avec 50 000 tonnes de moins, le total aurait été $640\\,000 - 50\\,000 = 590\\,000$ tonnes.",
+            "$\\dfrac{230\\,400}{590\\,000} \\times 360 \\approx 140{,}58$ : les transports auraient occupé environ **140,6°**. Leurs émissions n'auraient pas changé, mais leur part aurait été plus grande."
+          ],
+          "hint": "Combien de tonnes le disque entier aurait-il alors représentées ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "N043",
+          "statement": "Quel a été le taux d'évolution annuel moyen des émissions totales de la ville de 2019 à 2023 ? Donne-le en pourcentage, avec son signe, arrondi au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": -2.8,
+            "tolerance": 0.05,
+            "unit": "%",
+            "accepted": [
+              "−2,8 pour cent",
+              "-2,8 pour cent",
+              "baisse de 2,8 %",
+              "une baisse de 2,8 %"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Émissions totales de 2023 : $112\\,000 \\times 5{,}1 = 571\\,200$ tonnes.",
+            "Coefficient global de 2019 à 2023 : $\\dfrac{571\\,200}{640\\,000} = 0{,}8925$. Il y a 4 évolutions.",
+            "Le coefficient annuel moyen est $0{,}8925^{1/4}$, environ 0,9720. Le taux annuel moyen est donc environ **−2,8 %**. Diviser la baisse globale, 10,75 %, par 4 donnerait un autre nombre."
+          ],
+          "hint": "Compare deux émissions totales."
+        },
+        {
+          "key": "q4",
+          "skill_id": "N043",
+          "statement": "Pour que la ville atteigne son objectif, quel doit être le taux d'évolution annuel moyen des émissions par habitant de 2023 à 2030 ? Donne-le en pourcentage, avec son signe, arrondi au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": -6.2,
+            "tolerance": 0.05,
+            "unit": "%",
+            "accepted": [
+              "−6,2 pour cent",
+              "-6,2 pour cent",
+              "baisse de 6,2 %",
+              "une baisse de 6,2 %"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Émissions totales visées en 2030 : $0{,}6 \\times 640\\,000 = 384\\,000$ tonnes.",
+            "Par habitant, cela fait $\\dfrac{384\\,000}{118\\,000} \\approx 3{,}254$ tonnes.",
+            "Coefficient global de 2023 à 2030, par habitant : $\\dfrac{384\\,000}{118\\,000 \\times 5{,}1}$, environ 0,6381. Il y a 7 évolutions.",
+            "Le coefficient annuel moyen est $0{,}6381^{1/7}$, environ 0,9378. Le taux annuel moyen doit être d'environ **−6,2 %**."
+          ],
+          "hint": "Combien de tonnes par habitant la ville vise-t-elle en 2030 ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cas particulier de l'exposant"
     },
     {
       "id": "SX-P001-01",

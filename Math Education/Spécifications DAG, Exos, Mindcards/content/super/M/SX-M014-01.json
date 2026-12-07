@@ -1,0 +1,107 @@
+{
+  "id": "SX-M014-01",
+  "skill_id": "M014",
+  "skill_ids": [
+    "M014",
+    "P030",
+    "E013"
+  ],
+  "school_level": "1ere",
+  "title": "Les voitures partagées",
+  "contexte": "Une ville propose des voitures partagées : on en réserve une quand on en a besoin. Le 1er janvier 2026, le parc compte 400 voitures. La ville vise un parc de 600 voitures.\n\nAu cours de chaque année, 22 % des voitures présentes le 1er janvier sont retirées du parc. Parmi les voitures retirées, 25 % sont accidentées et partent à la casse, sans rien rapporter. Les autres sont revendues 8 000 € chacune. Chaque 31 décembre, la ville ajoute des voitures neuves, toujours le même nombre. Une voiture neuve coûte 24 500 €.\n\nGrâce à chaque voiture partagée, 5 voitures personnelles quittent la ville. Chaque voiture, partagée ou personnelle, occupe une place de 11,5 m².\n\n**Tarif des habitants :** 34 € d'abonnement par mois, puis 0,46 € par kilomètre, avec une remise de 15 % sur ce prix au kilomètre. Une assurance de 0,07 € par kilomètre s'ajoute, sans remise. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P030",
+      "statement": "On compare la ville avec 600 voitures partagées et la même ville sans voiture partagée. De combien d'hectares la surface occupée par toutes les voitures, partagées et personnelles, diminue-t-elle (1 ha = 10 000 m²) ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2.76,
+        "unit": "ha"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Pour chaque voiture partagée, 5 places se libèrent et une est occupée : on gagne 4 places.",
+        "$600 \\times 4 \\times 11{,}5 = 27\\,600$ m².",
+        "$27\\,600 \\div 10\\,000 = 2{,}76$ : la surface occupée diminue de **2,76 ha**."
+      ],
+      "hint": "Combien de places chaque voiture partagée fait-elle gagner ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E013",
+      "statement": "Premier scénario : la ville ajoute 106 voitures neuves par an. Quel serait le taux d'évolution du nombre de voitures du parc entre le 1er janvier 2026 et le 1er janvier 2027 ? Donne-le en pourcentage, avec son signe.",
+      "type": "numerique",
+      "answer": {
+        "value": 4.5,
+        "unit": "%",
+        "accepted": [
+          "4,5 pour cent",
+          "+4,5 pour cent",
+          "hausse de 4,5 %",
+          "une hausse de 4,5 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "22 % des 400 voitures sont retirées : $0{,}22 \\times 400 = 88$ voitures.",
+        "Le 1er janvier 2027, le parc compterait $400 - 88 + 106 = 418$ voitures.",
+        "Il gagnerait 18 voitures : $\\dfrac{18}{400} = 0{,}045$, soit un taux d'évolution de **+4,5 %**."
+      ],
+      "hint": "Combien de voitures quittent le parc en 2026 ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "M014",
+      "statement": "Avec le tarif des habitants, on note $p_n$ le prix moyen d'un kilomètre quand on parcourt $n$ kilomètres dans le mois. De quel nombre, en euros, $p_n$ semble-t-il se rapprocher quand $n$ devient très grand ? Donne-le au millième.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.461,
+        "unit": "€",
+        "accepted": [
+          "0,461 €/km",
+          "0,461 € par km",
+          "0,461 € par kilomètre",
+          "0,461 euros par km",
+          "0,461 euro par km"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Avec la remise, un kilomètre coûte $0{,}85 \\times 0{,}46 = 0{,}391$ €, puis $0{,}391 + 0{,}07 = 0{,}461$ € avec l'assurance. Pour $n$ kilomètres, on paie $34 + 0{,}461n$ euros.",
+        "Le prix moyen d'un kilomètre est $p_n = \\dfrac{34 + 0{,}461n}{n} = 0{,}461 + \\dfrac{34}{n}$.",
+        "Quand $n$ devient très grand, $\\dfrac{34}{n}$ se rapproche de 0 : $p_n$ semble se rapprocher de **0,461 €**. Contrôle : $p_{1\\,000} = 0{,}495$."
+      ],
+      "hint": "Calcule le prix moyen pour 100 km, puis pour 1 000 km."
+    },
+    {
+      "key": "q4",
+      "skill_id": "M014",
+      "statement": "Second scénario : la ville choisit le nombre de voitures neuves par an pour que le parc se rapproche de 600 voitures au fil des années. De quelle somme, en euros, se rapproche alors la dépense d'une année : achats moins reventes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2442000,
+        "unit": "€",
+        "accepted": [
+          "2 442 000 € par an",
+          "2 442 000 €/an",
+          "2 442 000 euros par an",
+          "2442000 € par an"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On note $u_n$ le nombre de voitures le 1er janvier de l'année $2026 + n$ et $a$ le nombre de voitures ajoutées par an : $u_{n+1} = 0{,}78u_n + a$.",
+        "Si $u_n$ se rapproche de 600, les retraits se rapprochent de $0{,}22 \\times 600 = 132$ par an. Le parc se stabilise quand les ajouts compensent les retraits : $a = 132$. Contrôle avec $u_0 = 400$ : $u_1 = 444$, puis $u_{10} \\approx 583$ et $u_{20} \\approx 599$.",
+        "Chaque année, la ville achète 132 voitures : $132 \\times 24\\,500 = 3\\,234\\,000$ €.",
+        "Les reventes se rapprochent de $0{,}75 \\times 132 = 99$ voitures par an : $99 \\times 8\\,000 = 792\\,000$ €.",
+        "La dépense se rapproche de $3\\,234\\,000 - 792\\,000 = 2\\,442\\,000$, soit **2 442 000 €** par an."
+      ],
+      "hint": "Quand le parc ne change presque plus, que dire des ajouts et des retraits ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Sur des exemples, introduction intuitive de la notion de limite, finie ou infinie, ou l’absence de limite d’une suite."
+}

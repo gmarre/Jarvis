@@ -1,0 +1,110 @@
+{
+  "id": "SX-N043-01",
+  "skill_id": "N043",
+  "skill_ids": [
+    "N043",
+    "P037",
+    "K012"
+  ],
+  "school_level": "1ere",
+  "title": "Le plan climat",
+  "contexte": "Une ville veut réduire ses émissions de gaz à effet de serre. Elles se mesurent en tonnes de CO₂ par an.\n\nEn 2019, la ville a émis 640 000 tonnes. Le diagramme circulaire de son rapport donnait la part de chaque secteur, avec ces angles :\n- transports : 129,6° ;\n- bâtiments : 97,2° ;\n- industrie : 81° ;\n- agriculture : le reste du disque.\n\nEn 2023, la ville comptait 112 000 habitants, et ses émissions étaient de 5,1 tonnes par habitant.\n\n**Objectif :** en 2030, la ville veut émettre en tout 40 % de moins qu'en 2019. Elle prévoit 118 000 habitants en 2030.\n\nMila habite la ville. En 2023, elle est allée au travail en voiture 220 jours, à 15 km de chez elle, et en est revenue chaque soir. Sa voiture émet 160 g de CO₂ par kilomètre et a 5 places. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P037",
+      "statement": "En 2023, quel pourcentage des émissions d'un habitant moyen de la ville les trajets de Mila vers son travail, aller et retour, représentaient-ils ? Arrondis au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 20.7,
+        "tolerance": 0.05,
+        "unit": "%",
+        "accepted": [
+          "20,7 pour cent",
+          "0,207"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Distance : $220 \\times 2 \\times 15 = 6\\,600$ km.",
+        "160 g par kilomètre, c'est 0,16 kg par kilomètre : $6\\,600 \\times 0{,}16 = 1\\,056$ kg, soit 1,056 tonne.",
+        "$\\dfrac{1{,}056}{5{,}1} \\approx 0{,}2071$ : environ **20,7 %** des 5,1 tonnes."
+      ],
+      "hint": "Écris les deux masses dans la même unité."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K012",
+      "statement": "Si, en 2019, les bâtiments avaient émis 50 000 tonnes de moins, sans changement dans les autres secteurs, quel angle les transports auraient-ils occupé dans le diagramme ? Arrondis au dixième de degré.",
+      "type": "numerique",
+      "answer": {
+        "value": 140.6,
+        "tolerance": 0.05,
+        "unit": "°",
+        "accepted": [
+          "140,6 degrés"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "360° représentent 640 000 tonnes. Les transports occupent 129,6° : $\\dfrac{129{,}6}{360} = 0{,}36$, et $0{,}36 \\times 640\\,000 = 230\\,400$ tonnes.",
+        "Avec 50 000 tonnes de moins, le total aurait été $640\\,000 - 50\\,000 = 590\\,000$ tonnes.",
+        "$\\dfrac{230\\,400}{590\\,000} \\times 360 \\approx 140{,}58$ : les transports auraient occupé environ **140,6°**. Leurs émissions n'auraient pas changé, mais leur part aurait été plus grande."
+      ],
+      "hint": "Combien de tonnes le disque entier aurait-il alors représentées ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N043",
+      "statement": "Quel a été le taux d'évolution annuel moyen des émissions totales de la ville de 2019 à 2023 ? Donne-le en pourcentage, avec son signe, arrondi au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": -2.8,
+        "tolerance": 0.05,
+        "unit": "%",
+        "accepted": [
+          "−2,8 pour cent",
+          "-2,8 pour cent",
+          "baisse de 2,8 %",
+          "une baisse de 2,8 %"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Émissions totales de 2023 : $112\\,000 \\times 5{,}1 = 571\\,200$ tonnes.",
+        "Coefficient global de 2019 à 2023 : $\\dfrac{571\\,200}{640\\,000} = 0{,}8925$. Il y a 4 évolutions.",
+        "Le coefficient annuel moyen est $0{,}8925^{1/4}$, environ 0,9720. Le taux annuel moyen est donc environ **−2,8 %**. Diviser la baisse globale, 10,75 %, par 4 donnerait un autre nombre."
+      ],
+      "hint": "Compare deux émissions totales."
+    },
+    {
+      "key": "q4",
+      "skill_id": "N043",
+      "statement": "Pour que la ville atteigne son objectif, quel doit être le taux d'évolution annuel moyen des émissions par habitant de 2023 à 2030 ? Donne-le en pourcentage, avec son signe, arrondi au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": -6.2,
+        "tolerance": 0.05,
+        "unit": "%",
+        "accepted": [
+          "−6,2 pour cent",
+          "-6,2 pour cent",
+          "baisse de 6,2 %",
+          "une baisse de 6,2 %"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Émissions totales visées en 2030 : $0{,}6 \\times 640\\,000 = 384\\,000$ tonnes.",
+        "Par habitant, cela fait $\\dfrac{384\\,000}{118\\,000} \\approx 3{,}254$ tonnes.",
+        "Coefficient global de 2023 à 2030, par habitant : $\\dfrac{384\\,000}{118\\,000 \\times 5{,}1}$, environ 0,6381. Il y a 7 évolutions.",
+        "Le coefficient annuel moyen est $0{,}6381^{1/7}$, environ 0,9378. Le taux annuel moyen doit être d'environ **−6,2 %**."
+      ],
+      "hint": "Combien de tonnes par habitant la ville vise-t-elle en 2030 ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cas particulier de l'exposant"
+}

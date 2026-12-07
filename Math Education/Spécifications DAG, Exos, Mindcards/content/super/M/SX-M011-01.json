@@ -1,0 +1,105 @@
+{
+  "id": "SX-M011-01",
+  "skill_id": "M011",
+  "skill_ids": [
+    "M011",
+    "E016",
+    "K048"
+  ],
+  "school_level": "1ere",
+  "title": "La cagnotte du refuge",
+  "contexte": "Un refuge pour animaux ouvre une cagnotte en ligne pendant 30 jours. Le premier jour, 250 dons arrivent, pour un total de 8 400 €. Parmi eux, deux dons viennent d'entreprises : l'un de 650 €, l'autre de 434 €.\n\nLe site garde 4 % des sommes données, plus 0,25 € par don. Il verse le reste au refuge.\n\nLe refuge étudie les sommes données chaque jour, avant ce que garde le site. Comme souvent, elles diminuent vite : chaque jour, la somme donnée baisse de 12 % par rapport à la veille.\n\nPour relancer les dons, le refuge prépare une vidéo. Il pense que, si elle est publiée le 15e jour, la somme donnée chaque jour, du 15e au 30e jour compris, sera le triple de ce qu'elle aurait été sans vidéo.\n\nLe refuge accueille 85 chiens. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E016",
+      "statement": "Combien le site verse-t-il au refuge pour les dons du premier jour ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8001.5,
+        "unit": "€",
+        "accepted": [
+          "8 001,50 €",
+          "8001,50 €",
+          "8 001,50",
+          "8001,50",
+          "8 001,50 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le site garde 4 % : il reste $0{,}96 \\times 8\\,400 = 8\\,064$ €.",
+        "Il garde aussi 0,25 € pour chacun des 250 dons : $250 \\times 0{,}25 = 62{,}5$ €.",
+        "$8\\,064 - 62{,}5 = 8\\,001{,}5$ : le site verse **8 001,50 €**."
+      ],
+      "hint": "Le site se paie de deux façons : lesquelles ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "K048",
+      "statement": "Le premier jour, quel a été le montant moyen d'un don, sans compter ceux des deux entreprises ?",
+      "type": "numerique",
+      "answer": {
+        "value": 29.5,
+        "unit": "€",
+        "accepted": [
+          "29,50 €",
+          "29,50",
+          "29,50 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les deux entreprises ont donné $650 + 434 = 1\\,084$ €.",
+        "Les autres dons font $8\\,400 - 1\\,084 = 7\\,316$ €, pour $250 - 2 = 248$ dons.",
+        "$\\dfrac{7\\,316}{248} = 29{,}5$ : un don était en moyenne de **29,50 €**."
+      ],
+      "hint": "Combien de dons reste-t-il quand on retire ceux des entreprises ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "M011",
+      "statement": "Sans vidéo, quel pourcentage de la somme donnée en 30 jours serait donné pendant les 7 premiers jours ? Arrondis au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 60.4,
+        "tolerance": 0.05,
+        "unit": "%",
+        "accepted": [
+          "60,4 pour cent",
+          "0,604"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les sommes données chaque jour forment une suite géométrique de premier terme 8 400 et de raison $1 - 0{,}12 = 0{,}88$.",
+        "Les 7 premiers jours : $8\\,400 \\times \\dfrac{1 - 0{,}88^7}{1 - 0{,}88}$, environ 41 393 €. Les 30 jours : $8\\,400 \\times \\dfrac{1 - 0{,}88^{30}}{1 - 0{,}88}$, environ 68 488 €.",
+        "On divise la première somme par la seconde : $\\dfrac{1 - 0{,}88^7}{1 - 0{,}88^{30}} \\approx 0{,}6044$. Les 7 premiers jours apporteraient environ **60,4 %** de la somme."
+      ],
+      "hint": "Quelles sont les deux sommes à comparer ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "M011",
+      "statement": "Le refuge publie la vidéo le 15e jour, et tout se passe comme prévu. Quelle somme totale est donnée pendant les 30 jours ? Garde les valeurs de la calculatrice et arrondis seulement à la fin, à l'euro.",
+      "type": "numerique",
+      "answer": {
+        "value": 88846,
+        "tolerance": 0.5,
+        "unit": "€"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Du 1er au 14e jour, il y a 14 termes : $8\\,400 \\times \\dfrac{1 - 0{,}88^{14}}{1 - 0{,}88}$, environ 58 308,90 €.",
+        "Du 15e au 30e jour, il y a 16 termes. Sans vidéo, le premier serait $8\\,400 \\times 0{,}88^{14}$, et leur somme $8\\,400 \\times 0{,}88^{14} \\times \\dfrac{1 - 0{,}88^{16}}{1 - 0{,}88}$, environ 10 179,01 €.",
+        "La vidéo triple chacun de ces termes, donc leur somme : environ 30 537,03 €.",
+        "En tout : environ 88 845,93, soit **88 846 €**."
+      ],
+      "hint": "Que change la vidéo, et pour quels jours ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Calcul de 1 + 𝑞 + … + 𝑞𝑛."
+}
