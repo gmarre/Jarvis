@@ -6,8 +6,8 @@
 
 ## Passation du 7 décembre 2026 : à lire en tout premier
 
-- **Publié** : publication n° 71 (`420af04`, 7/12), 15 cartes mentales de 1re et cartes défi D1 à D4 comprises (2 330 cartes défi).
-- **En cours le 7/12** : cartes défi D5 (29 cartes, `_travail/L4/defis/defis_15_D5.json`) en relecture indépendante dans `relu_D5/`, à fusionner et publier ensuite ; super exercices de 1re, consigne `_travail/L4/brief_super_etape15.md`, lot pilote S1 en rédaction (`_travail/L4/super/`, avancement dans `rapport_super_15_S1.md`), à relire avant S2. Si les agents sont perdus, en relancer des neufs depuis ces fichiers. Publication : si le script dépasse son délai, lire `content_publications` avant de relancer.
+- **Publié** : publication n° 72 (`0c28197`, 7/12), 15 cartes mentales et 138 cartes défi de 1re comprises (2 359 cartes défi en tout).
+- **En cours le 7/12** : super exercices de 1re, consigne `_travail/L4/brief_super_etape15.md`, lot pilote S1 en rédaction (`_travail/L4/super/`, avancement dans `rapport_super_15_S1.md`), à relire avant S2. Si les agents sont perdus, en relancer des neufs depuis ces fichiers. Publication : si le script dépasse son délai, lire `content_publications` avant de relancer.
 - **Ensuite** : super exercices de 1re S2 à S10, réglages de la correction (DECISIONS des 4 et 5/12, banque rejouée et fonctions redéployées), bilan de l'étape 15, terminale, puis L7 à L9.
 - **Agents** : le rédacteur et le relecteur cités plus bas appartiennent à l'ancienne discussion. S'ils ne répondent pas à SendMessage, lancer un rédacteur et un relecteur neufs ; tout leur contexte utile est dans `brief_defis_etape15.md` et les `relecture.md`. Deux agents en parallèle permis (Gauthier, 5/12).
 - **Fusion des défis** : `merge_defis.py <copie>` (simulation), puis `--apply`, `validate_content.py`, `contenu.py export-app`, tests (`npx vitest run --maxWorkers=1 --minWorkers=1`), lint, build, commit, publication.
