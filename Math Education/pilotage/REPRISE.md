@@ -6,10 +6,10 @@
 
 ## Passation du 7 décembre 2026 : à lire en tout premier
 
-- **Publié** : publication n° 74 (`a9848e7`, 7/12), 15 cartes mentales, 138 cartes défi et 13 super exercices (S1, S3) de 1re compris (2 359 cartes défi, 589 super exercices en tout).
-- **En cours le 7/12** : super exercices de 1re, consigne `_travail/L4/brief_super_etape15.md`, S1 et S3 publiés ; S2 écrit (`_travail/L4/super/super_15_S2.json`), en relecture indépendante dans `relu_S2/` ; S4 en rédaction (avancement dans `rapport_super_15_S4.md`). Si les agents sont perdus, en relancer des neufs depuis ces fichiers. Publication : si le script dépasse son délai, lire `content_publications` avant de relancer.
+- **Publié** : publication n° 75 (`dbd9d29`, 7/12), 15 cartes mentales, 138 cartes défi et 20 super exercices (S1 à S3) de 1re compris (2 359 cartes défi, 596 super exercices en tout).
+- **En cours le 7/12** : super exercices de 1re, consigne `_travail/L4/brief_super_etape15.md`, S1 à S3 publiés ; S4 écrit (`_travail/L4/super/super_15_S4.json`), en relecture indépendante dans `relu_S4/` ; S5 en rédaction (avancement dans `rapport_super_15_S5.md`). Si les agents sont perdus, en relancer des neufs depuis ces fichiers. Publication : si le script dépasse son délai, lire `content_publications` avant de relancer.
 - **Réglages de la correction** : déployés le 7/12 avec l'accord de Gauthier (`corriger` v39, `rendre-super` v22, `rendre-sujet` v12) ; essai n° 90.
-- **Ensuite** : super exercices de 1re S5 à S10, bilan de l'étape 15, terminale, puis L7 à L9.
+- **Ensuite** : super exercices de 1re S6 à S10, bilan de l'étape 15, terminale, puis L7 à L9.
 - **Agents** : le rédacteur et le relecteur cités plus bas appartiennent à l'ancienne discussion. S'ils ne répondent pas à SendMessage, lancer un rédacteur et un relecteur neufs ; tout leur contexte utile est dans `brief_defis_etape15.md` et les `relecture.md`. Deux agents en parallèle permis (Gauthier, 5/12).
 - **Fusion des défis** : `merge_defis.py <copie>` (simulation), puis `--apply`, `validate_content.py`, `contenu.py export-app`, tests (`npx vitest run --maxWorkers=1 --minWorkers=1`), lint, build, commit, publication.
 - **Gauthier** : installer la dernière version de l'application ; essais n° 82, 85, 87, 88, 89, 90 et D7, avec le compte de Marion.
