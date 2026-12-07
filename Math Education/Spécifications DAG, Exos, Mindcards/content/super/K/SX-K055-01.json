@@ -1,0 +1,116 @@
+{
+  "id": "SX-K055-01",
+  "skill_id": "K055",
+  "skill_ids": [
+    "K055",
+    "E034",
+    "P036"
+  ],
+  "school_level": "1ere",
+  "title": "La batterie du vélo",
+  "contexte": "Naïm va au travail avec un vélo électrique, 5 jours par semaine. Chaque soir de travail, il recharge complètement la batterie : c'est un **cycle**. Avec le temps, la batterie s'use : sa capacité, c'est-à-dire l'énergie qu'elle peut stocker, en wattheures (Wh), diminue.\n\nNaïm a mesuré cette capacité $y$ après $x$ cycles. La dernière mesure date d'aujourd'hui :\n\n$$\\begin{array}{|c|c|c|c|c|c|} \\hline x & 50 & 150 & 250 & 350 & 450 \\\\ \\hline y & 491 & 462 & 448 & 434 & 405 \\\\ \\hline \\end{array}$$\n\nUn tableur donne la droite des moindres carrés de ce nuage : $y = -0{,}2x + 498$.\n\nLe trajet de Naïm mesure 15,5 km à l'aller et autant au retour. Le moteur utilise en moyenne 12 Wh par kilomètre. Le vélo pèse 23 kg et il a coûté 1 890 €. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E034",
+      "statement": "Chaque recharge prend en moyenne 0,44 kWh à la prise, et 1 kWh coûte 0,22 €. Combien Naïm a-t-il payé en tout pour les recharges faites jusqu'à aujourd'hui ?",
+      "type": "numerique",
+      "answer": {
+        "value": 43.56,
+        "unit": "€",
+        "accepted": [
+          "43,56 euros",
+          "43 € 56",
+          "43 euros 56"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Aujourd'hui, la batterie a fait 450 cycles, donc 450 recharges.",
+        "Énergie prise au réseau : $450 \\times 0{,}44 = 198$ kWh.",
+        "$198 \\times 0{,}22 = 43{,}56$ : Naïm a payé **43,56 €**."
+      ],
+      "hint": "Combien de recharges Naïm a-t-il faites ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P036",
+      "statement": "Un vendeur propose à Naïm une batterie neuve qui pèse 3,5 kg et qui stocke 156 Wh par kilogramme de batterie. Combien de kilomètres Naïm pourrait-il parcourir avec cette batterie, complètement chargée ?",
+      "type": "numerique",
+      "answer": {
+        "value": 45.5,
+        "unit": "km"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Énergie stockée par la batterie neuve : $3{,}5 \\times 156 = 546$ Wh.",
+        "Le moteur utilise 12 Wh pour chaque kilomètre : $546 \\div 12 = 45{,}5$.",
+        "Naïm pourrait parcourir **45,5 km** avec cette batterie."
+      ],
+      "hint": "Combien de wattheures la batterie neuve peut-elle stocker en tout ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "K055",
+      "statement": "Neuve, la batterie de Naïm stockait 516 Wh. Que penser de l'estimation que donne le modèle pour la batterie neuve ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "C'est une interpolation ; elle donne 18 Wh de moins que la vraie valeur.",
+          "misconception": "L'élève calcule bien l'estimation, mais 0 n'est pas entre 50 et 450 : le modèle est utilisé en dehors de ses mesures."
+        },
+        {
+          "key": "b",
+          "text": "C'est une extrapolation ; elle donne 18 Wh de moins que la vraie valeur.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "C'est une extrapolation ; elle donne 25 Wh de moins que la vraie valeur.",
+          "misconception": "L'élève prend la première mesure, 491 Wh, pour l'estimation du modèle : elle a été faite après 50 cycles."
+        },
+        {
+          "key": "d",
+          "text": "Le modèle ne donne aucune estimation, car 0 n'est pas dans le tableau.",
+          "misconception": "L'élève croit que le modèle ne sert que pour les valeurs du tableau : on peut remplacer $x$ par 0 dans l'équation de la droite."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Une batterie neuve a fait 0 cycle : le modèle donne $-0{,}2 \\times 0 + 498 = 498$ Wh.",
+        "C'est $516 - 498 = 18$ Wh de moins que la vraie valeur.",
+        "Les mesures vont de 50 à 450 cycles. 0 est en dehors de cet intervalle : c'est une extrapolation, et elle est moins sûre. Réponse **b**."
+      ],
+      "hint": "Combien de cycles une batterie neuve a-t-elle faits ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "K055",
+      "statement": "Naïm changera de batterie quand elle ne suffira plus pour l'aller et le retour. D'après le modèle, pendant combien de semaines de travail, à partir d'aujourd'hui, peut-il encore la garder ?",
+      "type": "numerique",
+      "answer": {
+        "value": 36,
+        "unit": "semaines",
+        "accepted": [
+          "36 semaines de travail"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "L'aller et le retour demandent $31 \\times 12 = 372$ Wh.",
+        "On cherche le nombre de cycles pour lequel la capacité vaut 372 Wh : $-0{,}2x + 498 = 372$, soit $0{,}2x = 126$ et $x = 630$.",
+        "La batterie a déjà fait 450 cycles : il en reste $630 - 450 = 180$.",
+        "À 5 cycles par semaine, $180 \\div 5 = 36$ : il peut la garder encore **36 semaines**. C'est une extrapolation, mais 630 n'est pas très loin de 450 : l'estimation reste raisonnable."
+      ],
+      "hint": "Quelle énergie faut-il pour l'aller et le retour ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Interpolation, extrapolation."
+}

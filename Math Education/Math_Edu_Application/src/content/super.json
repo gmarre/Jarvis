@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 596
+    "total_super": 601
   },
   "super": [
     {
@@ -31262,6 +31262,235 @@
       "programme_ref": "Discriminant. Factorisation éventuelle. Résolution d’une équation du second degré."
     },
     {
+      "id": "SX-F043-01",
+      "skill_id": "F043",
+      "skill_ids": [
+        "F043",
+        "P037",
+        "E041"
+      ],
+      "school_level": "1ere",
+      "title": "Le camion derrière la voiture",
+      "contexte": "Sur une route, un camion suit une voiture. Les deux véhicules roulent à la même vitesse, notée $v$ et exprimée en **mètres par seconde**. Tout à coup, la voiture freine à fond jusqu'à l'arrêt.\n\nLe conducteur du camion met une seconde à réagir : pendant ce temps, le camion parcourt $v$ mètres. Puis il freine à fond, et parcourt encore $0{,}09v^2$ mètres avant de s'arrêter. La **distance d'arrêt** du camion est la somme de ces deux distances.\n\nLa voiture freine mieux : elle s'arrête en $0{,}05v^2$ mètres à partir du moment où elle commence à freiner.\n\nCes formules sont valables sur route sèche, pour une vitesse d'au plus 110 km/h. Le camion pèse 19 tonnes et mesure 12 m de long. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P037",
+          "statement": "Quelle est la distance d'arrêt du camion quand il roule à 70 km/h ? Arrondis au mètre.",
+          "type": "numerique",
+          "answer": {
+            "value": 53,
+            "unit": "m",
+            "tolerance": 0.5
+          },
+          "points": 2,
+          "solution_steps": [
+            "70 km/h, c'est 70 000 m en 3 600 s : $70\\,000 \\div 3\\,600 \\approx 19{,}444$ m/s.",
+            "Réaction : environ 19,444 m. Freinage : $0{,}09 \\times 19{,}444^2 \\approx 34{,}026$ m.",
+            "$19{,}444 + 34{,}026 = 53{,}47$ : la distance d'arrêt est d'environ **53 m**."
+          ],
+          "hint": "Dans les formules, en quelle unité la vitesse est-elle exprimée ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E041",
+          "statement": "Le camion roule à 25 m/s. Sous la pluie, il lui faut 110,5 m pour s'arrêter, alors que le conducteur réagit aussi vite. Quel est le taux d'évolution de la distance parcourue pendant le freinage, entre la route sèche et la pluie, en pourcentage ?",
+          "type": "numerique",
+          "answer": {
+            "value": 52,
+            "unit": "%",
+            "accepted": [
+              "+52 %",
+              "+52",
+              "0,52",
+              "+0,52",
+              "52 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Sur route sèche, le camion parcourt $0{,}09 \\times 25^2 = 56{,}25$ m pendant le freinage.",
+            "Sous la pluie, il parcourt toujours 25 m avant de freiner : le freinage prend $110{,}5 - 25 = 85{,}5$ m.",
+            "$\\dfrac{85{,}5 - 56{,}25}{56{,}25} = 0{,}52$ : le taux d'évolution est de **52 %**. Erreur à éviter : comparer les distances d'arrêt, car la distance de réaction ne change pas."
+          ],
+          "hint": "Sous la pluie, combien de mètres le camion parcourt-il pendant le freinage seul ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "F043",
+          "statement": "Plus loin, une voiture s'engage devant le camion, qui roule plus vite qu'elle. Elle accélère pendant 8 secondes ; le camion ne change pas de vitesse. Au bout de $t$ secondes, la distance entre les deux véhicules est $t^2 - 12t + 50$, en mètres. Reste-t-elle supérieure à 10 m pendant ces 8 secondes ? Choisis la réponse bien justifiée.",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Non : $\\Delta = -16$, donc l'inéquation n'a pas de solution.",
+              "misconception": "L'élève confond l'équation et l'inéquation : sans racine, le trinôme garde le signe de son coefficient 1, et l'inéquation est toujours vraie."
+            },
+            {
+              "key": "b",
+              "text": "Oui : $\\Delta = -16$ et le coefficient de $t^2$ est positif.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Non : $\\Delta = 304$, donc la distance vaut 10 m à deux instants.",
+              "misconception": "L'élève se trompe de signe dans $-4ac$ : il calcule $144 + 160$ au lieu de $144 - 160$."
+            },
+            {
+              "key": "d",
+              "text": "Oui : $\\Delta = -56$ et le coefficient de $t^2$ est positif.",
+              "misconception": "L'élève n'a pas tout passé dans un membre : avec $t^2 - 12t + 50$, il montre seulement que la distance reste supérieure à 0."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "On cherche si $t^2 - 12t + 50 > 10$, c'est-à-dire si $t^2 - 12t + 40 > 0$.",
+            "Le discriminant est $\\Delta = (-12)^2 - 4 \\times 1 \\times 40 = 144 - 160 = -16$ : il est négatif, donc le trinôme n'a pas de racine.",
+            "Le coefficient de $t^2$ est 1, positif : le trinôme est strictement positif pour tout $t$, donc aussi pendant ces 8 secondes. La distance reste supérieure à 10 m : réponse **b**."
+          ],
+          "hint": "Passe tout dans un membre, pour comparer un trinôme à 0."
+        },
+        {
+          "key": "q4",
+          "skill_id": "F043",
+          "statement": "On revient à la situation du début, sur route sèche. L'avant du camion est 30 m derrière l'arrière de la voiture au moment où elle se met à freiner à fond. À quelle vitesse au plus, en km/h, les deux véhicules doivent-ils rouler pour que le camion ne heurte pas la voiture ? Arrondis à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 63,
+            "unit": "km/h",
+            "tolerance": 0.5
+          },
+          "points": 4,
+          "solution_steps": [
+            "Pour s'arrêter, le camion dispose de 30 m, plus les $0{,}05v^2$ mètres que la voiture parcourt en freinant. Il faut donc $v + 0{,}09v^2 \\leqslant 30 + 0{,}05v^2$.",
+            "On passe tout dans un membre : $0{,}04v^2 + v - 30 \\leqslant 0$.",
+            "$\\Delta = 1^2 - 4 \\times 0{,}04 \\times (-30) = 5{,}8$. Les racines sont $\\dfrac{-1 - \\sqrt{5{,}8}}{0{,}08}$, négative, et $\\dfrac{-1 + \\sqrt{5{,}8}}{0{,}08} \\approx 17{,}604$.",
+            "Le coefficient 0,04 est positif : le trinôme est négatif ou nul entre ses racines. Comme $v$ est positive, il faut que $v$ ne dépasse pas cette seconde racine.",
+            "$17{,}604 \\times 3{,}6 \\approx 63{,}37$ : ils doivent rouler à **63 km/h** au plus."
+          ],
+          "hint": "Quelle distance, en tout, le camion peut-il parcourir avant de toucher la voiture arrêtée ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Résolution d’une équation du second degré. Signe."
+    },
+    {
+      "id": "SX-F044-01",
+      "skill_id": "F044",
+      "skill_ids": [
+        "F044",
+        "E016",
+        "P036"
+      ],
+      "school_level": "1ere",
+      "title": "La péniche",
+      "contexte": "Maud loue sa péniche, amarrée sur un canal, à des groupes de vacanciers. En avril, la péniche se loue 384 € la nuit, quel que soit le nombre de personnes. Elle peut accueillir 20 personnes et mesure 38 m de long.\n\nDes amis ont prévu d'y passer 5 nuits en avril, en partageant le prix de la location à parts égales. Au dernier moment, 4 autres amis se joignent à eux. Le prix total ne change pas, et tous partagent encore à parts égales : chacun paie alors 80 € de moins que prévu.\n\nMaud a étudié son bénéfice du mois d'avril, en euros, quand elle loue la péniche $x$ euros la nuit. C'est une fonction polynôme du second degré, mais une tache d'encre cache un nombre, noté $b$ :\n\n$B(x) = -0{,}05x^2 + bx - 6\\,300$\n\nElle se souvient que ce bénéfice est nul quand elle loue la péniche 280 € la nuit.\n\nCalculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E016",
+          "statement": "En juillet, une nuit coûte 30 % de plus qu'en avril. Un groupe de 20 personnes loue la péniche 3 nuits en juillet et partage le prix à parts égales. Combien d'euros chaque personne paie-t-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 74.88,
+            "unit": "€",
+            "accepted": [
+              "74,88 euros",
+              "74 € 88",
+              "74 euros 88"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Augmenter de 30 %, c'est multiplier par 1,3 : en juillet, une nuit coûte $384 \\times 1{,}3 = 499{,}2$ €.",
+            "Les 3 nuits coûtent $3 \\times 499{,}2 = 1\\,497{,}6$ €.",
+            "$1\\,497{,}6 \\div 20 = 74{,}88$ : chaque personne paie **74,88 €**."
+          ],
+          "hint": "Combien coûte une nuit en juillet ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "P036",
+          "statement": "Chaque soir de leur séjour, les amis allument le poêle à bois pendant 6 heures. Il brûle 1,8 kg de bois par heure. Ce bois a une masse volumique de 750 kg/m³. Quel volume de bois brûlent-ils en tout, en dm³ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 72,
+            "unit": "dm³",
+            "accepted": [
+              "72 dm3",
+              "72 L",
+              "72 litres",
+              "0,072 m³",
+              "0,072 m3",
+              "0,072 m^3"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le séjour dure 5 nuits, donc 5 soirs. Le poêle fonctionne $5 \\times 6 = 30$ heures et brûle $30 \\times 1{,}8 = 54$ kg de bois.",
+            "1 m³ de ce bois pèse 750 kg : le volume brûlé est $54 \\div 750 = 0{,}072$ m³.",
+            "1 m³ $= 1\\,000$ dm³ : ils brûlent **72 dm³** de bois."
+          ],
+          "hint": "Quelle masse de bois brûlent-ils en tout ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "F044",
+          "statement": "De combien d'euros au plus Maud pourrait-elle augmenter le prix d'une nuit d'avril sans que son bénéfice passe en dessous de zéro ?",
+          "type": "numerique",
+          "answer": {
+            "value": 66,
+            "unit": "€",
+            "accepted": [
+              "66 euros",
+              "66 € par nuit",
+              "66 € la nuit"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "280 est une racine de $B$. Le produit des deux racines est égal au quotient du terme constant par le coefficient de $x^2$ : $\\dfrac{-6\\,300}{-0{,}05} = 126\\,000$. Il ne dépend pas de $b$.",
+            "L'autre racine est $126\\,000 \\div 280 = 450$.",
+            "Le coefficient de $x^2$ est négatif : le bénéfice est positif entre 280 et 450, et négatif au-delà de 450. Le prix d'une nuit peut donc monter jusqu'à 450 €.",
+            "En avril, une nuit coûte 384 € : $450 - 384 = 66$. Maud peut augmenter ce prix de **66 €** au plus."
+          ],
+          "hint": "Cherche l'autre racine de $B$ : laquelle des relations entre les racines ne fait pas intervenir $b$ ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "F044",
+          "statement": "Combien d'amis devaient partir au départ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8,
+            "accepted": [
+              "8 amis",
+              "8 personnes",
+              "n = 8"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On note $n$ le nombre d'amis prévus et $p$ le prix prévu par personne. Le prix total est $5 \\times 384 = 1\\,920$ € : $np = 1\\,920$ et $(n + 4)(p - 80) = 1\\,920$.",
+            "On développe : $np - 80n + 4p - 320 = 1\\,920$. Comme $np = 1\\,920$, il reste $4p = 80n + 320$, soit $p = 20n + 80$.",
+            "On multiplie par $n$ : $np = 20n^2 + 80n$, soit $20n^2 + 80n - 1\\,920 = 0$. On divise par 20 : $n^2 + 4n - 96 = 0$.",
+            "Les deux racines ont pour somme $-4$ et pour produit $-96$ : ce sont 8 et $-12$. Un nombre d'amis est positif : $n = 8$.",
+            "**8 amis** devaient partir. Contrôle : $1\\,920 \\div 8 = 240$ et $1\\,920 \\div 12 = 160$, soit 80 € de moins."
+          ],
+          "hint": "Note $n$ le nombre d'amis prévus et $p$ le prix prévu par personne, puis écris deux égalités."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Racines, signe, expression de la somme et du produit des racines."
+    },
+    {
       "id": "SX-F058-01",
       "skill_id": "F058",
       "skill_ids": [
@@ -58663,6 +58892,325 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Calculer des fréquences conditionnelles et des fréquences marginales."
+    },
+    {
+      "id": "SX-K053-01",
+      "skill_id": "K053",
+      "skill_ids": [
+        "K053",
+        "P027",
+        "E013"
+      ],
+      "school_level": "1ere",
+      "title": "Les grillons",
+      "contexte": "En général, plus il fait chaud, plus les grillons chantent vite. Pour le vérifier, Lou a écouté un grillon pendant six soirées d'été, dans son jardin de 450 m². Chaque soir, il a relevé la température, en °C, et le nombre de cris par minute. Le nuage de points montre ses relevés.\n\nUn de ces soirs, Lou n'a écouté que pendant 30 secondes, et il a noté le nombre de cris entendus sans penser à le doubler.\n\nSa correspondante américaine, Emma, a fait la même expérience pendant cinq soirées. Elle a relevé la température en degrés Fahrenheit (°F), et compté les cris pendant 15 secondes. Pour passer des °F aux °C, on soustrait 32, puis on divise par 1,8. Voici ses relevés :\n\n$$\\begin{array}{|l|c|c|c|c|c|} \\hline \\text{Température (°F)} & 62 & 67 & 74 & 80 & 84 \\\\ \\hline \\text{Cris en 15 s} & 21 & 27 & 34 & 38 & 43 \\\\ \\hline \\end{array}$$\n\nCalculatrice permise.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 374\" width=\"328\" height=\"374\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Nuage de six points ; en abscisse : température (°C), de 2 en 2 ; en ordonnée : cris par minute, de 10 en 10</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"54.0\" y1=\"334.0\" x2=\"54.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"74.0\" y1=\"334.0\" x2=\"74.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"334.0\" x2=\"94.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"114.0\" y1=\"334.0\" x2=\"114.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"334.0\" x2=\"134.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"154.0\" y1=\"334.0\" x2=\"154.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"174.0\" y1=\"334.0\" x2=\"174.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"194.0\" y1=\"334.0\" x2=\"194.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"214.0\" y1=\"334.0\" x2=\"214.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"334.0\" x2=\"234.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"254.0\" y1=\"334.0\" x2=\"254.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"274.0\" y1=\"334.0\" x2=\"274.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"294.0\" y1=\"334.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"294.0\" y2=\"334.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"314.0\" x2=\"294.0\" y2=\"314.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"294.0\" y2=\"294.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"274.0\" x2=\"294.0\" y2=\"274.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"254.0\" x2=\"294.0\" y2=\"254.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"234.0\" x2=\"294.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"214.0\" x2=\"294.0\" y2=\"214.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"194.0\" x2=\"294.0\" y2=\"194.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"174.0\" x2=\"294.0\" y2=\"174.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"154.0\" x2=\"294.0\" y2=\"154.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"134.0\" x2=\"294.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"114.0\" x2=\"294.0\" y2=\"114.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"94.0\" x2=\"294.0\" y2=\"94.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"74.0\" x2=\"294.0\" y2=\"74.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"54.0\" x2=\"294.0\" y2=\"54.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.0\" y1=\"334.0\" x2=\"304.0\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M310.0,334.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"344.0\" x2=\"34.0\" y2=\"24.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,18.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"330.0\" x2=\"34.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"54.0\" y1=\"330.0\" x2=\"54.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"74.0\" y1=\"330.0\" x2=\"74.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"74.0\" y=\"353.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"94.0\" y1=\"330.0\" x2=\"94.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"114.0\" y1=\"330.0\" x2=\"114.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"114.0\" y=\"353.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">8</text><line x1=\"134.0\" y1=\"330.0\" x2=\"134.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"154.0\" y1=\"330.0\" x2=\"154.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"154.0\" y=\"353.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">12</text><line x1=\"174.0\" y1=\"330.0\" x2=\"174.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"194.0\" y1=\"330.0\" x2=\"194.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"194.0\" y=\"353.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">16</text><line x1=\"214.0\" y1=\"330.0\" x2=\"214.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"330.0\" x2=\"234.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"234.0\" y=\"353.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">20</text><line x1=\"254.0\" y1=\"330.0\" x2=\"254.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"274.0\" y1=\"330.0\" x2=\"274.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"274.0\" y=\"353.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">24</text><line x1=\"294.0\" y1=\"330.0\" x2=\"294.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"334.0\" x2=\"38.0\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"314.0\" x2=\"38.0\" y2=\"314.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"294.0\" x2=\"38.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"299.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">20</text><line x1=\"30.0\" y1=\"274.0\" x2=\"38.0\" y2=\"274.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"254.0\" x2=\"38.0\" y2=\"254.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"259.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">40</text><line x1=\"30.0\" y1=\"234.0\" x2=\"38.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"214.0\" x2=\"38.0\" y2=\"214.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"219.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">60</text><line x1=\"30.0\" y1=\"194.0\" x2=\"38.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"174.0\" x2=\"38.0\" y2=\"174.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"179.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">80</text><line x1=\"30.0\" y1=\"154.0\" x2=\"38.0\" y2=\"154.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"134.0\" x2=\"38.0\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"139.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">100</text><line x1=\"30.0\" y1=\"114.0\" x2=\"38.0\" y2=\"114.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"94.0\" x2=\"38.0\" y2=\"94.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"99.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">120</text><line x1=\"30.0\" y1=\"74.0\" x2=\"38.0\" y2=\"74.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"54.0\" x2=\"38.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"27.0\" y=\"59.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">140</text><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"310.0\" y=\"370.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">température (°C)</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"22.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#334155\">cris par minute</text><text x=\"28.0\" y=\"328.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"169.0\" y1=\"229.0\" x2=\"179.0\" y2=\"239.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"169.0\" y1=\"239.0\" x2=\"179.0\" y2=\"229.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"182.0\" y=\"226.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"189.0\" y1=\"169.0\" x2=\"199.0\" y2=\"179.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"189.0\" y1=\"179.0\" x2=\"199.0\" y2=\"169.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"202.0\" y=\"166.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"209.0\" y1=\"129.0\" x2=\"219.0\" y2=\"139.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"209.0\" y1=\"139.0\" x2=\"219.0\" y2=\"129.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"222.0\" y=\"126.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"229.0\" y1=\"89.0\" x2=\"239.0\" y2=\"99.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"229.0\" y1=\"99.0\" x2=\"239.0\" y2=\"89.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"242.0\" y=\"86.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"249.0\" y1=\"189.0\" x2=\"259.0\" y2=\"199.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"249.0\" y1=\"199.0\" x2=\"259.0\" y2=\"189.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"262.0\" y=\"186.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text><line x1=\"269.0\" y1=\"49.0\" x2=\"279.0\" y2=\"59.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"269.0\" y1=\"59.0\" x2=\"279.0\" y2=\"49.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"282.0\" y=\"46.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\"></text></svg>",
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P027",
+          "statement": "Le soir le moins chaud, le grillon de Lou a chanté à la même cadence pendant 3 h 25 min, sans s'arrêter. Combien de cris a-t-il poussés en tout ?",
+          "type": "numerique",
+          "answer": {
+            "value": 10250,
+            "unit": "cris"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Sur le nuage, le point le plus à gauche a pour abscisse 14 : ce soir-là, le grillon poussait 50 cris par minute.",
+            "3 h 25 min, c'est $3 \\times 60 + 25 = 205$ minutes.",
+            "$50 \\times 205 = 10\\,250$ : il a poussé **10 250 cris**."
+          ],
+          "hint": "Quel point du nuage correspond au soir le moins chaud ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E013",
+          "statement": "De quel pourcentage le nombre de cris par minute a-t-il augmenté entre la soirée à 16 °C et celle à 20 °C ?",
+          "type": "numerique",
+          "answer": {
+            "value": 50,
+            "unit": "%",
+            "accepted": [
+              "+50 %",
+              "0,5",
+              "0,50",
+              "50 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Sur le nuage, on lit 80 cris par minute à 16 °C et 120 à 20 °C.",
+            "La hausse est de $120 - 80 = 40$ cris par minute.",
+            "$\\dfrac{40}{80} = 0{,}5$ : le nombre de cris par minute a augmenté de **50 %**. Erreur à éviter : diviser la hausse par 120, la valeur d'arrivée."
+          ],
+          "hint": "Lis les ordonnées des deux points concernés."
+        },
+        {
+          "key": "q3",
+          "skill_id": "K053",
+          "statement": "Corrige le relevé que Lou a oublié de doubler. Quelle est alors l'ordonnée du point moyen du nuage de Lou ?",
+          "type": "numerique",
+          "answer": {
+            "value": 105,
+            "unit": "cris par minute",
+            "accepted": [
+              "105 cris/min",
+              "105 cris / minute",
+              "105 cris",
+              "y = 105"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le nuage a une tendance croissante, mais le point d'abscisse 22 est très en dessous des autres : c'est le relevé à corriger. Il passe de 70 à $2 \\times 70 = 140$ cris par minute.",
+            "Les ordonnées sont alors 50, 80, 100, 120, 140 et 140. Leur somme est $50 + 80 + 100 + 120 + 140 + 140 = 630$.",
+            "$630 \\div 6 = 105$ : l'ordonnée du point moyen est **105**."
+          ],
+          "hint": "Un des points ne suit pas la tendance du nuage : lequel ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "K053",
+          "statement": "Pour comparer ses relevés à ceux de Lou, Emma les convertit : températures en °C, nombres de cris par minute. Quelles sont les coordonnées du point moyen de son nouveau nuage, sous la forme $(x ; y)$ ?",
+          "type": "texte",
+          "answer": {
+            "value": "(23 ; 130,4)",
+            "forme": "coordonnees"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Moyenne des températures : $(62 + 67 + 74 + 80 + 84) \\div 5 = 367 \\div 5 = 73{,}4$ °F. En °C : $(73{,}4 - 32) \\div 1{,}8 = 41{,}4 \\div 1{,}8 = 23$.",
+            "Moyenne des nombres de cris : $(21 + 27 + 34 + 38 + 43) \\div 5 = 163 \\div 5 = 32{,}6$ en 15 s. Une minute dure 4 fois plus longtemps : $32{,}6 \\times 4 = 130{,}4$.",
+            "Le point moyen a pour coordonnées $(23 ; 130{,}4)$.",
+            "On peut aussi convertir chaque relevé, puis calculer les moyennes : le résultat est le même, à condition de ne pas arrondir en route."
+          ],
+          "hint": "Tu peux calculer les moyennes d'abord, et convertir ensuite."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Analyse statistique de deux caractères quantitatifs. Représentation par un nuage de points."
+    },
+    {
+      "id": "SX-K054-01",
+      "skill_id": "K054",
+      "skill_ids": [
+        "K054",
+        "E005",
+        "C035"
+      ],
+      "school_level": "1ere",
+      "title": "La maison isolée",
+      "contexte": "Samia chauffe sa maison de 110 m² au gaz. L'hiver dernier, elle a relevé pendant six jours la température extérieure moyenne $x$, en °C, et l'énergie $y$ utilisée pour le chauffage, en kWh :\n\n$$\\begin{array}{|c|c|c|c|c|c|c|} \\hline x & 9 & 1 & 7 & -2 & 11 & 4 \\\\ \\hline y & 63 & 109 & 72 & 134 & 45 & 93 \\\\ \\hline \\end{array}$$\n\nPendant l'été, elle a fait isoler le toit et les murs. Cet hiver, elle a fait quatre nouveaux relevés, mais une température est devenue illisible :\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline x & -5 & 3 & 6 & \\text{?} \\\\ \\hline y & 89 & 59 & 50 & 34 \\\\ \\hline \\end{array}$$\n\nAvant cela, elle avait saisi les quatre points dans un tableur, qui avait donné la droite des moindres carrés : $y = -4x + 70$.\n\nLa chaudière a 9 ans. Brûler 1 m³ de gaz fournit 10,72 kWh. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E005",
+          "statement": "Quel volume de gaz, en m³, la chaudière a-t-elle brûlé le jour le plus froid des relevés faits avant les travaux ?",
+          "type": "numerique",
+          "answer": {
+            "value": 12.5,
+            "unit": "m³",
+            "accepted": [
+              "12,5 m3",
+              "12 500 L",
+              "12 500 litres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le jour le plus froid est celui où il faisait $-2$ °C : le chauffage a utilisé 134 kWh.",
+            "L'énergie est proportionnelle au volume de gaz brûlé : 10,72 kWh pour 1 m³.",
+            "$134 \\div 10{,}72 = 12{,}5$ : la chaudière a brûlé **12,5 m³** de gaz."
+          ],
+          "hint": "Quel jour des premiers relevés était le plus froid ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "C035",
+          "statement": "Avant les travaux, les cinq seizièmes de l'énergie utilisée pour le chauffage s'échappaient par le toit. Combien de kWh de plus se sont échappés par le toit le jour où il faisait 4 °C que le jour où il faisait 11 °C ?",
+          "type": "numerique",
+          "answer": {
+            "value": 15,
+            "unit": "kWh",
+            "accepted": [
+              "15 kilowattheures"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le jour où il faisait 4 °C, le chauffage a utilisé 93 kWh ; le jour où il faisait 11 °C, 45 kWh. L'écart est de $93 - 45 = 48$ kWh.",
+            "Les cinq seizièmes de cet écart sont passés par le toit : $\\dfrac{5}{16} \\times 48 = 15$, soit **15 kWh** de plus.",
+            "On peut aussi calculer les cinq seizièmes de 93 et ceux de 45, puis soustraire."
+          ],
+          "hint": "Combien d'énergie le chauffage a-t-il utilisée chacun de ces deux jours ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "K054",
+          "statement": "Retrouve la température illisible du second tableau, en °C.",
+          "type": "numerique",
+          "answer": {
+            "value": 8,
+            "unit": "°C",
+            "accepted": [
+              "8 degrés",
+              "x = 8"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La droite des moindres carrés passe par le point moyen du nuage. Son ordonnée est $(89 + 59 + 50 + 34) \\div 4 = 58$.",
+            "Son abscisse vérifie $-4x + 70 = 58$, donc $4x = 12$ et $x = 3$.",
+            "3 est la moyenne des quatre températures : leur somme est $4 \\times 3 = 12$. La température illisible est $12 - (-5 + 3 + 6) = 12 - 4 = 8$, soit **8 °C**.",
+            "Erreur à éviter : résoudre $-4x + 70 = 34$, qui donne 9 ; la droite ne passe pas forcément par ce point du nuage."
+          ],
+          "hint": "Par quel point la droite des moindres carrés passe-t-elle toujours ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "K054",
+          "statement": "Pour les six relevés faits avant les travaux, Samia utilise la droite de Mayer, avec deux groupes de trois points. D'après les deux droites, combien de kWh l'isolation fait-elle économiser un jour où il fait −2 °C ? Donne la valeur exacte.",
+          "type": "numerique",
+          "answer": {
+            "value": 53.5,
+            "unit": "kWh",
+            "accepted": [
+              "53,5 kilowattheures"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On range les six points selon leurs abscisses. Premier groupe : $-2$, 1 et 4. Second groupe : 7, 9 et 11.",
+            "Premier point moyen : $(-2 + 1 + 4) \\div 3 = 1$ et $(134 + 109 + 93) \\div 3 = 112$, soit $G_1(1 ; 112)$. Second point moyen : $(7 + 9 + 11) \\div 3 = 9$ et $(72 + 63 + 45) \\div 3 = 60$, soit $G_2(9 ; 60)$.",
+            "Coefficient directeur : $\\dfrac{60 - 112}{9 - 1} = -6{,}5$. Comme $112 = -6{,}5 \\times 1 + b$, on a $b = 118{,}5$. Droite de Mayer : $y = -6{,}5x + 118{,}5$.",
+            "Pour $x = -2$ : $-6{,}5 \\times (-2) + 118{,}5 = 131{,}5$ kWh avant les travaux, et $-4 \\times (-2) + 70 = 78$ kWh après.",
+            "$131{,}5 - 78 = 53{,}5$ : l'isolation fait économiser **53,5 kWh** ce jour-là. Erreur à éviter : prendre les trois premières colonnes du tableau comme premier groupe, ou le relevé de 134 kWh au lieu de la droite."
+          ],
+          "hint": "Range d'abord les six points selon leurs abscisses."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Ajustement affine, point moyen."
+    },
+    {
+      "id": "SX-K055-01",
+      "skill_id": "K055",
+      "skill_ids": [
+        "K055",
+        "E034",
+        "P036"
+      ],
+      "school_level": "1ere",
+      "title": "La batterie du vélo",
+      "contexte": "Naïm va au travail avec un vélo électrique, 5 jours par semaine. Chaque soir de travail, il recharge complètement la batterie : c'est un **cycle**. Avec le temps, la batterie s'use : sa capacité, c'est-à-dire l'énergie qu'elle peut stocker, en wattheures (Wh), diminue.\n\nNaïm a mesuré cette capacité $y$ après $x$ cycles. La dernière mesure date d'aujourd'hui :\n\n$$\\begin{array}{|c|c|c|c|c|c|} \\hline x & 50 & 150 & 250 & 350 & 450 \\\\ \\hline y & 491 & 462 & 448 & 434 & 405 \\\\ \\hline \\end{array}$$\n\nUn tableur donne la droite des moindres carrés de ce nuage : $y = -0{,}2x + 498$.\n\nLe trajet de Naïm mesure 15,5 km à l'aller et autant au retour. Le moteur utilise en moyenne 12 Wh par kilomètre. Le vélo pèse 23 kg et il a coûté 1 890 €. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E034",
+          "statement": "Chaque recharge prend en moyenne 0,44 kWh à la prise, et 1 kWh coûte 0,22 €. Combien Naïm a-t-il payé en tout pour les recharges faites jusqu'à aujourd'hui ?",
+          "type": "numerique",
+          "answer": {
+            "value": 43.56,
+            "unit": "€",
+            "accepted": [
+              "43,56 euros",
+              "43 € 56",
+              "43 euros 56"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Aujourd'hui, la batterie a fait 450 cycles, donc 450 recharges.",
+            "Énergie prise au réseau : $450 \\times 0{,}44 = 198$ kWh.",
+            "$198 \\times 0{,}22 = 43{,}56$ : Naïm a payé **43,56 €**."
+          ],
+          "hint": "Combien de recharges Naïm a-t-il faites ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "P036",
+          "statement": "Un vendeur propose à Naïm une batterie neuve qui pèse 3,5 kg et qui stocke 156 Wh par kilogramme de batterie. Combien de kilomètres Naïm pourrait-il parcourir avec cette batterie, complètement chargée ?",
+          "type": "numerique",
+          "answer": {
+            "value": 45.5,
+            "unit": "km"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Énergie stockée par la batterie neuve : $3{,}5 \\times 156 = 546$ Wh.",
+            "Le moteur utilise 12 Wh pour chaque kilomètre : $546 \\div 12 = 45{,}5$.",
+            "Naïm pourrait parcourir **45,5 km** avec cette batterie."
+          ],
+          "hint": "Combien de wattheures la batterie neuve peut-elle stocker en tout ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "K055",
+          "statement": "Neuve, la batterie de Naïm stockait 516 Wh. Que penser de l'estimation que donne le modèle pour la batterie neuve ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "C'est une interpolation ; elle donne 18 Wh de moins que la vraie valeur.",
+              "misconception": "L'élève calcule bien l'estimation, mais 0 n'est pas entre 50 et 450 : le modèle est utilisé en dehors de ses mesures."
+            },
+            {
+              "key": "b",
+              "text": "C'est une extrapolation ; elle donne 18 Wh de moins que la vraie valeur.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "C'est une extrapolation ; elle donne 25 Wh de moins que la vraie valeur.",
+              "misconception": "L'élève prend la première mesure, 491 Wh, pour l'estimation du modèle : elle a été faite après 50 cycles."
+            },
+            {
+              "key": "d",
+              "text": "Le modèle ne donne aucune estimation, car 0 n'est pas dans le tableau.",
+              "misconception": "L'élève croit que le modèle ne sert que pour les valeurs du tableau : on peut remplacer $x$ par 0 dans l'équation de la droite."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Une batterie neuve a fait 0 cycle : le modèle donne $-0{,}2 \\times 0 + 498 = 498$ Wh.",
+            "C'est $516 - 498 = 18$ Wh de moins que la vraie valeur.",
+            "Les mesures vont de 50 à 450 cycles. 0 est en dehors de cet intervalle : c'est une extrapolation, et elle est moins sûre. Réponse **b**."
+          ],
+          "hint": "Combien de cycles une batterie neuve a-t-elle faits ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "K055",
+          "statement": "Naïm changera de batterie quand elle ne suffira plus pour l'aller et le retour. D'après le modèle, pendant combien de semaines de travail, à partir d'aujourd'hui, peut-il encore la garder ?",
+          "type": "numerique",
+          "answer": {
+            "value": 36,
+            "unit": "semaines",
+            "accepted": [
+              "36 semaines de travail"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "L'aller et le retour demandent $31 \\times 12 = 372$ Wh.",
+            "On cherche le nombre de cycles pour lequel la capacité vaut 372 Wh : $-0{,}2x + 498 = 372$, soit $0{,}2x = 126$ et $x = 630$.",
+            "La batterie a déjà fait 450 cycles : il en reste $630 - 450 = 180$.",
+            "À 5 cycles par semaine, $180 \\div 5 = 36$ : il peut la garder encore **36 semaines**. C'est une extrapolation, mais 630 n'est pas très loin de 450 : l'estimation reste raisonnable."
+          ],
+          "hint": "Quelle énergie faut-il pour l'aller et le retour ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Interpolation, extrapolation."
     },
     {
       "id": "SX-L001-01",

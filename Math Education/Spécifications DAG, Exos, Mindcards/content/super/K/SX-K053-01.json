@@ -1,0 +1,99 @@
+{
+  "id": "SX-K053-01",
+  "skill_id": "K053",
+  "skill_ids": [
+    "K053",
+    "P027",
+    "E013"
+  ],
+  "school_level": "1ere",
+  "title": "Les grillons",
+  "contexte": "En général, plus il fait chaud, plus les grillons chantent vite. Pour le vérifier, Lou a écouté un grillon pendant six soirées d'été, dans son jardin de 450 m². Chaque soir, il a relevé la température, en °C, et le nombre de cris par minute. Le nuage de points montre ses relevés.\n\nUn de ces soirs, Lou n'a écouté que pendant 30 secondes, et il a noté le nombre de cris entendus sans penser à le doubler.\n\nSa correspondante américaine, Emma, a fait la même expérience pendant cinq soirées. Elle a relevé la température en degrés Fahrenheit (°F), et compté les cris pendant 15 secondes. Pour passer des °F aux °C, on soustrait 32, puis on divise par 1,8. Voici ses relevés :\n\n$$\\begin{array}{|l|c|c|c|c|c|} \\hline \\text{Température (°F)} & 62 & 67 & 74 & 80 & 84 \\\\ \\hline \\text{Cris en 15 s} & 21 & 27 & 34 & 38 & 43 \\\\ \\hline \\end{array}$$\n\nCalculatrice permise.",
+  "image": "figures/SX-K053-01",
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P027",
+      "statement": "Le soir le moins chaud, le grillon de Lou a chanté à la même cadence pendant 3 h 25 min, sans s'arrêter. Combien de cris a-t-il poussés en tout ?",
+      "type": "numerique",
+      "answer": {
+        "value": 10250,
+        "unit": "cris"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Sur le nuage, le point le plus à gauche a pour abscisse 14 : ce soir-là, le grillon poussait 50 cris par minute.",
+        "3 h 25 min, c'est $3 \\times 60 + 25 = 205$ minutes.",
+        "$50 \\times 205 = 10\\,250$ : il a poussé **10 250 cris**."
+      ],
+      "hint": "Quel point du nuage correspond au soir le moins chaud ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E013",
+      "statement": "De quel pourcentage le nombre de cris par minute a-t-il augmenté entre la soirée à 16 °C et celle à 20 °C ?",
+      "type": "numerique",
+      "answer": {
+        "value": 50,
+        "unit": "%",
+        "accepted": [
+          "+50 %",
+          "0,5",
+          "0,50",
+          "50 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Sur le nuage, on lit 80 cris par minute à 16 °C et 120 à 20 °C.",
+        "La hausse est de $120 - 80 = 40$ cris par minute.",
+        "$\\dfrac{40}{80} = 0{,}5$ : le nombre de cris par minute a augmenté de **50 %**. Erreur à éviter : diviser la hausse par 120, la valeur d'arrivée."
+      ],
+      "hint": "Lis les ordonnées des deux points concernés."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K053",
+      "statement": "Corrige le relevé que Lou a oublié de doubler. Quelle est alors l'ordonnée du point moyen du nuage de Lou ?",
+      "type": "numerique",
+      "answer": {
+        "value": 105,
+        "unit": "cris par minute",
+        "accepted": [
+          "105 cris/min",
+          "105 cris / minute",
+          "105 cris",
+          "y = 105"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le nuage a une tendance croissante, mais le point d'abscisse 22 est très en dessous des autres : c'est le relevé à corriger. Il passe de 70 à $2 \\times 70 = 140$ cris par minute.",
+        "Les ordonnées sont alors 50, 80, 100, 120, 140 et 140. Leur somme est $50 + 80 + 100 + 120 + 140 + 140 = 630$.",
+        "$630 \\div 6 = 105$ : l'ordonnée du point moyen est **105**."
+      ],
+      "hint": "Un des points ne suit pas la tendance du nuage : lequel ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "K053",
+      "statement": "Pour comparer ses relevés à ceux de Lou, Emma les convertit : températures en °C, nombres de cris par minute. Quelles sont les coordonnées du point moyen de son nouveau nuage, sous la forme $(x ; y)$ ?",
+      "type": "texte",
+      "answer": {
+        "value": "(23 ; 130,4)",
+        "forme": "coordonnees"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Moyenne des températures : $(62 + 67 + 74 + 80 + 84) \\div 5 = 367 \\div 5 = 73{,}4$ °F. En °C : $(73{,}4 - 32) \\div 1{,}8 = 41{,}4 \\div 1{,}8 = 23$.",
+        "Moyenne des nombres de cris : $(21 + 27 + 34 + 38 + 43) \\div 5 = 163 \\div 5 = 32{,}6$ en 15 s. Une minute dure 4 fois plus longtemps : $32{,}6 \\times 4 = 130{,}4$.",
+        "Le point moyen a pour coordonnées $(23 ; 130{,}4)$.",
+        "On peut aussi convertir chaque relevé, puis calculer les moyennes : le résultat est le même, à condition de ne pas arrondir en route."
+      ],
+      "hint": "Tu peux calculer les moyennes d'abord, et convertir ensuite."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Analyse statistique de deux caractères quantitatifs. Représentation par un nuage de points."
+}

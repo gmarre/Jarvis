@@ -1,0 +1,104 @@
+{
+  "id": "SX-K054-01",
+  "skill_id": "K054",
+  "skill_ids": [
+    "K054",
+    "E005",
+    "C035"
+  ],
+  "school_level": "1ere",
+  "title": "La maison isolée",
+  "contexte": "Samia chauffe sa maison de 110 m² au gaz. L'hiver dernier, elle a relevé pendant six jours la température extérieure moyenne $x$, en °C, et l'énergie $y$ utilisée pour le chauffage, en kWh :\n\n$$\\begin{array}{|c|c|c|c|c|c|c|} \\hline x & 9 & 1 & 7 & -2 & 11 & 4 \\\\ \\hline y & 63 & 109 & 72 & 134 & 45 & 93 \\\\ \\hline \\end{array}$$\n\nPendant l'été, elle a fait isoler le toit et les murs. Cet hiver, elle a fait quatre nouveaux relevés, mais une température est devenue illisible :\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline x & -5 & 3 & 6 & \\text{?} \\\\ \\hline y & 89 & 59 & 50 & 34 \\\\ \\hline \\end{array}$$\n\nAvant cela, elle avait saisi les quatre points dans un tableur, qui avait donné la droite des moindres carrés : $y = -4x + 70$.\n\nLa chaudière a 9 ans. Brûler 1 m³ de gaz fournit 10,72 kWh. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E005",
+      "statement": "Quel volume de gaz, en m³, la chaudière a-t-elle brûlé le jour le plus froid des relevés faits avant les travaux ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12.5,
+        "unit": "m³",
+        "accepted": [
+          "12,5 m3",
+          "12 500 L",
+          "12 500 litres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le jour le plus froid est celui où il faisait $-2$ °C : le chauffage a utilisé 134 kWh.",
+        "L'énergie est proportionnelle au volume de gaz brûlé : 10,72 kWh pour 1 m³.",
+        "$134 \\div 10{,}72 = 12{,}5$ : la chaudière a brûlé **12,5 m³** de gaz."
+      ],
+      "hint": "Quel jour des premiers relevés était le plus froid ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "C035",
+      "statement": "Avant les travaux, les cinq seizièmes de l'énergie utilisée pour le chauffage s'échappaient par le toit. Combien de kWh de plus se sont échappés par le toit le jour où il faisait 4 °C que le jour où il faisait 11 °C ?",
+      "type": "numerique",
+      "answer": {
+        "value": 15,
+        "unit": "kWh",
+        "accepted": [
+          "15 kilowattheures"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le jour où il faisait 4 °C, le chauffage a utilisé 93 kWh ; le jour où il faisait 11 °C, 45 kWh. L'écart est de $93 - 45 = 48$ kWh.",
+        "Les cinq seizièmes de cet écart sont passés par le toit : $\\dfrac{5}{16} \\times 48 = 15$, soit **15 kWh** de plus.",
+        "On peut aussi calculer les cinq seizièmes de 93 et ceux de 45, puis soustraire."
+      ],
+      "hint": "Combien d'énergie le chauffage a-t-il utilisée chacun de ces deux jours ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "K054",
+      "statement": "Retrouve la température illisible du second tableau, en °C.",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "unit": "°C",
+        "accepted": [
+          "8 degrés",
+          "x = 8"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La droite des moindres carrés passe par le point moyen du nuage. Son ordonnée est $(89 + 59 + 50 + 34) \\div 4 = 58$.",
+        "Son abscisse vérifie $-4x + 70 = 58$, donc $4x = 12$ et $x = 3$.",
+        "3 est la moyenne des quatre températures : leur somme est $4 \\times 3 = 12$. La température illisible est $12 - (-5 + 3 + 6) = 12 - 4 = 8$, soit **8 °C**.",
+        "Erreur à éviter : résoudre $-4x + 70 = 34$, qui donne 9 ; la droite ne passe pas forcément par ce point du nuage."
+      ],
+      "hint": "Par quel point la droite des moindres carrés passe-t-elle toujours ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "K054",
+      "statement": "Pour les six relevés faits avant les travaux, Samia utilise la droite de Mayer, avec deux groupes de trois points. D'après les deux droites, combien de kWh l'isolation fait-elle économiser un jour où il fait −2 °C ? Donne la valeur exacte.",
+      "type": "numerique",
+      "answer": {
+        "value": 53.5,
+        "unit": "kWh",
+        "accepted": [
+          "53,5 kilowattheures"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On range les six points selon leurs abscisses. Premier groupe : $-2$, 1 et 4. Second groupe : 7, 9 et 11.",
+        "Premier point moyen : $(-2 + 1 + 4) \\div 3 = 1$ et $(134 + 109 + 93) \\div 3 = 112$, soit $G_1(1 ; 112)$. Second point moyen : $(7 + 9 + 11) \\div 3 = 9$ et $(72 + 63 + 45) \\div 3 = 60$, soit $G_2(9 ; 60)$.",
+        "Coefficient directeur : $\\dfrac{60 - 112}{9 - 1} = -6{,}5$. Comme $112 = -6{,}5 \\times 1 + b$, on a $b = 118{,}5$. Droite de Mayer : $y = -6{,}5x + 118{,}5$.",
+        "Pour $x = -2$ : $-6{,}5 \\times (-2) + 118{,}5 = 131{,}5$ kWh avant les travaux, et $-4 \\times (-2) + 70 = 78$ kWh après.",
+        "$131{,}5 - 78 = 53{,}5$ : l'isolation fait économiser **53,5 kWh** ce jour-là. Erreur à éviter : prendre les trois premières colonnes du tableau comme premier groupe, ou le relevé de 134 kWh au lieu de la droite."
+      ],
+      "hint": "Range d'abord les six points selon leurs abscisses."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Ajustement affine, point moyen."
+}

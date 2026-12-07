@@ -1,0 +1,118 @@
+{
+  "id": "SX-F043-01",
+  "skill_id": "F043",
+  "skill_ids": [
+    "F043",
+    "P037",
+    "E041"
+  ],
+  "school_level": "1ere",
+  "title": "Le camion derrière la voiture",
+  "contexte": "Sur une route, un camion suit une voiture. Les deux véhicules roulent à la même vitesse, notée $v$ et exprimée en **mètres par seconde**. Tout à coup, la voiture freine à fond jusqu'à l'arrêt.\n\nLe conducteur du camion met une seconde à réagir : pendant ce temps, le camion parcourt $v$ mètres. Puis il freine à fond, et parcourt encore $0{,}09v^2$ mètres avant de s'arrêter. La **distance d'arrêt** du camion est la somme de ces deux distances.\n\nLa voiture freine mieux : elle s'arrête en $0{,}05v^2$ mètres à partir du moment où elle commence à freiner.\n\nCes formules sont valables sur route sèche, pour une vitesse d'au plus 110 km/h. Le camion pèse 19 tonnes et mesure 12 m de long. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P037",
+      "statement": "Quelle est la distance d'arrêt du camion quand il roule à 70 km/h ? Arrondis au mètre.",
+      "type": "numerique",
+      "answer": {
+        "value": 53,
+        "unit": "m",
+        "tolerance": 0.5
+      },
+      "points": 2,
+      "solution_steps": [
+        "70 km/h, c'est 70 000 m en 3 600 s : $70\\,000 \\div 3\\,600 \\approx 19{,}444$ m/s.",
+        "Réaction : environ 19,444 m. Freinage : $0{,}09 \\times 19{,}444^2 \\approx 34{,}026$ m.",
+        "$19{,}444 + 34{,}026 = 53{,}47$ : la distance d'arrêt est d'environ **53 m**."
+      ],
+      "hint": "Dans les formules, en quelle unité la vitesse est-elle exprimée ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E041",
+      "statement": "Le camion roule à 25 m/s. Sous la pluie, il lui faut 110,5 m pour s'arrêter, alors que le conducteur réagit aussi vite. Quel est le taux d'évolution de la distance parcourue pendant le freinage, entre la route sèche et la pluie, en pourcentage ?",
+      "type": "numerique",
+      "answer": {
+        "value": 52,
+        "unit": "%",
+        "accepted": [
+          "+52 %",
+          "+52",
+          "0,52",
+          "+0,52",
+          "52 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Sur route sèche, le camion parcourt $0{,}09 \\times 25^2 = 56{,}25$ m pendant le freinage.",
+        "Sous la pluie, il parcourt toujours 25 m avant de freiner : le freinage prend $110{,}5 - 25 = 85{,}5$ m.",
+        "$\\dfrac{85{,}5 - 56{,}25}{56{,}25} = 0{,}52$ : le taux d'évolution est de **52 %**. Erreur à éviter : comparer les distances d'arrêt, car la distance de réaction ne change pas."
+      ],
+      "hint": "Sous la pluie, combien de mètres le camion parcourt-il pendant le freinage seul ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "F043",
+      "statement": "Plus loin, une voiture s'engage devant le camion, qui roule plus vite qu'elle. Elle accélère pendant 8 secondes ; le camion ne change pas de vitesse. Au bout de $t$ secondes, la distance entre les deux véhicules est $t^2 - 12t + 50$, en mètres. Reste-t-elle supérieure à 10 m pendant ces 8 secondes ? Choisis la réponse bien justifiée.",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Non : $\\Delta = -16$, donc l'inéquation n'a pas de solution.",
+          "misconception": "L'élève confond l'équation et l'inéquation : sans racine, le trinôme garde le signe de son coefficient 1, et l'inéquation est toujours vraie."
+        },
+        {
+          "key": "b",
+          "text": "Oui : $\\Delta = -16$ et le coefficient de $t^2$ est positif.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Non : $\\Delta = 304$, donc la distance vaut 10 m à deux instants.",
+          "misconception": "L'élève se trompe de signe dans $-4ac$ : il calcule $144 + 160$ au lieu de $144 - 160$."
+        },
+        {
+          "key": "d",
+          "text": "Oui : $\\Delta = -56$ et le coefficient de $t^2$ est positif.",
+          "misconception": "L'élève n'a pas tout passé dans un membre : avec $t^2 - 12t + 50$, il montre seulement que la distance reste supérieure à 0."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "On cherche si $t^2 - 12t + 50 > 10$, c'est-à-dire si $t^2 - 12t + 40 > 0$.",
+        "Le discriminant est $\\Delta = (-12)^2 - 4 \\times 1 \\times 40 = 144 - 160 = -16$ : il est négatif, donc le trinôme n'a pas de racine.",
+        "Le coefficient de $t^2$ est 1, positif : le trinôme est strictement positif pour tout $t$, donc aussi pendant ces 8 secondes. La distance reste supérieure à 10 m : réponse **b**."
+      ],
+      "hint": "Passe tout dans un membre, pour comparer un trinôme à 0."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F043",
+      "statement": "On revient à la situation du début, sur route sèche. L'avant du camion est 30 m derrière l'arrière de la voiture au moment où elle se met à freiner à fond. À quelle vitesse au plus, en km/h, les deux véhicules doivent-ils rouler pour que le camion ne heurte pas la voiture ? Arrondis à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 63,
+        "unit": "km/h",
+        "tolerance": 0.5
+      },
+      "points": 4,
+      "solution_steps": [
+        "Pour s'arrêter, le camion dispose de 30 m, plus les $0{,}05v^2$ mètres que la voiture parcourt en freinant. Il faut donc $v + 0{,}09v^2 \\leqslant 30 + 0{,}05v^2$.",
+        "On passe tout dans un membre : $0{,}04v^2 + v - 30 \\leqslant 0$.",
+        "$\\Delta = 1^2 - 4 \\times 0{,}04 \\times (-30) = 5{,}8$. Les racines sont $\\dfrac{-1 - \\sqrt{5{,}8}}{0{,}08}$, négative, et $\\dfrac{-1 + \\sqrt{5{,}8}}{0{,}08} \\approx 17{,}604$.",
+        "Le coefficient 0,04 est positif : le trinôme est négatif ou nul entre ses racines. Comme $v$ est positive, il faut que $v$ ne dépasse pas cette seconde racine.",
+        "$17{,}604 \\times 3{,}6 \\approx 63{,}37$ : ils doivent rouler à **63 km/h** au plus."
+      ],
+      "hint": "Quelle distance, en tout, le camion peut-il parcourir avant de toucher la voiture arrêtée ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Résolution d’une équation du second degré. Signe."
+}

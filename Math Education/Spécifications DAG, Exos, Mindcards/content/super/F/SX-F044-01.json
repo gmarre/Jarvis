@@ -1,0 +1,111 @@
+{
+  "id": "SX-F044-01",
+  "skill_id": "F044",
+  "skill_ids": [
+    "F044",
+    "E016",
+    "P036"
+  ],
+  "school_level": "1ere",
+  "title": "La péniche",
+  "contexte": "Maud loue sa péniche, amarrée sur un canal, à des groupes de vacanciers. En avril, la péniche se loue 384 € la nuit, quel que soit le nombre de personnes. Elle peut accueillir 20 personnes et mesure 38 m de long.\n\nDes amis ont prévu d'y passer 5 nuits en avril, en partageant le prix de la location à parts égales. Au dernier moment, 4 autres amis se joignent à eux. Le prix total ne change pas, et tous partagent encore à parts égales : chacun paie alors 80 € de moins que prévu.\n\nMaud a étudié son bénéfice du mois d'avril, en euros, quand elle loue la péniche $x$ euros la nuit. C'est une fonction polynôme du second degré, mais une tache d'encre cache un nombre, noté $b$ :\n\n$B(x) = -0{,}05x^2 + bx - 6\\,300$\n\nElle se souvient que ce bénéfice est nul quand elle loue la péniche 280 € la nuit.\n\nCalculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E016",
+      "statement": "En juillet, une nuit coûte 30 % de plus qu'en avril. Un groupe de 20 personnes loue la péniche 3 nuits en juillet et partage le prix à parts égales. Combien d'euros chaque personne paie-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 74.88,
+        "unit": "€",
+        "accepted": [
+          "74,88 euros",
+          "74 € 88",
+          "74 euros 88"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Augmenter de 30 %, c'est multiplier par 1,3 : en juillet, une nuit coûte $384 \\times 1{,}3 = 499{,}2$ €.",
+        "Les 3 nuits coûtent $3 \\times 499{,}2 = 1\\,497{,}6$ €.",
+        "$1\\,497{,}6 \\div 20 = 74{,}88$ : chaque personne paie **74,88 €**."
+      ],
+      "hint": "Combien coûte une nuit en juillet ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P036",
+      "statement": "Chaque soir de leur séjour, les amis allument le poêle à bois pendant 6 heures. Il brûle 1,8 kg de bois par heure. Ce bois a une masse volumique de 750 kg/m³. Quel volume de bois brûlent-ils en tout, en dm³ ?",
+      "type": "numerique",
+      "answer": {
+        "value": 72,
+        "unit": "dm³",
+        "accepted": [
+          "72 dm3",
+          "72 L",
+          "72 litres",
+          "0,072 m³",
+          "0,072 m3",
+          "0,072 m^3"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le séjour dure 5 nuits, donc 5 soirs. Le poêle fonctionne $5 \\times 6 = 30$ heures et brûle $30 \\times 1{,}8 = 54$ kg de bois.",
+        "1 m³ de ce bois pèse 750 kg : le volume brûlé est $54 \\div 750 = 0{,}072$ m³.",
+        "1 m³ $= 1\\,000$ dm³ : ils brûlent **72 dm³** de bois."
+      ],
+      "hint": "Quelle masse de bois brûlent-ils en tout ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "F044",
+      "statement": "De combien d'euros au plus Maud pourrait-elle augmenter le prix d'une nuit d'avril sans que son bénéfice passe en dessous de zéro ?",
+      "type": "numerique",
+      "answer": {
+        "value": 66,
+        "unit": "€",
+        "accepted": [
+          "66 euros",
+          "66 € par nuit",
+          "66 € la nuit"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "280 est une racine de $B$. Le produit des deux racines est égal au quotient du terme constant par le coefficient de $x^2$ : $\\dfrac{-6\\,300}{-0{,}05} = 126\\,000$. Il ne dépend pas de $b$.",
+        "L'autre racine est $126\\,000 \\div 280 = 450$.",
+        "Le coefficient de $x^2$ est négatif : le bénéfice est positif entre 280 et 450, et négatif au-delà de 450. Le prix d'une nuit peut donc monter jusqu'à 450 €.",
+        "En avril, une nuit coûte 384 € : $450 - 384 = 66$. Maud peut augmenter ce prix de **66 €** au plus."
+      ],
+      "hint": "Cherche l'autre racine de $B$ : laquelle des relations entre les racines ne fait pas intervenir $b$ ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "F044",
+      "statement": "Combien d'amis devaient partir au départ ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "accepted": [
+          "8 amis",
+          "8 personnes",
+          "n = 8"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On note $n$ le nombre d'amis prévus et $p$ le prix prévu par personne. Le prix total est $5 \\times 384 = 1\\,920$ € : $np = 1\\,920$ et $(n + 4)(p - 80) = 1\\,920$.",
+        "On développe : $np - 80n + 4p - 320 = 1\\,920$. Comme $np = 1\\,920$, il reste $4p = 80n + 320$, soit $p = 20n + 80$.",
+        "On multiplie par $n$ : $np = 20n^2 + 80n$, soit $20n^2 + 80n - 1\\,920 = 0$. On divise par 20 : $n^2 + 4n - 96 = 0$.",
+        "Les deux racines ont pour somme $-4$ et pour produit $-96$ : ce sont 8 et $-12$. Un nombre d'amis est positif : $n = 8$.",
+        "**8 amis** devaient partir. Contrôle : $1\\,920 \\div 8 = 240$ et $1\\,920 \\div 12 = 160$, soit 80 € de moins."
+      ],
+      "hint": "Note $n$ le nombre d'amis prévus et $p$ le prix prévu par personne, puis écris deux égalités."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Racines, signe, expression de la somme et du produit des racines."
+}
