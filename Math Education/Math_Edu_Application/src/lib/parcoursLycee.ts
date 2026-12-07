@@ -106,7 +106,6 @@ export function ceQueRacineSuit(classe: string | null | undefined, p: ParcoursLy
   // parcours (parcoursContenuDe) : la phrase dit le parcours vraiment suivi.
   // La terminale n'est pas encore ecrite : on dit qu'on suit celui de 1re.
   const enTerminale = classe === 'Terminale'
-  const enCours = 'certains exercices sont encore en cours d’écriture.'
   const tronc = 'les maths de l’enseignement scientifique (tronc commun)'
   switch (choix) {
     case 'gen-spe':
@@ -118,11 +117,11 @@ export function ceQueRacineSuit(classe: string | null | undefined, p: ParcoursLy
     case 'gen-sans':
       return enTerminale
         ? `Racine suit ${tronc} de 1re ; celles de terminale viendront plus tard.`
-        : `Racine suit ${tronc} ; ${enCours}`
+        : `Racine suit ${tronc}.`
     case 'techno':
       return enTerminale
         ? 'Racine suit les maths de 1re de la voie technologique ; celles de terminale viendront plus tard.'
-        : `Racine suit les maths de la voie technologique ; ${enCours}`
+        : 'Racine suit les maths de la voie technologique.'
     default:
       return 'Racine suit le programme de la spécialité maths. Les autres options viendront plus tard.'
   }
