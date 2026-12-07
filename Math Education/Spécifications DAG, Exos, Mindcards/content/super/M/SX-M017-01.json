@@ -1,0 +1,123 @@
+{
+  "id": "SX-M017-01",
+  "skill_id": "M017",
+  "skill_ids": [
+    "M017",
+    "A032",
+    "L003"
+  ],
+  "school_level": "1ere",
+  "title": "Les ventes de voitures",
+  "contexte": "En 2025, les concessionnaires d'une région ont vendu 52 000 voitures neuves, dont 7 800 électriques et 23 920 hybrides. Parmi les autres, 20 % étaient des diesels. Aucune voiture n'est comptée dans deux catégories.\n\nUne étude suppose que, jusqu'en 2031 :\n- le nombre total de voitures neuves vendues baissera de 1,5 % par an ;\n- le nombre de voitures électriques neuves vendues augmentera de 27 % par an ;\n- le nombre de voitures diesel neuves vendues baissera de 29 % par an.\n\nUne voiture électrique vendue dans la région parcourt en moyenne 13 000 km par an et consomme 16,5 kWh pour 100 km. Elle coûte en moyenne 34 000 €, et sa batterie est garantie 8 ans.\n\nCalculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A032",
+      "statement": "Quelle énergie les voitures électriques vendues en 2025 consomment-elles en tout en un an ? Donne sa valeur exacte, en gigawattheures (GWh).",
+      "type": "numerique",
+      "answer": {
+        "value": 16.731,
+        "unit": "GWh",
+        "accepted": [
+          "16,731 gigawattheures"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "En un an, une voiture parcourt 130 fois 100 km : elle consomme $130 \\times 16{,}5 = 2\\,145$ kWh.",
+        "Les 7 800 voitures consomment $7\\,800 \\times 2\\,145 = 16\\,731\\,000$ kWh.",
+        "1 kWh $= 10^3$ Wh et 1 GWh $= 10^9$ Wh, donc 1 GWh $= 10^6$ kWh : elles consomment **16,731 GWh**."
+      ],
+      "hint": "Combien de kilowattheures y a-t-il dans un gigawattheure ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "L003",
+      "statement": "On choisit au hasard une voiture neuve vendue en 2025. Quelle est la probabilité que ce ne soit pas un diesel ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.922,
+        "accepted": [
+          "92,2 %",
+          "92,2%",
+          "92,2 pour cent",
+          "922/1000",
+          "461/500",
+          "47944/52000"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Voitures ni électriques ni hybrides : $52\\,000 - 7\\,800 - 23\\,920 = 20\\,280$. Les diesels en font 20 % : $0{,}2 \\times 20\\,280 = 4\\,056$.",
+        "La probabilité de choisir un diesel est $\\dfrac{4\\,056}{52\\,000} = 0{,}078$.",
+        "La probabilité de ne pas choisir un diesel est $1 - 0{,}078 = 0{,}922$."
+      ],
+      "hint": "Combien de diesels a-t-on vendus en 2025 ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "M017",
+      "statement": "D'après l'étude, comment évoluera le nombre de voitures diesel neuves vendues par an, entre 2025 et 2031 ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il sera divisé par 2 environ.",
+          "misconception": "L'élève s'arrête à la première division par 2, obtenue au bout de 2 ans."
+        },
+        {
+          "key": "b",
+          "text": "Il sera divisé par 3 environ.",
+          "misconception": "L'élève compte 3 périodes de 2 ans et divise par 3, alors que chaque période divise les ventes par 2."
+        },
+        {
+          "key": "c",
+          "text": "Il sera divisé par 6 environ.",
+          "misconception": "L'élève voit que les ventes sont divisées par 2 en 2 ans, puis calcule $3 \\times 2$ au lieu de $2 \\times 2 \\times 2$."
+        },
+        {
+          "key": "d",
+          "text": "Il sera divisé par 8 environ.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Baisser de 29 %, c'est être multiplié par 0,71 : les ventes forment une suite géométrique de raison 0,71.",
+        "$0{,}71^2 \\approx 0{,}50$ : en 2 ans, les ventes sont à peu près divisées par 2.",
+        "De 2025 à 2031, il y a 6 ans, soit 3 fois 2 ans : elles sont à peu près divisées par $2 \\times 2 \\times 2 = 8$. Contrôle : $0{,}71^6 \\approx 0{,}13$, proche de $\\dfrac{1}{8}$. Réponse **d**."
+      ],
+      "hint": "Par quel nombre les ventes sont-elles multipliées en un an ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "M017",
+      "statement": "D'après l'étude, quelle est la première année où les voitures électriques représenteront plus de la moitié des voitures neuves vendues ?",
+      "type": "texte",
+      "answer": {
+        "value": "2030",
+        "accepted": [
+          "en 2030",
+          "année 2030",
+          "l'année 2030",
+          "2 030"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "$n$ années après 2025, il se vend $e_n = 7\\,800 \\times 1{,}27^n$ voitures électriques, sur un total de $v_n = 52\\,000 \\times 0{,}985^n$.",
+        "On cherche le premier rang où $e_n$ dépasse la moitié de $v_n$, c'est-à-dire $26\\,000 \\times 0{,}985^n$. On calcule rang par rang.",
+        "$n = 4$ : environ 20 291 électriques, et la moitié du total vaut environ 24 475 : pas encore.",
+        "$n = 5$ : environ 25 770 électriques, et la moitié du total vaut environ 24 108 : c'est dépassé. La première année est **2030**. Erreur à éviter : garder 26 000 comme seuil ; le total baisse aussi, et on trouverait 2031."
+      ],
+      "hint": "Calcule chaque année les deux nombres à comparer."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Modéliser un phénomène discret à croissance linéaire par une suite arithmétique, un phénomène discret à croissance exponentielle par une suite géométrique."
+}

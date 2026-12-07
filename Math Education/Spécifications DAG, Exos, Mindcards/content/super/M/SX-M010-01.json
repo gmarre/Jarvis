@@ -1,0 +1,100 @@
+{
+  "id": "SX-M010-01",
+  "skill_id": "M010",
+  "skill_ids": [
+    "M010",
+    "P032",
+    "D026"
+  ],
+  "school_level": "1ere",
+  "title": "Le fournil",
+  "contexte": "Lina fabrique des brioches et des pains de mie dans un fournil où la température reste à 22 °C.\n\nQuand un produit sort du four, sa température baisse et se rapproche de celle du fournil. Lina a appris la règle suivante : pour un même produit, **l'écart entre sa température et celle du fournil** est multiplié par un même nombre pendant des durées égales.\n\n- **Brioche :** elle sort du four à 92 °C, puis l'écart diminue de 13 % toutes les 5 minutes.\n- **Pain de mie :** Lina mesure 97 °C à 14 h 10, à la sortie du four, puis 77,5 °C à 14 h 30.\n\nLe pain de mie cuit dans un moule fermé en forme de pavé droit, de 28 cm de long, 11 cm de large et 10 cm de haut. La pâte crue, étalée sur tout le fond, a une hauteur de 4 cm ; à la fin de la cuisson, le pain remplit exactement le moule.\n\nUne fois le pain froid, Lina coupe à chaque bout un croûton de 2,3 cm, puis coupe toute la longueur restante en tranches. Le four consomme 6 kWh par fournée. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P032",
+      "statement": "De combien de centimètres cubes la pâte du pain de mie a-t-elle gonflé ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1848,
+        "unit": "cm³"
+      },
+      "points": 2,
+      "solution_steps": [
+        "La hauteur passe de 4 cm à 10 cm : la pâte monte de 6 cm, sur tout le fond du moule.",
+        "Le volume gagné est celui d'un pavé droit de 28 cm sur 11 cm sur 6 cm : $28 \\times 11 \\times 6 = 1\\,848$.",
+        "La pâte a gonflé de **1 848 cm³**."
+      ],
+      "hint": "Le volume final n'est pas le volume gagné."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D026",
+      "statement": "Combien de tranches de 1,3 cm d'épaisseur Lina obtient-elle entre les deux croûtons ?",
+      "type": "numerique",
+      "answer": {
+        "value": 18,
+        "unit": "tranches"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les deux croûtons enlèvent $2 \\times 2{,}3 = 4{,}6$ cm : il reste $28 - 4{,}6 = 23{,}4$ cm à trancher.",
+        "$23{,}4 \\div 1{,}3 = 234 \\div 13 = 18$.",
+        "Lina obtient **18 tranches**."
+      ],
+      "hint": "Quelle longueur de pain reste-t-il à trancher ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "M010",
+      "statement": "Quelle est la température d'une brioche 35 minutes après sa sortie du four ? Arrondis au dixième de degré.",
+      "type": "numerique",
+      "answer": {
+        "value": 48.4,
+        "tolerance": 0.05,
+        "unit": "°C",
+        "accepted": [
+          "48,4°",
+          "48,4 °",
+          "48,4 degrés"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "À la sortie du four, l'écart avec le fournil est $92 - 22 = 70$ °C.",
+        "Toutes les 5 minutes, il est multiplié par $1 - 0{,}13 = 0{,}87$ : les écarts forment une suite géométrique de premier terme 70 et de raison 0,87.",
+        "35 minutes font 7 périodes de 5 minutes : l'écart vaut $70 \\times 0{,}87^7 \\approx 26{,}4$.",
+        "La température de la brioche est $22 + 26{,}4 = 48{,}4$, soit environ **48,4 °C**. Erreur à éviter : appliquer les 13 % à la température elle-même."
+      ],
+      "hint": "Sur quelle grandeur portent les 13 % ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "M010",
+      "statement": "Quelle sera la température du pain de mie à 15 h 10 ? Arrondis au dixième de degré.",
+      "type": "numerique",
+      "answer": {
+        "value": 52.4,
+        "tolerance": 0.05,
+        "unit": "°C",
+        "accepted": [
+          "52,4°",
+          "52,4 °",
+          "52,4 degrés"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Écarts avec le fournil : $97 - 22 = 75$ °C à 14 h 10, et $77{,}5 - 22 = 55{,}5$ °C à 14 h 30.",
+        "En 20 minutes, l'écart est multiplié par $\\dfrac{55{,}5}{75} = 0{,}74$. Il l'est donc toutes les 20 minutes.",
+        "De 14 h 10 à 15 h 10, il y a 3 périodes de 20 minutes : l'écart vaut $75 \\times 0{,}74^3 \\approx 30{,}4$.",
+        "La température sera $22 + 30{,}4 = 52{,}4$, soit environ **52,4 °C**. Erreur à éviter : retirer 19,5 °C toutes les 20 minutes, ce qui donnerait 38,5 °C."
+      ],
+      "hint": "Par quel nombre l'écart est-il multiplié entre les deux mesures ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Suites géométriques : exemples, définition, calcul du terme général. Lien avec l’étude d’évolutions successives à taux constant."
+}

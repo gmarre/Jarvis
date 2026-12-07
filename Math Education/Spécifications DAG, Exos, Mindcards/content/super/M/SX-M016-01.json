@@ -1,0 +1,120 @@
+{
+  "id": "SX-M016-01",
+  "skill_id": "M016",
+  "skill_ids": [
+    "M016",
+    "P036",
+    "E040"
+  ],
+  "school_level": "1ere",
+  "title": "La carrière de calcaire",
+  "contexte": "Une entreprise extrait du calcaire dans une carrière. Elle estime les réserves restantes au 1er janvier de certaines années, en milliers de tonnes :\n\n- 2017 : 2 787\n- 2020 : 2 538\n- 2025 : 2 123\n\nUn nouveau règlement fixe la suite :\n- du 1er janvier 2025 au 31 décembre 2031, l'entreprise extrait 88 milliers de tonnes par an ;\n- à partir du 1er janvier 2032, elle n'en extrait plus que 60 milliers de tonnes par an ;\n- la carrière ferme définitivement le premier 1er janvier où il reste moins de 850 milliers de tonnes.\n\nEn 2025, l'extraction se fait sur tout le fond de la carrière, un rectangle de 125 m sur 50 m, qui descend partout de la même hauteur. Un mètre cube de ce calcaire pèse 2,2 tonnes.\n\nToute la roche extraite est vendue, sous forme de sable, de gravier et de cailloux, dans le ratio 3 : 4 : 9 (en masse). La carrière emploie 14 personnes. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P036",
+      "statement": "De combien de mètres le fond de la carrière descend-il en 2025 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6.4,
+        "unit": "m"
+      },
+      "points": 2,
+      "solution_steps": [
+        "En 2025, on extrait 88 milliers de tonnes, soit 88 000 t. Un mètre cube pèse 2,2 t : le volume extrait est $\\dfrac{88\\,000}{2{,}2} = 40\\,000$ m³.",
+        "Le fond a une aire de $125 \\times 50 = 6\\,250$ m².",
+        "Hauteur : $\\dfrac{40\\,000}{6\\,250} = 6{,}4$. Le fond descend de **6,4 m**."
+      ],
+      "hint": "Quel volume de roche a-t-on retiré ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E040",
+      "statement": "Pendant les années 2031 et 2032 réunies, combien de milliers de tonnes de cailloux l'entreprise vendra-t-elle de plus que de sable ?",
+      "type": "numerique",
+      "answer": {
+        "value": 55.5,
+        "accepted": [
+          "55,5 milliers de tonnes",
+          "55 500 tonnes",
+          "55500 tonnes",
+          "55 500 t",
+          "55500 t"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On extrait 88 milliers de tonnes en 2031 et 60 en 2032, soit $88 + 60 = 148$. Le ratio 3 : 4 : 9 les partage en $3 + 4 + 9 = 16$ parts égales, de $148 \\div 16 = 9{,}25$ milliers de tonnes.",
+        "Les cailloux font 9 parts et le sable 3 parts : 6 parts d'écart.",
+        "$6 \\times 9{,}25 = 55{,}5$ : l'entreprise vendra **55,5 milliers de tonnes** de cailloux de plus que de sable."
+      ],
+      "hint": "Le rythme d'extraction est-il le même ces deux années-là ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "M016",
+      "statement": "La directrice affirme : « De 2017 à 2025, les réserves ont suivi une décroissance linéaire. » Les trois relevés sont-ils compatibles avec cette affirmation ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Non, car les réserves perdent 249 milliers de tonnes, puis 415.",
+          "misconception": "L'élève compare les deux pertes sans regarder les durées : la première porte sur 3 ans, la seconde sur 5 ans."
+        },
+        {
+          "key": "b",
+          "text": "Oui, car la perte moyenne par an est la même sur les deux périodes.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Oui, car les réserves diminuent d'un relevé au suivant.",
+          "misconception": "L'élève confond « décroissante » et « décroissance linéaire » : des réserves peuvent diminuer de façon irrégulière."
+        },
+        {
+          "key": "d",
+          "text": "Non, car elles perdent environ 9 %, puis environ 16 %.",
+          "misconception": "L'élève cherche un pourcentage constant ; une décroissance linéaire retire chaque année la même quantité, pas le même pourcentage."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "De 2017 à 2020, les réserves perdent $2\\,787 - 2\\,538 = 249$ milliers de tonnes en 3 ans, soit $249 \\div 3 = 83$ par an.",
+        "De 2020 à 2025, elles perdent $2\\,538 - 2\\,123 = 415$ milliers de tonnes en 5 ans, soit $415 \\div 5 = 83$ par an.",
+        "La perte moyenne par an est la même sur les deux périodes : les relevés sont compatibles avec une décroissance linéaire. Réponse **b**."
+      ],
+      "hint": "Les deux périodes ont-elles la même durée ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "M016",
+      "statement": "Combien de milliers de tonnes de calcaire restera-t-il dans la carrière le jour de sa fermeture définitive ?",
+      "type": "numerique",
+      "answer": {
+        "value": 847,
+        "accepted": [
+          "847 milliers de tonnes",
+          "847 000 tonnes",
+          "847000 tonnes",
+          "847 000 t",
+          "847000 t"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "De 2025 à 2031 compris, il y a 7 années à 88 milliers de tonnes : au 1er janvier 2032, il reste $2\\,123 - 7 \\times 88 = 1\\,507$.",
+        "$n$ années plus tard, il reste $1\\,507 - 60n$ milliers de tonnes. On résout $1\\,507 - 60n < 850$ : $60n > 657$, soit $n > 10{,}95$.",
+        "Le premier entier qui convient est 11. Il reste alors $1\\,507 - 11 \\times 60 = 847$.",
+        "Le jour de la fermeture, il restera **847 milliers de tonnes**. Contrôle : un an plus tôt, il en restait 907, encore au-dessus de 850."
+      ],
+      "hint": "Calcule d'abord les réserves au 1er janvier 2032."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Pour une suite arithmétique ou géométrique, calculer le terme général, la somme de termes consécutifs, déterminer le sens de variation."
+}

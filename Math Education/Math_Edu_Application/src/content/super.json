@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 576
+    "total_super": 583
   },
   "super": [
     {
@@ -62836,6 +62836,792 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "introduire la notion de probabilité conditionnelle, sous-jacente dans toute modélisation probabiliste, et mettre en évidence la problématique de l’inversion des conditionnements ;"
+    },
+    {
+      "id": "SX-M001-01",
+      "skill_id": "M001",
+      "skill_ids": [
+        "M001",
+        "E036",
+        "P036"
+      ],
+      "school_level": "1ere",
+      "title": "Le défi corde à sauter",
+      "contexte": "Adam suit le programme de corde à sauter d'une application. Les séances ont lieu tous les mardis, jeudis et samedis. La séance 1 tombe le mardi 3 novembre.\n\nAvant de commencer, il a passé un test, en 8 séries de 34 sauts. Chaque série a duré 22 secondes et a été suivie d'une pause de 28 secondes. Avec l'échauffement et les étirements, ce test a duré 21 minutes et 20 secondes.\n\nÀ partir du nombre de sauts de ce test, l'application a fixé le nombre de sauts de chaque séance : pour la séance numéro $n$, elle prévoit $s(n) = 2n^2 + 13n + 272$ sauts. Le rang 0 correspond au test.\n\nBinta, une amie d'Adam, a fait autant de sauts que lui au test, mais en une seule série, à la cadence moyenne de 96 sauts par minute. Elle suit donc le même programme, les mêmes jours de la semaine, mais sa séance 1 tombe le jeudi 19 novembre.\n\nLa corde d'Adam mesure 2,70 m et pèse 120 g. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E036",
+          "statement": "Quel pourcentage de la durée du test Adam a-t-il vraiment passé à sauter ?",
+          "type": "numerique",
+          "answer": {
+            "value": 13.75,
+            "unit": "%",
+            "accepted": [
+              "13,75 pour cent",
+              "0,1375"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Adam a sauté pendant 8 séries de 22 s : $8 \\times 22 = 176$ s.",
+            "Le test a duré 21 min 20 s, soit $21 \\times 60 + 20 = 1\\,280$ s.",
+            "$\\dfrac{176}{1\\,280} = 0{,}1375$ : il a passé **13,75 %** du test à sauter. Les pauses ne comptent pas."
+          ],
+          "hint": "Écris les deux durées dans la même unité."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P036",
+          "statement": "Au test, combien de secondes la série de Binta a-t-elle duré ?",
+          "type": "numerique",
+          "answer": {
+            "value": 170,
+            "unit": "s",
+            "tolerance": 0.5,
+            "accepted": [
+              "170 secondes",
+              "2 min 50 s",
+              "2 min 50"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Binta a fait autant de sauts qu'Adam : $8 \\times 34 = 272$ sauts.",
+            "96 sauts par minute, c'est $96 \\div 60 = 1{,}6$ saut par seconde.",
+            "$272 \\div 1{,}6 = 170$ : sa série a duré **170 secondes**, soit 2 min 50 s. Erreur à éviter : calculer $272 \\div 96 \\approx 2{,}83$ et lire 2 min 83 s ; ce sont 2,83 minutes."
+          ],
+          "hint": "Combien de sauts Binta a-t-elle faits au test ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "M001",
+          "statement": "Combien de sauts le programme d'Adam prévoit-il en tout pour la semaine du lundi 16 au dimanche 22 novembre ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1516,
+            "unit": "sauts"
+          },
+          "points": 3,
+          "solution_steps": [
+            "On compte les séances : les 3, 5 et 7 novembre (1 à 3), puis les 10, 12 et 14 (4 à 6). Celles des 17, 19 et 21 novembre portent les numéros 7, 8 et 9.",
+            "$s(7) = 2 \\times 49 + 91 + 272 = 461$ ; $s(8) = 2 \\times 64 + 104 + 272 = 504$ ; $s(9) = 2 \\times 81 + 117 + 272 = 551$.",
+            "$461 + 504 + 551 = 1\\,516$ : le programme prévoit **1 516 sauts** cette semaine-là."
+          ],
+          "hint": "Dans la formule, $n$ est un numéro de séance, pas une date."
+        },
+        {
+          "key": "q4",
+          "skill_id": "M001",
+          "statement": "Le samedi 28 novembre, combien de sauts Adam doit-il faire de plus que Binta ?",
+          "type": "numerique",
+          "answer": {
+            "value": 329,
+            "unit": "sauts"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Adam : trois séances par semaine, quatre semaines complètes du 3 au 28 novembre. Le 28, c'est sa séance 12.",
+            "Binta : les 19, 21, 24, 26 et 28 novembre. Le 28, c'est sa séance 5.",
+            "$s(12) = 2 \\times 144 + 156 + 272 = 716$ et $s(5) = 2 \\times 25 + 65 + 272 = 387$.",
+            "$716 - 387 = 329$ : Adam doit faire **329 sauts** de plus. Le même jour, ils n'en sont pas au même rang. Erreur à éviter : calculer $s(12 - 5) = s(7) = 461$ ; l'écart entre deux termes n'est pas le terme de rang « écart »."
+          ],
+          "hint": "Pour chacun des deux amis, cherche le numéro de sa séance du 28 novembre."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Calculer des termes d’une suite définie explicitement, par récurrence ou par un algorithme."
+    },
+    {
+      "id": "SX-M002-01",
+      "skill_id": "M002",
+      "skill_ids": [
+        "M002",
+        "G040",
+        "E039"
+      ],
+      "school_level": "1ere",
+      "title": "Les dalles lumineuses",
+      "contexte": "Pour ses concerts, une salle assemble des murs d'écrans. Chaque mur est fait de dalles lumineuses carrées, toutes identiques, de 50 cm de côté.\n\nUn mur de **taille** $n$ est un rectangle de $n$ rangées de $2n$ dalles, où $n$ est un entier non nul. Le mur de taille 1 est donc fait de deux dalles côte à côte.\n\nDeux dalles voisines, côte à côte ou l'une au-dessus de l'autre, ont un côté commun : on les fixe l'une à l'autre par **une seule attache**, posée sur ce côté. Le mur de taille 1 demande donc une attache. Il n'y a aucune attache sur le bord du mur.\n\nUne dalle pèse 7,5 kg. Sa puissance maximale est de 180 W, mais pendant un concert elle n'utilise en moyenne que 32 % de cette puissance. Un concert dure 2 h 45 min.\n\nLa salle possède 765 attaches, et bien plus de dalles qu'il n'en faut. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G040",
+          "statement": "Quelle est la longueur de la diagonale du mur de taille 9 ? Donne-la en mètres, arrondie au centimètre.",
+          "type": "numerique",
+          "answer": {
+            "value": 10.06,
+            "tolerance": 0.005,
+            "unit": "m"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le mur de taille 9 a 9 rangées de 18 dalles : il mesure $9 \\times 0{,}5 = 4{,}5$ m de haut et $18 \\times 0{,}5 = 9$ m de large.",
+            "La diagonale est l'hypoténuse d'un triangle rectangle de côtés 4,5 m et 9 m. D'après le théorème de Pythagore, son carré vaut $4{,}5^2 + 9^2 = 101{,}25$.",
+            "$\\sqrt{101{,}25} \\approx 10{,}062$ : la diagonale mesure environ **10,06 m**."
+          ],
+          "hint": "Quelles sont la hauteur et la largeur de ce mur, en mètres ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E039",
+          "statement": "Quelle énergie le mur de taille 5 consomme-t-il pendant un concert ? Donne-la en kilowattheures (kWh) : énergie en kWh = puissance en kW × durée en h.",
+          "type": "numerique",
+          "answer": {
+            "value": 7.92,
+            "unit": "kWh"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le mur de taille 5 compte $5 \\times 10 = 50$ dalles : sa puissance maximale est $50 \\times 180 = 9\\,000$ W, soit 9 kW.",
+            "Il en utilise 32 % : $0{,}32 \\times 9 = 2{,}88$ kW.",
+            "2 h 45 min $= 2{,}75$ h, et $2{,}88 \\times 2{,}75 = 7{,}92$ : le mur consomme **7,92 kWh**."
+          ],
+          "hint": "Commence par la puissance maximale du mur entier."
+        },
+        {
+          "key": "q3",
+          "skill_id": "M002",
+          "statement": "Combien de dalles faut-il ajouter à un mur de taille $n$ pour obtenir un mur de taille $n + 1$ ? Exprime ce nombre en fonction de $n$, sous forme développée et réduite.",
+          "type": "texte",
+          "answer": {
+            "value": "4n + 2",
+            "unit": "dalles",
+            "forme": "reduite",
+            "variables": [
+              "n"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le mur de taille $n + 1$ a une rangée de plus, et chaque rangée a 2 dalles de plus.",
+            "On ajoute 2 dalles au bout de chacune des $n$ rangées, soit $2n$ dalles, puis une rangée complète de $2(n + 1) = 2n + 2$ dalles.",
+            "En tout : $2n + 2n + 2 = 4n + 2$. Il faut ajouter $4n + 2$ dalles. Contrôle : de la taille 1 (2 dalles) à la taille 2 (8 dalles), on en ajoute 6, et $4 \\times 1 + 2 = 6$."
+          ],
+          "hint": "Dessine le mur de taille 2, puis agrandis-le pour obtenir celui de taille 3."
+        },
+        {
+          "key": "q4",
+          "skill_id": "M002",
+          "statement": "Avec ses attaches, la salle monte le plus grand mur possible de ce type. Combien d'attaches lui reste-t-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 23,
+            "unit": "attaches"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Attaches entre dalles côte à côte : chaque rangée de $2n$ dalles en demande $2n - 1$, soit $n(2n - 1)$ pour les $n$ rangées.",
+            "Attaches entre deux rangées : il y a $n - 1$ passages d'une rangée à la suivante, avec $2n$ attaches chacun, soit $2n(n - 1)$.",
+            "En tout : $n(2n - 1) + 2n(n - 1) = 4n^2 - 3n$ attaches. Contrôle : 1 attache pour $n = 1$.",
+            "$n = 14$ : $4 \\times 196 - 42 = 742$ attaches, c'est possible. $n = 15$ : $4 \\times 225 - 45 = 855$, c'est trop.",
+            "Le plus grand mur est de taille 14. $765 - 742 = 23$ : il reste **23 attaches**. Erreur à éviter : compter $2n$ attaches par rangée de $2n$ dalles ; il n'y en a que $2n - 1$."
+          ],
+          "hint": "Compte séparément les attaches entre dalles côte à côte et les attaches entre deux rangées."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Proposer, modéliser une situation permettant de générer une suite de nombres. Déterminer une relation explicite ou une relation de récurrence pour une suite définie par un motif géométrique, par une question de dénombrement."
+    },
+    {
+      "id": "SX-M003-01",
+      "skill_id": "M003",
+      "skill_ids": [
+        "M003",
+        "C035",
+        "E039"
+      ],
+      "school_level": "1ere",
+      "title": "Les deux grottes",
+      "contexte": "Des biologistes suivent une population de 3 000 chauves-souris, des grands murins, qui vivent dans deux grottes, A et B. Chaque année, les naissances compensent les morts dans chaque grotte : seuls les déménagements changent les effectifs.\n\nChaque printemps, 26 % des chauves-souris de la grotte A s'installent dans la grotte B et, en même temps, 14 % de celles de la grotte B s'installent dans la grotte A. Les autres ne changent pas de grotte.\n\nPendant l'hiver 2025, on a compté 2 300 chauves-souris dans la grotte A. On note $a_n$ le nombre de chauves-souris de la grotte A pendant l'hiver $2025 + n$ ; ainsi $a_0 = 2\\,300$.\n\nCe même hiver, 9 % des chauves-souris de la grotte A et 27 % de celles de la grotte B portaient une bague.\n\nUn grand murin pèse 36 g et a 38 cm d'envergure. Chaque nuit d'été, il mange les deux cinquièmes de sa masse en insectes. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "C035",
+          "statement": "Quelle masse d'insectes, en kilogrammes, les 3 000 chauves-souris mangent-elles pendant les 31 nuits de juillet ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1339.2,
+            "unit": "kg"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Une chauve-souris mange chaque nuit les deux cinquièmes de 36 g : $\\dfrac{2}{5} \\times 36 = 14{,}4$ g.",
+            "En une nuit, les 3 000 chauves-souris mangent $3\\,000 \\times 14{,}4 = 43\\,200$ g, soit 43,2 kg.",
+            "En 31 nuits : $31 \\times 43{,}2 = 1\\,339{,}2$, soit **1 339,2 kg** d'insectes."
+          ],
+          "hint": "Commence par une seule chauve-souris, pendant une seule nuit."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E039",
+          "statement": "Pendant l'hiver 2025, quel pourcentage des 3 000 chauves-souris portaient une bague ?",
+          "type": "numerique",
+          "answer": {
+            "value": 13.2,
+            "unit": "%",
+            "accepted": [
+              "13,2 pour cent",
+              "0,132"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Grotte A : 9 % de 2 300, soit $0{,}09 \\times 2\\,300 = 207$ chauves-souris baguées.",
+            "Grotte B : elle compte $3\\,000 - 2\\,300 = 700$ chauves-souris, dont $0{,}27 \\times 700 = 189$ baguées.",
+            "En tout, $207 + 189 = 396$ sur 3 000 : $\\dfrac{396}{3\\,000} = 0{,}132$, soit **13,2 %**. La moyenne des deux pourcentages, 18 %, ne convient pas : les deux grottes n'ont pas le même effectif."
+          ],
+          "hint": "Passe par le nombre de chauves-souris baguées de chaque grotte."
+        },
+        {
+          "key": "q3",
+          "skill_id": "M003",
+          "statement": "Quelle relation est vraie pour tout entier naturel $n$ ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$a_{n+1} = 0{,}74\\,a_n + 420$",
+              "misconception": "L'élève fait arriver 14 % des 3 000 chauves-souris, soit 420, au lieu de 14 % de celles de la grotte B."
+            },
+            {
+              "key": "b",
+              "text": "$a_{n+1} = 0{,}88\\,a_n$",
+              "misconception": "L'élève applique les deux pourcentages à la grotte A : $1 - 0{,}26 + 0{,}14 = 0{,}88$ ; les arrivées sont une part de la grotte B."
+            },
+            {
+              "key": "c",
+              "text": "$a_{n+1} = 0{,}6\\,a_n + 420$",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "$a_{n+1} = 0{,}88\\,a_n + 420$",
+              "misconception": "L'élève se trompe de signe en développant $0{,}14 \\times (3\\,000 - a_n)$ : il ajoute $0{,}14\\,a_n$ au lieu de le retirer."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 3,
+          "solution_steps": [
+            "26 % des $a_n$ chauves-souris quittent la grotte A : il en reste $0{,}74\\,a_n$.",
+            "La grotte B en compte $3\\,000 - a_n$ ; 14 % d'entre elles arrivent : $0{,}14 \\times (3\\,000 - a_n) = 420 - 0{,}14\\,a_n$.",
+            "$a_{n+1} = 0{,}74\\,a_n + 420 - 0{,}14\\,a_n = 0{,}6\\,a_n + 420$ : réponse **c**."
+          ],
+          "hint": "D'où viennent les chauves-souris qui arrivent dans la grotte A ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "M003",
+          "statement": "En tout, combien de déménagements de la grotte A vers la grotte B y a-t-il eu pendant les trois printemps qui suivent l'hiver 2025 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1456,
+            "accepted": [
+              "1 456 déménagements",
+              "1456 déménagements",
+              "1 456 chauves-souris",
+              "1456 chauves-souris",
+              "1 456 départs",
+              "1456 départs"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "1er printemps : $0{,}26 \\times 2\\,300 = 598$ départs de A, et $0{,}14 \\times 700 = 98$ arrivées. Donc $a_1 = 2\\,300 - 598 + 98 = 1\\,800$.",
+            "2e printemps : $0{,}26 \\times 1\\,800 = 468$ départs, et $0{,}14 \\times 1\\,200 = 168$ arrivées. Donc $a_2 = 1\\,800 - 468 + 168 = 1\\,500$.",
+            "3e printemps : $0{,}26 \\times 1\\,500 = 390$ départs.",
+            "$598 + 468 + 390 = 1\\,456$ : il y a eu **1 456 déménagements** de A vers B. Erreur à éviter : compter trois fois 598 ; la grotte A se vide, donc les départs diminuent."
+          ],
+          "hint": "Les 26 % se calculent chaque année sur un nouvel effectif."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Exemples de modes de génération d’une suite : explicite 𝑢𝑛 = ƒ (𝑛), par une relation de récurrence 𝑢𝑛 + 1 = ƒ (𝑢𝑛), par un algorithme, par des motifs géométriques."
+    },
+    {
+      "id": "SX-M006-01",
+      "skill_id": "M006",
+      "skill_ids": [
+        "M006",
+        "P037",
+        "L004"
+      ],
+      "school_level": "1ere",
+      "title": "Le téléphérique urbain",
+      "contexte": "Un téléphérique relie la gare au campus. Ses 17 cabines, numérotées de 1 à 17, tournent en boucle sur une ligne de 3 km et partent toujours dans le même ordre.\n\nLe matin, la cabine 1 quitte la gare à 6 h 15 min 00 s : c'est le départ numéro 1. Ensuite, une cabine quitte la gare toutes les 84 secondes : la cabine 2, puis la cabine 3, et ainsi de suite. Après la cabine 17, c'est de nouveau la cabine 1 qui part. Les départs continuent ainsi, sans interruption, jusqu'à 23 h.\n\nChaque cabine a 32 places. Seules les cabines 13 à 17 ont un porte-vélos.\n\nOn note $d_n$ la durée, en secondes, écoulée entre 6 h 15 et le départ numéro $n$ ; ainsi $d_1 = 0$.\n\nLe trajet coûte 1,80 €. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P037",
+          "statement": "Si toutes les cabines partent pleines, combien de passagers par heure, en moyenne, quittent la gare ? Arrondis à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 1371,
+            "tolerance": 0.5,
+            "accepted": [
+              "1 371 passagers par heure",
+              "1371 passagers par heure",
+              "1 371 passagers/h",
+              "1371 passagers/h",
+              "1 371 passagers",
+              "1371 passagers",
+              "1 371 passagers/heure",
+              "1371 passagers/heure",
+              "1 371 personnes",
+              "1371 personnes",
+              "1 371 personnes par heure",
+              "1371 personnes par heure",
+              "1371 personnes/h"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "À chaque départ, la cabine pleine emmène 32 passagers, et il y a un départ toutes les 84 s.",
+            "Débit moyen : $\\dfrac{32}{84}$ passager par seconde. Une heure compte 3 600 s.",
+            "$\\dfrac{32}{84} \\times 3\\,600 \\approx 1\\,371{,}4$, soit environ **1 371 passagers par heure**."
+          ],
+          "hint": "Combien de passagers par seconde, en moyenne ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "L004",
+          "statement": "Zoé arrive à la gare avec son vélo. Chacune des 17 cabines a la même probabilité d'être la prochaine à partir. Zoé prendra la première cabine qui a un porte-vélos. Quelle est la probabilité qu'elle doive laisser passer au moins 4 cabines avant de monter ? Donne-la sous forme de fraction.",
+          "type": "texte",
+          "answer": {
+            "value": "9/17",
+            "accepted": [
+              "9 / 17",
+              "18/34",
+              "27/51",
+              "P = 9/17",
+              "p = 9/17"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Si la prochaine cabine est l'une des cabines 13 à 17, Zoé monte tout de suite. Sinon, elle attend la cabine 13.",
+            "Si la prochaine est la 12, elle en laisse passer 1 ; si c'est la 11, 2 ; si c'est la 10, 3 ; si c'est la 9, 4 : les cabines 9, 10, 11 et 12. Avec un numéro plus petit, elle en laisse passer encore plus.",
+            "L'évènement est donc réalisé quand la prochaine cabine est l'une des cabines 1 à 9 : 9 issues sur 17, qui ont la même probabilité. La probabilité est $\\dfrac{9}{17}$."
+          ],
+          "hint": "Combien de cabines laisse-t-elle passer si la prochaine est la cabine 12 ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "M006",
+          "statement": "Quel est le numéro du départ où la cabine 1 quitte la gare pour la sixième fois de la journée ?",
+          "type": "numerique",
+          "answer": {
+            "value": 86,
+            "accepted": [
+              "départ 86",
+              "le départ 86",
+              "numéro 86",
+              "départ n° 86",
+              "départ numéro 86",
+              "86e",
+              "n = 86",
+              "n° 86",
+              "le départ numéro 86",
+              "le numéro 86",
+              "86ème",
+              "86e départ",
+              "le 86e départ",
+              "le 86e"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La cabine 1 repart tous les 17 départs : les numéros de ses départs sont 1, 18, 35… Ils forment une suite arithmétique de premier terme 1 et de raison 17.",
+            "De sa 1re à sa 6e fois, on ajoute 5 fois la raison : $1 + 5 \\times 17 = 86$.",
+            "C'est le **départ numéro 86**. Erreur à éviter : $6 \\times 17 = 102$, qui est un départ de la cabine 17."
+          ],
+          "hint": "Écris les numéros des deux premiers départs de la cabine 1."
+        },
+        {
+          "key": "q4",
+          "skill_id": "M006",
+          "statement": "Quel est le numéro de la cabine qui quitte la gare à 8 h 28 min 00 s ?",
+          "type": "numerique",
+          "answer": {
+            "value": 11,
+            "accepted": [
+              "cabine 11",
+              "numéro 11",
+              "cabine n° 11",
+              "cabine numéro 11",
+              "la cabine 11",
+              "n° 11",
+              "la cabine n° 11",
+              "la cabine numéro 11",
+              "le numéro 11",
+              "la 11"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "La suite $(d_n)$ est arithmétique de raison 84, avec $d_1 = 0$ : $d_n = 84(n - 1)$.",
+            "De 6 h 15 à 8 h 28, il s'écoule 2 h 13 min, soit 133 min, ou $133 \\times 60 = 7\\,980$ s.",
+            "$84(n - 1) = 7\\,980$ donne $n - 1 = 95$, donc $n = 96$ : c'est le départ numéro 96.",
+            "Cinq tours complets font $5 \\times 17 = 85$ départs, et $96 - 85 = 11$ : c'est la **cabine 11**. Erreur à éviter : s'arrêter à 95, le nombre d'intervalles, et répondre 10."
+          ],
+          "hint": "Combien de secondes se sont écoulées depuis 6 h 15 ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Suites arithmétiques : exemples, définition, calcul du terme général. Lien avec l’étude d’évolutions successives à accroissements constants. Lien avec les fonctions affines."
+    },
+    {
+      "id": "SX-M010-01",
+      "skill_id": "M010",
+      "skill_ids": [
+        "M010",
+        "P032",
+        "D026"
+      ],
+      "school_level": "1ere",
+      "title": "Le fournil",
+      "contexte": "Lina fabrique des brioches et des pains de mie dans un fournil où la température reste à 22 °C.\n\nQuand un produit sort du four, sa température baisse et se rapproche de celle du fournil. Lina a appris la règle suivante : pour un même produit, **l'écart entre sa température et celle du fournil** est multiplié par un même nombre pendant des durées égales.\n\n- **Brioche :** elle sort du four à 92 °C, puis l'écart diminue de 13 % toutes les 5 minutes.\n- **Pain de mie :** Lina mesure 97 °C à 14 h 10, à la sortie du four, puis 77,5 °C à 14 h 30.\n\nLe pain de mie cuit dans un moule fermé en forme de pavé droit, de 28 cm de long, 11 cm de large et 10 cm de haut. La pâte crue, étalée sur tout le fond, a une hauteur de 4 cm ; à la fin de la cuisson, le pain remplit exactement le moule.\n\nUne fois le pain froid, Lina coupe à chaque bout un croûton de 2,3 cm, puis coupe toute la longueur restante en tranches. Le four consomme 6 kWh par fournée. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P032",
+          "statement": "De combien de centimètres cubes la pâte du pain de mie a-t-elle gonflé ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1848,
+            "unit": "cm³"
+          },
+          "points": 2,
+          "solution_steps": [
+            "La hauteur passe de 4 cm à 10 cm : la pâte monte de 6 cm, sur tout le fond du moule.",
+            "Le volume gagné est celui d'un pavé droit de 28 cm sur 11 cm sur 6 cm : $28 \\times 11 \\times 6 = 1\\,848$.",
+            "La pâte a gonflé de **1 848 cm³**."
+          ],
+          "hint": "Le volume final n'est pas le volume gagné."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D026",
+          "statement": "Combien de tranches de 1,3 cm d'épaisseur Lina obtient-elle entre les deux croûtons ?",
+          "type": "numerique",
+          "answer": {
+            "value": 18,
+            "unit": "tranches"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les deux croûtons enlèvent $2 \\times 2{,}3 = 4{,}6$ cm : il reste $28 - 4{,}6 = 23{,}4$ cm à trancher.",
+            "$23{,}4 \\div 1{,}3 = 234 \\div 13 = 18$.",
+            "Lina obtient **18 tranches**."
+          ],
+          "hint": "Quelle longueur de pain reste-t-il à trancher ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "M010",
+          "statement": "Quelle est la température d'une brioche 35 minutes après sa sortie du four ? Arrondis au dixième de degré.",
+          "type": "numerique",
+          "answer": {
+            "value": 48.4,
+            "tolerance": 0.05,
+            "unit": "°C",
+            "accepted": [
+              "48,4°",
+              "48,4 °",
+              "48,4 degrés"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "À la sortie du four, l'écart avec le fournil est $92 - 22 = 70$ °C.",
+            "Toutes les 5 minutes, il est multiplié par $1 - 0{,}13 = 0{,}87$ : les écarts forment une suite géométrique de premier terme 70 et de raison 0,87.",
+            "35 minutes font 7 périodes de 5 minutes : l'écart vaut $70 \\times 0{,}87^7 \\approx 26{,}4$.",
+            "La température de la brioche est $22 + 26{,}4 = 48{,}4$, soit environ **48,4 °C**. Erreur à éviter : appliquer les 13 % à la température elle-même."
+          ],
+          "hint": "Sur quelle grandeur portent les 13 % ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "M010",
+          "statement": "Quelle sera la température du pain de mie à 15 h 10 ? Arrondis au dixième de degré.",
+          "type": "numerique",
+          "answer": {
+            "value": 52.4,
+            "tolerance": 0.05,
+            "unit": "°C",
+            "accepted": [
+              "52,4°",
+              "52,4 °",
+              "52,4 degrés"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Écarts avec le fournil : $97 - 22 = 75$ °C à 14 h 10, et $77{,}5 - 22 = 55{,}5$ °C à 14 h 30.",
+            "En 20 minutes, l'écart est multiplié par $\\dfrac{55{,}5}{75} = 0{,}74$. Il l'est donc toutes les 20 minutes.",
+            "De 14 h 10 à 15 h 10, il y a 3 périodes de 20 minutes : l'écart vaut $75 \\times 0{,}74^3 \\approx 30{,}4$.",
+            "La température sera $22 + 30{,}4 = 52{,}4$, soit environ **52,4 °C**. Erreur à éviter : retirer 19,5 °C toutes les 20 minutes, ce qui donnerait 38,5 °C."
+          ],
+          "hint": "Par quel nombre l'écart est-il multiplié entre les deux mesures ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Suites géométriques : exemples, définition, calcul du terme général. Lien avec l’étude d’évolutions successives à taux constant."
+    },
+    {
+      "id": "SX-M016-01",
+      "skill_id": "M016",
+      "skill_ids": [
+        "M016",
+        "P036",
+        "E040"
+      ],
+      "school_level": "1ere",
+      "title": "La carrière de calcaire",
+      "contexte": "Une entreprise extrait du calcaire dans une carrière. Elle estime les réserves restantes au 1er janvier de certaines années, en milliers de tonnes :\n\n- 2017 : 2 787\n- 2020 : 2 538\n- 2025 : 2 123\n\nUn nouveau règlement fixe la suite :\n- du 1er janvier 2025 au 31 décembre 2031, l'entreprise extrait 88 milliers de tonnes par an ;\n- à partir du 1er janvier 2032, elle n'en extrait plus que 60 milliers de tonnes par an ;\n- la carrière ferme définitivement le premier 1er janvier où il reste moins de 850 milliers de tonnes.\n\nEn 2025, l'extraction se fait sur tout le fond de la carrière, un rectangle de 125 m sur 50 m, qui descend partout de la même hauteur. Un mètre cube de ce calcaire pèse 2,2 tonnes.\n\nToute la roche extraite est vendue, sous forme de sable, de gravier et de cailloux, dans le ratio 3 : 4 : 9 (en masse). La carrière emploie 14 personnes. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P036",
+          "statement": "De combien de mètres le fond de la carrière descend-il en 2025 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6.4,
+            "unit": "m"
+          },
+          "points": 2,
+          "solution_steps": [
+            "En 2025, on extrait 88 milliers de tonnes, soit 88 000 t. Un mètre cube pèse 2,2 t : le volume extrait est $\\dfrac{88\\,000}{2{,}2} = 40\\,000$ m³.",
+            "Le fond a une aire de $125 \\times 50 = 6\\,250$ m².",
+            "Hauteur : $\\dfrac{40\\,000}{6\\,250} = 6{,}4$. Le fond descend de **6,4 m**."
+          ],
+          "hint": "Quel volume de roche a-t-on retiré ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E040",
+          "statement": "Pendant les années 2031 et 2032 réunies, combien de milliers de tonnes de cailloux l'entreprise vendra-t-elle de plus que de sable ?",
+          "type": "numerique",
+          "answer": {
+            "value": 55.5,
+            "accepted": [
+              "55,5 milliers de tonnes",
+              "55 500 tonnes",
+              "55500 tonnes",
+              "55 500 t",
+              "55500 t"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On extrait 88 milliers de tonnes en 2031 et 60 en 2032, soit $88 + 60 = 148$. Le ratio 3 : 4 : 9 les partage en $3 + 4 + 9 = 16$ parts égales, de $148 \\div 16 = 9{,}25$ milliers de tonnes.",
+            "Les cailloux font 9 parts et le sable 3 parts : 6 parts d'écart.",
+            "$6 \\times 9{,}25 = 55{,}5$ : l'entreprise vendra **55,5 milliers de tonnes** de cailloux de plus que de sable."
+          ],
+          "hint": "Le rythme d'extraction est-il le même ces deux années-là ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "M016",
+          "statement": "La directrice affirme : « De 2017 à 2025, les réserves ont suivi une décroissance linéaire. » Les trois relevés sont-ils compatibles avec cette affirmation ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Non, car les réserves perdent 249 milliers de tonnes, puis 415.",
+              "misconception": "L'élève compare les deux pertes sans regarder les durées : la première porte sur 3 ans, la seconde sur 5 ans."
+            },
+            {
+              "key": "b",
+              "text": "Oui, car la perte moyenne par an est la même sur les deux périodes.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Oui, car les réserves diminuent d'un relevé au suivant.",
+              "misconception": "L'élève confond « décroissante » et « décroissance linéaire » : des réserves peuvent diminuer de façon irrégulière."
+            },
+            {
+              "key": "d",
+              "text": "Non, car elles perdent environ 9 %, puis environ 16 %.",
+              "misconception": "L'élève cherche un pourcentage constant ; une décroissance linéaire retire chaque année la même quantité, pas le même pourcentage."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "De 2017 à 2020, les réserves perdent $2\\,787 - 2\\,538 = 249$ milliers de tonnes en 3 ans, soit $249 \\div 3 = 83$ par an.",
+            "De 2020 à 2025, elles perdent $2\\,538 - 2\\,123 = 415$ milliers de tonnes en 5 ans, soit $415 \\div 5 = 83$ par an.",
+            "La perte moyenne par an est la même sur les deux périodes : les relevés sont compatibles avec une décroissance linéaire. Réponse **b**."
+          ],
+          "hint": "Les deux périodes ont-elles la même durée ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "M016",
+          "statement": "Combien de milliers de tonnes de calcaire restera-t-il dans la carrière le jour de sa fermeture définitive ?",
+          "type": "numerique",
+          "answer": {
+            "value": 847,
+            "accepted": [
+              "847 milliers de tonnes",
+              "847 000 tonnes",
+              "847000 tonnes",
+              "847 000 t",
+              "847000 t"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "De 2025 à 2031 compris, il y a 7 années à 88 milliers de tonnes : au 1er janvier 2032, il reste $2\\,123 - 7 \\times 88 = 1\\,507$.",
+            "$n$ années plus tard, il reste $1\\,507 - 60n$ milliers de tonnes. On résout $1\\,507 - 60n < 850$ : $60n > 657$, soit $n > 10{,}95$.",
+            "Le premier entier qui convient est 11. Il reste alors $1\\,507 - 11 \\times 60 = 847$.",
+            "Le jour de la fermeture, il restera **847 milliers de tonnes**. Contrôle : un an plus tôt, il en restait 907, encore au-dessus de 850."
+          ],
+          "hint": "Calcule d'abord les réserves au 1er janvier 2032."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Pour une suite arithmétique ou géométrique, calculer le terme général, la somme de termes consécutifs, déterminer le sens de variation."
+    },
+    {
+      "id": "SX-M017-01",
+      "skill_id": "M017",
+      "skill_ids": [
+        "M017",
+        "A032",
+        "L003"
+      ],
+      "school_level": "1ere",
+      "title": "Les ventes de voitures",
+      "contexte": "En 2025, les concessionnaires d'une région ont vendu 52 000 voitures neuves, dont 7 800 électriques et 23 920 hybrides. Parmi les autres, 20 % étaient des diesels. Aucune voiture n'est comptée dans deux catégories.\n\nUne étude suppose que, jusqu'en 2031 :\n- le nombre total de voitures neuves vendues baissera de 1,5 % par an ;\n- le nombre de voitures électriques neuves vendues augmentera de 27 % par an ;\n- le nombre de voitures diesel neuves vendues baissera de 29 % par an.\n\nUne voiture électrique vendue dans la région parcourt en moyenne 13 000 km par an et consomme 16,5 kWh pour 100 km. Elle coûte en moyenne 34 000 €, et sa batterie est garantie 8 ans.\n\nCalculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "A032",
+          "statement": "Quelle énergie les voitures électriques vendues en 2025 consomment-elles en tout en un an ? Donne sa valeur exacte, en gigawattheures (GWh).",
+          "type": "numerique",
+          "answer": {
+            "value": 16.731,
+            "unit": "GWh",
+            "accepted": [
+              "16,731 gigawattheures"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "En un an, une voiture parcourt 130 fois 100 km : elle consomme $130 \\times 16{,}5 = 2\\,145$ kWh.",
+            "Les 7 800 voitures consomment $7\\,800 \\times 2\\,145 = 16\\,731\\,000$ kWh.",
+            "1 kWh $= 10^3$ Wh et 1 GWh $= 10^9$ Wh, donc 1 GWh $= 10^6$ kWh : elles consomment **16,731 GWh**."
+          ],
+          "hint": "Combien de kilowattheures y a-t-il dans un gigawattheure ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "L003",
+          "statement": "On choisit au hasard une voiture neuve vendue en 2025. Quelle est la probabilité que ce ne soit pas un diesel ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.922,
+            "accepted": [
+              "92,2 %",
+              "92,2%",
+              "92,2 pour cent",
+              "922/1000",
+              "461/500",
+              "47944/52000"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Voitures ni électriques ni hybrides : $52\\,000 - 7\\,800 - 23\\,920 = 20\\,280$. Les diesels en font 20 % : $0{,}2 \\times 20\\,280 = 4\\,056$.",
+            "La probabilité de choisir un diesel est $\\dfrac{4\\,056}{52\\,000} = 0{,}078$.",
+            "La probabilité de ne pas choisir un diesel est $1 - 0{,}078 = 0{,}922$."
+          ],
+          "hint": "Combien de diesels a-t-on vendus en 2025 ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "M017",
+          "statement": "D'après l'étude, comment évoluera le nombre de voitures diesel neuves vendues par an, entre 2025 et 2031 ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Il sera divisé par 2 environ.",
+              "misconception": "L'élève s'arrête à la première division par 2, obtenue au bout de 2 ans."
+            },
+            {
+              "key": "b",
+              "text": "Il sera divisé par 3 environ.",
+              "misconception": "L'élève compte 3 périodes de 2 ans et divise par 3, alors que chaque période divise les ventes par 2."
+            },
+            {
+              "key": "c",
+              "text": "Il sera divisé par 6 environ.",
+              "misconception": "L'élève voit que les ventes sont divisées par 2 en 2 ans, puis calcule $3 \\times 2$ au lieu de $2 \\times 2 \\times 2$."
+            },
+            {
+              "key": "d",
+              "text": "Il sera divisé par 8 environ.",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Baisser de 29 %, c'est être multiplié par 0,71 : les ventes forment une suite géométrique de raison 0,71.",
+            "$0{,}71^2 \\approx 0{,}50$ : en 2 ans, les ventes sont à peu près divisées par 2.",
+            "De 2025 à 2031, il y a 6 ans, soit 3 fois 2 ans : elles sont à peu près divisées par $2 \\times 2 \\times 2 = 8$. Contrôle : $0{,}71^6 \\approx 0{,}13$, proche de $\\dfrac{1}{8}$. Réponse **d**."
+          ],
+          "hint": "Par quel nombre les ventes sont-elles multipliées en un an ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "M017",
+          "statement": "D'après l'étude, quelle est la première année où les voitures électriques représenteront plus de la moitié des voitures neuves vendues ?",
+          "type": "texte",
+          "answer": {
+            "value": "2030",
+            "accepted": [
+              "en 2030",
+              "année 2030",
+              "l'année 2030",
+              "2 030"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "$n$ années après 2025, il se vend $e_n = 7\\,800 \\times 1{,}27^n$ voitures électriques, sur un total de $v_n = 52\\,000 \\times 0{,}985^n$.",
+            "On cherche le premier rang où $e_n$ dépasse la moitié de $v_n$, c'est-à-dire $26\\,000 \\times 0{,}985^n$. On calcule rang par rang.",
+            "$n = 4$ : environ 20 291 électriques, et la moitié du total vaut environ 24 475 : pas encore.",
+            "$n = 5$ : environ 25 770 électriques, et la moitié du total vaut environ 24 108 : c'est dépassé. La première année est **2030**. Erreur à éviter : garder 26 000 comme seuil ; le total baisse aussi, et on trouverait 2031."
+          ],
+          "hint": "Calcule chaque année les deux nombres à comparer."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Modéliser un phénomène discret à croissance linéaire par une suite arithmétique, un phénomène discret à croissance exponentielle par une suite géométrique."
     },
     {
       "id": "SX-P001-01",

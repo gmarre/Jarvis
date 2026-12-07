@@ -1,0 +1,93 @@
+{
+  "id": "SX-M002-01",
+  "skill_id": "M002",
+  "skill_ids": [
+    "M002",
+    "G040",
+    "E039"
+  ],
+  "school_level": "1ere",
+  "title": "Les dalles lumineuses",
+  "contexte": "Pour ses concerts, une salle assemble des murs d'écrans. Chaque mur est fait de dalles lumineuses carrées, toutes identiques, de 50 cm de côté.\n\nUn mur de **taille** $n$ est un rectangle de $n$ rangées de $2n$ dalles, où $n$ est un entier non nul. Le mur de taille 1 est donc fait de deux dalles côte à côte.\n\nDeux dalles voisines, côte à côte ou l'une au-dessus de l'autre, ont un côté commun : on les fixe l'une à l'autre par **une seule attache**, posée sur ce côté. Le mur de taille 1 demande donc une attache. Il n'y a aucune attache sur le bord du mur.\n\nUne dalle pèse 7,5 kg. Sa puissance maximale est de 180 W, mais pendant un concert elle n'utilise en moyenne que 32 % de cette puissance. Un concert dure 2 h 45 min.\n\nLa salle possède 765 attaches, et bien plus de dalles qu'il n'en faut. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G040",
+      "statement": "Quelle est la longueur de la diagonale du mur de taille 9 ? Donne-la en mètres, arrondie au centimètre.",
+      "type": "numerique",
+      "answer": {
+        "value": 10.06,
+        "tolerance": 0.005,
+        "unit": "m"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le mur de taille 9 a 9 rangées de 18 dalles : il mesure $9 \\times 0{,}5 = 4{,}5$ m de haut et $18 \\times 0{,}5 = 9$ m de large.",
+        "La diagonale est l'hypoténuse d'un triangle rectangle de côtés 4,5 m et 9 m. D'après le théorème de Pythagore, son carré vaut $4{,}5^2 + 9^2 = 101{,}25$.",
+        "$\\sqrt{101{,}25} \\approx 10{,}062$ : la diagonale mesure environ **10,06 m**."
+      ],
+      "hint": "Quelles sont la hauteur et la largeur de ce mur, en mètres ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E039",
+      "statement": "Quelle énergie le mur de taille 5 consomme-t-il pendant un concert ? Donne-la en kilowattheures (kWh) : énergie en kWh = puissance en kW × durée en h.",
+      "type": "numerique",
+      "answer": {
+        "value": 7.92,
+        "unit": "kWh"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le mur de taille 5 compte $5 \\times 10 = 50$ dalles : sa puissance maximale est $50 \\times 180 = 9\\,000$ W, soit 9 kW.",
+        "Il en utilise 32 % : $0{,}32 \\times 9 = 2{,}88$ kW.",
+        "2 h 45 min $= 2{,}75$ h, et $2{,}88 \\times 2{,}75 = 7{,}92$ : le mur consomme **7,92 kWh**."
+      ],
+      "hint": "Commence par la puissance maximale du mur entier."
+    },
+    {
+      "key": "q3",
+      "skill_id": "M002",
+      "statement": "Combien de dalles faut-il ajouter à un mur de taille $n$ pour obtenir un mur de taille $n + 1$ ? Exprime ce nombre en fonction de $n$, sous forme développée et réduite.",
+      "type": "texte",
+      "answer": {
+        "value": "4n + 2",
+        "unit": "dalles",
+        "forme": "reduite",
+        "variables": [
+          "n"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le mur de taille $n + 1$ a une rangée de plus, et chaque rangée a 2 dalles de plus.",
+        "On ajoute 2 dalles au bout de chacune des $n$ rangées, soit $2n$ dalles, puis une rangée complète de $2(n + 1) = 2n + 2$ dalles.",
+        "En tout : $2n + 2n + 2 = 4n + 2$. Il faut ajouter $4n + 2$ dalles. Contrôle : de la taille 1 (2 dalles) à la taille 2 (8 dalles), on en ajoute 6, et $4 \\times 1 + 2 = 6$."
+      ],
+      "hint": "Dessine le mur de taille 2, puis agrandis-le pour obtenir celui de taille 3."
+    },
+    {
+      "key": "q4",
+      "skill_id": "M002",
+      "statement": "Avec ses attaches, la salle monte le plus grand mur possible de ce type. Combien d'attaches lui reste-t-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 23,
+        "unit": "attaches"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Attaches entre dalles côte à côte : chaque rangée de $2n$ dalles en demande $2n - 1$, soit $n(2n - 1)$ pour les $n$ rangées.",
+        "Attaches entre deux rangées : il y a $n - 1$ passages d'une rangée à la suivante, avec $2n$ attaches chacun, soit $2n(n - 1)$.",
+        "En tout : $n(2n - 1) + 2n(n - 1) = 4n^2 - 3n$ attaches. Contrôle : 1 attache pour $n = 1$.",
+        "$n = 14$ : $4 \\times 196 - 42 = 742$ attaches, c'est possible. $n = 15$ : $4 \\times 225 - 45 = 855$, c'est trop.",
+        "Le plus grand mur est de taille 14. $765 - 742 = 23$ : il reste **23 attaches**. Erreur à éviter : compter $2n$ attaches par rangée de $2n$ dalles ; il n'y en a que $2n - 1$."
+      ],
+      "hint": "Compte séparément les attaches entre dalles côte à côte et les attaches entre deux rangées."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Proposer, modéliser une situation permettant de générer une suite de nombres. Déterminer une relation explicite ou une relation de récurrence pour une suite définie par un motif géométrique, par une question de dénombrement."
+}

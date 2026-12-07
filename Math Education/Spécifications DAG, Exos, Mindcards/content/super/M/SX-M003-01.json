@@ -1,0 +1,119 @@
+{
+  "id": "SX-M003-01",
+  "skill_id": "M003",
+  "skill_ids": [
+    "M003",
+    "C035",
+    "E039"
+  ],
+  "school_level": "1ere",
+  "title": "Les deux grottes",
+  "contexte": "Des biologistes suivent une population de 3 000 chauves-souris, des grands murins, qui vivent dans deux grottes, A et B. Chaque année, les naissances compensent les morts dans chaque grotte : seuls les déménagements changent les effectifs.\n\nChaque printemps, 26 % des chauves-souris de la grotte A s'installent dans la grotte B et, en même temps, 14 % de celles de la grotte B s'installent dans la grotte A. Les autres ne changent pas de grotte.\n\nPendant l'hiver 2025, on a compté 2 300 chauves-souris dans la grotte A. On note $a_n$ le nombre de chauves-souris de la grotte A pendant l'hiver $2025 + n$ ; ainsi $a_0 = 2\\,300$.\n\nCe même hiver, 9 % des chauves-souris de la grotte A et 27 % de celles de la grotte B portaient une bague.\n\nUn grand murin pèse 36 g et a 38 cm d'envergure. Chaque nuit d'été, il mange les deux cinquièmes de sa masse en insectes. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "C035",
+      "statement": "Quelle masse d'insectes, en kilogrammes, les 3 000 chauves-souris mangent-elles pendant les 31 nuits de juillet ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1339.2,
+        "unit": "kg"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une chauve-souris mange chaque nuit les deux cinquièmes de 36 g : $\\dfrac{2}{5} \\times 36 = 14{,}4$ g.",
+        "En une nuit, les 3 000 chauves-souris mangent $3\\,000 \\times 14{,}4 = 43\\,200$ g, soit 43,2 kg.",
+        "En 31 nuits : $31 \\times 43{,}2 = 1\\,339{,}2$, soit **1 339,2 kg** d'insectes."
+      ],
+      "hint": "Commence par une seule chauve-souris, pendant une seule nuit."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E039",
+      "statement": "Pendant l'hiver 2025, quel pourcentage des 3 000 chauves-souris portaient une bague ?",
+      "type": "numerique",
+      "answer": {
+        "value": 13.2,
+        "unit": "%",
+        "accepted": [
+          "13,2 pour cent",
+          "0,132"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Grotte A : 9 % de 2 300, soit $0{,}09 \\times 2\\,300 = 207$ chauves-souris baguées.",
+        "Grotte B : elle compte $3\\,000 - 2\\,300 = 700$ chauves-souris, dont $0{,}27 \\times 700 = 189$ baguées.",
+        "En tout, $207 + 189 = 396$ sur 3 000 : $\\dfrac{396}{3\\,000} = 0{,}132$, soit **13,2 %**. La moyenne des deux pourcentages, 18 %, ne convient pas : les deux grottes n'ont pas le même effectif."
+      ],
+      "hint": "Passe par le nombre de chauves-souris baguées de chaque grotte."
+    },
+    {
+      "key": "q3",
+      "skill_id": "M003",
+      "statement": "Quelle relation est vraie pour tout entier naturel $n$ ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$a_{n+1} = 0{,}74\\,a_n + 420$",
+          "misconception": "L'élève fait arriver 14 % des 3 000 chauves-souris, soit 420, au lieu de 14 % de celles de la grotte B."
+        },
+        {
+          "key": "b",
+          "text": "$a_{n+1} = 0{,}88\\,a_n$",
+          "misconception": "L'élève applique les deux pourcentages à la grotte A : $1 - 0{,}26 + 0{,}14 = 0{,}88$ ; les arrivées sont une part de la grotte B."
+        },
+        {
+          "key": "c",
+          "text": "$a_{n+1} = 0{,}6\\,a_n + 420$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$a_{n+1} = 0{,}88\\,a_n + 420$",
+          "misconception": "L'élève se trompe de signe en développant $0{,}14 \\times (3\\,000 - a_n)$ : il ajoute $0{,}14\\,a_n$ au lieu de le retirer."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "26 % des $a_n$ chauves-souris quittent la grotte A : il en reste $0{,}74\\,a_n$.",
+        "La grotte B en compte $3\\,000 - a_n$ ; 14 % d'entre elles arrivent : $0{,}14 \\times (3\\,000 - a_n) = 420 - 0{,}14\\,a_n$.",
+        "$a_{n+1} = 0{,}74\\,a_n + 420 - 0{,}14\\,a_n = 0{,}6\\,a_n + 420$ : réponse **c**."
+      ],
+      "hint": "D'où viennent les chauves-souris qui arrivent dans la grotte A ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "M003",
+      "statement": "En tout, combien de déménagements de la grotte A vers la grotte B y a-t-il eu pendant les trois printemps qui suivent l'hiver 2025 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1456,
+        "accepted": [
+          "1 456 déménagements",
+          "1456 déménagements",
+          "1 456 chauves-souris",
+          "1456 chauves-souris",
+          "1 456 départs",
+          "1456 départs"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "1er printemps : $0{,}26 \\times 2\\,300 = 598$ départs de A, et $0{,}14 \\times 700 = 98$ arrivées. Donc $a_1 = 2\\,300 - 598 + 98 = 1\\,800$.",
+        "2e printemps : $0{,}26 \\times 1\\,800 = 468$ départs, et $0{,}14 \\times 1\\,200 = 168$ arrivées. Donc $a_2 = 1\\,800 - 468 + 168 = 1\\,500$.",
+        "3e printemps : $0{,}26 \\times 1\\,500 = 390$ départs.",
+        "$598 + 468 + 390 = 1\\,456$ : il y a eu **1 456 déménagements** de A vers B. Erreur à éviter : compter trois fois 598 ; la grotte A se vide, donc les départs diminuent."
+      ],
+      "hint": "Les 26 % se calculent chaque année sur un nouvel effectif."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Exemples de modes de génération d’une suite : explicite 𝑢𝑛 = ƒ (𝑛), par une relation de récurrence 𝑢𝑛 + 1 = ƒ (𝑢𝑛), par un algorithme, par des motifs géométriques."
+}

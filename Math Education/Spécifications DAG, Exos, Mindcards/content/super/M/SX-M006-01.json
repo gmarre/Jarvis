@@ -1,0 +1,134 @@
+{
+  "id": "SX-M006-01",
+  "skill_id": "M006",
+  "skill_ids": [
+    "M006",
+    "P037",
+    "L004"
+  ],
+  "school_level": "1ere",
+  "title": "Le téléphérique urbain",
+  "contexte": "Un téléphérique relie la gare au campus. Ses 17 cabines, numérotées de 1 à 17, tournent en boucle sur une ligne de 3 km et partent toujours dans le même ordre.\n\nLe matin, la cabine 1 quitte la gare à 6 h 15 min 00 s : c'est le départ numéro 1. Ensuite, une cabine quitte la gare toutes les 84 secondes : la cabine 2, puis la cabine 3, et ainsi de suite. Après la cabine 17, c'est de nouveau la cabine 1 qui part. Les départs continuent ainsi, sans interruption, jusqu'à 23 h.\n\nChaque cabine a 32 places. Seules les cabines 13 à 17 ont un porte-vélos.\n\nOn note $d_n$ la durée, en secondes, écoulée entre 6 h 15 et le départ numéro $n$ ; ainsi $d_1 = 0$.\n\nLe trajet coûte 1,80 €. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P037",
+      "statement": "Si toutes les cabines partent pleines, combien de passagers par heure, en moyenne, quittent la gare ? Arrondis à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 1371,
+        "tolerance": 0.5,
+        "accepted": [
+          "1 371 passagers par heure",
+          "1371 passagers par heure",
+          "1 371 passagers/h",
+          "1371 passagers/h",
+          "1 371 passagers",
+          "1371 passagers",
+          "1 371 passagers/heure",
+          "1371 passagers/heure",
+          "1 371 personnes",
+          "1371 personnes",
+          "1 371 personnes par heure",
+          "1371 personnes par heure",
+          "1371 personnes/h"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "À chaque départ, la cabine pleine emmène 32 passagers, et il y a un départ toutes les 84 s.",
+        "Débit moyen : $\\dfrac{32}{84}$ passager par seconde. Une heure compte 3 600 s.",
+        "$\\dfrac{32}{84} \\times 3\\,600 \\approx 1\\,371{,}4$, soit environ **1 371 passagers par heure**."
+      ],
+      "hint": "Combien de passagers par seconde, en moyenne ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "L004",
+      "statement": "Zoé arrive à la gare avec son vélo. Chacune des 17 cabines a la même probabilité d'être la prochaine à partir. Zoé prendra la première cabine qui a un porte-vélos. Quelle est la probabilité qu'elle doive laisser passer au moins 4 cabines avant de monter ? Donne-la sous forme de fraction.",
+      "type": "texte",
+      "answer": {
+        "value": "9/17",
+        "accepted": [
+          "9 / 17",
+          "18/34",
+          "27/51",
+          "P = 9/17",
+          "p = 9/17"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Si la prochaine cabine est l'une des cabines 13 à 17, Zoé monte tout de suite. Sinon, elle attend la cabine 13.",
+        "Si la prochaine est la 12, elle en laisse passer 1 ; si c'est la 11, 2 ; si c'est la 10, 3 ; si c'est la 9, 4 : les cabines 9, 10, 11 et 12. Avec un numéro plus petit, elle en laisse passer encore plus.",
+        "L'évènement est donc réalisé quand la prochaine cabine est l'une des cabines 1 à 9 : 9 issues sur 17, qui ont la même probabilité. La probabilité est $\\dfrac{9}{17}$."
+      ],
+      "hint": "Combien de cabines laisse-t-elle passer si la prochaine est la cabine 12 ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "M006",
+      "statement": "Quel est le numéro du départ où la cabine 1 quitte la gare pour la sixième fois de la journée ?",
+      "type": "numerique",
+      "answer": {
+        "value": 86,
+        "accepted": [
+          "départ 86",
+          "le départ 86",
+          "numéro 86",
+          "départ n° 86",
+          "départ numéro 86",
+          "86e",
+          "n = 86",
+          "n° 86",
+          "le départ numéro 86",
+          "le numéro 86",
+          "86ème",
+          "86e départ",
+          "le 86e départ",
+          "le 86e"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La cabine 1 repart tous les 17 départs : les numéros de ses départs sont 1, 18, 35… Ils forment une suite arithmétique de premier terme 1 et de raison 17.",
+        "De sa 1re à sa 6e fois, on ajoute 5 fois la raison : $1 + 5 \\times 17 = 86$.",
+        "C'est le **départ numéro 86**. Erreur à éviter : $6 \\times 17 = 102$, qui est un départ de la cabine 17."
+      ],
+      "hint": "Écris les numéros des deux premiers départs de la cabine 1."
+    },
+    {
+      "key": "q4",
+      "skill_id": "M006",
+      "statement": "Quel est le numéro de la cabine qui quitte la gare à 8 h 28 min 00 s ?",
+      "type": "numerique",
+      "answer": {
+        "value": 11,
+        "accepted": [
+          "cabine 11",
+          "numéro 11",
+          "cabine n° 11",
+          "cabine numéro 11",
+          "la cabine 11",
+          "n° 11",
+          "la cabine n° 11",
+          "la cabine numéro 11",
+          "le numéro 11",
+          "la 11"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "La suite $(d_n)$ est arithmétique de raison 84, avec $d_1 = 0$ : $d_n = 84(n - 1)$.",
+        "De 6 h 15 à 8 h 28, il s'écoule 2 h 13 min, soit 133 min, ou $133 \\times 60 = 7\\,980$ s.",
+        "$84(n - 1) = 7\\,980$ donne $n - 1 = 95$, donc $n = 96$ : c'est le départ numéro 96.",
+        "Cinq tours complets font $5 \\times 17 = 85$ départs, et $96 - 85 = 11$ : c'est la **cabine 11**. Erreur à éviter : s'arrêter à 95, le nombre d'intervalles, et répondre 10."
+      ],
+      "hint": "Combien de secondes se sont écoulées depuis 6 h 15 ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Suites arithmétiques : exemples, définition, calcul du terme général. Lien avec l’étude d’évolutions successives à accroissements constants. Lien avec les fonctions affines."
+}

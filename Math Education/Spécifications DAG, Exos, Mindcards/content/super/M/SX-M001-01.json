@@ -1,0 +1,97 @@
+{
+  "id": "SX-M001-01",
+  "skill_id": "M001",
+  "skill_ids": [
+    "M001",
+    "E036",
+    "P036"
+  ],
+  "school_level": "1ere",
+  "title": "Le défi corde à sauter",
+  "contexte": "Adam suit le programme de corde à sauter d'une application. Les séances ont lieu tous les mardis, jeudis et samedis. La séance 1 tombe le mardi 3 novembre.\n\nAvant de commencer, il a passé un test, en 8 séries de 34 sauts. Chaque série a duré 22 secondes et a été suivie d'une pause de 28 secondes. Avec l'échauffement et les étirements, ce test a duré 21 minutes et 20 secondes.\n\nÀ partir du nombre de sauts de ce test, l'application a fixé le nombre de sauts de chaque séance : pour la séance numéro $n$, elle prévoit $s(n) = 2n^2 + 13n + 272$ sauts. Le rang 0 correspond au test.\n\nBinta, une amie d'Adam, a fait autant de sauts que lui au test, mais en une seule série, à la cadence moyenne de 96 sauts par minute. Elle suit donc le même programme, les mêmes jours de la semaine, mais sa séance 1 tombe le jeudi 19 novembre.\n\nLa corde d'Adam mesure 2,70 m et pèse 120 g. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E036",
+      "statement": "Quel pourcentage de la durée du test Adam a-t-il vraiment passé à sauter ?",
+      "type": "numerique",
+      "answer": {
+        "value": 13.75,
+        "unit": "%",
+        "accepted": [
+          "13,75 pour cent",
+          "0,1375"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Adam a sauté pendant 8 séries de 22 s : $8 \\times 22 = 176$ s.",
+        "Le test a duré 21 min 20 s, soit $21 \\times 60 + 20 = 1\\,280$ s.",
+        "$\\dfrac{176}{1\\,280} = 0{,}1375$ : il a passé **13,75 %** du test à sauter. Les pauses ne comptent pas."
+      ],
+      "hint": "Écris les deux durées dans la même unité."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P036",
+      "statement": "Au test, combien de secondes la série de Binta a-t-elle duré ?",
+      "type": "numerique",
+      "answer": {
+        "value": 170,
+        "unit": "s",
+        "tolerance": 0.5,
+        "accepted": [
+          "170 secondes",
+          "2 min 50 s",
+          "2 min 50"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Binta a fait autant de sauts qu'Adam : $8 \\times 34 = 272$ sauts.",
+        "96 sauts par minute, c'est $96 \\div 60 = 1{,}6$ saut par seconde.",
+        "$272 \\div 1{,}6 = 170$ : sa série a duré **170 secondes**, soit 2 min 50 s. Erreur à éviter : calculer $272 \\div 96 \\approx 2{,}83$ et lire 2 min 83 s ; ce sont 2,83 minutes."
+      ],
+      "hint": "Combien de sauts Binta a-t-elle faits au test ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "M001",
+      "statement": "Combien de sauts le programme d'Adam prévoit-il en tout pour la semaine du lundi 16 au dimanche 22 novembre ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1516,
+        "unit": "sauts"
+      },
+      "points": 3,
+      "solution_steps": [
+        "On compte les séances : les 3, 5 et 7 novembre (1 à 3), puis les 10, 12 et 14 (4 à 6). Celles des 17, 19 et 21 novembre portent les numéros 7, 8 et 9.",
+        "$s(7) = 2 \\times 49 + 91 + 272 = 461$ ; $s(8) = 2 \\times 64 + 104 + 272 = 504$ ; $s(9) = 2 \\times 81 + 117 + 272 = 551$.",
+        "$461 + 504 + 551 = 1\\,516$ : le programme prévoit **1 516 sauts** cette semaine-là."
+      ],
+      "hint": "Dans la formule, $n$ est un numéro de séance, pas une date."
+    },
+    {
+      "key": "q4",
+      "skill_id": "M001",
+      "statement": "Le samedi 28 novembre, combien de sauts Adam doit-il faire de plus que Binta ?",
+      "type": "numerique",
+      "answer": {
+        "value": 329,
+        "unit": "sauts"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Adam : trois séances par semaine, quatre semaines complètes du 3 au 28 novembre. Le 28, c'est sa séance 12.",
+        "Binta : les 19, 21, 24, 26 et 28 novembre. Le 28, c'est sa séance 5.",
+        "$s(12) = 2 \\times 144 + 156 + 272 = 716$ et $s(5) = 2 \\times 25 + 65 + 272 = 387$.",
+        "$716 - 387 = 329$ : Adam doit faire **329 sauts** de plus. Le même jour, ils n'en sont pas au même rang. Erreur à éviter : calculer $s(12 - 5) = s(7) = 461$ ; l'écart entre deux termes n'est pas le terme de rang « écart »."
+      ],
+      "hint": "Pour chacun des deux amis, cherche le numéro de sa séance du 28 novembre."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Calculer des termes d’une suite définie explicitement, par récurrence ou par un algorithme."
+}
