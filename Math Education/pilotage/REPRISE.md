@@ -6,10 +6,10 @@
 
 ## Passation du 7 décembre 2026 : à lire en tout premier
 
-- **Publié** : publication n° 72 (`0c28197`, 7/12), 15 cartes mentales et 138 cartes défi de 1re comprises (2 359 cartes défi en tout).
-- **En cours le 7/12** : super exercices de 1re, consigne `_travail/L4/brief_super_etape15.md`, lot pilote S1 écrit (`_travail/L4/super/super_15_S1.json`), en relecture indépendante dans `relu_S1/`, avant S2. Si les agents sont perdus, en relancer des neufs depuis ces fichiers. Publication : si le script dépasse son délai, lire `content_publications` avant de relancer.
+- **Publié** : publication n° 73 (`9ea1ffe`, 7/12), 15 cartes mentales, 138 cartes défi et 7 super exercices (S1) de 1re compris (2 359 cartes défi, 583 super exercices en tout).
+- **En cours le 7/12** : super exercices de 1re, consigne `_travail/L4/brief_super_etape15.md`, S1 publié, S2 et S3 en rédaction (`_travail/L4/super/`, avancement dans `rapport_super_15_S2.md` et `_S3.md`), puis relecture indépendante dans `relu_S2/` et `relu_S3/`. Si les agents sont perdus, en relancer des neufs depuis ces fichiers. Publication : si le script dépasse son délai, lire `content_publications` avant de relancer.
 - **Réglages de la correction** : codés, testés et commités le 7/12 (DECISIONS). **Le serveur garde l'ancienne version : déploiement de `corriger`, `rendre-super`, `rendre-sujet` en attente de l'accord de Gauthier** (demandé le 7/12). D'ici là, les saisies des super exercices se rejouent contre `_travail/L4/correction/correction_origine.ts`, la version en ligne.
-- **Ensuite** : super exercices de 1re S2 à S10, bilan de l'étape 15, terminale, puis L7 à L9.
+- **Ensuite** : super exercices de 1re S4 à S10, bilan de l'étape 15, terminale, puis L7 à L9.
 - **Agents** : le rédacteur et le relecteur cités plus bas appartiennent à l'ancienne discussion. S'ils ne répondent pas à SendMessage, lancer un rédacteur et un relecteur neufs ; tout leur contexte utile est dans `brief_defis_etape15.md` et les `relecture.md`. Deux agents en parallèle permis (Gauthier, 5/12).
 - **Fusion des défis** : `merge_defis.py <copie>` (simulation), puis `--apply`, `validate_content.py`, `contenu.py export-app`, tests (`npx vitest run --maxWorkers=1 --minWorkers=1`), lint, build, commit, publication.
 - **Gauthier** : installer la dernière version de l'application ; essais n° 82, 85, 87, 88, 89 et D7, avec le compte de Marion.
