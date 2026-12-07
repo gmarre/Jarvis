@@ -1,0 +1,96 @@
+{
+  "id": "SX-H016-01",
+  "skill_id": "H016",
+  "skill_ids": [
+    "H016",
+    "P032",
+    "E040"
+  ],
+  "school_level": "1ere",
+  "title": "Les deux tunnels",
+  "contexte": "Une route de montagne passe dans deux tunnels, un ancien et un nouveau. Si on coupe un tunnel à la verticale, en travers de la route, son contour est formé du sol, plat, et d'un arc de cercle au-dessus.\n\nPour étudier chaque coupe, on prend un repère orthonormé d'unité 1 **mètre**. Le sol est sur l'axe des abscisses, le point O(0 ; 0) est au milieu du sol, et l'axe des ordonnées est un axe de symétrie du contour.\n\n- **Nouveau tunnel** : il est long de 900 m. Son sol est large de 10,4 m, de R(−5,2 ; 0) à S(5,2 ; 0). Le centre de l'arc de cercle est le point (0 ; 1,5).\n- **Ancien tunnel** : son sol est large de 7,6 m. Le point le plus haut du tunnel est à 5,9 m du sol.\n\nCalculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P032",
+      "statement": "Le sol du nouveau tunnel est le dessus d'une dalle de béton, aussi longue et aussi large que lui, de même épaisseur partout. Pour la couler, il a fallu 312 camions, chacun rempli de 7,5 m³ de béton. Quelle est l'épaisseur de la dalle, en centimètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 25,
+        "unit": "cm",
+        "accepted": [
+          "0,25 m"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Volume de béton : $312 \\times 7{,}5 = 2\\,340$ m³.",
+        "La dalle est un pavé droit de 900 m sur 10,4 m : l'aire du sol est $900 \\times 10{,}4 = 9\\,360$ m².",
+        "$2\\,340 \\div 9\\,360 = 0{,}25$ m : la dalle a une épaisseur de **25 cm**."
+      ],
+      "hint": "Quel volume de béton a-t-on coulé ? Sur quelle aire ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E040",
+      "statement": "La largeur du sol du nouveau tunnel est partagée entre deux voies de même largeur et deux trottoirs de même largeur. La largeur d'une voie et celle d'un trottoir sont dans le ratio 10 : 3. Quelle est la largeur d'une voie, en mètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4,
+        "unit": "m"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Il y a deux voies de 10 parts et deux trottoirs de 3 parts : $2 \\times 10 + 2 \\times 3 = 26$ parts en tout.",
+        "Une part mesure $10{,}4 \\div 26 = 0{,}4$ m : une voie mesure $10 \\times 0{,}4 = 4$ m, soit **4 m**."
+      ],
+      "hint": "Combien de parts y a-t-il en tout, avec les deux voies et les deux trottoirs ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "H016",
+      "statement": "Un camion haut de 4,2 m roule dans le nouveau tunnel. Vu en coupe, c'est un rectangle posé sur le sol, dont le côté droit est à l'abscisse 3,7. Quelle hauteur libre reste-t-il juste au-dessus de son coin supérieur droit, en centimètres ? Arrondis seulement le résultat, à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 125,
+        "unit": "cm",
+        "tolerance": 0.5,
+        "accepted": [
+          "1,25 m",
+          "1 m 25",
+          "1 m 25 cm"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le cercle a pour centre $(0 ; 1{,}5)$ et passe par $S(5{,}2 ; 0)$ : $r^2 = 5{,}2^2 + 1{,}5^2 = 27{,}04 + 2{,}25 = 29{,}29$. Une équation est $x^2 + (y - 1{,}5)^2 = 29{,}29$.",
+        "Pour $x = 3{,}7$ : $(y - 1{,}5)^2 = 29{,}29 - 13{,}69 = 15{,}6$. Au-dessus du camion, $y > 1{,}5$, donc $y = 1{,}5 + \\sqrt{15{,}6} \\approx 5{,}45$.",
+        "$5{,}45 - 4{,}2 = 1{,}25$ m : il reste environ **125 cm**."
+      ],
+      "hint": "Écris une équation du cercle, puis cherche son point d'abscisse 3,7 situé en haut."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H016",
+      "statement": "Quel est le rayon de l'arc de cercle de l'ancien tunnel, en mètres ? Son centre est au-dessus du sol. Arrondis seulement le résultat, au centième.",
+      "type": "numerique",
+      "answer": {
+        "value": 4.17,
+        "unit": "m",
+        "tolerance": 0.005
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le centre est sur l'axe de symétrie : c'est un point $(0 ; b)$. Le cercle de rayon $r$ a pour équation $x^2 + (y - b)^2 = r^2$.",
+        "Le point le plus haut $(0 ; 5{,}9)$ est sur le cercle : $r = 5{,}9 - b$. Le bord du sol $(3{,}8 ; 0)$ aussi : $3{,}8^2 + b^2 = r^2$.",
+        "Donc $14{,}44 + b^2 = (5{,}9 - b)^2 = 34{,}81 - 11{,}8b + b^2$, soit $11{,}8b = 20{,}37$ et $b = \\dfrac{20{,}37}{11{,}8} \\approx 1{,}726$.",
+        "$r = 5{,}9 - b \\approx 4{,}174$ : le rayon est d'environ **4,17 m**."
+      ],
+      "hint": "Note $(0 ; b)$ le centre. Quels points du cercle connais-tu ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Équation de cercle."
+}

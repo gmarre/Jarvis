@@ -1,0 +1,119 @@
+{
+  "id": "SX-H031-01",
+  "skill_id": "H031",
+  "skill_ids": [
+    "H031",
+    "P036",
+    "E036"
+  ],
+  "school_level": "1ere",
+  "title": "Le vol de la barge rousse",
+  "contexte": "Chaque automne, la barge rousse, un oiseau du bord de mer, vole de l'Alaska à la Nouvelle-Zélande sans se poser. Une balise suit l'un de ces oiseaux, pendant un vol de 11 200 km qui a duré 7 jours et 19 heures.\n\nÀ chaque instant, la balise mesure la vitesse au sol de l'oiseau. Elle dépend de deux vecteurs :\n\n- $\\vec{p}$, la vitesse propre de l'oiseau, celle qu'il aurait sans vent : sa norme est toujours de 56 km/h ;\n- $\\vec{w}$, la vitesse du vent.\n\nLa vitesse au sol est la norme du vecteur $\\vec{p} + \\vec{w}$.\n\nLe premier jour, pendant 24 heures, les deux vecteurs n'ont pas changé : le vent soufflait à 20 km/h et la vitesse au sol était de 70 km/h. Calculatrice permise, en degrés.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P036",
+      "statement": "Sans vent, l'oiseau aurait parcouru les 11 200 km à sa vitesse propre. Combien d'heures le vent lui a-t-il fait gagner sur l'ensemble du vol ?",
+      "type": "numerique",
+      "answer": {
+        "value": 13,
+        "unit": "h",
+        "accepted": [
+          "13 heures"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Sans vent, le vol aurait duré $11\\,200 \\div 56 = 200$ heures.",
+        "Le vol a duré 7 jours et 19 heures, soit $7 \\times 24 + 19 = 187$ heures.",
+        "$200 - 187 = 13$ : le vent lui a fait gagner **13 heures**."
+      ],
+      "hint": "Combien d'heures le vol aurait-il duré sans vent ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E036",
+      "statement": "Quel pourcentage de la distance totale l'oiseau a-t-il parcouru pendant le premier jour ?",
+      "type": "numerique",
+      "answer": {
+        "value": 15,
+        "unit": "%",
+        "accepted": [
+          "0,15",
+          "15 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "En 24 heures à 70 km/h, l'oiseau a parcouru $24 \\times 70 = 1\\,680$ km.",
+        "$1\\,680 \\div 11\\,200 = 0{,}15$ : il a parcouru **15 %** de la distance totale. Erreur à éviter : comparer les durées, car la vitesse au sol a changé pendant le vol."
+      ],
+      "hint": "Combien de kilomètres l'oiseau a-t-il parcourus le premier jour ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "H031",
+      "statement": "Un autre jour, le vent soufflait à 30 km/h et la vitesse au sol était de 62 km/h. Quelle phrase sur l'angle entre $\\vec{p}$ et $\\vec{w}$, ce jour-là, est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il est aigu, car l'oiseau va plus vite que sans vent.",
+          "misconception": "L'élève croit qu'un vent qui augmente la vitesse au sol souffle forcément vers l'avant : un vent de côté l'augmente aussi."
+        },
+        {
+          "key": "b",
+          "text": "Il est obtus, car le produit scalaire de ces vecteurs est strictement négatif.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Il est aigu, car le produit scalaire de ces vecteurs est strictement positif.",
+          "misconception": "L'élève se trompe de signe : il soustrait le carré de la vitesse au sol, au lieu de partir de lui."
+        },
+        {
+          "key": "d",
+          "text": "On ne peut pas le savoir, car la direction du vent n'est pas donnée.",
+          "misconception": "L'élève croit qu'il faut connaître les directions : les trois normes suffisent pour calculer le produit scalaire."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "$\\|\\vec{p} + \\vec{w}\\|^2 = \\|\\vec{p}\\|^2 + 2\\,\\vec{p} \\cdot \\vec{w} + \\|\\vec{w}\\|^2$, donc $62^2 = 56^2 + 2\\,\\vec{p} \\cdot \\vec{w} + 30^2$.",
+        "$3\\,844 = 3\\,136 + 2\\,\\vec{p} \\cdot \\vec{w} + 900$, donc $2\\,\\vec{p} \\cdot \\vec{w} = -192$ et $\\vec{p} \\cdot \\vec{w} = -96$.",
+        "Le produit scalaire est strictement négatif : l'angle est obtus. Réponse **b**. Le vent soufflait presque de côté, un peu contre l'oiseau, et pourtant l'oiseau avançait plus vite que sans vent."
+      ],
+      "hint": "Calcule $\\vec{p} \\cdot \\vec{w}$ à partir des trois normes."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H031",
+      "statement": "On revient au premier jour : le vent déviait l'oiseau. Quelle est la mesure de l'angle entre le vecteur $\\vec{p}$ et le vecteur $\\vec{p} + \\vec{w}$ ? Arrondis seulement le résultat, au dixième de degré.",
+      "type": "numerique",
+      "answer": {
+        "value": 13.1,
+        "unit": "°",
+        "tolerance": 0.05,
+        "accepted": [
+          "13,1 degrés",
+          "13,1 deg"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le premier jour, $70^2 = 56^2 + 2\\,\\vec{p} \\cdot \\vec{w} + 20^2$, donc $2\\,\\vec{p} \\cdot \\vec{w} = 4\\,900 - 3\\,136 - 400 = 1\\,364$ et $\\vec{p} \\cdot \\vec{w} = 682$.",
+        "Par bilinéarité, $\\vec{p} \\cdot (\\vec{p} + \\vec{w}) = \\|\\vec{p}\\|^2 + \\vec{p} \\cdot \\vec{w} = 3\\,136 + 682 = 3\\,818$.",
+        "Soit $\\theta$ l'angle cherché. La formule avec le cosinus donne $\\vec{p} \\cdot (\\vec{p} + \\vec{w}) = 56 \\times 70 \\times \\cos \\theta = 3\\,920 \\cos \\theta$.",
+        "$\\cos \\theta = \\dfrac{3\\,818}{3\\,920} \\approx 0{,}974$, donc l'angle mesure environ **13,1°**. Erreur à éviter : oublier le facteur 2 et prendre $\\vec{p} \\cdot \\vec{w} = 1\\,364$ ; le cosinus dépasserait 1."
+      ],
+      "hint": "Calcule $\\vec{p} \\cdot \\vec{w}$, puis $\\vec{p} \\cdot (\\vec{p} + \\vec{w})$."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Bilinéarité, symétrie."
+}

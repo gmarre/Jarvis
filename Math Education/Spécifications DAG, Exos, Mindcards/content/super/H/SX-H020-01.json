@@ -1,0 +1,100 @@
+{
+  "id": "SX-H020-01",
+  "skill_id": "H020",
+  "skill_ids": [
+    "H020",
+    "P037",
+    "E038"
+  ],
+  "school_level": "1ere",
+  "title": "L'alerte au tsunami",
+  "contexte": "Un séisme a eu lieu au fond de l'océan. Un centre d'alerte suit la première vague du tsunami sur une carte, munie d'un repère orthonormé dont l'unité est le **kilomètre**.\n\nLoin du séisme, la crête de la vague, c'est-à-dire sa ligne la plus haute, est une droite. Cette droite avance sans tourner, toujours perpendiculairement à elle-même.\n\n- À 6 h 00, la crête passe par la bouée A(300 ; −100).\n- Chaque minute, chaque point de la crête se déplace du vecteur $\\vec{v}(-11 ; 5)$.\n\nUne île, représentée par le point P(20 ; 306), est menacée. L'océan est profond partout : on admet que la vague avance ainsi jusqu'à l'île et au-delà. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P037",
+      "statement": "Un avion de surveillance vole à 245 m/s. De combien de km/h est-il plus rapide que la vague ? Arrondis seulement le résultat, à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 157,
+        "unit": "km/h",
+        "tolerance": 0.5
+      },
+      "points": 2,
+      "solution_steps": [
+        "Vitesse de l'avion : $245 \\times 3{,}6 = 882$ km/h.",
+        "Chaque minute, la vague avance de $\\|\\vec{v}\\| = \\sqrt{(-11)^2 + 5^2} = \\sqrt{146}$ km. En une heure, elle avance de $60\\sqrt{146}$ km, environ 725 km.",
+        "$882 - 725 = 157$ : l'avion est plus rapide d'environ **157 km/h**."
+      ],
+      "hint": "De combien de kilomètres la vague avance-t-elle en une minute ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E038",
+      "statement": "Dans le bureau du centre d'alerte, une carte au mur est à l'échelle $\\dfrac{1}{4\\,000\\,000}$. Quelle est la distance entre la bouée A et l'île P sur cette carte, en centimètres ? Arrondis au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 12.3,
+        "unit": "cm",
+        "tolerance": 0.05
+      },
+      "points": 2,
+      "solution_steps": [
+        "$\\overrightarrow{AP}(20 - 300 ; 306 + 100)$, soit $(-280 ; 406)$, donc $AP = \\sqrt{280^2 + 406^2} = \\sqrt{243\\,236} \\approx 493{,}2$ km.",
+        "1 cm sur la carte représente 4 000 000 cm, soit 40 km.",
+        "$493{,}2 \\div 40 \\approx 12{,}3$ : sur la carte, la distance est d'environ **12,3 cm**."
+      ],
+      "hint": "Combien de kilomètres 1 cm de cette carte représente-t-il ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "H020",
+      "statement": "Donne une équation cartésienne, de coefficient de $x$ égal à 11, de la droite formée par la crête à **6 h 08**.",
+      "type": "texte",
+      "answer": {
+        "value": "11x - 5y - 2632 = 0",
+        "forme": "equation",
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "En 8 minutes, le point de la crête qui était en A s'est déplacé de $8\\vec{v}(-88 ; 40)$ : il est en $B(212 ; -60)$.",
+        "La crête avance perpendiculairement à elle-même : $\\vec{v}(-11 ; 5)$ est un vecteur normal à cette droite.",
+        "$M(x ; y)$ est sur la crête si et seulement si $\\overrightarrow{BM} \\cdot \\vec{v} = 0$ : $-11(x - 212) + 5(y + 60) = 0$, soit $-11x + 5y + 2\\,632 = 0$.",
+        "On multiplie par $-1$ : $11x - 5y - 2\\,632 = 0$."
+      ],
+      "hint": "Où se trouve à 6 h 08 le point de la crête qui était en A à 6 h 00 ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "H020",
+      "statement": "Une vedette rapide quitte l'île P à 6 h 00. Elle va tout droit vers le nord, c'est-à-dire vers les $y$ croissants, à 72 km/h. Combien de minutes après 6 h 00 la crête de la vague la rejoint-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 36.5,
+        "unit": "min",
+        "accepted": [
+          "36,5 minutes",
+          "t = 36,5",
+          "36 min 30 s",
+          "36 min 30"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Au bout de $t$ minutes, la crête passe par $C(300 - 11t ; -100 + 5t)$ et a pour vecteur normal $\\vec{v}(-11 ; 5)$, ou $(11 ; -5)$.",
+        "Une équation de la crête est donc $11x - 5y = 11(300 - 11t) - 5(-100 + 5t)$, soit $11x - 5y = 3\\,800 - 146t$.",
+        "72 km/h, c'est 1,2 km par minute : au bout de $t$ minutes, la vedette est en $N(20 ; 306 + 1{,}2t)$.",
+        "N est sur la crête quand $11 \\times 20 - 5(306 + 1{,}2t) = 3\\,800 - 146t$, soit $-1\\,310 - 6t = 3\\,800 - 146t$. Donc $140t = 5\\,110$ et $t = 36{,}5$ : la vague rejoint la vedette au bout de **36,5 minutes**."
+      ],
+      "hint": "Écris en fonction de $t$ une équation de la crête, puis les coordonnées de la vedette."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Vecteur normal à une droite."
+}

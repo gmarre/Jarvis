@@ -1,0 +1,97 @@
+{
+  "id": "SX-H015-01",
+  "skill_id": "H015",
+  "skill_ids": [
+    "H015",
+    "J005",
+    "P023"
+  ],
+  "school_level": "1ere",
+  "title": "Le relais du seau d'eau",
+  "contexte": "Dans un camp de vacances, chaque joueur part du point A avec un seau vide, le remplit au ruisseau, puis va le verser dans un tonneau placé en B. Il choisit l'endroit du ruisseau où il remplit son seau.\n\nLe terrain est muni d'un repère orthonormé, d'unité 1 **mètre**. Le ruisseau est une droite, notée $d$. Il passe sous deux petits ponts, représentés par les points C et D.\n\n- Départ : A(16 ; 5). Tonneau : B(60 ; 7).\n- Ponts : C(10 ; 40) et D(100 ; 0).\n\nA et B sont du même côté du ruisseau. Les joueurs courent toujours en ligne droite entre deux points. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "J005",
+      "statement": "Malo remplit son seau au pont C, puis court vers B. Le seau est percé : le volume d'eau qui reste est une fonction affine de la distance parcourue depuis C. Il reste 9,4 L au bout de 10 m et 8,5 L au bout de 25 m. Combien de litres restent quand Malo arrive en B ? Arrondis au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 6.4,
+        "unit": "L",
+        "tolerance": 0.05,
+        "accepted": [
+          "6,4 litres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "En 15 m, le seau perd $9{,}4 - 8{,}5 = 0{,}9$ L : il perd $0{,}9 \\div 15 = 0{,}06$ L par mètre.",
+        "Au départ de C, il contenait $9{,}4 + 10 \\times 0{,}06 = 10$ L : au bout de $x$ mètres, il reste $10 - 0{,}06x$ litres.",
+        "$CB = \\sqrt{(60 - 10)^2 + (7 - 40)^2} = \\sqrt{3\\,589} \\approx 59{,}9$ m. $10 - 0{,}06 \\times 59{,}9 \\approx 6{,}4$ : il reste environ **6,4 L**."
+      ],
+      "hint": "Combien de litres le seau perd-il par mètre ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P023",
+      "statement": "Une animatrice mesure la distance entre les deux ponts avec une roue de 40 cm de diamètre. Elle la fait rouler sur la berge, tout le long du ruisseau, d'un pont à l'autre. Combien de tours la roue fait-elle ? Arrondis seulement le résultat, à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 78,
+        "unit": "tours",
+        "tolerance": 0.5,
+        "accepted": [
+          "78 tour"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "$CD = \\sqrt{(100 - 10)^2 + (0 - 40)^2} = \\sqrt{9\\,700} \\approx 98{,}5$ m.",
+        "En un tour, la roue avance de son périmètre : $\\pi \\times 0{,}4 \\approx 1{,}257$ m.",
+        "$98{,}5 \\div 1{,}257 \\approx 78{,}4$ : la roue fait environ **78 tours**."
+      ],
+      "hint": "De combien de mètres la roue avance-t-elle en un tour ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "H015",
+      "statement": "Zoé veut d'abord arriver au ruisseau le plus vite possible. En quel point du ruisseau doit-elle aller depuis A ? Donne ses coordonnées, sous la forme $(x ; y)$.",
+      "type": "texte",
+      "answer": {
+        "value": "(28 ; 32)",
+        "forme": "coordonnees"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le point du ruisseau le plus proche de A est le projeté orthogonal H de A sur $d$.",
+        "$\\overrightarrow{CD}(90 ; -40)$ dirige $d$, donc $\\vec{n}(4 ; 9)$ est normal à $d$ : $4 \\times 90 + 9 \\times (-40) = 0$. Comme D est sur $d$, une équation de $d$ est $4x + 9y - 400 = 0$.",
+        "$\\overrightarrow{AH} = k\\vec{n}$, donc $H(16 + 4k ; 5 + 9k)$. H est sur $d$ : $4(16 + 4k) + 9(5 + 9k) - 400 = 0$, soit $97k - 291 = 0$ et $k = 3$.",
+        "$H(16 + 12 ; 5 + 27)$ : Zoé doit aller au point $(28 ; 32)$."
+      ],
+      "hint": "Le chemin le plus court de A au ruisseau est perpendiculaire au ruisseau."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H015",
+      "statement": "Inès cherche le trajet total le plus court : de A au ruisseau, puis du ruisseau à B. Elle place le point E, symétrique de B par rapport à la droite $d$. Pour tout point M du ruisseau, MB = ME : le trajet le plus court a donc pour longueur AE. Combien de mètres mesure-t-il ? Arrondis au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 55.7,
+        "unit": "m",
+        "tolerance": 0.05
+      },
+      "points": 4,
+      "solution_steps": [
+        "Soit K le projeté orthogonal de B sur $d$. La droite $d$ a pour vecteur normal $\\vec{n}(4 ; 9)$ et pour équation $4x + 9y - 400 = 0$.",
+        "$\\overrightarrow{BK} = k\\vec{n}$, donc $K(60 + 4k ; 7 + 9k)$, et $4(60 + 4k) + 9(7 + 9k) - 400 = 0$, soit $97k - 97 = 0$ et $k = 1$ : $K(64 ; 16)$.",
+        "K est le milieu de [BE] : $\\overrightarrow{BE} = 2\\overrightarrow{BK}$, de coordonnées $(8 ; 18)$, donc $E(68 ; 25)$.",
+        "$AE = \\sqrt{(68 - 16)^2 + (25 - 5)^2} = \\sqrt{3\\,104} \\approx 55{,}7$ : le trajet le plus court mesure environ **55,7 m**."
+      ],
+      "hint": "Le milieu de [BE] est le projeté orthogonal de B sur $d$."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Projection orthogonale d’un point sur une droite."
+}

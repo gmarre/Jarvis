@@ -1,0 +1,109 @@
+{
+  "id": "SX-H032-01",
+  "skill_id": "H032",
+  "skill_ids": [
+    "H032",
+    "P037",
+    "E013"
+  ],
+  "school_level": "1ere",
+  "title": "Le hayon électrique",
+  "contexte": "Le hayon d'une voiture, c'est la grande porte du coffre. Il tourne autour d'une charnière, le point O. Un vérin électrique, une tige qui s'allonge, le pousse pour l'ouvrir.\n\nLa figure montre la voiture de côté, hayon en partie ouvert. Elle n'est pas en vraie grandeur.\n\n- Le vérin [AB] est fixé en A à la voiture et en B au hayon.\n- OA = 50 cm et OB = 20 cm. Ces longueurs ne changent pas.\n- Le vérin mesure 34 cm quand le hayon est fermé, et 60 cm quand il est ouvert au maximum.\n- Pendant l'ouverture, le vérin s'allonge de 4 cm par seconde.\n\nCalculatrice permise, en degrés.",
+  "image": "figures/SX-H032-01",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P037",
+      "statement": "Dans le vérin, un moteur fait tourner une longue vis. À chaque tour de la vis, le vérin s'allonge de 3,2 mm. À quelle vitesse la vis tourne-t-elle pendant l'ouverture, en tours par minute ?",
+      "type": "numerique",
+      "answer": {
+        "value": 750,
+        "unit": "tours par minute",
+        "accepted": [
+          "750 tours",
+          "750 tours/min",
+          "750 tr/min",
+          "750 t/min",
+          "750 tours/minute",
+          "750 tours par min",
+          "750 trs/min",
+          "750 tours par minutes",
+          "750 tours/mn"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le vérin s'allonge de 4 cm, soit 40 mm, par seconde : la vis fait $40 \\div 3{,}2 = 12{,}5$ tours par seconde.",
+        "$12{,}5 \\times 60 = 750$ : elle tourne à **750 tours par minute**."
+      ],
+      "hint": "De combien de millimètres le vérin s'allonge-t-il en une seconde ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E013",
+      "statement": "La course d'un vérin, c'est la différence entre sa plus grande et sa plus petite longueur. Pour un autre modèle de voiture, le vérin a la même longueur quand le hayon est fermé, mais, quand le hayon est ouvert, il est 10 % plus long que le premier vérin. De quel pourcentage sa course est-elle plus grande que celle du premier vérin ? Arrondis seulement le résultat, au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 23.1,
+        "unit": "%",
+        "tolerance": 0.05,
+        "accepted": [
+          "0,231",
+          "23,1 pour cent",
+          "+23,1 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La course du premier vérin est $60 - 34 = 26$ cm.",
+        "Ouvert, l'autre vérin mesure $60 \\times 1{,}1 = 66$ cm : sa course est $66 - 34 = 32$ cm.",
+        "$32 \\div 26 \\approx 1{,}2308$ : la course est plus grande d'environ **23,1 %**."
+      ],
+      "hint": "Calcule la course de chacun des deux vérins."
+    },
+    {
+      "key": "q3",
+      "skill_id": "H032",
+      "statement": "On appuie sur le bouton, hayon fermé. Quelle est la mesure de l'angle $\\widehat{AOB}$ au bout de 2 secondes ? Arrondis seulement le résultat, au degré.",
+      "type": "numerique",
+      "answer": {
+        "value": 55,
+        "unit": "°",
+        "tolerance": 0.5,
+        "accepted": [
+          "55 degrés",
+          "55 deg"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "En 2 secondes, le vérin s'allonge de $2 \\times 4 = 8$ cm : $AB = 34 + 8 = 42$ cm.",
+        "Al-Kashi dans le triangle $AOB$ : $AB^2 = OA^2 + OB^2 - 2 \\times OA \\times OB \\times \\cos \\widehat{AOB}$, soit $1\\,764 = 2\\,900 - 2\\,000 \\cos \\widehat{AOB}$.",
+        "$\\cos \\widehat{AOB} = \\dfrac{2\\,900 - 1\\,764}{2\\,000} = 0{,}568$, donc $\\widehat{AOB} \\approx 55{,}4°$, soit environ **55°**."
+      ],
+      "hint": "Quelle est la longueur du vérin au bout de 2 secondes ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "H032",
+      "statement": "Le garage de Lina a un plafond bas. Elle règle donc l'ouverture : depuis la position fermée, le hayon tourne de 45° autour de O, puis il s'arrête. Quelle est alors la longueur du vérin, en centimètres ? Arrondis seulement le résultat, au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 48.6,
+        "unit": "cm",
+        "tolerance": 0.05
+      },
+      "points": 4,
+      "solution_steps": [
+        "Hayon fermé, $AB = 34$. Al-Kashi donne $34^2 = 50^2 + 20^2 - 2 \\times 50 \\times 20 \\times \\cos \\widehat{AOB}$.",
+        "Donc $\\cos \\widehat{AOB} = \\dfrac{2\\,900 - 1\\,156}{2\\,000} = 0{,}872$ et $\\widehat{AOB} \\approx 29{,}31°$.",
+        "Après la rotation, l'angle mesure environ $29{,}31 + 45 = 74{,}31°$.",
+        "Al-Kashi encore : $AB^2 \\approx 2\\,900 - 2\\,000 \\cos 74{,}31° \\approx 2\\,359$, donc $AB \\approx 48{,}6$. Le vérin mesure environ **48,6 cm**. Erreur à éviter : prendre 45° pour l'angle $\\widehat{AOB}$, qui n'est pas nul quand le hayon est fermé."
+      ],
+      "hint": "Quelle est la mesure de l'angle $\\widehat{AOB}$ quand le hayon est fermé ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Formule d’Al-Kashi."
+}

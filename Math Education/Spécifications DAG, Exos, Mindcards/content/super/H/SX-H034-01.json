@@ -1,0 +1,97 @@
+{
+  "id": "SX-H034-01",
+  "skill_id": "H034",
+  "skill_ids": [
+    "H034",
+    "F066",
+    "E016"
+  ],
+  "school_level": "1ere",
+  "title": "Le patou et le loup",
+  "contexte": "Le patou est un grand chien blanc qui protège les moutons. Sur un plateau, la nuit, un loup et un patou se guettent. On munit le plateau d'un repère orthonormé d'unité 1 **mètre**.\n\nSi un mouton est en danger en un point M, le loup et le patou partent au même instant et courent tout droit vers M. Le loup court à 45 km/h et le patou à 30 km/h. Le mouton est **protégé** si le patou arrive avant le loup.\n\nLes points où les deux animaux arrivent en même temps forment la **frontière**. C'est un cercle, et les moutons placés à l'intérieur sont protégés.\n\n- **Lundi**, le loup est en O(0 ; 0) et le patou en P(80 ; 30).\n- **Mardi**, les animaux ont changé de place. La frontière a pour équation $x^2 + y^2 - 220x + 140y + 12\\,775 = 0$.\n\nCalculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "F066",
+      "statement": "Une autre nuit, le loup poursuit un cerf blessé, qui a 70 m d'avance sur lui. Ils courent tout droit, le loup à 45 km/h et le cerf à 36 km/h. Au bout de combien de secondes le loup le rattrape-t-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 28,
+        "unit": "s",
+        "accepted": [
+          "28 secondes",
+          "t = 28"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "45 km/h, c'est 45 000 m en 3 600 s, soit 12,5 m/s. De même, 36 km/h, c'est 10 m/s.",
+        "Soit $t$ le nombre de secondes cherché. Le loup parcourt $12{,}5t$ mètres, le cerf $10t$ mètres, et le cerf a 70 m d'avance : $12{,}5t = 10t + 70$.",
+        "$2{,}5t = 70$, donc $t = 28$ : le loup le rattrape au bout de **28 s**."
+      ],
+      "hint": "Écris les deux vitesses en m/s, puis une équation."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E016",
+      "statement": "Après une longue nuit, le loup est fatigué : sa vitesse a baissé de 22 %. Celle du patou n'a baissé que de 10 %. Combien de fois plus vite que le patou le loup court-il alors ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1.3,
+        "unit": "fois",
+        "accepted": [
+          "1,3 fois plus vite",
+          "13/10"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Baisser de 22 %, c'est multiplier par 0,78 : le loup court à $45 \\times 0{,}78 = 35{,}1$ km/h.",
+        "Baisser de 10 %, c'est multiplier par 0,9 : le patou court à $30 \\times 0{,}9 = 27$ km/h.",
+        "$35{,}1 \\div 27 = 1{,}3$ : le loup court **1,3 fois** plus vite que le patou."
+      ],
+      "hint": "Par quel nombre chaque vitesse est-elle multipliée ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "H034",
+      "statement": "Mardi, une brebis est au point E(10 ; 20). Combien de mètres au moins doit-elle parcourir pour atteindre la frontière ? Arrondis au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 69.5,
+        "unit": "m",
+        "tolerance": 0.05
+      },
+      "points": 3,
+      "solution_steps": [
+        "$x^2 - 220x = (x - 110)^2 - 12\\,100$ et $y^2 + 140y = (y + 70)^2 - 4\\,900$.",
+        "L'équation s'écrit $(x - 110)^2 + (y + 70)^2 = 12\\,100 + 4\\,900 - 12\\,775 = 4\\,225$ : la frontière est le cercle de centre $C(110 ; -70)$ et de rayon $\\sqrt{4\\,225} = 65$.",
+        "$CE = \\sqrt{(10 - 110)^2 + (20 + 70)^2} = \\sqrt{18\\,100} \\approx 134{,}5$ m : la brebis est à l'extérieur du cercle.",
+        "Le plus court est d'aller tout droit vers C : $134{,}5 - 65 = 69{,}5$. Elle doit parcourir au moins **69,5 m**, environ."
+      ],
+      "hint": "Cherche le centre et le rayon de la frontière de mardi."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H034",
+      "statement": "Lundi, quelles sont les coordonnées du centre de la frontière ? Donne-les sous la forme $(x ; y)$.",
+      "type": "texte",
+      "answer": {
+        "value": "(144 ; 54)",
+        "forme": "coordonnees"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le loup court $45 \\div 30 = 1{,}5$ fois plus vite que le patou. Ils arrivent en même temps en M quand $OM = 1{,}5 \\times PM$, c'est-à-dire $OM^2 = 2{,}25 \\times PM^2$.",
+        "Pour $M(x ; y)$ : $x^2 + y^2 = 2{,}25\\left((x - 80)^2 + (y - 30)^2\\right) = 2{,}25\\left(x^2 + y^2 - 160x - 60y + 7\\,300\\right)$.",
+        "Donc $1{,}25x^2 + 1{,}25y^2 - 360x - 135y + 16\\,425 = 0$. On divise par 1,25 : $x^2 + y^2 - 288x - 108y + 13\\,140 = 0$.",
+        "On complète les carrés : $(x - 144)^2 + (y - 54)^2 = 144^2 + 54^2 - 13\\,140 = 10\\,512$. Le centre de la frontière est le point $(144 ; 54)$. Erreur à éviter : écrire $PM = 1{,}5 \\times OM$, alors que le loup, plus rapide, parcourt la plus grande distance."
+      ],
+      "hint": "Écris une égalité entre les distances OM et PM quand les deux animaux arrivent en même temps en M."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Reconnaitre une équation de cercle, déterminer centre et rayon."
+}

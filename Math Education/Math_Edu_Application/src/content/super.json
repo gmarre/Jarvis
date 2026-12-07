@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 623
+    "total_super": 630
   },
   "super": [
     {
@@ -47344,6 +47344,299 @@
       "programme_ref": "Produit scalaire à partir de la projection orthogonale et de la formule avec le cosinus. Caractérisation de l’orthogonalité."
     },
     {
+      "id": "SX-H015-01",
+      "skill_id": "H015",
+      "skill_ids": [
+        "H015",
+        "J005",
+        "P023"
+      ],
+      "school_level": "1ere",
+      "title": "Le relais du seau d'eau",
+      "contexte": "Dans un camp de vacances, chaque joueur part du point A avec un seau vide, le remplit au ruisseau, puis va le verser dans un tonneau placé en B. Il choisit l'endroit du ruisseau où il remplit son seau.\n\nLe terrain est muni d'un repère orthonormé, d'unité 1 **mètre**. Le ruisseau est une droite, notée $d$. Il passe sous deux petits ponts, représentés par les points C et D.\n\n- Départ : A(16 ; 5). Tonneau : B(60 ; 7).\n- Ponts : C(10 ; 40) et D(100 ; 0).\n\nA et B sont du même côté du ruisseau. Les joueurs courent toujours en ligne droite entre deux points. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "J005",
+          "statement": "Malo remplit son seau au pont C, puis court vers B. Le seau est percé : le volume d'eau qui reste est une fonction affine de la distance parcourue depuis C. Il reste 9,4 L au bout de 10 m et 8,5 L au bout de 25 m. Combien de litres restent quand Malo arrive en B ? Arrondis au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 6.4,
+            "unit": "L",
+            "tolerance": 0.05,
+            "accepted": [
+              "6,4 litres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "En 15 m, le seau perd $9{,}4 - 8{,}5 = 0{,}9$ L : il perd $0{,}9 \\div 15 = 0{,}06$ L par mètre.",
+            "Au départ de C, il contenait $9{,}4 + 10 \\times 0{,}06 = 10$ L : au bout de $x$ mètres, il reste $10 - 0{,}06x$ litres.",
+            "$CB = \\sqrt{(60 - 10)^2 + (7 - 40)^2} = \\sqrt{3\\,589} \\approx 59{,}9$ m. $10 - 0{,}06 \\times 59{,}9 \\approx 6{,}4$ : il reste environ **6,4 L**."
+          ],
+          "hint": "Combien de litres le seau perd-il par mètre ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "P023",
+          "statement": "Une animatrice mesure la distance entre les deux ponts avec une roue de 40 cm de diamètre. Elle la fait rouler sur la berge, tout le long du ruisseau, d'un pont à l'autre. Combien de tours la roue fait-elle ? Arrondis seulement le résultat, à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 78,
+            "unit": "tours",
+            "tolerance": 0.5,
+            "accepted": [
+              "78 tour"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "$CD = \\sqrt{(100 - 10)^2 + (0 - 40)^2} = \\sqrt{9\\,700} \\approx 98{,}5$ m.",
+            "En un tour, la roue avance de son périmètre : $\\pi \\times 0{,}4 \\approx 1{,}257$ m.",
+            "$98{,}5 \\div 1{,}257 \\approx 78{,}4$ : la roue fait environ **78 tours**."
+          ],
+          "hint": "De combien de mètres la roue avance-t-elle en un tour ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "H015",
+          "statement": "Zoé veut d'abord arriver au ruisseau le plus vite possible. En quel point du ruisseau doit-elle aller depuis A ? Donne ses coordonnées, sous la forme $(x ; y)$.",
+          "type": "texte",
+          "answer": {
+            "value": "(28 ; 32)",
+            "forme": "coordonnees"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le point du ruisseau le plus proche de A est le projeté orthogonal H de A sur $d$.",
+            "$\\overrightarrow{CD}(90 ; -40)$ dirige $d$, donc $\\vec{n}(4 ; 9)$ est normal à $d$ : $4 \\times 90 + 9 \\times (-40) = 0$. Comme D est sur $d$, une équation de $d$ est $4x + 9y - 400 = 0$.",
+            "$\\overrightarrow{AH} = k\\vec{n}$, donc $H(16 + 4k ; 5 + 9k)$. H est sur $d$ : $4(16 + 4k) + 9(5 + 9k) - 400 = 0$, soit $97k - 291 = 0$ et $k = 3$.",
+            "$H(16 + 12 ; 5 + 27)$ : Zoé doit aller au point $(28 ; 32)$."
+          ],
+          "hint": "Le chemin le plus court de A au ruisseau est perpendiculaire au ruisseau."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H015",
+          "statement": "Inès cherche le trajet total le plus court : de A au ruisseau, puis du ruisseau à B. Elle place le point E, symétrique de B par rapport à la droite $d$. Pour tout point M du ruisseau, MB = ME : le trajet le plus court a donc pour longueur AE. Combien de mètres mesure-t-il ? Arrondis au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 55.7,
+            "unit": "m",
+            "tolerance": 0.05
+          },
+          "points": 4,
+          "solution_steps": [
+            "Soit K le projeté orthogonal de B sur $d$. La droite $d$ a pour vecteur normal $\\vec{n}(4 ; 9)$ et pour équation $4x + 9y - 400 = 0$.",
+            "$\\overrightarrow{BK} = k\\vec{n}$, donc $K(60 + 4k ; 7 + 9k)$, et $4(60 + 4k) + 9(7 + 9k) - 400 = 0$, soit $97k - 97 = 0$ et $k = 1$ : $K(64 ; 16)$.",
+            "K est le milieu de [BE] : $\\overrightarrow{BE} = 2\\overrightarrow{BK}$, de coordonnées $(8 ; 18)$, donc $E(68 ; 25)$.",
+            "$AE = \\sqrt{(68 - 16)^2 + (25 - 5)^2} = \\sqrt{3\\,104} \\approx 55{,}7$ : le trajet le plus court mesure environ **55,7 m**."
+          ],
+          "hint": "Le milieu de [BE] est le projeté orthogonal de B sur $d$."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Projection orthogonale d’un point sur une droite."
+    },
+    {
+      "id": "SX-H016-01",
+      "skill_id": "H016",
+      "skill_ids": [
+        "H016",
+        "P032",
+        "E040"
+      ],
+      "school_level": "1ere",
+      "title": "Les deux tunnels",
+      "contexte": "Une route de montagne passe dans deux tunnels, un ancien et un nouveau. Si on coupe un tunnel à la verticale, en travers de la route, son contour est formé du sol, plat, et d'un arc de cercle au-dessus.\n\nPour étudier chaque coupe, on prend un repère orthonormé d'unité 1 **mètre**. Le sol est sur l'axe des abscisses, le point O(0 ; 0) est au milieu du sol, et l'axe des ordonnées est un axe de symétrie du contour.\n\n- **Nouveau tunnel** : il est long de 900 m. Son sol est large de 10,4 m, de R(−5,2 ; 0) à S(5,2 ; 0). Le centre de l'arc de cercle est le point (0 ; 1,5).\n- **Ancien tunnel** : son sol est large de 7,6 m. Le point le plus haut du tunnel est à 5,9 m du sol.\n\nCalculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P032",
+          "statement": "Le sol du nouveau tunnel est le dessus d'une dalle de béton, aussi longue et aussi large que lui, de même épaisseur partout. Pour la couler, il a fallu 312 camions, chacun rempli de 7,5 m³ de béton. Quelle est l'épaisseur de la dalle, en centimètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 25,
+            "unit": "cm",
+            "accepted": [
+              "0,25 m"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Volume de béton : $312 \\times 7{,}5 = 2\\,340$ m³.",
+            "La dalle est un pavé droit de 900 m sur 10,4 m : l'aire du sol est $900 \\times 10{,}4 = 9\\,360$ m².",
+            "$2\\,340 \\div 9\\,360 = 0{,}25$ m : la dalle a une épaisseur de **25 cm**."
+          ],
+          "hint": "Quel volume de béton a-t-on coulé ? Sur quelle aire ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E040",
+          "statement": "La largeur du sol du nouveau tunnel est partagée entre deux voies de même largeur et deux trottoirs de même largeur. La largeur d'une voie et celle d'un trottoir sont dans le ratio 10 : 3. Quelle est la largeur d'une voie, en mètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 4,
+            "unit": "m"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Il y a deux voies de 10 parts et deux trottoirs de 3 parts : $2 \\times 10 + 2 \\times 3 = 26$ parts en tout.",
+            "Une part mesure $10{,}4 \\div 26 = 0{,}4$ m : une voie mesure $10 \\times 0{,}4 = 4$ m, soit **4 m**."
+          ],
+          "hint": "Combien de parts y a-t-il en tout, avec les deux voies et les deux trottoirs ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "H016",
+          "statement": "Un camion haut de 4,2 m roule dans le nouveau tunnel. Vu en coupe, c'est un rectangle posé sur le sol, dont le côté droit est à l'abscisse 3,7. Quelle hauteur libre reste-t-il juste au-dessus de son coin supérieur droit, en centimètres ? Arrondis seulement le résultat, à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 125,
+            "unit": "cm",
+            "tolerance": 0.5,
+            "accepted": [
+              "1,25 m",
+              "1 m 25",
+              "1 m 25 cm"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le cercle a pour centre $(0 ; 1{,}5)$ et passe par $S(5{,}2 ; 0)$ : $r^2 = 5{,}2^2 + 1{,}5^2 = 27{,}04 + 2{,}25 = 29{,}29$. Une équation est $x^2 + (y - 1{,}5)^2 = 29{,}29$.",
+            "Pour $x = 3{,}7$ : $(y - 1{,}5)^2 = 29{,}29 - 13{,}69 = 15{,}6$. Au-dessus du camion, $y > 1{,}5$, donc $y = 1{,}5 + \\sqrt{15{,}6} \\approx 5{,}45$.",
+            "$5{,}45 - 4{,}2 = 1{,}25$ m : il reste environ **125 cm**."
+          ],
+          "hint": "Écris une équation du cercle, puis cherche son point d'abscisse 3,7 situé en haut."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H016",
+          "statement": "Quel est le rayon de l'arc de cercle de l'ancien tunnel, en mètres ? Son centre est au-dessus du sol. Arrondis seulement le résultat, au centième.",
+          "type": "numerique",
+          "answer": {
+            "value": 4.17,
+            "unit": "m",
+            "tolerance": 0.005
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le centre est sur l'axe de symétrie : c'est un point $(0 ; b)$. Le cercle de rayon $r$ a pour équation $x^2 + (y - b)^2 = r^2$.",
+            "Le point le plus haut $(0 ; 5{,}9)$ est sur le cercle : $r = 5{,}9 - b$. Le bord du sol $(3{,}8 ; 0)$ aussi : $3{,}8^2 + b^2 = r^2$.",
+            "Donc $14{,}44 + b^2 = (5{,}9 - b)^2 = 34{,}81 - 11{,}8b + b^2$, soit $11{,}8b = 20{,}37$ et $b = \\dfrac{20{,}37}{11{,}8} \\approx 1{,}726$.",
+            "$r = 5{,}9 - b \\approx 4{,}174$ : le rayon est d'environ **4,17 m**."
+          ],
+          "hint": "Note $(0 ; b)$ le centre. Quels points du cercle connais-tu ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Équation de cercle."
+    },
+    {
+      "id": "SX-H020-01",
+      "skill_id": "H020",
+      "skill_ids": [
+        "H020",
+        "P037",
+        "E038"
+      ],
+      "school_level": "1ere",
+      "title": "L'alerte au tsunami",
+      "contexte": "Un séisme a eu lieu au fond de l'océan. Un centre d'alerte suit la première vague du tsunami sur une carte, munie d'un repère orthonormé dont l'unité est le **kilomètre**.\n\nLoin du séisme, la crête de la vague, c'est-à-dire sa ligne la plus haute, est une droite. Cette droite avance sans tourner, toujours perpendiculairement à elle-même.\n\n- À 6 h 00, la crête passe par la bouée A(300 ; −100).\n- Chaque minute, chaque point de la crête se déplace du vecteur $\\vec{v}(-11 ; 5)$.\n\nUne île, représentée par le point P(20 ; 306), est menacée. L'océan est profond partout : on admet que la vague avance ainsi jusqu'à l'île et au-delà. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P037",
+          "statement": "Un avion de surveillance vole à 245 m/s. De combien de km/h est-il plus rapide que la vague ? Arrondis seulement le résultat, à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 157,
+            "unit": "km/h",
+            "tolerance": 0.5
+          },
+          "points": 2,
+          "solution_steps": [
+            "Vitesse de l'avion : $245 \\times 3{,}6 = 882$ km/h.",
+            "Chaque minute, la vague avance de $\\|\\vec{v}\\| = \\sqrt{(-11)^2 + 5^2} = \\sqrt{146}$ km. En une heure, elle avance de $60\\sqrt{146}$ km, environ 725 km.",
+            "$882 - 725 = 157$ : l'avion est plus rapide d'environ **157 km/h**."
+          ],
+          "hint": "De combien de kilomètres la vague avance-t-elle en une minute ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E038",
+          "statement": "Dans le bureau du centre d'alerte, une carte au mur est à l'échelle $\\dfrac{1}{4\\,000\\,000}$. Quelle est la distance entre la bouée A et l'île P sur cette carte, en centimètres ? Arrondis au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 12.3,
+            "unit": "cm",
+            "tolerance": 0.05
+          },
+          "points": 2,
+          "solution_steps": [
+            "$\\overrightarrow{AP}(20 - 300 ; 306 + 100)$, soit $(-280 ; 406)$, donc $AP = \\sqrt{280^2 + 406^2} = \\sqrt{243\\,236} \\approx 493{,}2$ km.",
+            "1 cm sur la carte représente 4 000 000 cm, soit 40 km.",
+            "$493{,}2 \\div 40 \\approx 12{,}3$ : sur la carte, la distance est d'environ **12,3 cm**."
+          ],
+          "hint": "Combien de kilomètres 1 cm de cette carte représente-t-il ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "H020",
+          "statement": "Donne une équation cartésienne, de coefficient de $x$ égal à 11, de la droite formée par la crête à **6 h 08**.",
+          "type": "texte",
+          "answer": {
+            "value": "11x - 5y - 2632 = 0",
+            "forme": "equation",
+            "variables": [
+              "x",
+              "y"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "En 8 minutes, le point de la crête qui était en A s'est déplacé de $8\\vec{v}(-88 ; 40)$ : il est en $B(212 ; -60)$.",
+            "La crête avance perpendiculairement à elle-même : $\\vec{v}(-11 ; 5)$ est un vecteur normal à cette droite.",
+            "$M(x ; y)$ est sur la crête si et seulement si $\\overrightarrow{BM} \\cdot \\vec{v} = 0$ : $-11(x - 212) + 5(y + 60) = 0$, soit $-11x + 5y + 2\\,632 = 0$.",
+            "On multiplie par $-1$ : $11x - 5y - 2\\,632 = 0$."
+          ],
+          "hint": "Où se trouve à 6 h 08 le point de la crête qui était en A à 6 h 00 ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "H020",
+          "statement": "Une vedette rapide quitte l'île P à 6 h 00. Elle va tout droit vers le nord, c'est-à-dire vers les $y$ croissants, à 72 km/h. Combien de minutes après 6 h 00 la crête de la vague la rejoint-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 36.5,
+            "unit": "min",
+            "accepted": [
+              "36,5 minutes",
+              "t = 36,5",
+              "36 min 30 s",
+              "36 min 30"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Au bout de $t$ minutes, la crête passe par $C(300 - 11t ; -100 + 5t)$ et a pour vecteur normal $\\vec{v}(-11 ; 5)$, ou $(11 ; -5)$.",
+            "Une équation de la crête est donc $11x - 5y = 11(300 - 11t) - 5(-100 + 5t)$, soit $11x - 5y = 3\\,800 - 146t$.",
+            "72 km/h, c'est 1,2 km par minute : au bout de $t$ minutes, la vedette est en $N(20 ; 306 + 1{,}2t)$.",
+            "N est sur la crête quand $11 \\times 20 - 5(306 + 1{,}2t) = 3\\,800 - 146t$, soit $-1\\,310 - 6t = 3\\,800 - 146t$. Donc $140t = 5\\,110$ et $t = 36{,}5$ : la vague rejoint la vedette au bout de **36,5 minutes**."
+          ],
+          "hint": "Écris en fonction de $t$ une équation de la crête, puis les coordonnées de la vedette."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Vecteur normal à une droite."
+    },
+    {
       "id": "SX-H021-01",
       "skill_id": "H021",
       "skill_ids": [
@@ -48461,6 +48754,433 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "En base orthonormée, expression du produit scalaire et de la norme, critère d’orthogonalité. Expression des coordonnées dans une base orthonormée en termes de produits scalaires avec les vecteurs de la base."
+    },
+    {
+      "id": "SX-H031-01",
+      "skill_id": "H031",
+      "skill_ids": [
+        "H031",
+        "P036",
+        "E036"
+      ],
+      "school_level": "1ere",
+      "title": "Le vol de la barge rousse",
+      "contexte": "Chaque automne, la barge rousse, un oiseau du bord de mer, vole de l'Alaska à la Nouvelle-Zélande sans se poser. Une balise suit l'un de ces oiseaux, pendant un vol de 11 200 km qui a duré 7 jours et 19 heures.\n\nÀ chaque instant, la balise mesure la vitesse au sol de l'oiseau. Elle dépend de deux vecteurs :\n\n- $\\vec{p}$, la vitesse propre de l'oiseau, celle qu'il aurait sans vent : sa norme est toujours de 56 km/h ;\n- $\\vec{w}$, la vitesse du vent.\n\nLa vitesse au sol est la norme du vecteur $\\vec{p} + \\vec{w}$.\n\nLe premier jour, pendant 24 heures, les deux vecteurs n'ont pas changé : le vent soufflait à 20 km/h et la vitesse au sol était de 70 km/h. Calculatrice permise, en degrés.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P036",
+          "statement": "Sans vent, l'oiseau aurait parcouru les 11 200 km à sa vitesse propre. Combien d'heures le vent lui a-t-il fait gagner sur l'ensemble du vol ?",
+          "type": "numerique",
+          "answer": {
+            "value": 13,
+            "unit": "h",
+            "accepted": [
+              "13 heures"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Sans vent, le vol aurait duré $11\\,200 \\div 56 = 200$ heures.",
+            "Le vol a duré 7 jours et 19 heures, soit $7 \\times 24 + 19 = 187$ heures.",
+            "$200 - 187 = 13$ : le vent lui a fait gagner **13 heures**."
+          ],
+          "hint": "Combien d'heures le vol aurait-il duré sans vent ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E036",
+          "statement": "Quel pourcentage de la distance totale l'oiseau a-t-il parcouru pendant le premier jour ?",
+          "type": "numerique",
+          "answer": {
+            "value": 15,
+            "unit": "%",
+            "accepted": [
+              "0,15",
+              "15 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "En 24 heures à 70 km/h, l'oiseau a parcouru $24 \\times 70 = 1\\,680$ km.",
+            "$1\\,680 \\div 11\\,200 = 0{,}15$ : il a parcouru **15 %** de la distance totale. Erreur à éviter : comparer les durées, car la vitesse au sol a changé pendant le vol."
+          ],
+          "hint": "Combien de kilomètres l'oiseau a-t-il parcourus le premier jour ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "H031",
+          "statement": "Un autre jour, le vent soufflait à 30 km/h et la vitesse au sol était de 62 km/h. Quelle phrase sur l'angle entre $\\vec{p}$ et $\\vec{w}$, ce jour-là, est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Il est aigu, car l'oiseau va plus vite que sans vent.",
+              "misconception": "L'élève croit qu'un vent qui augmente la vitesse au sol souffle forcément vers l'avant : un vent de côté l'augmente aussi."
+            },
+            {
+              "key": "b",
+              "text": "Il est obtus, car le produit scalaire de ces vecteurs est strictement négatif.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Il est aigu, car le produit scalaire de ces vecteurs est strictement positif.",
+              "misconception": "L'élève se trompe de signe : il soustrait le carré de la vitesse au sol, au lieu de partir de lui."
+            },
+            {
+              "key": "d",
+              "text": "On ne peut pas le savoir, car la direction du vent n'est pas donnée.",
+              "misconception": "L'élève croit qu'il faut connaître les directions : les trois normes suffisent pour calculer le produit scalaire."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "$\\|\\vec{p} + \\vec{w}\\|^2 = \\|\\vec{p}\\|^2 + 2\\,\\vec{p} \\cdot \\vec{w} + \\|\\vec{w}\\|^2$, donc $62^2 = 56^2 + 2\\,\\vec{p} \\cdot \\vec{w} + 30^2$.",
+            "$3\\,844 = 3\\,136 + 2\\,\\vec{p} \\cdot \\vec{w} + 900$, donc $2\\,\\vec{p} \\cdot \\vec{w} = -192$ et $\\vec{p} \\cdot \\vec{w} = -96$.",
+            "Le produit scalaire est strictement négatif : l'angle est obtus. Réponse **b**. Le vent soufflait presque de côté, un peu contre l'oiseau, et pourtant l'oiseau avançait plus vite que sans vent."
+          ],
+          "hint": "Calcule $\\vec{p} \\cdot \\vec{w}$ à partir des trois normes."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H031",
+          "statement": "On revient au premier jour : le vent déviait l'oiseau. Quelle est la mesure de l'angle entre le vecteur $\\vec{p}$ et le vecteur $\\vec{p} + \\vec{w}$ ? Arrondis seulement le résultat, au dixième de degré.",
+          "type": "numerique",
+          "answer": {
+            "value": 13.1,
+            "unit": "°",
+            "tolerance": 0.05,
+            "accepted": [
+              "13,1 degrés",
+              "13,1 deg"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le premier jour, $70^2 = 56^2 + 2\\,\\vec{p} \\cdot \\vec{w} + 20^2$, donc $2\\,\\vec{p} \\cdot \\vec{w} = 4\\,900 - 3\\,136 - 400 = 1\\,364$ et $\\vec{p} \\cdot \\vec{w} = 682$.",
+            "Par bilinéarité, $\\vec{p} \\cdot (\\vec{p} + \\vec{w}) = \\|\\vec{p}\\|^2 + \\vec{p} \\cdot \\vec{w} = 3\\,136 + 682 = 3\\,818$.",
+            "Soit $\\theta$ l'angle cherché. La formule avec le cosinus donne $\\vec{p} \\cdot (\\vec{p} + \\vec{w}) = 56 \\times 70 \\times \\cos \\theta = 3\\,920 \\cos \\theta$.",
+            "$\\cos \\theta = \\dfrac{3\\,818}{3\\,920} \\approx 0{,}974$, donc l'angle mesure environ **13,1°**. Erreur à éviter : oublier le facteur 2 et prendre $\\vec{p} \\cdot \\vec{w} = 1\\,364$ ; le cosinus dépasserait 1."
+          ],
+          "hint": "Calcule $\\vec{p} \\cdot \\vec{w}$, puis $\\vec{p} \\cdot (\\vec{p} + \\vec{w})$."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Bilinéarité, symétrie."
+    },
+    {
+      "id": "SX-H032-01",
+      "skill_id": "H032",
+      "skill_ids": [
+        "H032",
+        "P037",
+        "E013"
+      ],
+      "school_level": "1ere",
+      "title": "Le hayon électrique",
+      "contexte": "Le hayon d'une voiture, c'est la grande porte du coffre. Il tourne autour d'une charnière, le point O. Un vérin électrique, une tige qui s'allonge, le pousse pour l'ouvrir.\n\nLa figure montre la voiture de côté, hayon en partie ouvert. Elle n'est pas en vraie grandeur.\n\n- Le vérin [AB] est fixé en A à la voiture et en B au hayon.\n- OA = 50 cm et OB = 20 cm. Ces longueurs ne changent pas.\n- Le vérin mesure 34 cm quand le hayon est fermé, et 60 cm quand il est ouvert au maximum.\n- Pendant l'ouverture, le vérin s'allonge de 4 cm par seconde.\n\nCalculatrice permise, en degrés.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 266 214\" width=\"266\" height=\"214\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Triangle OAB vu de côté : le toit s'arrête à la charnière O, le hayon part de O et passe par B, le vérin relie A, sur la voiture, à B, sur le hayon</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"21.2\" y1=\"44.6\" x2=\"94.0\" y2=\"55.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"55.0\" x2=\"233.6\" y2=\"96.3\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"55.0\" x2=\"68.0\" y2=\"182.4\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"182.4\" x2=\"143.9\" y2=\"69.8\" stroke=\"#2563eb\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><text x=\"47.2\" y=\"39.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">toit</text><text x=\"198.0\" y=\"114.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">hayon</text><text x=\"133.0\" y=\"143.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">vérin</text><line x1=\"90.0\" y1=\"51.0\" x2=\"98.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"90.0\" y1=\"59.0\" x2=\"98.0\" y2=\"51.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"94.0\" y=\"46.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"64.0\" y1=\"178.4\" x2=\"72.0\" y2=\"186.4\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"186.4\" x2=\"72.0\" y2=\"178.4\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"54.0\" y=\"187.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><line x1=\"139.9\" y1=\"65.8\" x2=\"147.9\" y2=\"73.8\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"139.9\" y1=\"73.8\" x2=\"147.9\" y2=\"65.8\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"143.9\" y=\"60.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text></svg>",
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P037",
+          "statement": "Dans le vérin, un moteur fait tourner une longue vis. À chaque tour de la vis, le vérin s'allonge de 3,2 mm. À quelle vitesse la vis tourne-t-elle pendant l'ouverture, en tours par minute ?",
+          "type": "numerique",
+          "answer": {
+            "value": 750,
+            "unit": "tours par minute",
+            "accepted": [
+              "750 tours",
+              "750 tours/min",
+              "750 tr/min",
+              "750 t/min",
+              "750 tours/minute",
+              "750 tours par min",
+              "750 trs/min",
+              "750 tours par minutes",
+              "750 tours/mn"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le vérin s'allonge de 4 cm, soit 40 mm, par seconde : la vis fait $40 \\div 3{,}2 = 12{,}5$ tours par seconde.",
+            "$12{,}5 \\times 60 = 750$ : elle tourne à **750 tours par minute**."
+          ],
+          "hint": "De combien de millimètres le vérin s'allonge-t-il en une seconde ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E013",
+          "statement": "La course d'un vérin, c'est la différence entre sa plus grande et sa plus petite longueur. Pour un autre modèle de voiture, le vérin a la même longueur quand le hayon est fermé, mais, quand le hayon est ouvert, il est 10 % plus long que le premier vérin. De quel pourcentage sa course est-elle plus grande que celle du premier vérin ? Arrondis seulement le résultat, au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 23.1,
+            "unit": "%",
+            "tolerance": 0.05,
+            "accepted": [
+              "0,231",
+              "23,1 pour cent",
+              "+23,1 %"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La course du premier vérin est $60 - 34 = 26$ cm.",
+            "Ouvert, l'autre vérin mesure $60 \\times 1{,}1 = 66$ cm : sa course est $66 - 34 = 32$ cm.",
+            "$32 \\div 26 \\approx 1{,}2308$ : la course est plus grande d'environ **23,1 %**."
+          ],
+          "hint": "Calcule la course de chacun des deux vérins."
+        },
+        {
+          "key": "q3",
+          "skill_id": "H032",
+          "statement": "On appuie sur le bouton, hayon fermé. Quelle est la mesure de l'angle $\\widehat{AOB}$ au bout de 2 secondes ? Arrondis seulement le résultat, au degré.",
+          "type": "numerique",
+          "answer": {
+            "value": 55,
+            "unit": "°",
+            "tolerance": 0.5,
+            "accepted": [
+              "55 degrés",
+              "55 deg"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "En 2 secondes, le vérin s'allonge de $2 \\times 4 = 8$ cm : $AB = 34 + 8 = 42$ cm.",
+            "Al-Kashi dans le triangle $AOB$ : $AB^2 = OA^2 + OB^2 - 2 \\times OA \\times OB \\times \\cos \\widehat{AOB}$, soit $1\\,764 = 2\\,900 - 2\\,000 \\cos \\widehat{AOB}$.",
+            "$\\cos \\widehat{AOB} = \\dfrac{2\\,900 - 1\\,764}{2\\,000} = 0{,}568$, donc $\\widehat{AOB} \\approx 55{,}4°$, soit environ **55°**."
+          ],
+          "hint": "Quelle est la longueur du vérin au bout de 2 secondes ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "H032",
+          "statement": "Le garage de Lina a un plafond bas. Elle règle donc l'ouverture : depuis la position fermée, le hayon tourne de 45° autour de O, puis il s'arrête. Quelle est alors la longueur du vérin, en centimètres ? Arrondis seulement le résultat, au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 48.6,
+            "unit": "cm",
+            "tolerance": 0.05
+          },
+          "points": 4,
+          "solution_steps": [
+            "Hayon fermé, $AB = 34$. Al-Kashi donne $34^2 = 50^2 + 20^2 - 2 \\times 50 \\times 20 \\times \\cos \\widehat{AOB}$.",
+            "Donc $\\cos \\widehat{AOB} = \\dfrac{2\\,900 - 1\\,156}{2\\,000} = 0{,}872$ et $\\widehat{AOB} \\approx 29{,}31°$.",
+            "Après la rotation, l'angle mesure environ $29{,}31 + 45 = 74{,}31°$.",
+            "Al-Kashi encore : $AB^2 \\approx 2\\,900 - 2\\,000 \\cos 74{,}31° \\approx 2\\,359$, donc $AB \\approx 48{,}6$. Le vérin mesure environ **48,6 cm**. Erreur à éviter : prendre 45° pour l'angle $\\widehat{AOB}$, qui n'est pas nul quand le hayon est fermé."
+          ],
+          "hint": "Quelle est la mesure de l'angle $\\widehat{AOB}$ quand le hayon est fermé ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Formule d’Al-Kashi."
+    },
+    {
+      "id": "SX-H033-01",
+      "skill_id": "H033",
+      "skill_ids": [
+        "H033",
+        "E039",
+        "P036"
+      ],
+      "school_level": "1ere",
+      "title": "La photo de la façade",
+      "contexte": "Un palais a une façade droite de 40 m de long. Vue du dessus, sur un plan, c'est un segment [AB], et I est son milieu. Devant la façade, il y a une grande place. Une rue piétonne droite, parallèle à (AB), traverse la place à 13 m de la façade.\n\nLina veut photographier la façade en entier. Son objectif a un angle de champ de 90° : depuis un point M de la place, toute la largeur de la façade peut tenir sur la photo si l'angle $\\widehat{AMB}$ mesure au plus 90°. Sinon, la façade est trop large pour la photo.\n\nLina marche au milieu de la rue, que l'on assimile à une droite, à la vitesse de 1,2 m/s. La rue est longue : elle dépasse largement la façade des deux côtés.\n\nCalculatrice permise, en degrés.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E039",
+          "statement": "La façade est un rectangle. Ses fenêtres occupent en tout 135 m², soit 27 % de son aire. Quelle est la hauteur de la façade, en mètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 12.5,
+            "unit": "m",
+            "accepted": [
+              "12,5 mètres",
+              "12 m 50",
+              "12 m 50 cm"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "27 % de l'aire de la façade, c'est 135 m² : l'aire est $135 \\div 0{,}27 = 500$ m².",
+            "La façade mesure 40 m de long : $500 \\div 40 = 12{,}5$. Sa hauteur est de **12,5 m**."
+          ],
+          "hint": "Quelle est l'aire totale de la façade ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "P036",
+          "statement": "Dans la rue, juste en face de la façade, Lina frappe dans ses mains. Le son va jusqu'à la façade par le plus court chemin, puis il revient vers elle. Il avance à 340 m/s. Au bout de combien de millisecondes le son revient-il à elle ? Une seconde, c'est 1 000 millisecondes. Arrondis seulement le résultat, à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 76,
+            "unit": "ms",
+            "tolerance": 0.5,
+            "accepted": [
+              "76 millisecondes",
+              "0,076 s",
+              "0,0765 s",
+              "0,07647 s"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le son fait un aller et un retour : $2 \\times 13 = 26$ m.",
+            "$26 \\div 340 \\approx 0{,}07647$ s, soit 76,47 ms, environ **76 ms**. Erreur à éviter : compter seulement l'aller."
+          ],
+          "hint": "Quelle distance le son parcourt-il en tout ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "H033",
+          "statement": "Sami est sur la place, au point M. Il mesure MA = 31,7 m, MB = 17,9 m et l'angle $\\widehat{AMB}$ = 104°. À quelle distance du milieu I se trouve-t-il, en mètres ? Arrondis seulement le résultat, au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 16.2,
+            "unit": "m",
+            "tolerance": 0.05
+          },
+          "points": 3,
+          "solution_steps": [
+            "$\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MA \\times MB \\times \\cos \\widehat{AMB} = 31{,}7 \\times 17{,}9 \\times \\cos 104° \\approx -137{,}3$.",
+            "I est le milieu de [AB] et $IA = 20$ : $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - IA^2 = MI^2 - 400$.",
+            "$MI^2 \\approx 400 - 137{,}3 = 262{,}7$, donc $MI \\approx 16{,}2$ : Sami est à environ **16,2 m** de I. Erreur à éviter : oublier le signe moins ; l'angle est obtus, donc le produit scalaire est négatif."
+          ],
+          "hint": "Calcule $\\overrightarrow{MA} \\cdot \\overrightarrow{MB}$ avec le cosinus, puis écris-le avec MI."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H033",
+          "statement": "Lina marche d'un bout à l'autre de la rue. Pendant combien de secondes la façade est-elle trop large pour sa photo ? Arrondis seulement le résultat, à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 25,
+            "unit": "s",
+            "tolerance": 0.5,
+            "accepted": [
+              "25 secondes"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "La façade est trop large quand l'angle $\\widehat{AMB}$ est obtus ou plat, c'est-à-dire quand $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} < 0$.",
+            "$\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - IA^2 = MI^2 - 400$ : il faut $MI < 20$. M est alors à l'intérieur du cercle de diamètre [AB].",
+            "Soit K le point de la rue situé juste en face de I : $IK = 13$ et le triangle $IKM$ est rectangle en K. Au bord du cercle, $KM^2 = 20^2 - 13^2 = 231$, donc $KM = \\sqrt{231} \\approx 15{,}2$ m.",
+            "Lina est dans le cercle sur $2 \\times 15{,}2 = 30{,}4$ m, à 1,2 m/s : $30{,}4 \\div 1{,}2 \\approx 25{,}3$, soit environ **25 s**."
+          ],
+          "hint": "Où se trouvent les points M pour lesquels l'angle $\\widehat{AMB}$ est droit ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Transformation de l’expression"
+    },
+    {
+      "id": "SX-H034-01",
+      "skill_id": "H034",
+      "skill_ids": [
+        "H034",
+        "F066",
+        "E016"
+      ],
+      "school_level": "1ere",
+      "title": "Le patou et le loup",
+      "contexte": "Le patou est un grand chien blanc qui protège les moutons. Sur un plateau, la nuit, un loup et un patou se guettent. On munit le plateau d'un repère orthonormé d'unité 1 **mètre**.\n\nSi un mouton est en danger en un point M, le loup et le patou partent au même instant et courent tout droit vers M. Le loup court à 45 km/h et le patou à 30 km/h. Le mouton est **protégé** si le patou arrive avant le loup.\n\nLes points où les deux animaux arrivent en même temps forment la **frontière**. C'est un cercle, et les moutons placés à l'intérieur sont protégés.\n\n- **Lundi**, le loup est en O(0 ; 0) et le patou en P(80 ; 30).\n- **Mardi**, les animaux ont changé de place. La frontière a pour équation $x^2 + y^2 - 220x + 140y + 12\\,775 = 0$.\n\nCalculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "F066",
+          "statement": "Une autre nuit, le loup poursuit un cerf blessé, qui a 70 m d'avance sur lui. Ils courent tout droit, le loup à 45 km/h et le cerf à 36 km/h. Au bout de combien de secondes le loup le rattrape-t-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 28,
+            "unit": "s",
+            "accepted": [
+              "28 secondes",
+              "t = 28"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "45 km/h, c'est 45 000 m en 3 600 s, soit 12,5 m/s. De même, 36 km/h, c'est 10 m/s.",
+            "Soit $t$ le nombre de secondes cherché. Le loup parcourt $12{,}5t$ mètres, le cerf $10t$ mètres, et le cerf a 70 m d'avance : $12{,}5t = 10t + 70$.",
+            "$2{,}5t = 70$, donc $t = 28$ : le loup le rattrape au bout de **28 s**."
+          ],
+          "hint": "Écris les deux vitesses en m/s, puis une équation."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E016",
+          "statement": "Après une longue nuit, le loup est fatigué : sa vitesse a baissé de 22 %. Celle du patou n'a baissé que de 10 %. Combien de fois plus vite que le patou le loup court-il alors ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1.3,
+            "unit": "fois",
+            "accepted": [
+              "1,3 fois plus vite",
+              "13/10"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Baisser de 22 %, c'est multiplier par 0,78 : le loup court à $45 \\times 0{,}78 = 35{,}1$ km/h.",
+            "Baisser de 10 %, c'est multiplier par 0,9 : le patou court à $30 \\times 0{,}9 = 27$ km/h.",
+            "$35{,}1 \\div 27 = 1{,}3$ : le loup court **1,3 fois** plus vite que le patou."
+          ],
+          "hint": "Par quel nombre chaque vitesse est-elle multipliée ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "H034",
+          "statement": "Mardi, une brebis est au point E(10 ; 20). Combien de mètres au moins doit-elle parcourir pour atteindre la frontière ? Arrondis au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 69.5,
+            "unit": "m",
+            "tolerance": 0.05
+          },
+          "points": 3,
+          "solution_steps": [
+            "$x^2 - 220x = (x - 110)^2 - 12\\,100$ et $y^2 + 140y = (y + 70)^2 - 4\\,900$.",
+            "L'équation s'écrit $(x - 110)^2 + (y + 70)^2 = 12\\,100 + 4\\,900 - 12\\,775 = 4\\,225$ : la frontière est le cercle de centre $C(110 ; -70)$ et de rayon $\\sqrt{4\\,225} = 65$.",
+            "$CE = \\sqrt{(10 - 110)^2 + (20 + 70)^2} = \\sqrt{18\\,100} \\approx 134{,}5$ m : la brebis est à l'extérieur du cercle.",
+            "Le plus court est d'aller tout droit vers C : $134{,}5 - 65 = 69{,}5$. Elle doit parcourir au moins **69,5 m**, environ."
+          ],
+          "hint": "Cherche le centre et le rayon de la frontière de mardi."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H034",
+          "statement": "Lundi, quelles sont les coordonnées du centre de la frontière ? Donne-les sous la forme $(x ; y)$.",
+          "type": "texte",
+          "answer": {
+            "value": "(144 ; 54)",
+            "forme": "coordonnees"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le loup court $45 \\div 30 = 1{,}5$ fois plus vite que le patou. Ils arrivent en même temps en M quand $OM = 1{,}5 \\times PM$, c'est-à-dire $OM^2 = 2{,}25 \\times PM^2$.",
+            "Pour $M(x ; y)$ : $x^2 + y^2 = 2{,}25\\left((x - 80)^2 + (y - 30)^2\\right) = 2{,}25\\left(x^2 + y^2 - 160x - 60y + 7\\,300\\right)$.",
+            "Donc $1{,}25x^2 + 1{,}25y^2 - 360x - 135y + 16\\,425 = 0$. On divise par 1,25 : $x^2 + y^2 - 288x - 108y + 13\\,140 = 0$.",
+            "On complète les carrés : $(x - 144)^2 + (y - 54)^2 = 144^2 + 54^2 - 13\\,140 = 10\\,512$. Le centre de la frontière est le point $(144 ; 54)$. Erreur à éviter : écrire $PM = 1{,}5 \\times OM$, alors que le loup, plus rapide, parcourt la plus grande distance."
+          ],
+          "hint": "Écris une égalité entre les distances OM et PM quand les deux animaux arrivent en même temps en M."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Reconnaitre une équation de cercle, déterminer centre et rayon."
     },
     {
       "id": "SX-I002-01",

@@ -1,0 +1,102 @@
+{
+  "id": "SX-H033-01",
+  "skill_id": "H033",
+  "skill_ids": [
+    "H033",
+    "E039",
+    "P036"
+  ],
+  "school_level": "1ere",
+  "title": "La photo de la façade",
+  "contexte": "Un palais a une façade droite de 40 m de long. Vue du dessus, sur un plan, c'est un segment [AB], et I est son milieu. Devant la façade, il y a une grande place. Une rue piétonne droite, parallèle à (AB), traverse la place à 13 m de la façade.\n\nLina veut photographier la façade en entier. Son objectif a un angle de champ de 90° : depuis un point M de la place, toute la largeur de la façade peut tenir sur la photo si l'angle $\\widehat{AMB}$ mesure au plus 90°. Sinon, la façade est trop large pour la photo.\n\nLina marche au milieu de la rue, que l'on assimile à une droite, à la vitesse de 1,2 m/s. La rue est longue : elle dépasse largement la façade des deux côtés.\n\nCalculatrice permise, en degrés.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E039",
+      "statement": "La façade est un rectangle. Ses fenêtres occupent en tout 135 m², soit 27 % de son aire. Quelle est la hauteur de la façade, en mètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12.5,
+        "unit": "m",
+        "accepted": [
+          "12,5 mètres",
+          "12 m 50",
+          "12 m 50 cm"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "27 % de l'aire de la façade, c'est 135 m² : l'aire est $135 \\div 0{,}27 = 500$ m².",
+        "La façade mesure 40 m de long : $500 \\div 40 = 12{,}5$. Sa hauteur est de **12,5 m**."
+      ],
+      "hint": "Quelle est l'aire totale de la façade ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P036",
+      "statement": "Dans la rue, juste en face de la façade, Lina frappe dans ses mains. Le son va jusqu'à la façade par le plus court chemin, puis il revient vers elle. Il avance à 340 m/s. Au bout de combien de millisecondes le son revient-il à elle ? Une seconde, c'est 1 000 millisecondes. Arrondis seulement le résultat, à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 76,
+        "unit": "ms",
+        "tolerance": 0.5,
+        "accepted": [
+          "76 millisecondes",
+          "0,076 s",
+          "0,0765 s",
+          "0,07647 s"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le son fait un aller et un retour : $2 \\times 13 = 26$ m.",
+        "$26 \\div 340 \\approx 0{,}07647$ s, soit 76,47 ms, environ **76 ms**. Erreur à éviter : compter seulement l'aller."
+      ],
+      "hint": "Quelle distance le son parcourt-il en tout ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "H033",
+      "statement": "Sami est sur la place, au point M. Il mesure MA = 31,7 m, MB = 17,9 m et l'angle $\\widehat{AMB}$ = 104°. À quelle distance du milieu I se trouve-t-il, en mètres ? Arrondis seulement le résultat, au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 16.2,
+        "unit": "m",
+        "tolerance": 0.05
+      },
+      "points": 3,
+      "solution_steps": [
+        "$\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MA \\times MB \\times \\cos \\widehat{AMB} = 31{,}7 \\times 17{,}9 \\times \\cos 104° \\approx -137{,}3$.",
+        "I est le milieu de [AB] et $IA = 20$ : $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - IA^2 = MI^2 - 400$.",
+        "$MI^2 \\approx 400 - 137{,}3 = 262{,}7$, donc $MI \\approx 16{,}2$ : Sami est à environ **16,2 m** de I. Erreur à éviter : oublier le signe moins ; l'angle est obtus, donc le produit scalaire est négatif."
+      ],
+      "hint": "Calcule $\\overrightarrow{MA} \\cdot \\overrightarrow{MB}$ avec le cosinus, puis écris-le avec MI."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H033",
+      "statement": "Lina marche d'un bout à l'autre de la rue. Pendant combien de secondes la façade est-elle trop large pour sa photo ? Arrondis seulement le résultat, à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 25,
+        "unit": "s",
+        "tolerance": 0.5,
+        "accepted": [
+          "25 secondes"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "La façade est trop large quand l'angle $\\widehat{AMB}$ est obtus ou plat, c'est-à-dire quand $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} < 0$.",
+        "$\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - IA^2 = MI^2 - 400$ : il faut $MI < 20$. M est alors à l'intérieur du cercle de diamètre [AB].",
+        "Soit K le point de la rue situé juste en face de I : $IK = 13$ et le triangle $IKM$ est rectangle en K. Au bord du cercle, $KM^2 = 20^2 - 13^2 = 231$, donc $KM = \\sqrt{231} \\approx 15{,}2$ m.",
+        "Lina est dans le cercle sur $2 \\times 15{,}2 = 30{,}4$ m, à 1,2 m/s : $30{,}4 \\div 1{,}2 \\approx 25{,}3$, soit environ **25 s**."
+      ],
+      "hint": "Où se trouvent les points M pour lesquels l'angle $\\widehat{AMB}$ est droit ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Transformation de l’expression"
+}
