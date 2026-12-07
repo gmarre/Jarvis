@@ -6,8 +6,8 @@
 
 ## Passation du 7 décembre 2026 : à lire en tout premier
 
-- **Publié** : publication n° 77 (`13e816a`, 7/12), 15 cartes mentales, 138 cartes défi et 33 super exercices (S1 à S5) de 1re compris (2 359 cartes défi, 609 super exercices en tout).
-- **En cours le 7/12** : super exercices de 1re, consigne `_travail/L4/brief_super_etape15.md`, S1 à S5 publiés ; S6 en relecture indépendante (`_travail/L4/super/relu_S6/`), S7 en rédaction (`_travail/L4/super/`, avancement dans `rapport_super_15_S7.md`). Si les agents sont perdus, en relancer des neufs depuis ces fichiers. Publication : si le script dépasse son délai, lire `content_publications` avant de relancer.
+- **Publié** : publication n° 78 (`8cce89e`, 7/12), 15 cartes mentales, 138 cartes défi et 40 super exercices (S1 à S6) de 1re compris (2 359 cartes défi, 616 super exercices en tout).
+- **En cours le 7/12** : super exercices de 1re, consigne `_travail/L4/brief_super_etape15.md`, S1 à S6 publiés ; S7 et S8 en rédaction (`_travail/L4/super/`, avancement dans `rapport_super_15_S7.md` et `_S8.md`), puis relecture indépendante dans `relu_S7/` et `relu_S8/`. Si les agents sont perdus, en relancer des neufs depuis ces fichiers. Publication : si le script dépasse son délai, lire `content_publications` avant de relancer.
 - **Réglages de la correction** : déployés le 7/12 avec l'accord de Gauthier (`corriger` v39, `rendre-super` v22, `rendre-sujet` v12) ; essai n° 90.
 - **Ensuite** : super exercices de 1re S7 à S10, bilan de l'étape 15, terminale, puis L7 à L9.
 - **Agents** : le rédacteur et le relecteur cités plus bas appartiennent à l'ancienne discussion. S'ils ne répondent pas à SendMessage, lancer un rédacteur et un relecteur neufs ; tout leur contexte utile est dans `brief_defis_etape15.md` et les `relecture.md`. Deux agents en parallèle permis (Gauthier, 5/12).
