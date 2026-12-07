@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 616
+    "total_super": 623
   },
   "super": [
     {
@@ -47242,6 +47242,108 @@
       "programme_ref": "Déterminer si deux droites sont parallèles ou sécantes."
     },
     {
+      "id": "SX-H013-01",
+      "skill_id": "H013",
+      "skill_ids": [
+        "H013",
+        "G040",
+        "E005"
+      ],
+      "school_level": "1ere",
+      "title": "Le traîneau sur le lac gelé",
+      "contexte": "En Laponie, Aïno conduit un traîneau tiré par 8 chiens. Il fait $-18$ °C.\n\n**Le travail d'une force.** Quand un traîneau va tout droit d'un point P à un point Q, une force constante $\\vec{F}$ fournit un travail égal au produit scalaire $\\vec{F} \\cdot \\overrightarrow{PQ}$. Ce travail est en joules (J) quand la force est en newtons (N) et la distance en mètres.\n\n**Le lac.** Une route toute droite traverse un lac gelé, d'ouest en est. Elle passe par le point A. Deux cabanes, B et C, sont sur le lac. Le projeté orthogonal de B sur la route est à 2,4 km à l'est de A, et B est à 1,4 km de la route. Le projeté orthogonal de C sur la route est à 0,9 km à l'ouest de A.\n\n**Les forces.** Le vent pousse le traîneau avec une force de 60 N. Sur la neige, les frottements sont proportionnels à la masse du traîneau : ils sont de 45 N pour un traîneau de 150 kg. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G040",
+          "statement": "Le traîneau va en ligne droite de A à B, à la vitesse de 12 km/h. Combien de minutes met-il ? Arrondis à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 14,
+            "tolerance": 0.5,
+            "unit": "min"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le point A, le point B et le projeté orthogonal de B sur la route forment un triangle rectangle. [AB] est son hypoténuse.",
+            "$AB = \\sqrt{2{,}4^2 + 1{,}4^2} = \\sqrt{7{,}72}$, environ 2,78 km.",
+            "À 12 km/h, le traîneau fait 1 km en 5 min : $2{,}78 \\times 5 = 13{,}9$. Il met environ **14 minutes**."
+          ],
+          "hint": "Dessine la route, A, B et le projeté orthogonal de B."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E005",
+          "statement": "Le traîneau pèse 150 kg. Combien de kilogrammes de bois faut-il y ajouter pour que la force des frottements soit égale à celle du vent ?",
+          "type": "numerique",
+          "answer": {
+            "value": 50,
+            "unit": "kg"
+          },
+          "points": 2,
+          "solution_steps": [
+            "La force des frottements est proportionnelle à la masse : $45 \\div 150 = 0{,}3$ N pour 1 kg.",
+            "Elle est égale à 60 N pour une masse de $60 \\div 0{,}3 = 200$ kg.",
+            "$200 - 150 = 50$ : il faut ajouter **50 kg** de bois."
+          ],
+          "hint": "Quelle est la force des frottements pour 1 kg ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "H013",
+          "statement": "Le vent souffle vers l'est. Le traîneau va en ligne droite de B à C. Quel est le travail de la force du vent pendant ce trajet ? Donne-le en joules, avec son signe.",
+          "type": "numerique",
+          "answer": {
+            "value": -198000,
+            "unit": "J",
+            "accepted": [
+              "-198 kJ",
+              "−198 kJ",
+              "-198 000 joules",
+              "-198 kilojoules",
+              "-1,98 × 10^5",
+              "-1,98 × 10^5 J",
+              "-198 × 10^3",
+              "-198 × 10^3 J"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La force du vent $\\vec{F}$ a la direction de la route. Pour calculer $\\vec{F} \\cdot \\overrightarrow{BC}$, on projette B et C sur la route.",
+            "Les deux projetés sont à $2{,}4 + 0{,}9 = 3{,}3$ km l'un de l'autre, soit 3 300 m. On va de celui de B à celui de C vers l'ouest, alors que $\\vec{F}$ va vers l'est : le produit scalaire est négatif.",
+            "$\\vec{F} \\cdot \\overrightarrow{BC} = -60 \\times 3\\,300 = -198\\,000$ : le travail du vent est de **−198 000 J**."
+          ],
+          "hint": "Projette le trajet de B à C sur la route."
+        },
+        {
+          "key": "q4",
+          "skill_id": "H013",
+          "statement": "Le lendemain, sur la neige, le traîneau de 150 kg avance tout droit, à vitesse constante : la somme des travaux du vent, des frottements et des chiens est nulle. La force du vent, toujours de 60 N, fait un angle de 135° avec le déplacement. Celle des frottements est opposée au déplacement. Celle des 8 chiens réunis fait un angle de 20° avec lui. Que vaut-elle, en newtons ? Arrondis à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 93,
+            "tolerance": 0.5,
+            "unit": "N",
+            "accepted": [
+              "93 newtons"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On note $d$ la longueur du trajet, en mètres, et $T$ la force des chiens, en newtons.",
+            "Travail du vent : $60 \\times d \\times \\cos 135° \\approx -42{,}43d$. Travail des frottements : $-45d$. Travail des chiens : $T \\times d \\times \\cos 20°$.",
+            "La somme est nulle, et $d$ n'est pas nul : $T\\cos 20° - 42{,}43 - 45 = 0$, soit $T\\cos 20° = 87{,}43$.",
+            "$T = 87{,}43 \\div \\cos 20° \\approx 93{,}04$ : la force des chiens est d'environ **93 N**."
+          ],
+          "hint": "Écris les trois travaux pour un trajet de $d$ mètres."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Produit scalaire à partir de la projection orthogonale et de la formule avec le cosinus. Caractérisation de l’orthogonalité."
+    },
+    {
       "id": "SX-H021-01",
       "skill_id": "H021",
       "skill_ids": [
@@ -48262,6 +48364,588 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Déterminer une équation de droite à partir de deux points, un point et un vecteur directeur ou un point et la pente."
+    },
+    {
+      "id": "SX-H030-01",
+      "skill_id": "H030",
+      "skill_ids": [
+        "H030",
+        "P036",
+        "E005"
+      ],
+      "school_level": "1ere",
+      "title": "Le niveau 7 du jeu vidéo",
+      "contexte": "Nino programme le niveau 7 d'un jeu vidéo. La scène est vue de dessus, dans un repère orthonormé d'unité 1 m. On ne tient pas compte des hauteurs.\n\n**Le couloir.** Le joueur court tout droit le long d'un mur, du point $E(-12 ; 10)$ au point $F(18 ; 10)$.\n\n**Le garde.** Il est immobile, au point $G(4 ; 3)$, et regarde dans la direction du vecteur $\\vec{r}(10 ; -7)$. Il voit le joueur, placé en J, quand l'angle entre les vecteurs $\\vec{r}$ et $\\overrightarrow{GJ}$ est aigu.\n\n**Le drone.** Il part du point $A(-2 ; -4)$ et vole en ligne droite. Chaque seconde, il se déplace du vecteur $\\vec{v}(0{,}7 ; 1{,}3)$, pendant 10 secondes. Une statue est au point $S(7{,}8 ; 3{,}3)$.\n\nLe joueur a 3 vies et 250 points. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P036",
+          "statement": "Nino répartit 40 pièces d'or le long du couloir. Le joueur court de E à F à 6 m/s et les ramasse toutes. Combien de pièces ramasse-t-il par seconde, en moyenne ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8,
+            "unit": "pièces",
+            "accepted": [
+              "8 pièces par seconde",
+              "8 pièces/s",
+              "8 par seconde"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "E et F ont la même ordonnée : le couloir mesure $18 - (-12) = 30$ m.",
+            "À 6 m/s, le joueur met $30 \\div 6 = 5$ s.",
+            "$40 \\div 5 = 8$ : il ramasse en moyenne **8 pièces par seconde**."
+          ],
+          "hint": "Combien de secondes le joueur met-il pour aller de E à F ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E005",
+          "statement": "Sur l'écran de Nino, la distance du point A, d'où part le drone, à la droite (EF) est de 532 pixels. À la même échelle, combien de pixels le socle de la statue mesure-t-il, si sa largeur est de 2,5 m ?",
+          "type": "numerique",
+          "answer": {
+            "value": 95,
+            "unit": "pixels",
+            "accepted": [
+              "95 px"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La droite (EF) est horizontale : tous ses points ont pour ordonnée 10. A a pour ordonnée $-4$ : il est à $10 - (-4) = 14$ m de cette droite.",
+            "14 m sont représentés par 532 pixels : 1 m est représenté par $532 \\div 14 = 38$ pixels.",
+            "$2{,}5 \\times 38 = 95$ : le socle mesure **95 pixels**."
+          ],
+          "hint": "À combien de mètres de la droite (EF) le point A se trouve-t-il dans le jeu ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "H030",
+          "statement": "Le joueur part de E et avance vers F. Combien de mètres parcourt-il avant que le garde commence à le voir ?",
+          "type": "numerique",
+          "answer": {
+            "value": 20.9,
+            "unit": "m"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le joueur est en $J(x ; 10)$ : $\\overrightarrow{GJ}$ a pour coordonnées $(x - 4 ; 7)$.",
+            "L'angle est aigu quand le produit scalaire est strictement positif. $\\vec{r} \\cdot \\overrightarrow{GJ} = 10(x - 4) - 7 \\times 7 = 10x - 89$.",
+            "$10x - 89 > 0$ pour $x > 8{,}9$ : le garde commence à le voir juste après l'abscisse 8,9.",
+            "Depuis E, d'abscisse $-12$, le joueur a parcouru $8{,}9 - (-12) = 20{,}9$ : **20,9 m**."
+          ],
+          "hint": "Où le joueur se trouve-t-il quand l'angle est droit ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "H030",
+          "statement": "Quelle est la plus petite distance entre le drone et la statue pendant le vol, en mètres ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, au centième.",
+          "type": "numerique",
+          "answer": {
+            "value": 5.17,
+            "tolerance": 0.005,
+            "unit": "m"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Au bout de $t$ secondes, le drone est en $D(-2 + 0{,}7t ; -4 + 1{,}3t)$. $\\overrightarrow{SD}$ a pour coordonnées $(0{,}7t - 9{,}8 ; 1{,}3t - 7{,}3)$.",
+            "Le drone est au plus près de la statue quand D est le projeté orthogonal de S sur sa trajectoire, donc quand $\\overrightarrow{SD} \\cdot \\vec{v} = 0$.",
+            "$0{,}7(0{,}7t - 9{,}8) + 1{,}3(1{,}3t - 7{,}3) = 2{,}18t - 16{,}35$. Il est nul pour $t = 16{,}35 \\div 2{,}18 = 7{,}5$, qui est bien entre 0 et 10.",
+            "Alors $\\overrightarrow{SD}$ a pour coordonnées $(-4{,}55 ; 2{,}45)$, et $SD = \\sqrt{4{,}55^2 + 2{,}45^2} = \\sqrt{26{,}705} \\approx 5{,}168$. La plus petite distance est d'environ **5,17 m**."
+          ],
+          "hint": "Quand le drone est au plus près, que peut-on dire de sa trajectoire et de la droite qui le relie à la statue ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "En base orthonormée, expression du produit scalaire et de la norme, critère d’orthogonalité. Expression des coordonnées dans une base orthonormée en termes de produits scalaires avec les vecteurs de la base."
+    },
+    {
+      "id": "SX-I002-01",
+      "skill_id": "I002",
+      "skill_ids": [
+        "I002",
+        "P034",
+        "E015"
+      ],
+      "school_level": "1ere",
+      "title": "La rampe d'arrosage géante",
+      "contexte": "Dans une grande plaine, un champ de maïs est arrosé par une rampe. C'est un long tuyau horizontal et droit, de 400 m. L'un de ses bouts est fixe : on l'appelle le pivot. La rampe tourne autour de lui. Elle est portée par des tours à roulettes : la tour A est à 390 m du pivot, la tour B à 240 m. Quand la rampe tourne, les roues de chaque tour creusent dans la terre une trace en forme d'arc de cercle.\n\nLa rampe tourne à vitesse constante. La tour A avance de 2,6 m par minute.\n\nLe tuyau est un cylindre : son diamètre intérieur est de 16 cm. Vide, il pèse 17,5 kg par mètre.\n\nLa pompe envoie toujours autant d'eau par minute, quelle que soit la vitesse de la rampe. Le maïs mesure 1,90 m de haut. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P034",
+          "statement": "Quelle est la masse du tuyau quand il est rempli d'eau, en tonnes ? Un mètre cube d'eau pèse une tonne. Arrondis au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 15,
+            "tolerance": 0.05,
+            "unit": "t",
+            "accepted": [
+              "15,0 tonnes",
+              "15 tonnes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Masse du tuyau vide : $400 \\times 17{,}5 = 7\\,000$ kg, soit 7 t.",
+            "L'eau remplit un cylindre de rayon 8 cm, soit 0,08 m, et de longueur 400 m : $\\pi \\times 0{,}08^2 \\times 400 \\approx 8{,}04$ m³. Elle pèse environ 8,04 t.",
+            "$7 + 8{,}04 = 15{,}04$ : le tuyau rempli pèse environ **15,0 t**."
+          ],
+          "hint": "Quel volume d'eau le tuyau contient-il, en m³ ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E015",
+          "statement": "Demain, la tour A avancera de 3,51 m par minute. De quel pourcentage la quantité d'eau reçue par chaque mètre carré du champ, à chaque passage de la rampe, va-t-elle baisser ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 25.9,
+            "tolerance": 0.05,
+            "unit": "%",
+            "accepted": [
+              "-25,9 %",
+              "−25,9 %",
+              "-25,9",
+              "−25,9",
+              "25,9 pour cent",
+              "0,259"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "$3{,}51 \\div 2{,}6 = 1{,}35$ : la vitesse est multipliée par 1,35. La rampe passe donc 1,35 fois moins longtemps au-dessus de chaque mètre carré.",
+            "La quantité d'eau reçue est multipliée par $\\dfrac{1}{1{,}35} \\approx 0{,}7407$.",
+            "$0{,}7407 - 1 = -0{,}2593$ : elle va baisser d'environ **25,9 %**."
+          ],
+          "hint": "Par combien la vitesse de la rampe est-elle multipliée ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "I002",
+          "statement": "Une clôture toute droite passe par le pivot. Le boîtier de commande affiche l'angle entre la rampe et la clôture, en radians. Aujourd'hui, il affiche 0,35, et cet angle augmente. Combien de minutes la rampe doit-elle encore tourner pour être perpendiculaire à la clôture ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 183,
+            "tolerance": 0.5,
+            "unit": "min"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Un angle droit mesure $\\dfrac{\\pi}{2}$ rad : la rampe doit encore tourner de $\\dfrac{\\pi}{2} - 0{,}35 \\approx 1{,}2208$ rad.",
+            "Longueur de l'arc = rayon × angle en radians : la tour A doit parcourir $390 \\times 1{,}2208 \\approx 476{,}1$ m.",
+            "Elle avance de 2,6 m par minute : $476{,}1 \\div 2{,}6 \\approx 183{,}1$. Il faut encore environ **183 minutes**."
+          ],
+          "hint": "Combien de radians un angle droit mesure-t-il ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "I002",
+          "statement": "Quand la rampe va d'un bout à l'autre du champ, sans faire un tour complet, les traces des tours A et B mesurent 1 512 m à elles deux. Le champ arrosé est la partie de disque balayée par les 400 m de la rampe. Quelle est son aire, en hectares ? Un hectare, c'est 10 000 m².",
+          "type": "numerique",
+          "answer": {
+            "value": 19.2,
+            "unit": "ha",
+            "accepted": [
+              "19,2 hectares"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On note $\\alpha$ l'angle balayé, en radians. Les deux traces mesurent $390\\alpha$ et $240\\alpha$ : $390\\alpha + 240\\alpha = 1\\,512$.",
+            "$630\\alpha = 1\\,512$, donc $\\alpha = 2{,}4$ rad.",
+            "Un tour complet mesure $2\\pi$ rad, et l'aire balayée est proportionnelle à l'angle : le champ est la fraction $\\dfrac{2{,}4}{2\\pi}$ du disque de rayon 400 m.",
+            "Son aire est $\\dfrac{2{,}4}{2\\pi} \\times \\pi \\times 400^2 = 1{,}2 \\times 160\\,000 = 192\\,000$ m², soit **19,2 ha**."
+          ],
+          "hint": "Les deux traces correspondent au même angle. Note-le $\\alpha$, en radians."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cercle trigonométrique. Longueur d’arc. Radian."
+    },
+    {
+      "id": "SX-I003-01",
+      "skill_id": "I003",
+      "skill_ids": [
+        "I003",
+        "L039",
+        "P023"
+      ],
+      "school_level": "1ere",
+      "title": "Le vieux coffre-fort",
+      "contexte": "Le musée de la Banque expose un coffre-fort de 1902, qui pèse 640 kg. Sur sa porte, deux disques de même centre $O$ tournent l'un sur l'autre. Le point M est marqué sur le grand disque, le point N sur le petit.\n\nOn repère la direction de ces points sur le cercle trigonométrique de centre $O$ : à chaque position de M, ou de N, correspond l'image d'un réel. Le sens direct est le sens contraire des aiguilles d'une montre.\n\nLe bord du grand disque porte 24 graduations, numérotées de 0 à 23 et régulièrement espacées.\n\n**L'ancien code** est formé de deux numéros, choisis l'un après l'autre sur le grand disque. Le mécanisme est un peu usé : pour chaque numéro du code, il accepte aussi la graduation juste avant et la graduation juste après.\n\n**Le moteur.** Pour les visiteurs, un moteur fait tourner les deux disques. La serrure s'ouvre dès que M et N sont dans la même direction, vus de $O$. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "L039",
+          "statement": "Un visiteur choisit au hasard une graduation pour le premier numéro, puis une graduation pour le second. Quelle est la probabilité que le mécanisme accepte ses deux choix ? Donne la valeur exacte.",
+          "type": "numerique",
+          "answer": {
+            "value": "1/64",
+            "accepted": [
+              "9/576",
+              "0,015625",
+              "1,5625 %"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "À chaque choix, il y a 24 graduations possibles. Le mécanisme en accepte 3 : la bonne et ses deux voisines.",
+            "Il y a $24 \\times 24 = 576$ issues équiprobables, et $3 \\times 3 = 9$ d'entre elles conviennent.",
+            "$\\dfrac{9}{576} = \\dfrac{1}{64}$ : la probabilité est **1/64**."
+          ],
+          "hint": "Pour le premier numéro, combien de graduations le mécanisme accepte-t-il ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "P023",
+          "statement": "Le long du bord du grand disque, deux graduations voisines sont à 1,4 cm l'une de l'autre. Quel est le diamètre du grand disque, en centimètres ? Arrondis au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 10.7,
+            "tolerance": 0.05,
+            "unit": "cm"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Il y a 24 graduations, donc 24 intervalles, puisqu'on revient à la première. Le tour du disque mesure $24 \\times 1{,}4 = 33{,}6$ cm.",
+            "Le périmètre est le diamètre multiplié par $\\pi$ : le diamètre est $33{,}6 \\div \\pi \\approx 10{,}70$.",
+            "Le grand disque a un diamètre d'environ **10,7 cm**."
+          ],
+          "hint": "Combien mesure le tour complet du disque ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "I003",
+          "statement": "Sans le moteur, M est l'image de 0. Zoé tourne le grand disque de 37 graduations dans le sens direct, puis de 68 graduations dans l'autre sens. Quel réel de ${]-\\pi ; \\pi]}$ a maintenant M pour image ?",
+          "type": "texte",
+          "answer": {
+            "value": "-7pi/12",
+            "forme": "expression",
+            "variables": []
+          },
+          "points": 3,
+          "solution_steps": [
+            "Un tour complet, $2\\pi$, compte 24 graduations : une graduation correspond à $\\dfrac{2\\pi}{24} = \\dfrac{\\pi}{12}$.",
+            "Au total, M a tourné de $37 - 68 = -31$ graduations : M est l'image de $-\\dfrac{31\\pi}{12}$.",
+            "On ajoute un tour : $-\\dfrac{31\\pi}{12} + 2\\pi = -\\dfrac{31\\pi}{12} + \\dfrac{24\\pi}{12} = -\\dfrac{7\\pi}{12}$, qui est bien dans ${]-\\pi ; \\pi]}$.",
+            "Le réel cherché est $-\\dfrac{7\\pi}{12}$."
+          ],
+          "hint": "À quel réel une seule graduation correspond-elle ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "I003",
+          "statement": "Au démarrage du moteur, M est l'image de 0 et N est l'image de $-\\frac{5\\pi}{6}$. Ensuite, M tourne dans le sens direct, de $\\frac{\\pi}{9}$ par seconde, et N tourne dans l'autre sens, de $\\frac{\\pi}{18}$ par seconde. Quel réel de ${]-\\pi ; \\pi]}$ a M pour image quand la serrure s'ouvre ?",
+          "type": "texte",
+          "answer": {
+            "value": "7pi/9",
+            "forme": "expression",
+            "variables": []
+          },
+          "points": 4,
+          "solution_steps": [
+            "Au bout de $t$ secondes, M est l'image de $\\dfrac{\\pi t}{9}$ et N celle de $-\\dfrac{5\\pi}{6} - \\dfrac{\\pi t}{18}$.",
+            "Ils ont la même image quand la différence de ces réels est un multiple de $2\\pi$. Cette différence est $\\dfrac{\\pi t}{9} + \\dfrac{\\pi t}{18} + \\dfrac{5\\pi}{6} = \\dfrac{\\pi t}{6} + \\dfrac{5\\pi}{6}$.",
+            "Elle vaut $\\dfrac{5\\pi}{6}$ au départ, puis elle augmente : le premier multiple de $2\\pi$ atteint est $2\\pi$. On résout $\\dfrac{t}{6} + \\dfrac{5}{6} = 2$, soit $\\dfrac{t}{6} = \\dfrac{7}{6}$, donc $t = 7$.",
+            "M est alors l'image de $\\dfrac{7\\pi}{9}$, qui est bien dans ${]-\\pi ; \\pi]}$."
+          ],
+          "hint": "Place M et N au départ, puis dessine le sens de chaque point : de quel angle sont-ils séparés avant de se rencontrer ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Enroulement de la droite sur le cercle trigonométrique. Image d’un nombre réel."
+    },
+    {
+      "id": "SX-I004-01",
+      "skill_id": "I004",
+      "skill_ids": [
+        "I004",
+        "E039",
+        "P023"
+      ],
+      "school_level": "1ere",
+      "title": "Le robot peintre",
+      "contexte": "Dans un atelier, un robot peint des pièces en métal. On le regarde de côté, dans un repère orthonormé d'unité 1 m : l'origine $O$ est l'axe du robot, l'axe des abscisses est horizontal, l'axe des ordonnées est vertical.\n\nLe bras [OA] mesure 1 m et tourne autour de $O$. Le coude A est donc sur le cercle trigonométrique : c'est l'image d'un réel $x$, choisi par l'ordinateur.\n\nL'avant-bras [AB] mesure 0,5 m. Il reste toujours horizontal, et B est toujours à droite de A. Le pistolet à peinture est en B.\n\nÀ gauche du robot, un mur vertical est à 1,3 m de $O$. À droite de $O$, on accroche une barre verticale à peindre, haute de 2,4 m. Le côté de la barre que le pistolet peut toucher est à l'abscisse 0,15. Le milieu de la barre est à la hauteur de $O$.\n\n40 % de la peinture envoyée par le pistolet se perd dans l'air ; le reste se dépose sur les pièces. L'atelier a acheté ce robot 48 000 €. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E039",
+          "statement": "Une autre barre, plus épaisse, a la même hauteur. Il faut y déposer 80 mL de peinture par mètre de hauteur. Combien de barres de ce modèle peut-on peindre avec un bidon de 16 L ?",
+          "type": "numerique",
+          "answer": {
+            "value": 50,
+            "unit": "barres"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Sur une barre de 2,4 m, il faut déposer $80 \\times 2{,}4 = 192$ mL de peinture.",
+            "$100 - 40 = 60$ : 60 % de la peinture envoyée se dépose sur la barre. Il faut donc envoyer $192 \\div 0{,}6 = 320$ mL.",
+            "$16\\,000 \\div 320 = 50$ : on peut peindre **50 barres**."
+          ],
+          "hint": "Quel pourcentage de la peinture envoyée se dépose sur la barre ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "P023",
+          "statement": "La barre du robot, celle qu'on accroche à droite de $O$, est un cylindre de 4 cm de diamètre. On peint tout son tour, sur toute sa hauteur, en trois couches. Il faut déposer 1 L de peinture pour couvrir 11 m² d'une couche. Combien de millilitres de peinture se déposent sur cette barre ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 82,
+            "tolerance": 0.5,
+            "unit": "mL"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le tour de la barre mesure $\\pi \\times 0{,}04 \\approx 0{,}1257$ m. Déroulée, la surface à peindre est un rectangle de 0,1257 m sur 2,4 m.",
+            "Son aire est $0{,}1257 \\times 2{,}4 \\approx 0{,}3017$ m². Avec trois couches, cela fait environ 0,905 m².",
+            "$0{,}905 \\div 11 \\approx 0{,}0823$ L : il se dépose environ **82 mL** de peinture."
+          ],
+          "hint": "Déroule la surface de la barre : quel rectangle obtient-on ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "I004",
+          "statement": "La barre n'est pas encore accrochée. Au début d'un mouvement, $-\\frac{\\pi}{2} < x < 0$ et le coude A est 0,85 m plus bas que $O$. À la fin, $\\frac{\\pi}{2} < x < \\pi$ et A est 0,65 m plus haut que $O$. Entre le début et la fin, de combien de centimètres l'abscisse du pistolet B a-t-elle diminué ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 129,
+            "tolerance": 0.5,
+            "unit": "cm",
+            "accepted": [
+              "1,29 m",
+              "-129",
+              "−129",
+              "-129 cm",
+              "−129 cm"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Au début, $\\sin x = -0{,}85$, donc $\\cos^2 x = 1 - 0{,}85^2 = 0{,}2775$. A est à droite de $O$ : $\\cos x = \\sqrt{0{,}2775} \\approx 0{,}527$.",
+            "À la fin, $\\sin x = 0{,}65$, donc $\\cos^2 x = 1 - 0{,}65^2 = 0{,}5775$. A est à gauche de $O$ : $\\cos x = -\\sqrt{0{,}5775} \\approx -0{,}760$.",
+            "L'abscisse du coude a diminué de $0{,}527 + 0{,}760 = 1{,}287$ m. B est toujours 0,5 m à droite de A : son abscisse a diminué d'autant, soit environ **129 cm**."
+          ],
+          "hint": "À chaque position, de quel côté de $O$ le coude se trouve-t-il ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "I004",
+          "statement": "Quand $x$ varie, le pistolet B ne peut toucher la barre qu'en deux points. Quel pourcentage de la hauteur de la barre la distance entre ces deux points représente-t-elle ? Arrondis à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 78,
+            "tolerance": 0.5,
+            "unit": "%",
+            "accepted": [
+              "0,78",
+              "78 pour cent"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "A a pour coordonnées $(\\cos x ; \\sin x)$. B est 0,5 m à droite de A : ses coordonnées sont $(\\cos x + 0{,}5 ; \\sin x)$.",
+            "B touche la barre quand $\\cos x + 0{,}5 = 0{,}15$, soit $\\cos x = -0{,}35$.",
+            "Alors $\\sin^2 x = 1 - 0{,}35^2 = 0{,}8775$ : $\\sin x = \\sqrt{0{,}8775}$ ou $\\sin x = -\\sqrt{0{,}8775}$.",
+            "B touche la barre à ces deux hauteurs, au-dessus et au-dessous de $O$. Leur distance est $2\\sqrt{0{,}8775} \\approx 1{,}873$ m. La barre mesure 2,4 m : $1{,}873 \\div 2{,}4 \\approx 0{,}78$, soit environ **78 %**."
+          ],
+          "hint": "Écris les coordonnées de B avec $\\cos x$ et $\\sin x$."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cosinus et sinus d’un nombre réel. Lien avec le sinus et le cosinus dans un triangle rectangle."
+    },
+    {
+      "id": "SX-I007-01",
+      "skill_id": "I007",
+      "skill_ids": [
+        "I007",
+        "P036",
+        "E036"
+      ],
+      "school_level": "1ere",
+      "title": "Le pont qui s'ouvre",
+      "contexte": "À l'entrée d'un port, la route passe sur un pont qui s'ouvre en deux pour laisser entrer les bateaux. Le pont est formé de deux tabliers, [OA] et [PB], longs de 16 m chacun. Quand le pont est fermé, ils sont horizontaux et leurs bouts A et B se touchent. Quand il s'ouvre, les tabliers se lèvent en même temps, l'un autour de $O$, l'autre autour de $P$ : chacun fait le même angle $x$, en radians, avec l'horizontale.\n\nLes points $O$ et $P$ sont à la même hauteur, 5 m au-dessus de l'eau.\n\n**Une manœuvre.** Les tabliers montent pendant 120 s, à vitesse constante, de $x = 0$ jusqu'à $x = \\frac{\\pi}{2}$. Ils restent levés 90 s, puis redescendent en 120 s. La route est fermée pendant toute la manœuvre.\n\nChaque tablier est une plaque de 16 m sur 7,5 m, qui pèse 340 kg par mètre carré. Il y a 2 feux rouges et 3 caméras. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P036",
+          "statement": "Derrière chaque tablier, un bloc de béton de même masse que lui aide à le lever. Le béton pèse 2 400 kg par mètre cube. Quel est le volume de ce bloc, en m³ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 17,
+            "unit": "m³"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Aire d'un tablier : $16 \\times 7{,}5 = 120$ m².",
+            "Sa masse est $120 \\times 340 = 40\\,800$ kg.",
+            "$40\\,800 \\div 2\\,400 = 17$ : le bloc a un volume de **17 m³**."
+          ],
+          "hint": "Quelle est la masse d'un tablier ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E036",
+          "statement": "Le pont est en service 11 heures par jour. Samedi, il y a eu 15 manœuvres. Pendant quel pourcentage du temps de service la route a-t-elle été fermée ?",
+          "type": "numerique",
+          "answer": {
+            "value": 12.5,
+            "unit": "%",
+            "accepted": [
+              "0,125"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Une manœuvre dure $120 + 90 + 120 = 330$ s, soit 5,5 min.",
+            "15 manœuvres durent $15 \\times 5{,}5 = 82{,}5$ min. Le service dure $11 \\times 60 = 660$ min.",
+            "$82{,}5 \\div 660 = 0{,}125$ : la route a été fermée **12,5 %** du temps."
+          ],
+          "hint": "Combien de temps la route est-elle fermée à chaque manœuvre ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "I007",
+          "statement": "Les tabliers montent depuis 80 s. Quelle est la valeur exacte de la hauteur du point A au-dessus de l'eau, en mètres ?",
+          "type": "texte",
+          "answer": {
+            "value": "5 + 8√3",
+            "forme": "expression",
+            "variables": [],
+            "unit": "m"
+          },
+          "points": 3,
+          "solution_steps": [
+            "80 s, ce sont les deux tiers de 120 s. La vitesse est constante, donc $x = \\dfrac{2}{3} \\times \\dfrac{\\pi}{2} = \\dfrac{\\pi}{3}$.",
+            "[OA] mesure 16 m et fait un angle $x$ avec l'horizontale : A est plus haut que $O$ de $16\\sin \\dfrac{\\pi}{3} = 16 \\times \\dfrac{\\sqrt{3}}{2} = 8\\sqrt{3}$ m.",
+            "$O$ est 5 m au-dessus de l'eau : la hauteur de A est $5 + 8\\sqrt{3}$ m, environ 18,9 m. Erreur à éviter : prendre $\\frac{1}{2}$ pour le sinus de $\\frac{\\pi}{3}$, c'est son cosinus."
+          ],
+          "hint": "Que vaut $x$ au bout de 80 s ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "I007",
+          "statement": "Les tabliers peuvent s'arrêter à quatre positions : $x = \\frac{\\pi}{6}$, $x = \\frac{\\pi}{4}$, $x = \\frac{\\pi}{3}$ ou $x = \\frac{\\pi}{2}$. Une péniche a besoin d'un passage d'au moins 9,2 m de large, entre les verticales des points A et B. On arrête les tabliers à la première position qui convient. Quelle est alors la largeur exacte du passage, en mètres ?",
+          "type": "texte",
+          "answer": {
+            "value": "32 - 16√2",
+            "forme": "expression",
+            "variables": [],
+            "unit": "m"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Les points $O$ et $P$ sont à $2 \\times 16 = 32$ m l'un de l'autre. Quand l'angle est $x$, chaque tablier occupe $16\\cos x$ à l'horizontale : la largeur du passage est $32 - 32\\cos x$.",
+            "Pour $x = \\dfrac{\\pi}{6}$ : $32 - 32 \\times \\dfrac{\\sqrt{3}}{2} = 32 - 16\\sqrt{3}$, environ 4,3 m. C'est trop étroit.",
+            "Pour $x = \\dfrac{\\pi}{4}$ : $32 - 32 \\times \\dfrac{\\sqrt{2}}{2} = 32 - 16\\sqrt{2}$, environ 9,4 m. C'est assez large.",
+            "La largeur du passage est $32 - 16\\sqrt{2}$ m."
+          ],
+          "hint": "Quelle longueur horizontale chaque tablier occupe-t-il quand il fait un angle $x$ ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Valeurs remarquables."
+    },
+    {
+      "id": "SX-I021-01",
+      "skill_id": "I021",
+      "skill_ids": [
+        "I021",
+        "P037",
+        "E040"
+      ],
+      "school_level": "1ere",
+      "title": "La noria",
+      "contexte": "Une noria est une grande roue de bois, poussée par le courant d'une rivière. Elle porte 40 godets, régulièrement espacés sur un cercle de rayon 7,4 m. Les godets se remplissent en bas, dans la rivière, et se vident en haut, dans un canal.\n\nL'axe $O$ de la roue est 6,5 m au-dessus de l'eau. La roue tourne à vitesse constante, dans le sens direct, et fait un tour en 36 s.\n\nOn repère la direction de chaque godet, vue de $O$, sur le cercle trigonométrique : si un godet est dans la direction de l'image du réel $x$, sa hauteur au-dessus de l'eau est $6{,}5 + 7{,}4\\sin x$, en mètres. Si ce nombre est négatif, le godet est sous l'eau.\n\nLa noria verse 27 m³ d'eau par heure dans le canal. Cette eau arrose trois jardins, dans le ratio 4 : 5 : 6. La noria a été construite en 1361, et elle a été réparée 7 fois. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P037",
+          "statement": "Combien de litres d'eau chaque godet verse-t-il dans le canal à chaque tour ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6.75,
+            "unit": "L"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Une heure dure 3 600 s : la roue fait $3\\,600 \\div 36 = 100$ tours par heure.",
+            "En une heure, $100 \\times 40 = 4\\,000$ godets se vident. Ils versent 27 m³, soit 27 000 L.",
+            "$27\\,000 \\div 4\\,000 = 6{,}75$ : chaque godet verse **6,75 L**."
+          ],
+          "hint": "Combien de godets se vident en une heure ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E040",
+          "statement": "Ce matin, le jardin le moins arrosé a reçu 25,2 m³ d'eau. Combien de tours la roue a-t-elle faits ?",
+          "type": "numerique",
+          "answer": {
+            "value": 350,
+            "unit": "tours"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le jardin le moins arrosé reçoit 4 parts : une part vaut $25{,}2 \\div 4 = 6{,}3$ m³. Il y a $4 + 5 + 6 = 15$ parts, donc $15 \\times 6{,}3 = 94{,}5$ m³ en tout.",
+            "La noria verse 27 m³ par heure : elle a tourné pendant $94{,}5 \\div 27 = 3{,}5$ h, soit 12 600 s.",
+            "$12\\,600 \\div 36 = 350$ : la roue a fait **350 tours**."
+          ],
+          "hint": "Combien de mètres cubes d'eau les trois jardins ont-ils reçus en tout ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "I021",
+          "statement": "À chaque tour, un godet passe deux fois à 10,2 m au-dessus de l'eau : en montant, puis en descendant. Combien de secondes s'écoulent entre ces deux passages ?",
+          "type": "numerique",
+          "answer": {
+            "value": 12,
+            "unit": "s"
+          },
+          "points": 3,
+          "solution_steps": [
+            "$6{,}5 + 7{,}4\\sin x = 10{,}2$ donne $\\sin x = \\dfrac{3{,}7}{7{,}4} = \\dfrac{1}{2}$.",
+            "En montant, le godet est à droite de $O$ : $x = \\dfrac{\\pi}{6}$. En descendant, il est à gauche, à la même hauteur : c'est l'image de $\\pi - \\dfrac{\\pi}{6} = \\dfrac{5\\pi}{6}$.",
+            "Entre les deux, la roue tourne de $\\dfrac{5\\pi}{6} - \\dfrac{\\pi}{6} = \\dfrac{2\\pi}{3}$, soit un tiers de tour.",
+            "$36 \\div 3 = 12$ : il s'écoule **12 s**."
+          ],
+          "hint": "Deux réels de $[0 ; \\pi]$ ont le même sinus : $x$ et lequel ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "I021",
+          "statement": "Le godet G est en train de descendre, 12,3 m au-dessus de l'eau. Le godet K est un quart de tour plus loin que G, dans le sens où la roue tourne. À quelle hauteur au-dessus de l'eau le godet K se trouve-t-il, en mètres ? Arrondis au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 1.9,
+            "tolerance": 0.05,
+            "unit": "m"
+          },
+          "points": 4,
+          "solution_steps": [
+            "On note $x$ un réel associé à G : $6{,}5 + 7{,}4\\sin x = 12{,}3$, donc $7{,}4\\sin x = 5{,}8$.",
+            "K correspond à $x + \\dfrac{\\pi}{2} = \\pi - \\left(\\dfrac{\\pi}{2} - x\\right)$. Donc $\\sin\\left(x + \\dfrac{\\pi}{2}\\right) = \\sin\\left(\\dfrac{\\pi}{2} - x\\right) = \\cos x$ : la hauteur de K est $6{,}5 + 7{,}4\\cos x$.",
+            "$\\cos^2 x + \\sin^2 x = 1$, donc $(7{,}4\\cos x)^2 = 7{,}4^2 - 5{,}8^2 = 21{,}12$.",
+            "G descend : il est à gauche de $O$, donc $\\cos x$ est négatif et $7{,}4\\cos x = -\\sqrt{21{,}12} \\approx -4{,}60$.",
+            "$6{,}5 - 4{,}60 = 1{,}90$ : K est à environ **1,9 m** au-dessus de l'eau."
+          ],
+          "hint": "G correspond à un réel $x$ et K à $x + \\dfrac{\\pi}{2}$. Sur le cercle, compare l'ordonnée de K et l'abscisse de G."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥."
     },
     {
       "id": "SX-J001-01",

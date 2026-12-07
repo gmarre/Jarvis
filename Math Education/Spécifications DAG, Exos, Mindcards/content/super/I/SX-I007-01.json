@@ -1,0 +1,94 @@
+{
+  "id": "SX-I007-01",
+  "skill_id": "I007",
+  "skill_ids": [
+    "I007",
+    "P036",
+    "E036"
+  ],
+  "school_level": "1ere",
+  "title": "Le pont qui s'ouvre",
+  "contexte": "À l'entrée d'un port, la route passe sur un pont qui s'ouvre en deux pour laisser entrer les bateaux. Le pont est formé de deux tabliers, [OA] et [PB], longs de 16 m chacun. Quand le pont est fermé, ils sont horizontaux et leurs bouts A et B se touchent. Quand il s'ouvre, les tabliers se lèvent en même temps, l'un autour de $O$, l'autre autour de $P$ : chacun fait le même angle $x$, en radians, avec l'horizontale.\n\nLes points $O$ et $P$ sont à la même hauteur, 5 m au-dessus de l'eau.\n\n**Une manœuvre.** Les tabliers montent pendant 120 s, à vitesse constante, de $x = 0$ jusqu'à $x = \\frac{\\pi}{2}$. Ils restent levés 90 s, puis redescendent en 120 s. La route est fermée pendant toute la manœuvre.\n\nChaque tablier est une plaque de 16 m sur 7,5 m, qui pèse 340 kg par mètre carré. Il y a 2 feux rouges et 3 caméras. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P036",
+      "statement": "Derrière chaque tablier, un bloc de béton de même masse que lui aide à le lever. Le béton pèse 2 400 kg par mètre cube. Quel est le volume de ce bloc, en m³ ?",
+      "type": "numerique",
+      "answer": {
+        "value": 17,
+        "unit": "m³"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Aire d'un tablier : $16 \\times 7{,}5 = 120$ m².",
+        "Sa masse est $120 \\times 340 = 40\\,800$ kg.",
+        "$40\\,800 \\div 2\\,400 = 17$ : le bloc a un volume de **17 m³**."
+      ],
+      "hint": "Quelle est la masse d'un tablier ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E036",
+      "statement": "Le pont est en service 11 heures par jour. Samedi, il y a eu 15 manœuvres. Pendant quel pourcentage du temps de service la route a-t-elle été fermée ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12.5,
+        "unit": "%",
+        "accepted": [
+          "0,125"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une manœuvre dure $120 + 90 + 120 = 330$ s, soit 5,5 min.",
+        "15 manœuvres durent $15 \\times 5{,}5 = 82{,}5$ min. Le service dure $11 \\times 60 = 660$ min.",
+        "$82{,}5 \\div 660 = 0{,}125$ : la route a été fermée **12,5 %** du temps."
+      ],
+      "hint": "Combien de temps la route est-elle fermée à chaque manœuvre ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "I007",
+      "statement": "Les tabliers montent depuis 80 s. Quelle est la valeur exacte de la hauteur du point A au-dessus de l'eau, en mètres ?",
+      "type": "texte",
+      "answer": {
+        "value": "5 + 8√3",
+        "forme": "expression",
+        "variables": [],
+        "unit": "m"
+      },
+      "points": 3,
+      "solution_steps": [
+        "80 s, ce sont les deux tiers de 120 s. La vitesse est constante, donc $x = \\dfrac{2}{3} \\times \\dfrac{\\pi}{2} = \\dfrac{\\pi}{3}$.",
+        "[OA] mesure 16 m et fait un angle $x$ avec l'horizontale : A est plus haut que $O$ de $16\\sin \\dfrac{\\pi}{3} = 16 \\times \\dfrac{\\sqrt{3}}{2} = 8\\sqrt{3}$ m.",
+        "$O$ est 5 m au-dessus de l'eau : la hauteur de A est $5 + 8\\sqrt{3}$ m, environ 18,9 m. Erreur à éviter : prendre $\\frac{1}{2}$ pour le sinus de $\\frac{\\pi}{3}$, c'est son cosinus."
+      ],
+      "hint": "Que vaut $x$ au bout de 80 s ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "I007",
+      "statement": "Les tabliers peuvent s'arrêter à quatre positions : $x = \\frac{\\pi}{6}$, $x = \\frac{\\pi}{4}$, $x = \\frac{\\pi}{3}$ ou $x = \\frac{\\pi}{2}$. Une péniche a besoin d'un passage d'au moins 9,2 m de large, entre les verticales des points A et B. On arrête les tabliers à la première position qui convient. Quelle est alors la largeur exacte du passage, en mètres ?",
+      "type": "texte",
+      "answer": {
+        "value": "32 - 16√2",
+        "forme": "expression",
+        "variables": [],
+        "unit": "m"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les points $O$ et $P$ sont à $2 \\times 16 = 32$ m l'un de l'autre. Quand l'angle est $x$, chaque tablier occupe $16\\cos x$ à l'horizontale : la largeur du passage est $32 - 32\\cos x$.",
+        "Pour $x = \\dfrac{\\pi}{6}$ : $32 - 32 \\times \\dfrac{\\sqrt{3}}{2} = 32 - 16\\sqrt{3}$, environ 4,3 m. C'est trop étroit.",
+        "Pour $x = \\dfrac{\\pi}{4}$ : $32 - 32 \\times \\dfrac{\\sqrt{2}}{2} = 32 - 16\\sqrt{2}$, environ 9,4 m. C'est assez large.",
+        "La largeur du passage est $32 - 16\\sqrt{2}$ m."
+      ],
+      "hint": "Quelle longueur horizontale chaque tablier occupe-t-il quand il fait un angle $x$ ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Valeurs remarquables."
+}

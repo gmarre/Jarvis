@@ -1,0 +1,102 @@
+{
+  "id": "SX-H013-01",
+  "skill_id": "H013",
+  "skill_ids": [
+    "H013",
+    "G040",
+    "E005"
+  ],
+  "school_level": "1ere",
+  "title": "Le traîneau sur le lac gelé",
+  "contexte": "En Laponie, Aïno conduit un traîneau tiré par 8 chiens. Il fait $-18$ °C.\n\n**Le travail d'une force.** Quand un traîneau va tout droit d'un point P à un point Q, une force constante $\\vec{F}$ fournit un travail égal au produit scalaire $\\vec{F} \\cdot \\overrightarrow{PQ}$. Ce travail est en joules (J) quand la force est en newtons (N) et la distance en mètres.\n\n**Le lac.** Une route toute droite traverse un lac gelé, d'ouest en est. Elle passe par le point A. Deux cabanes, B et C, sont sur le lac. Le projeté orthogonal de B sur la route est à 2,4 km à l'est de A, et B est à 1,4 km de la route. Le projeté orthogonal de C sur la route est à 0,9 km à l'ouest de A.\n\n**Les forces.** Le vent pousse le traîneau avec une force de 60 N. Sur la neige, les frottements sont proportionnels à la masse du traîneau : ils sont de 45 N pour un traîneau de 150 kg. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G040",
+      "statement": "Le traîneau va en ligne droite de A à B, à la vitesse de 12 km/h. Combien de minutes met-il ? Arrondis à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 14,
+        "tolerance": 0.5,
+        "unit": "min"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le point A, le point B et le projeté orthogonal de B sur la route forment un triangle rectangle. [AB] est son hypoténuse.",
+        "$AB = \\sqrt{2{,}4^2 + 1{,}4^2} = \\sqrt{7{,}72}$, environ 2,78 km.",
+        "À 12 km/h, le traîneau fait 1 km en 5 min : $2{,}78 \\times 5 = 13{,}9$. Il met environ **14 minutes**."
+      ],
+      "hint": "Dessine la route, A, B et le projeté orthogonal de B."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E005",
+      "statement": "Le traîneau pèse 150 kg. Combien de kilogrammes de bois faut-il y ajouter pour que la force des frottements soit égale à celle du vent ?",
+      "type": "numerique",
+      "answer": {
+        "value": 50,
+        "unit": "kg"
+      },
+      "points": 2,
+      "solution_steps": [
+        "La force des frottements est proportionnelle à la masse : $45 \\div 150 = 0{,}3$ N pour 1 kg.",
+        "Elle est égale à 60 N pour une masse de $60 \\div 0{,}3 = 200$ kg.",
+        "$200 - 150 = 50$ : il faut ajouter **50 kg** de bois."
+      ],
+      "hint": "Quelle est la force des frottements pour 1 kg ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "H013",
+      "statement": "Le vent souffle vers l'est. Le traîneau va en ligne droite de B à C. Quel est le travail de la force du vent pendant ce trajet ? Donne-le en joules, avec son signe.",
+      "type": "numerique",
+      "answer": {
+        "value": -198000,
+        "unit": "J",
+        "accepted": [
+          "-198 kJ",
+          "−198 kJ",
+          "-198 000 joules",
+          "-198 kilojoules",
+          "-1,98 × 10^5",
+          "-1,98 × 10^5 J",
+          "-198 × 10^3",
+          "-198 × 10^3 J"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La force du vent $\\vec{F}$ a la direction de la route. Pour calculer $\\vec{F} \\cdot \\overrightarrow{BC}$, on projette B et C sur la route.",
+        "Les deux projetés sont à $2{,}4 + 0{,}9 = 3{,}3$ km l'un de l'autre, soit 3 300 m. On va de celui de B à celui de C vers l'ouest, alors que $\\vec{F}$ va vers l'est : le produit scalaire est négatif.",
+        "$\\vec{F} \\cdot \\overrightarrow{BC} = -60 \\times 3\\,300 = -198\\,000$ : le travail du vent est de **−198 000 J**."
+      ],
+      "hint": "Projette le trajet de B à C sur la route."
+    },
+    {
+      "key": "q4",
+      "skill_id": "H013",
+      "statement": "Le lendemain, sur la neige, le traîneau de 150 kg avance tout droit, à vitesse constante : la somme des travaux du vent, des frottements et des chiens est nulle. La force du vent, toujours de 60 N, fait un angle de 135° avec le déplacement. Celle des frottements est opposée au déplacement. Celle des 8 chiens réunis fait un angle de 20° avec lui. Que vaut-elle, en newtons ? Arrondis à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 93,
+        "tolerance": 0.5,
+        "unit": "N",
+        "accepted": [
+          "93 newtons"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On note $d$ la longueur du trajet, en mètres, et $T$ la force des chiens, en newtons.",
+        "Travail du vent : $60 \\times d \\times \\cos 135° \\approx -42{,}43d$. Travail des frottements : $-45d$. Travail des chiens : $T \\times d \\times \\cos 20°$.",
+        "La somme est nulle, et $d$ n'est pas nul : $T\\cos 20° - 42{,}43 - 45 = 0$, soit $T\\cos 20° = 87{,}43$.",
+        "$T = 87{,}43 \\div \\cos 20° \\approx 93{,}04$ : la force des chiens est d'environ **93 N**."
+      ],
+      "hint": "Écris les trois travaux pour un trajet de $d$ mètres."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Produit scalaire à partir de la projection orthogonale et de la formule avec le cosinus. Caractérisation de l’orthogonalité."
+}

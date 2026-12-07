@@ -1,0 +1,95 @@
+{
+  "id": "SX-I003-01",
+  "skill_id": "I003",
+  "skill_ids": [
+    "I003",
+    "L039",
+    "P023"
+  ],
+  "school_level": "1ere",
+  "title": "Le vieux coffre-fort",
+  "contexte": "Le musée de la Banque expose un coffre-fort de 1902, qui pèse 640 kg. Sur sa porte, deux disques de même centre $O$ tournent l'un sur l'autre. Le point M est marqué sur le grand disque, le point N sur le petit.\n\nOn repère la direction de ces points sur le cercle trigonométrique de centre $O$ : à chaque position de M, ou de N, correspond l'image d'un réel. Le sens direct est le sens contraire des aiguilles d'une montre.\n\nLe bord du grand disque porte 24 graduations, numérotées de 0 à 23 et régulièrement espacées.\n\n**L'ancien code** est formé de deux numéros, choisis l'un après l'autre sur le grand disque. Le mécanisme est un peu usé : pour chaque numéro du code, il accepte aussi la graduation juste avant et la graduation juste après.\n\n**Le moteur.** Pour les visiteurs, un moteur fait tourner les deux disques. La serrure s'ouvre dès que M et N sont dans la même direction, vus de $O$. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "L039",
+      "statement": "Un visiteur choisit au hasard une graduation pour le premier numéro, puis une graduation pour le second. Quelle est la probabilité que le mécanisme accepte ses deux choix ? Donne la valeur exacte.",
+      "type": "numerique",
+      "answer": {
+        "value": "1/64",
+        "accepted": [
+          "9/576",
+          "0,015625",
+          "1,5625 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "À chaque choix, il y a 24 graduations possibles. Le mécanisme en accepte 3 : la bonne et ses deux voisines.",
+        "Il y a $24 \\times 24 = 576$ issues équiprobables, et $3 \\times 3 = 9$ d'entre elles conviennent.",
+        "$\\dfrac{9}{576} = \\dfrac{1}{64}$ : la probabilité est **1/64**."
+      ],
+      "hint": "Pour le premier numéro, combien de graduations le mécanisme accepte-t-il ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P023",
+      "statement": "Le long du bord du grand disque, deux graduations voisines sont à 1,4 cm l'une de l'autre. Quel est le diamètre du grand disque, en centimètres ? Arrondis au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 10.7,
+        "tolerance": 0.05,
+        "unit": "cm"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Il y a 24 graduations, donc 24 intervalles, puisqu'on revient à la première. Le tour du disque mesure $24 \\times 1{,}4 = 33{,}6$ cm.",
+        "Le périmètre est le diamètre multiplié par $\\pi$ : le diamètre est $33{,}6 \\div \\pi \\approx 10{,}70$.",
+        "Le grand disque a un diamètre d'environ **10,7 cm**."
+      ],
+      "hint": "Combien mesure le tour complet du disque ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "I003",
+      "statement": "Sans le moteur, M est l'image de 0. Zoé tourne le grand disque de 37 graduations dans le sens direct, puis de 68 graduations dans l'autre sens. Quel réel de ${]-\\pi ; \\pi]}$ a maintenant M pour image ?",
+      "type": "texte",
+      "answer": {
+        "value": "-7pi/12",
+        "forme": "expression",
+        "variables": []
+      },
+      "points": 3,
+      "solution_steps": [
+        "Un tour complet, $2\\pi$, compte 24 graduations : une graduation correspond à $\\dfrac{2\\pi}{24} = \\dfrac{\\pi}{12}$.",
+        "Au total, M a tourné de $37 - 68 = -31$ graduations : M est l'image de $-\\dfrac{31\\pi}{12}$.",
+        "On ajoute un tour : $-\\dfrac{31\\pi}{12} + 2\\pi = -\\dfrac{31\\pi}{12} + \\dfrac{24\\pi}{12} = -\\dfrac{7\\pi}{12}$, qui est bien dans ${]-\\pi ; \\pi]}$.",
+        "Le réel cherché est $-\\dfrac{7\\pi}{12}$."
+      ],
+      "hint": "À quel réel une seule graduation correspond-elle ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "I003",
+      "statement": "Au démarrage du moteur, M est l'image de 0 et N est l'image de $-\\frac{5\\pi}{6}$. Ensuite, M tourne dans le sens direct, de $\\frac{\\pi}{9}$ par seconde, et N tourne dans l'autre sens, de $\\frac{\\pi}{18}$ par seconde. Quel réel de ${]-\\pi ; \\pi]}$ a M pour image quand la serrure s'ouvre ?",
+      "type": "texte",
+      "answer": {
+        "value": "7pi/9",
+        "forme": "expression",
+        "variables": []
+      },
+      "points": 4,
+      "solution_steps": [
+        "Au bout de $t$ secondes, M est l'image de $\\dfrac{\\pi t}{9}$ et N celle de $-\\dfrac{5\\pi}{6} - \\dfrac{\\pi t}{18}$.",
+        "Ils ont la même image quand la différence de ces réels est un multiple de $2\\pi$. Cette différence est $\\dfrac{\\pi t}{9} + \\dfrac{\\pi t}{18} + \\dfrac{5\\pi}{6} = \\dfrac{\\pi t}{6} + \\dfrac{5\\pi}{6}$.",
+        "Elle vaut $\\dfrac{5\\pi}{6}$ au départ, puis elle augmente : le premier multiple de $2\\pi$ atteint est $2\\pi$. On résout $\\dfrac{t}{6} + \\dfrac{5}{6} = 2$, soit $\\dfrac{t}{6} = \\dfrac{7}{6}$, donc $t = 7$.",
+        "M est alors l'image de $\\dfrac{7\\pi}{9}$, qui est bien dans ${]-\\pi ; \\pi]}$."
+      ],
+      "hint": "Place M et N au départ, puis dessine le sens de chaque point : de quel angle sont-ils séparés avant de se rencontrer ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Enroulement de la droite sur le cercle trigonométrique. Image d’un nombre réel."
+}

@@ -1,0 +1,90 @@
+{
+  "id": "SX-I021-01",
+  "skill_id": "I021",
+  "skill_ids": [
+    "I021",
+    "P037",
+    "E040"
+  ],
+  "school_level": "1ere",
+  "title": "La noria",
+  "contexte": "Une noria est une grande roue de bois, poussée par le courant d'une rivière. Elle porte 40 godets, régulièrement espacés sur un cercle de rayon 7,4 m. Les godets se remplissent en bas, dans la rivière, et se vident en haut, dans un canal.\n\nL'axe $O$ de la roue est 6,5 m au-dessus de l'eau. La roue tourne à vitesse constante, dans le sens direct, et fait un tour en 36 s.\n\nOn repère la direction de chaque godet, vue de $O$, sur le cercle trigonométrique : si un godet est dans la direction de l'image du réel $x$, sa hauteur au-dessus de l'eau est $6{,}5 + 7{,}4\\sin x$, en mètres. Si ce nombre est négatif, le godet est sous l'eau.\n\nLa noria verse 27 m³ d'eau par heure dans le canal. Cette eau arrose trois jardins, dans le ratio 4 : 5 : 6. La noria a été construite en 1361, et elle a été réparée 7 fois. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P037",
+      "statement": "Combien de litres d'eau chaque godet verse-t-il dans le canal à chaque tour ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6.75,
+        "unit": "L"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une heure dure 3 600 s : la roue fait $3\\,600 \\div 36 = 100$ tours par heure.",
+        "En une heure, $100 \\times 40 = 4\\,000$ godets se vident. Ils versent 27 m³, soit 27 000 L.",
+        "$27\\,000 \\div 4\\,000 = 6{,}75$ : chaque godet verse **6,75 L**."
+      ],
+      "hint": "Combien de godets se vident en une heure ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E040",
+      "statement": "Ce matin, le jardin le moins arrosé a reçu 25,2 m³ d'eau. Combien de tours la roue a-t-elle faits ?",
+      "type": "numerique",
+      "answer": {
+        "value": 350,
+        "unit": "tours"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le jardin le moins arrosé reçoit 4 parts : une part vaut $25{,}2 \\div 4 = 6{,}3$ m³. Il y a $4 + 5 + 6 = 15$ parts, donc $15 \\times 6{,}3 = 94{,}5$ m³ en tout.",
+        "La noria verse 27 m³ par heure : elle a tourné pendant $94{,}5 \\div 27 = 3{,}5$ h, soit 12 600 s.",
+        "$12\\,600 \\div 36 = 350$ : la roue a fait **350 tours**."
+      ],
+      "hint": "Combien de mètres cubes d'eau les trois jardins ont-ils reçus en tout ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "I021",
+      "statement": "À chaque tour, un godet passe deux fois à 10,2 m au-dessus de l'eau : en montant, puis en descendant. Combien de secondes s'écoulent entre ces deux passages ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12,
+        "unit": "s"
+      },
+      "points": 3,
+      "solution_steps": [
+        "$6{,}5 + 7{,}4\\sin x = 10{,}2$ donne $\\sin x = \\dfrac{3{,}7}{7{,}4} = \\dfrac{1}{2}$.",
+        "En montant, le godet est à droite de $O$ : $x = \\dfrac{\\pi}{6}$. En descendant, il est à gauche, à la même hauteur : c'est l'image de $\\pi - \\dfrac{\\pi}{6} = \\dfrac{5\\pi}{6}$.",
+        "Entre les deux, la roue tourne de $\\dfrac{5\\pi}{6} - \\dfrac{\\pi}{6} = \\dfrac{2\\pi}{3}$, soit un tiers de tour.",
+        "$36 \\div 3 = 12$ : il s'écoule **12 s**."
+      ],
+      "hint": "Deux réels de $[0 ; \\pi]$ ont le même sinus : $x$ et lequel ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "I021",
+      "statement": "Le godet G est en train de descendre, 12,3 m au-dessus de l'eau. Le godet K est un quart de tour plus loin que G, dans le sens où la roue tourne. À quelle hauteur au-dessus de l'eau le godet K se trouve-t-il, en mètres ? Arrondis au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 1.9,
+        "tolerance": 0.05,
+        "unit": "m"
+      },
+      "points": 4,
+      "solution_steps": [
+        "On note $x$ un réel associé à G : $6{,}5 + 7{,}4\\sin x = 12{,}3$, donc $7{,}4\\sin x = 5{,}8$.",
+        "K correspond à $x + \\dfrac{\\pi}{2} = \\pi - \\left(\\dfrac{\\pi}{2} - x\\right)$. Donc $\\sin\\left(x + \\dfrac{\\pi}{2}\\right) = \\sin\\left(\\dfrac{\\pi}{2} - x\\right) = \\cos x$ : la hauteur de K est $6{,}5 + 7{,}4\\cos x$.",
+        "$\\cos^2 x + \\sin^2 x = 1$, donc $(7{,}4\\cos x)^2 = 7{,}4^2 - 5{,}8^2 = 21{,}12$.",
+        "G descend : il est à gauche de $O$, donc $\\cos x$ est négatif et $7{,}4\\cos x = -\\sqrt{21{,}12} \\approx -4{,}60$.",
+        "$6{,}5 - 4{,}60 = 1{,}90$ : K est à environ **1,9 m** au-dessus de l'eau."
+      ],
+      "hint": "G correspond à un réel $x$ et K à $x + \\dfrac{\\pi}{2}$. Sur le cercle, compare l'ordonnée de K et l'abscisse de G."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Par lecture du cercle trigonométrique, déterminer, pour des valeurs remarquables de 𝑥, les cosinus et sinus d’angles associés à 𝑥."
+}

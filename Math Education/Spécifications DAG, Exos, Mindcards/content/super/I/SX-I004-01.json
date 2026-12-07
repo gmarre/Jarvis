@@ -1,0 +1,101 @@
+{
+  "id": "SX-I004-01",
+  "skill_id": "I004",
+  "skill_ids": [
+    "I004",
+    "E039",
+    "P023"
+  ],
+  "school_level": "1ere",
+  "title": "Le robot peintre",
+  "contexte": "Dans un atelier, un robot peint des pièces en métal. On le regarde de côté, dans un repère orthonormé d'unité 1 m : l'origine $O$ est l'axe du robot, l'axe des abscisses est horizontal, l'axe des ordonnées est vertical.\n\nLe bras [OA] mesure 1 m et tourne autour de $O$. Le coude A est donc sur le cercle trigonométrique : c'est l'image d'un réel $x$, choisi par l'ordinateur.\n\nL'avant-bras [AB] mesure 0,5 m. Il reste toujours horizontal, et B est toujours à droite de A. Le pistolet à peinture est en B.\n\nÀ gauche du robot, un mur vertical est à 1,3 m de $O$. À droite de $O$, on accroche une barre verticale à peindre, haute de 2,4 m. Le côté de la barre que le pistolet peut toucher est à l'abscisse 0,15. Le milieu de la barre est à la hauteur de $O$.\n\n40 % de la peinture envoyée par le pistolet se perd dans l'air ; le reste se dépose sur les pièces. L'atelier a acheté ce robot 48 000 €. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E039",
+      "statement": "Une autre barre, plus épaisse, a la même hauteur. Il faut y déposer 80 mL de peinture par mètre de hauteur. Combien de barres de ce modèle peut-on peindre avec un bidon de 16 L ?",
+      "type": "numerique",
+      "answer": {
+        "value": 50,
+        "unit": "barres"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Sur une barre de 2,4 m, il faut déposer $80 \\times 2{,}4 = 192$ mL de peinture.",
+        "$100 - 40 = 60$ : 60 % de la peinture envoyée se dépose sur la barre. Il faut donc envoyer $192 \\div 0{,}6 = 320$ mL.",
+        "$16\\,000 \\div 320 = 50$ : on peut peindre **50 barres**."
+      ],
+      "hint": "Quel pourcentage de la peinture envoyée se dépose sur la barre ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P023",
+      "statement": "La barre du robot, celle qu'on accroche à droite de $O$, est un cylindre de 4 cm de diamètre. On peint tout son tour, sur toute sa hauteur, en trois couches. Il faut déposer 1 L de peinture pour couvrir 11 m² d'une couche. Combien de millilitres de peinture se déposent sur cette barre ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 82,
+        "tolerance": 0.5,
+        "unit": "mL"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le tour de la barre mesure $\\pi \\times 0{,}04 \\approx 0{,}1257$ m. Déroulée, la surface à peindre est un rectangle de 0,1257 m sur 2,4 m.",
+        "Son aire est $0{,}1257 \\times 2{,}4 \\approx 0{,}3017$ m². Avec trois couches, cela fait environ 0,905 m².",
+        "$0{,}905 \\div 11 \\approx 0{,}0823$ L : il se dépose environ **82 mL** de peinture."
+      ],
+      "hint": "Déroule la surface de la barre : quel rectangle obtient-on ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "I004",
+      "statement": "La barre n'est pas encore accrochée. Au début d'un mouvement, $-\\frac{\\pi}{2} < x < 0$ et le coude A est 0,85 m plus bas que $O$. À la fin, $\\frac{\\pi}{2} < x < \\pi$ et A est 0,65 m plus haut que $O$. Entre le début et la fin, de combien de centimètres l'abscisse du pistolet B a-t-elle diminué ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 129,
+        "tolerance": 0.5,
+        "unit": "cm",
+        "accepted": [
+          "1,29 m",
+          "-129",
+          "−129",
+          "-129 cm",
+          "−129 cm"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Au début, $\\sin x = -0{,}85$, donc $\\cos^2 x = 1 - 0{,}85^2 = 0{,}2775$. A est à droite de $O$ : $\\cos x = \\sqrt{0{,}2775} \\approx 0{,}527$.",
+        "À la fin, $\\sin x = 0{,}65$, donc $\\cos^2 x = 1 - 0{,}65^2 = 0{,}5775$. A est à gauche de $O$ : $\\cos x = -\\sqrt{0{,}5775} \\approx -0{,}760$.",
+        "L'abscisse du coude a diminué de $0{,}527 + 0{,}760 = 1{,}287$ m. B est toujours 0,5 m à droite de A : son abscisse a diminué d'autant, soit environ **129 cm**."
+      ],
+      "hint": "À chaque position, de quel côté de $O$ le coude se trouve-t-il ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "I004",
+      "statement": "Quand $x$ varie, le pistolet B ne peut toucher la barre qu'en deux points. Quel pourcentage de la hauteur de la barre la distance entre ces deux points représente-t-elle ? Arrondis à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 78,
+        "tolerance": 0.5,
+        "unit": "%",
+        "accepted": [
+          "0,78",
+          "78 pour cent"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "A a pour coordonnées $(\\cos x ; \\sin x)$. B est 0,5 m à droite de A : ses coordonnées sont $(\\cos x + 0{,}5 ; \\sin x)$.",
+        "B touche la barre quand $\\cos x + 0{,}5 = 0{,}15$, soit $\\cos x = -0{,}35$.",
+        "Alors $\\sin^2 x = 1 - 0{,}35^2 = 0{,}8775$ : $\\sin x = \\sqrt{0{,}8775}$ ou $\\sin x = -\\sqrt{0{,}8775}$.",
+        "B touche la barre à ces deux hauteurs, au-dessus et au-dessous de $O$. Leur distance est $2\\sqrt{0{,}8775} \\approx 1{,}873$ m. La barre mesure 2,4 m : $1{,}873 \\div 2{,}4 \\approx 0{,}78$, soit environ **78 %**."
+      ],
+      "hint": "Écris les coordonnées de B avec $\\cos x$ et $\\sin x$."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cosinus et sinus d’un nombre réel. Lien avec le sinus et le cosinus dans un triangle rectangle."
+}

@@ -1,0 +1,105 @@
+{
+  "id": "SX-I002-01",
+  "skill_id": "I002",
+  "skill_ids": [
+    "I002",
+    "P034",
+    "E015"
+  ],
+  "school_level": "1ere",
+  "title": "La rampe d'arrosage géante",
+  "contexte": "Dans une grande plaine, un champ de maïs est arrosé par une rampe. C'est un long tuyau horizontal et droit, de 400 m. L'un de ses bouts est fixe : on l'appelle le pivot. La rampe tourne autour de lui. Elle est portée par des tours à roulettes : la tour A est à 390 m du pivot, la tour B à 240 m. Quand la rampe tourne, les roues de chaque tour creusent dans la terre une trace en forme d'arc de cercle.\n\nLa rampe tourne à vitesse constante. La tour A avance de 2,6 m par minute.\n\nLe tuyau est un cylindre : son diamètre intérieur est de 16 cm. Vide, il pèse 17,5 kg par mètre.\n\nLa pompe envoie toujours autant d'eau par minute, quelle que soit la vitesse de la rampe. Le maïs mesure 1,90 m de haut. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P034",
+      "statement": "Quelle est la masse du tuyau quand il est rempli d'eau, en tonnes ? Un mètre cube d'eau pèse une tonne. Arrondis au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 15,
+        "tolerance": 0.05,
+        "unit": "t",
+        "accepted": [
+          "15,0 tonnes",
+          "15 tonnes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Masse du tuyau vide : $400 \\times 17{,}5 = 7\\,000$ kg, soit 7 t.",
+        "L'eau remplit un cylindre de rayon 8 cm, soit 0,08 m, et de longueur 400 m : $\\pi \\times 0{,}08^2 \\times 400 \\approx 8{,}04$ m³. Elle pèse environ 8,04 t.",
+        "$7 + 8{,}04 = 15{,}04$ : le tuyau rempli pèse environ **15,0 t**."
+      ],
+      "hint": "Quel volume d'eau le tuyau contient-il, en m³ ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E015",
+      "statement": "Demain, la tour A avancera de 3,51 m par minute. De quel pourcentage la quantité d'eau reçue par chaque mètre carré du champ, à chaque passage de la rampe, va-t-elle baisser ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 25.9,
+        "tolerance": 0.05,
+        "unit": "%",
+        "accepted": [
+          "-25,9 %",
+          "−25,9 %",
+          "-25,9",
+          "−25,9",
+          "25,9 pour cent",
+          "0,259"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "$3{,}51 \\div 2{,}6 = 1{,}35$ : la vitesse est multipliée par 1,35. La rampe passe donc 1,35 fois moins longtemps au-dessus de chaque mètre carré.",
+        "La quantité d'eau reçue est multipliée par $\\dfrac{1}{1{,}35} \\approx 0{,}7407$.",
+        "$0{,}7407 - 1 = -0{,}2593$ : elle va baisser d'environ **25,9 %**."
+      ],
+      "hint": "Par combien la vitesse de la rampe est-elle multipliée ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "I002",
+      "statement": "Une clôture toute droite passe par le pivot. Le boîtier de commande affiche l'angle entre la rampe et la clôture, en radians. Aujourd'hui, il affiche 0,35, et cet angle augmente. Combien de minutes la rampe doit-elle encore tourner pour être perpendiculaire à la clôture ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 183,
+        "tolerance": 0.5,
+        "unit": "min"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Un angle droit mesure $\\dfrac{\\pi}{2}$ rad : la rampe doit encore tourner de $\\dfrac{\\pi}{2} - 0{,}35 \\approx 1{,}2208$ rad.",
+        "Longueur de l'arc = rayon × angle en radians : la tour A doit parcourir $390 \\times 1{,}2208 \\approx 476{,}1$ m.",
+        "Elle avance de 2,6 m par minute : $476{,}1 \\div 2{,}6 \\approx 183{,}1$. Il faut encore environ **183 minutes**."
+      ],
+      "hint": "Combien de radians un angle droit mesure-t-il ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "I002",
+      "statement": "Quand la rampe va d'un bout à l'autre du champ, sans faire un tour complet, les traces des tours A et B mesurent 1 512 m à elles deux. Le champ arrosé est la partie de disque balayée par les 400 m de la rampe. Quelle est son aire, en hectares ? Un hectare, c'est 10 000 m².",
+      "type": "numerique",
+      "answer": {
+        "value": 19.2,
+        "unit": "ha",
+        "accepted": [
+          "19,2 hectares"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On note $\\alpha$ l'angle balayé, en radians. Les deux traces mesurent $390\\alpha$ et $240\\alpha$ : $390\\alpha + 240\\alpha = 1\\,512$.",
+        "$630\\alpha = 1\\,512$, donc $\\alpha = 2{,}4$ rad.",
+        "Un tour complet mesure $2\\pi$ rad, et l'aire balayée est proportionnelle à l'angle : le champ est la fraction $\\dfrac{2{,}4}{2\\pi}$ du disque de rayon 400 m.",
+        "Son aire est $\\dfrac{2{,}4}{2\\pi} \\times \\pi \\times 400^2 = 1{,}2 \\times 160\\,000 = 192\\,000$ m², soit **19,2 ha**."
+      ],
+      "hint": "Les deux traces correspondent au même angle. Note-le $\\alpha$, en radians."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cercle trigonométrique. Longueur d’arc. Radian."
+}

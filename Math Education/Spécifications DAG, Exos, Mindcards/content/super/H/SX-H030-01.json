@@ -1,0 +1,97 @@
+{
+  "id": "SX-H030-01",
+  "skill_id": "H030",
+  "skill_ids": [
+    "H030",
+    "P036",
+    "E005"
+  ],
+  "school_level": "1ere",
+  "title": "Le niveau 7 du jeu vidéo",
+  "contexte": "Nino programme le niveau 7 d'un jeu vidéo. La scène est vue de dessus, dans un repère orthonormé d'unité 1 m. On ne tient pas compte des hauteurs.\n\n**Le couloir.** Le joueur court tout droit le long d'un mur, du point $E(-12 ; 10)$ au point $F(18 ; 10)$.\n\n**Le garde.** Il est immobile, au point $G(4 ; 3)$, et regarde dans la direction du vecteur $\\vec{r}(10 ; -7)$. Il voit le joueur, placé en J, quand l'angle entre les vecteurs $\\vec{r}$ et $\\overrightarrow{GJ}$ est aigu.\n\n**Le drone.** Il part du point $A(-2 ; -4)$ et vole en ligne droite. Chaque seconde, il se déplace du vecteur $\\vec{v}(0{,}7 ; 1{,}3)$, pendant 10 secondes. Une statue est au point $S(7{,}8 ; 3{,}3)$.\n\nLe joueur a 3 vies et 250 points. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P036",
+      "statement": "Nino répartit 40 pièces d'or le long du couloir. Le joueur court de E à F à 6 m/s et les ramasse toutes. Combien de pièces ramasse-t-il par seconde, en moyenne ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "unit": "pièces",
+        "accepted": [
+          "8 pièces par seconde",
+          "8 pièces/s",
+          "8 par seconde"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "E et F ont la même ordonnée : le couloir mesure $18 - (-12) = 30$ m.",
+        "À 6 m/s, le joueur met $30 \\div 6 = 5$ s.",
+        "$40 \\div 5 = 8$ : il ramasse en moyenne **8 pièces par seconde**."
+      ],
+      "hint": "Combien de secondes le joueur met-il pour aller de E à F ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E005",
+      "statement": "Sur l'écran de Nino, la distance du point A, d'où part le drone, à la droite (EF) est de 532 pixels. À la même échelle, combien de pixels le socle de la statue mesure-t-il, si sa largeur est de 2,5 m ?",
+      "type": "numerique",
+      "answer": {
+        "value": 95,
+        "unit": "pixels",
+        "accepted": [
+          "95 px"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La droite (EF) est horizontale : tous ses points ont pour ordonnée 10. A a pour ordonnée $-4$ : il est à $10 - (-4) = 14$ m de cette droite.",
+        "14 m sont représentés par 532 pixels : 1 m est représenté par $532 \\div 14 = 38$ pixels.",
+        "$2{,}5 \\times 38 = 95$ : le socle mesure **95 pixels**."
+      ],
+      "hint": "À combien de mètres de la droite (EF) le point A se trouve-t-il dans le jeu ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "H030",
+      "statement": "Le joueur part de E et avance vers F. Combien de mètres parcourt-il avant que le garde commence à le voir ?",
+      "type": "numerique",
+      "answer": {
+        "value": 20.9,
+        "unit": "m"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le joueur est en $J(x ; 10)$ : $\\overrightarrow{GJ}$ a pour coordonnées $(x - 4 ; 7)$.",
+        "L'angle est aigu quand le produit scalaire est strictement positif. $\\vec{r} \\cdot \\overrightarrow{GJ} = 10(x - 4) - 7 \\times 7 = 10x - 89$.",
+        "$10x - 89 > 0$ pour $x > 8{,}9$ : le garde commence à le voir juste après l'abscisse 8,9.",
+        "Depuis E, d'abscisse $-12$, le joueur a parcouru $8{,}9 - (-12) = 20{,}9$ : **20,9 m**."
+      ],
+      "hint": "Où le joueur se trouve-t-il quand l'angle est droit ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "H030",
+      "statement": "Quelle est la plus petite distance entre le drone et la statue pendant le vol, en mètres ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, au centième.",
+      "type": "numerique",
+      "answer": {
+        "value": 5.17,
+        "tolerance": 0.005,
+        "unit": "m"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Au bout de $t$ secondes, le drone est en $D(-2 + 0{,}7t ; -4 + 1{,}3t)$. $\\overrightarrow{SD}$ a pour coordonnées $(0{,}7t - 9{,}8 ; 1{,}3t - 7{,}3)$.",
+        "Le drone est au plus près de la statue quand D est le projeté orthogonal de S sur sa trajectoire, donc quand $\\overrightarrow{SD} \\cdot \\vec{v} = 0$.",
+        "$0{,}7(0{,}7t - 9{,}8) + 1{,}3(1{,}3t - 7{,}3) = 2{,}18t - 16{,}35$. Il est nul pour $t = 16{,}35 \\div 2{,}18 = 7{,}5$, qui est bien entre 0 et 10.",
+        "Alors $\\overrightarrow{SD}$ a pour coordonnées $(-4{,}55 ; 2{,}45)$, et $SD = \\sqrt{4{,}55^2 + 2{,}45^2} = \\sqrt{26{,}705} \\approx 5{,}168$. La plus petite distance est d'environ **5,17 m**."
+      ],
+      "hint": "Quand le drone est au plus près, que peut-on dire de sa trajectoire et de la droite qui le relie à la statue ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "En base orthonormée, expression du produit scalaire et de la norme, critère d’orthogonalité. Expression des coordonnées dans une base orthonormée en termes de produits scalaires avec les vecteurs de la base."
+}
