@@ -1,0 +1,88 @@
+{
+  "id": "SX-N007-01",
+  "skill_id": "N007",
+  "skill_ids": [
+    "N007",
+    "E040",
+    "K044"
+  ],
+  "school_level": "1ere",
+  "title": "L'ouverture du stade",
+  "contexte": "Un soir de match, un stade ouvre ses portes à 18 h 40. Le coup d'envoi est à 20 h. Les 36 000 billets sont vendus, et tous les spectateurs vont venir.\n\nOn note $N(t)$ le nombre de spectateurs entrés $t$ minutes après l'ouverture. La figure montre la courbe de $N$, **en milliers de spectateurs**, et un morceau de sa tangente au point A d'abscisse 40.\n\nLe nombre dérivé $N'(t)$ est le rythme des entrées à l'instant $t$, en spectateurs par minute.\n\nIl y a 14 400 billets à 22 €, 16 200 billets à 35 €, et les autres coûtent 60 €. Les supporters de l'équipe locale et ceux de l'équipe visiteuse sont dans le ratio 7 : 2, et tous les spectateurs soutiennent l'une des deux équipes. La pelouse mesure 105 m sur 68 m. Calculatrice permise.",
+  "image": "figures/SX-N007-01",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E040",
+      "statement": "33 % des supporters de l'équipe visiteuse viennent en car. Tous les cars sont pleins et transportent 55 supporters chacun. Combien y a-t-il de cars ?",
+      "type": "numerique",
+      "answer": {
+        "value": 48,
+        "unit": "cars"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le ratio 7 : 2 partage les 36 000 spectateurs en 9 parts de $36\\,000 \\div 9 = 4\\,000$. Il y a $2 \\times 4\\,000 = 8\\,000$ supporters de l'équipe visiteuse.",
+        "En car : $0{,}33 \\times 8\\,000 = 2\\,640$ supporters.",
+        "$2\\,640 \\div 55 = 48$ : il y a **48 cars**."
+      ],
+      "hint": "Combien de supporters l'équipe visiteuse a-t-elle dans le stade ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "K044",
+      "statement": "Quel est le prix moyen d'un billet ?",
+      "type": "numerique",
+      "answer": {
+        "value": 33.55,
+        "unit": "€"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Billets à 60 € : $36\\,000 - 14\\,400 - 16\\,200 = 5\\,400$.",
+        "Recette : $14\\,400 \\times 22 + 16\\,200 \\times 35 + 5\\,400 \\times 60 = 1\\,207\\,800$ €.",
+        "$1\\,207\\,800 \\div 36\\,000 = 33{,}55$ : un billet coûte en moyenne **33,55 €**."
+      ],
+      "hint": "Combien de billets coûtent 60 € ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N007",
+      "statement": "À l'instant $t = 40$, chaque portique ouvert laisse entrer 12 spectateurs par minute. Combien de portiques sont ouverts à cet instant ?",
+      "type": "numerique",
+      "answer": {
+        "value": 50,
+        "unit": "portiques"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le rythme des entrées à l'instant 40 est $N'(40)$, la pente de la tangente en A.",
+        "La tangente passe par les points $(20 ; 0)$ et $(60 ; 24)$ : en 40 minutes, elle monte de 24 milliers, soit 24 000 spectateurs.",
+        "$N'(40) = \\dfrac{24\\,000}{40} = 600$ spectateurs par minute.",
+        "$600 \\div 12 = 50$ : **50 portiques** sont ouverts."
+      ],
+      "hint": "Que représente la pente de la tangente en A ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "N007",
+      "statement": "À $t = 70$, 33 000 spectateurs sont entrés. On compte les entrées à partir de cet instant : 39 en 0,2 min, 76 en 0,4 min, 175 en 1 min et 300 en 2 min. Estime $N'(70)$, sachant que c'est un multiple de 10. Imagine que, dès $t = 70$, le rythme reste celui de l'instant 70 : combien de spectateurs seraient encore dehors au coup d'envoi ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1000,
+        "unit": "spectateurs"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Taux de variation de $N$ entre 70 et $70 + h$ : $300 \\div 2 = 150$ ; $175 \\div 1 = 175$ ; $76 \\div 0{,}4 = 190$ ; $39 \\div 0{,}2 = 195$.",
+        "Quand $h$ se rapproche de 0, ces taux se rapprochent de 200 : il manque 50, puis 25, puis 10, puis 5. On estime $N'(70) = 200$ spectateurs par minute.",
+        "De 18 h 40 à 20 h, il y a 80 minutes : le coup d'envoi est à $t = 80$, soit 10 minutes après $t = 70$. Il entrerait $10 \\times 200 = 2\\,000$ spectateurs, et 35 000 seraient entrés.",
+        "$36\\,000 - 35\\,000 = 1\\,000$ : **1 000 spectateurs** seraient encore dehors."
+      ],
+      "hint": "Calcule le rythme moyen des entrées sur chacune des quatre durées."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Nombre dérivé d’une fonction en un point, comme limite du taux de variation."
+}

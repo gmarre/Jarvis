@@ -1,0 +1,110 @@
+{
+  "id": "SX-N036-01",
+  "skill_id": "N036",
+  "skill_ids": [
+    "N036",
+    "P036",
+    "E005"
+  ],
+  "school_level": "1ere",
+  "title": "Gagner du temps sur la route",
+  "contexte": "Lina a son permis depuis dix ans. Pour aller chez sa sœur, elle fait 96 km sur autoroute, puis elle roule 15 minutes en ville. Elle se demande si rouler plus vite fait vraiment gagner du temps.\n\nOn note $T(v)$ la durée totale du trajet, **en minutes**, quand sa vitesse moyenne sur l'autoroute est de $v$ km/h, pour $v$ entre 60 et 130. Quand $v$ augmente, $T(v)$ diminue. Le nombre dérivé $T'(v)$ dit à quel rythme, en minutes par km/h.\n\nSa voiture consomme 5,9 L d'essence pour 100 km à 110 km/h, et 7,4 L pour 100 km à 130 km/h. Un litre d'essence coûte 1,75 €.\n\nÀ la sortie de l'autoroute, Lina freine. Au bout de $t$ secondes de freinage, elle a parcouru $d(t) = 25t - 1{,}5t^2$ mètres, pour $t$ entre 0 et 7. Sa voiture pèse 1 150 kg. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P036",
+      "statement": "Combien de minutes Lina gagne-t-elle si sa vitesse moyenne sur l'autoroute est de 130 km/h plutôt que de 110 km/h ? Arrondis à la minute.",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "tolerance": 0.5,
+        "unit": "min"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les 15 minutes en ville ne changent pas : on compare les durées sur l'autoroute. À 110 km/h, Lina met $\\dfrac{96}{110}$ h pour faire les 96 km, soit $\\dfrac{96}{110} \\times 60 \\approx 52{,}36$ min.",
+        "À 130 km/h, elle met $\\dfrac{96}{130} \\times 60 \\approx 44{,}31$ min.",
+        "$52{,}36 - 44{,}31 = 8{,}05$ : elle gagne environ **8 minutes**."
+      ],
+      "hint": "Combien de temps Lina passe-t-elle sur l'autoroute à chaque vitesse ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E005",
+      "statement": "Le réservoir est vide, et Lina achète pour 21 € d'essence. Elle fait d'abord toute la partie sur autoroute à 130 km/h. Puis, au lieu d'entrer en ville, elle continue à 110 km/h sur une voie rapide. Combien de kilomètres peut-elle faire sur cette voie rapide ? Arrondis à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 83,
+        "tolerance": 0.5,
+        "unit": "km"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Elle achète $21 \\div 1{,}75 = 12$ L d'essence.",
+        "À 130 km/h, sur les 96 km d'autoroute, la voiture consomme $7{,}4 \\times 0{,}96 = 7{,}104$ L. Il reste $12 - 7{,}104 = 4{,}896$ L.",
+        "À 110 km/h, 5,9 L suffisent pour 100 km : $4{,}896 \\div 5{,}9 \\times 100 \\approx 82{,}98$. Elle peut faire environ **83 km** sur la voie rapide."
+      ],
+      "hint": "Combien de litres reste-t-il après l'autoroute ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N036",
+      "statement": "Lina regarde son compteur au bout de 2 secondes de freinage, puis de nouveau au bout de 6 secondes de freinage. De quel pourcentage sa vitesse a-t-elle baissé entre ces deux instants ? Calcule chaque vitesse par la limite d'un taux de variation de $d$, puis arrondis le pourcentage à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 63,
+        "tolerance": 0.5,
+        "unit": "%",
+        "accepted": [
+          "-63 %",
+          "−63 %",
+          "-63",
+          "−63",
+          "63 pour cent",
+          "-63,2",
+          "−63,2",
+          "-63,2 %",
+          "−63,2 %",
+          "-63,16",
+          "−63,16",
+          "-63,16 %",
+          "−63,16 %"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "$d(2 + h) = 25(2 + h) - 1{,}5(4 + 4h + h^2) = 44 + 19h - 1{,}5h^2$, et $d(2) = 44$. Pour $h$ non nul, le taux de variation entre 2 et $2 + h$ est $19 - 1{,}5h$.",
+        "Quand $h$ tend vers 0, il tend vers 19 : au bout de 2 s, la vitesse est de 19 m/s.",
+        "$d(6 + h) = 25(6 + h) - 1{,}5(36 + 12h + h^2) = 96 + 7h - 1{,}5h^2$, et $d(6) = 96$. Le taux est $7 - 1{,}5h$ : au bout de 6 s, la vitesse est de 7 m/s.",
+        "La vitesse a baissé de $19 - 7 = 12$ m/s, par rapport aux 19 m/s du premier instant : $12 \\div 19 \\approx 0{,}632$. Elle a baissé d'environ **63 %**."
+      ],
+      "hint": "Développe $d(2 + h)$ pour trouver la vitesse au bout de 2 secondes."
+    },
+    {
+      "key": "q4",
+      "skill_id": "N036",
+      "statement": "Pour quelle vitesse moyenne $a$ sur l'autoroute, en km/h, la durée totale du trajet diminue-t-elle au rythme de 0,9 minute par km/h ?",
+      "type": "numerique",
+      "answer": {
+        "value": 80,
+        "unit": "km/h",
+        "accepted": [
+          "a = 80",
+          "a = 80 km/h"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "À la vitesse $v$, Lina met $\\dfrac{96}{v}$ heures pour faire les 96 km, soit $\\dfrac{96 \\times 60}{v} = \\dfrac{5\\,760}{v}$ minutes. Avec les 15 minutes en ville : $T(v) = \\dfrac{5\\,760}{v} + 15$.",
+        "$T(a + h) - T(a) = \\dfrac{5\\,760}{a + h} - \\dfrac{5\\,760}{a} = \\dfrac{-5\\,760h}{a(a + h)}$ : les 15 minutes s'annulent.",
+        "Pour $h$ non nul, le taux de variation est $\\dfrac{-5\\,760}{a(a + h)}$. Quand $h$ tend vers 0, il tend vers $T'(a) = -\\dfrac{5\\,760}{a^2}$.",
+        "On veut $T'(a) = -0{,}9$ : $a^2 = \\dfrac{5\\,760}{0{,}9} = 6\\,400$, avec $a > 0$, donc $a = 80$. C'est à **80 km/h**."
+      ],
+      "hint": "Écris $T(v)$, puis le taux de variation de $T$ entre $a$ et $a + h$."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "le calcul algébrique du taux de variation dans des cas qui s’y prêtent : fonctions du second degré, fonction inverse ;"
+}

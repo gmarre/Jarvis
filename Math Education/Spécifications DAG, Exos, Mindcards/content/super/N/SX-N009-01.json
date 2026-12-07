@@ -1,0 +1,102 @@
+{
+  "id": "SX-N009-01",
+  "skill_id": "N009",
+  "skill_ids": [
+    "N009",
+    "P037",
+    "A050"
+  ],
+  "school_level": "1ere",
+  "title": "Les ascenseurs de la tour",
+  "contexte": "Une tour a trois ascenseurs rapides, sans arrêt entre le départ et l'arrivée. Pour le confort des passagers, la vitesse augmente peu à peu, puis diminue jusqu'à zéro. On note $t$ le temps, en secondes, depuis le départ d'une cabine.\n\n**Ascenseur A.** Il monte du hall au restaurant en 20 s. Au bout de $t$ secondes, il a parcouru $a(t) = 0{,}6t^2 - 0{,}02t^3$ mètres, pour $t$ entre 0 et 20.\n\n**Ascenseur C.** Il descend de la terrasse, située 100 m au-dessus du hall, jusqu'au hall, aussi en 20 s. Au bout de $t$ secondes, il a parcouru $c(t) = 0{,}75t^2 - 0{,}025t^3$ mètres, pour $t$ entre 0 et 20.\n\n**Ascenseur B.** Il monte du hall aux bureaux en 15 s.\n\nÀ chaque instant, la vitesse d'une cabine est la dérivée de la distance qu'elle a parcourue. Une cabine peut porter 1 600 kg. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P037",
+      "statement": "Sofia monte du hall au restaurant par l'escalier, sans s'arrêter : elle s'élève de 960 m par heure. Tom prend l'ascenseur A. Ils arrivent au restaurant au même instant. Combien de secondes se sont écoulées entre le départ de Sofia et celui de Tom ?",
+      "type": "numerique",
+      "answer": {
+        "value": 280,
+        "unit": "s",
+        "accepted": [
+          "280 secondes",
+          "4 min 40 s"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Hauteur du restaurant : $a(20) = 0{,}6 \\times 400 - 0{,}02 \\times 8\\,000 = 240 - 160 = 80$ m.",
+        "Sofia s'élève de 960 m en 3 600 s. Pour 80 m, 12 fois moins, il lui faut $3\\,600 \\div 12 = 300$ s.",
+        "Tom met 20 s : $300 - 20 = 280$. Il est parti **280 s** après Sofia."
+      ],
+      "hint": "À quelle hauteur le restaurant se trouve-t-il ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "A050",
+      "statement": "A et C font des allers et retours sans interruption ; le retour dure aussi 20 s. A reste 22 s en haut et 22 s en bas à chaque passage, et C reste 28 s en haut et 28 s en bas. À 8 h, A part du hall et C part de la terrasse au même instant. Au bout de combien de secondes cela se reproduira-t-il pour la première fois ?",
+      "type": "numerique",
+      "answer": {
+        "value": 672,
+        "unit": "s",
+        "accepted": [
+          "672 secondes",
+          "11 min 12 s"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "A repart du hall toutes les $20 + 22 + 20 + 22 = 84$ s. C repart de la terrasse toutes les $20 + 28 + 20 + 28 = 96$ s.",
+        "On cherche le plus petit multiple commun non nul de 84 et de 96. Multiples de 96 : 96, 192, 288, 384, 480, 576, 672…",
+        "$672 = 8 \\times 84$, et aucun multiple de 96 plus petit n'est un multiple de 84. Cela se reproduira au bout de **672 s**."
+      ],
+      "hint": "Combien de temps dure un aller et retour de chaque cabine, arrêts compris ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N009",
+      "statement": "A part du hall et C part de la terrasse au même instant. Quatre secondes plus tard, les deux cabines ne se sont pas encore croisées. À cet instant, à quelle vitesse la hauteur qui les sépare diminue-t-elle, en m/s ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8.64,
+        "unit": "m/s",
+        "accepted": [
+          "-8,64",
+          "−8,64",
+          "-8,64 m/s",
+          "−8,64 m/s"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Au bout de $t$ secondes, la hauteur entre les cabines est $100 - a(t) - c(t)$. Elle diminue à la vitesse $a'(t) + c'(t)$ : A monte pendant que C descend.",
+        "$a'(t) = 1{,}2t - 0{,}06t^2$, donc $a'(4) = 4{,}8 - 0{,}96 = 3{,}84$ m/s.",
+        "$c'(t) = 1{,}5t - 0{,}075t^2$, donc $c'(4) = 6 - 1{,}2 = 4{,}8$ m/s.",
+        "$3{,}84 + 4{,}8 = 8{,}64$ : cette hauteur diminue à **8,64 m/s**."
+      ],
+      "hint": "Calcule la vitesse de chaque cabine à cet instant."
+    },
+    {
+      "key": "q4",
+      "skill_id": "N009",
+      "statement": "Au bout de $t$ secondes, B a parcouru $b(t) = pt^2 - qt^3$ mètres, où $p$ et $q$ sont deux nombres, pour $t$ entre 0 et 15. Sa vitesse est de 6 m/s au bout de 5 s, et elle est nulle à l'arrivée. À quelle hauteur au-dessus du hall les bureaux se trouvent-ils, en mètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 67.5,
+        "unit": "m"
+      },
+      "points": 4,
+      "solution_steps": [
+        "La vitesse de B est $b'(t) = 2pt - 3qt^2$.",
+        "À l'arrivée, $b'(15) = 0$ : $30p - 675q = 0$, donc $p = 22{,}5q$.",
+        "Au bout de 5 s, $b'(5) = 6$ : $10p - 75q = 6$. On remplace $p$ : $225q - 75q = 6$, soit $150q = 6$ et $q = 0{,}04$. Donc $p = 22{,}5 \\times 0{,}04 = 0{,}9$.",
+        "$b(15) = 0{,}9 \\times 225 - 0{,}04 \\times 3\\,375 = 202{,}5 - 135 = 67{,}5$ : les bureaux sont à **67,5 m** au-dessus du hall."
+      ],
+      "hint": "Écris deux égalités avec $p$ et $q$, puis exprime $p$ en fonction de $q$ avec l'une d'elles."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Fonction dérivable sur un intervalle. Fonction dérivée."
+}

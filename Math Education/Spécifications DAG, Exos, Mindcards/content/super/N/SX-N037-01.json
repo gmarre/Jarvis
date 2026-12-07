@@ -1,0 +1,95 @@
+{
+  "id": "SX-N037-01",
+  "skill_id": "N037",
+  "skill_ids": [
+    "N037",
+    "P036",
+    "E039"
+  ],
+  "school_level": "1ere",
+  "title": "Le vieux chêne",
+  "contexte": "Un forestier suit un chêne dont le tronc a aujourd'hui un diamètre de 50 cm. Pour les chênes de cette forêt, il calcule le volume de bois du tronc, en m³, avec la fonction $V(d) = 0{,}0009d^2$, où $d$ est le diamètre en centimètres, entre 45 et 65. On admet que $V'(50) = 0{,}09$.\n\nPour aller plus vite, il remplace $V$ par son **approximation affine en 50**.\n\nChaque année, l'arbre fabrique un cerne : une couche de bois qui fait tout le tour du tronc, sous l'écorce. La **largeur** d'un cerne est l'épaisseur de cette couche. Les années normales, elle est de 3 mm. Les années de sécheresse, elle est de 1,2 mm.\n\nLe bois du tronc se vend 240 € le mètre cube. Quand l'arbre vient d'être coupé, ce bois a une masse de 1 050 kg par mètre cube. Le chêne mesure 24 m de haut. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P036",
+      "statement": "Un camion peut transporter 21 tonnes au maximum. Combien de troncs comme celui du chêne d'aujourd'hui, juste coupés, peut-il transporter au maximum ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "unit": "troncs"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Volume du tronc : $V(50) = 0{,}0009 \\times 2\\,500 = 2{,}25$ m³.",
+        "Sa masse est $2{,}25 \\times 1\\,050 = 2\\,362{,}5$ kg.",
+        "$21\\,000 \\div 2\\,362{,}5 \\approx 8{,}9$ : le camion peut transporter **8 troncs**. Avec 9 troncs, il dépasserait 21 tonnes."
+      ],
+      "hint": "Quelle est la masse d'un tronc ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E039",
+      "statement": "À la scierie, 42 % du volume d'un tronc devient des planches ; le reste devient de la sciure et du bois de chauffage. Les planches ont 27 mm d'épaisseur. Quelle surface de sol, en m², peut-on couvrir avec les planches du chêne d'aujourd'hui ?",
+      "type": "numerique",
+      "answer": {
+        "value": 35,
+        "unit": "m²"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Volume du tronc : $V(50) = 0{,}0009 \\times 2\\,500 = 2{,}25$ m³.",
+        "Volume des planches : $0{,}42 \\times 2{,}25 = 0{,}945$ m³.",
+        "27 mm, c'est 0,027 m : $0{,}945 \\div 0{,}027 = 35$. On peut couvrir **35 m²**."
+      ],
+      "hint": "Quel volume de planches obtient-on ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N037",
+      "statement": "Pour un chêne de 64 cm de diamètre, de combien de litres l'approximation affine en 50 se trompe-t-elle, par rapport à la formule $V(d)$ ?",
+      "type": "numerique",
+      "answer": {
+        "value": 176.4,
+        "unit": "L",
+        "accepted": [
+          "176,4 dm³",
+          "176,4 litres",
+          "0,1764 m³",
+          "-176,4",
+          "−176,4",
+          "-176,4 L"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Avec la formule : $V(64) = 0{,}0009 \\times 4\\,096 = 3{,}6864$ m³.",
+        "Approximation affine en 50, avec $h = 64 - 50 = 14$ : $V(50) + V'(50) \\times 14 = 2{,}25 + 0{,}09 \\times 14 = 3{,}51$ m³.",
+        "$3{,}6864 - 3{,}51 = 0{,}1764$ m³, soit **176,4 L**. L'écart est grand, car 64 n'est pas proche de 50."
+      ],
+      "hint": "Calcule le volume des deux façons."
+    },
+    {
+      "key": "q4",
+      "skill_id": "N037",
+      "statement": "Le forestier prévoit 4 années normales, puis 5 années de sécheresse. D'après l'approximation affine en 50, de combien d'euros la valeur du bois du tronc va-t-elle augmenter en tout pendant ces 9 années, si le prix du mètre cube ne change pas ?",
+      "type": "numerique",
+      "answer": {
+        "value": 77.76,
+        "unit": "€"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Largeur totale des nouveaux cernes : $4 \\times 3 + 5 \\times 1{,}2 = 18$ mm.",
+        "Un cerne fait tout le tour : le diamètre augmente de deux fois sa largeur. Il augmente donc de $2 \\times 18 = 36$ mm, soit $h = 3{,}6$ cm.",
+        "Le volume augmente d'environ $V'(50) \\times h = 0{,}09 \\times 3{,}6 = 0{,}324$ m³.",
+        "$0{,}324 \\times 240 = 77{,}76$ : la valeur du bois augmente d'environ **77,76 €**."
+      ],
+      "hint": "Quand l'arbre fabrique un cerne, de combien son diamètre augmente-t-il ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Approximation linéaire : fonction affine tangente"
+}

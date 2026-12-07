@@ -1,0 +1,101 @@
+{
+  "id": "SX-N006-01",
+  "skill_id": "N006",
+  "skill_ids": [
+    "N006",
+    "P037",
+    "E041"
+  ],
+  "school_level": "1ere",
+  "title": "La crue sous le vieux pont",
+  "contexte": "Après un gros orage, une rivière du sud de la France monte. Sous le vieux pont, un capteur mesure la hauteur d'eau. Pendant les 12 heures qui suivent 14 h, cette hauteur, en centimètres, est $h(t) = 1{,}5t^2 + 4t + 60$, où $t$ est le nombre d'heures écoulées depuis 14 h.\n\nSous le pont, la rivière coule entre deux murs verticaux distants de 25 m, et le fond est plat. À 14 h, l'eau avance à 1,2 m/s.\n\n**Règle d'alerte.** À partir de 16 h, à chaque instant, la mairie calcule le taux de variation de la hauteur d'eau sur les deux dernières heures. La sirène sonne dès que ce taux atteint 25 cm par heure.\n\nLe village compte 640 habitants. Le pont a été construit en 1876. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P037",
+      "statement": "On suppose que, pendant une heure, la rivière garde la même hauteur et la même vitesse qu'à 14 h. Combien de mètres cubes d'eau passent sous le pont pendant cette heure ?",
+      "type": "numerique",
+      "answer": {
+        "value": 64800,
+        "unit": "m³"
+      },
+      "points": 2,
+      "solution_steps": [
+        "À 14 h, $t = 0$ : la hauteur d'eau est $h(0) = 60$ cm, soit 0,6 m.",
+        "En une seconde, l'eau avance de 1,2 m. Il passe donc un pavé d'eau de volume $25 \\times 0{,}6 \\times 1{,}2 = 18$ m³.",
+        "Une heure dure 3 600 s : $18 \\times 3\\,600 = 64\\,800$. Il passe **64 800 m³** d'eau."
+      ],
+      "hint": "Quel volume d'eau passe en une seconde ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E041",
+      "statement": "Quel est le taux d'évolution de la hauteur d'eau entre le début et la fin des 12 heures ? Donne-le en pourcentage.",
+      "type": "numerique",
+      "answer": {
+        "value": 440,
+        "unit": "%",
+        "accepted": [
+          "440 pour cent",
+          "+440 pour cent",
+          "hausse de 440 %",
+          "une hausse de 440 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Au début, $h(0) = 60$ cm. À la fin, $h(12) = 1{,}5 \\times 144 + 4 \\times 12 + 60 = 324$ cm.",
+        "Le taux d'évolution est $\\dfrac{324 - 60}{60} = 4{,}4$, soit **+440 %**.",
+        "Ce n'est pas le taux de variation, qui vaut $\\dfrac{324 - 60}{12} = 22$ cm par heure."
+      ],
+      "hint": "À quelle hauteur compare-t-on la montée de l'eau ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N006",
+      "statement": "Lors d'une crue précédente, le taux de variation de la hauteur d'eau a été de 8,5 cm par heure entre 8 h et 18 h. Entre 8 h et 12 h, il avait été de 14,5 cm par heure. Quel a été ce taux entre 12 h et 18 h, en centimètres par heure ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4.5,
+        "unit": "cm/h",
+        "accepted": [
+          "4,5 cm par heure",
+          "4,5 cm",
+          "4,5 centimètres par heure"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "De 8 h à 18 h, il y a 10 heures : l'eau a monté de $10 \\times 8{,}5 = 85$ cm.",
+        "De 8 h à 12 h, il y a 4 heures : elle a monté de $4 \\times 14{,}5 = 58$ cm.",
+        "De 12 h à 18 h, elle a donc monté de $85 - 58 = 27$ cm en 6 heures : $\\dfrac{27}{6} = 4{,}5$. Le taux a été de **4,5 cm par heure**."
+      ],
+      "hint": "De combien l'eau a-t-elle monté sur chaque période ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "N006",
+      "statement": "Quelle est la hauteur d'eau, en centimètres, au moment où la sirène sonne ?",
+      "type": "numerique",
+      "answer": {
+        "value": 188,
+        "unit": "cm",
+        "accepted": [
+          "1,88 m"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "À l'instant $t$ (avec $t \\geqslant 2$), les deux dernières heures vont de $t - 2$ à $t$. Le taux est $\\dfrac{h(t) - h(t - 2)}{2}$.",
+        "$h(t - 2) = 1{,}5(t^2 - 4t + 4) + 4(t - 2) + 60 = 1{,}5t^2 - 2t + 58$.",
+        "$h(t) - h(t - 2) = 6t + 2$ : le taux vaut $\\dfrac{6t + 2}{2} = 3t + 1$. Il augmente avec $t$.",
+        "$3t + 1 = 25$ donne $t = 8$ : la sirène sonne à 22 h. Alors $h(8) = 1{,}5 \\times 64 + 4 \\times 8 + 60 = 188$. La hauteur d'eau est de **188 cm**."
+      ],
+      "hint": "À l'instant $t$, quand les deux dernières heures ont-elles commencé ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Taux de variation. Sécantes à la courbe représentative d’une fonction en un point donné."
+}

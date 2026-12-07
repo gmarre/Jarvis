@@ -1,0 +1,103 @@
+{
+  "id": "SX-N019-01",
+  "skill_id": "N019",
+  "skill_ids": [
+    "N019",
+    "E005",
+    "P037"
+  ],
+  "school_level": "1ere",
+  "title": "Le trail des crêtes",
+  "contexte": "Un trail est une course à pied dans la nature. Celui des crêtes mesure 12 km, et 350 coureurs y participent. À $x$ km du départ, l'altitude du parcours, en mètres, est $H(x) = 2x^3 - 39x^2 + 216x + 520$, pour $x$ entre 0 et 12.\n\nLe nombre $H'(x)$ donne la pente du parcours à $x$ km du départ, en mètres d'altitude par kilomètre. Il est négatif dans une descente.\n\nOn admet que, pour tout réel $x$, $x^2 - 13x + 36 = (x - 4)(x - 9)$.\n\n**Le dénivelé positif** d'un parcours est le total des mètres montés : on ajoute toutes les montées, sans rien enlever pour les descentes.\n\nCe matin, il fait 18,4 °C au départ. Quand on monte de 100 m, la température baisse de 0,65 °C. Samir boit 0,5 L d'eau par heure. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E005",
+      "statement": "Au même moment, quelle est la température à l'arrivée du parcours, en °C ? Arrondis au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 15.6,
+        "tolerance": 0.05,
+        "unit": "°C"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Altitude du départ : $H(0) = 520$ m. Altitude de l'arrivée : $H(12) = 3\\,456 - 5\\,616 + 2\\,592 + 520 = 952$ m.",
+        "L'arrivée est $952 - 520 = 432$ m plus haut. La baisse est proportionnelle : $432 \\times 0{,}65 \\div 100 = 2{,}808$ °C.",
+        "$18{,}4 - 2{,}808 = 15{,}592$ : il fait environ **15,6 °C** à l'arrivée."
+      ],
+      "hint": "De combien de mètres l'arrivée est-elle plus haute que le départ ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P037",
+      "statement": "Samir a mis 50 min 45 s pour les 7 premiers kilomètres. S'il garde la même vitesse moyenne jusqu'à l'arrivée, combien de minutes mettra-t-il pour tout le parcours ?",
+      "type": "numerique",
+      "answer": {
+        "value": 87,
+        "unit": "min",
+        "accepted": [
+          "1 h 27 min",
+          "1 h 27"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "50 min 45 s, c'est $50 \\times 60 + 45 = 3\\,045$ s.",
+        "Pour 1 km, il met $3\\,045 \\div 7 = 435$ s.",
+        "Pour 12 km : $12 \\times 435 = 5\\,220$ s, et $5\\,220 \\div 60 = 87$. Il mettra **87 minutes**."
+      ],
+      "hint": "Combien de secondes met-il pour faire 1 km ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N019",
+      "statement": "Dans la descente, à l'endroit où elle est la plus raide, combien de mètres perd-on par kilomètre ?",
+      "type": "numerique",
+      "answer": {
+        "value": 37.5,
+        "unit": "m",
+        "accepted": [
+          "37,5 m/km",
+          "37,5 m par km",
+          "37,5 m par kilomètre",
+          "37,5 mètres par kilomètre",
+          "-37,5",
+          "-37,5 m",
+          "-37,5 m/km",
+          "−37,5"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "$H'(x) = 6x^2 - 78x + 216 = 6(x^2 - 13x + 36) = 6(x - 4)(x - 9)$. $H'(x)$ est négatif pour $x$ entre 4 et 9 : c'est la descente.",
+        "La descente est la plus raide quand $H'(x)$ est le plus petit. On étudie les variations de la fonction $H'$ : sa dérivée est $12x - 78$, négative avant 6,5 et positive après.",
+        "$H'$ décroît jusqu'à 6,5 puis croît. $H'(6{,}5) = 6 \\times 2{,}5 \\times (-2{,}5) = -37{,}5$.",
+        "À cet endroit, on perd **37,5 m** par kilomètre."
+      ],
+      "hint": "Quelle fonction donne la pente ? Étudie ses variations."
+    },
+    {
+      "key": "q4",
+      "skill_id": "N019",
+      "statement": "Quel est le dénivelé positif de tout le parcours, en mètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 557,
+        "unit": "m"
+      },
+      "points": 4,
+      "solution_steps": [
+        "$H'(x) = 6x^2 - 78x + 216 = 6(x - 4)(x - 9)$ : $H'(x)$ est positif sur $[0 ; 4]$, négatif sur $[4 ; 9]$ et positif sur $[9 ; 12]$.",
+        "Le parcours monte, descend, puis remonte. $H(0) = 520$ ; $H(4) = 888$ ; $H(9) = 763$ ; $H(12) = 952$.",
+        "Première montée : $888 - 520 = 368$ m. Seconde montée : $952 - 763 = 189$ m.",
+        "$368 + 189 = 557$ : le dénivelé positif est de **557 m**. L'écart entre le départ et l'arrivée est plus petit, car il tient compte de la descente."
+      ],
+      "hint": "Sur quelles parties du parcours monte-t-on ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Lien entre le sens de variation d’une fonction dérivable sur un intervalle et signe de sa fonction dérivée ; caractérisation des fonctions constantes."
+}

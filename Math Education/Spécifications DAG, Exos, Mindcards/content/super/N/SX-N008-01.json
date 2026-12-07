@@ -1,0 +1,90 @@
+{
+  "id": "SX-N008-01",
+  "skill_id": "N008",
+  "skill_ids": [
+    "N008",
+    "G040",
+    "P037"
+  ],
+  "school_level": "1ere",
+  "title": "Le phare et la dune",
+  "contexte": "Au bord de la mer, une dune cache une partie de l'eau aux rayons d'un phare. On étudie la dune en coupe, dans un repère d'unité 1 m : l'origine est le rivage, l'axe des abscisses est au niveau de l'eau et va **vers la mer**, l'axe des ordonnées donne l'altitude.\n\nLa lampe du phare est à l'abscisse $-260$. La dune va de l'abscisse $-160$ au rivage. Son profil est la courbe d'une fonction $f$.\n\nLe rayon qui frôle la dune est une droite **tangente** à la courbe de $f$ en un point A. Avant la tempête, A a pour abscisse $-60$, avec $f(-60) = 15$ et $f'(-60) = -0{,}1$. En mer, on voit la lampe si l'on a les yeux sur cette droite ou au-dessus.\n\nUne tempête a ensuite abaissé la dune, sans déplacer la lampe ni le rivage. Le rayon qui frôle la dune a maintenant pour pente $-0{,}125$.\n\nLa lampe tourne et fait un tour complet en 15 secondes. Le phare a 212 marches. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G040",
+      "statement": "Avant la tempête, un tuyau enterré dans la dune descendait tout droit du point A au rivage. Il était fait de morceaux de 50 cm, mis bout à bout. Combien de morceaux a-t-il fallu acheter pour le construire ?",
+      "type": "numerique",
+      "answer": {
+        "value": 124,
+        "unit": "morceaux"
+      },
+      "points": 2,
+      "solution_steps": [
+        "A est à 60 m du rivage, à l'horizontale, et à 15 m d'altitude. Le tuyau est l'hypoténuse d'un triangle rectangle de côtés 60 m et 15 m.",
+        "Sa longueur est $\\sqrt{60^2 + 15^2} = \\sqrt{3\\,825}$, environ 61,8 m.",
+        "50 cm, c'est 0,5 m : $61{,}8 \\div 0{,}5 = 123{,}6$. 123 morceaux ne suffisent pas, il a fallu acheter **124 morceaux**."
+      ],
+      "hint": "Dessine le triangle rectangle dont le tuyau est un côté."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P037",
+      "statement": "La nuit, le faisceau de la lampe balaie le paysage. À quelle vitesse la tache de lumière avance-t-elle à 260 m du phare, en km/h ? Arrondis à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 392,
+        "tolerance": 0.5,
+        "unit": "km/h"
+      },
+      "points": 2,
+      "solution_steps": [
+        "En 15 secondes, la tache parcourt un cercle de rayon 260 m : $2 \\times \\pi \\times 260$, environ 1 633,6 m.",
+        "$1\\,633{,}6 \\div 15 \\approx 108{,}9$ : elle avance à environ 108,9 m/s.",
+        "$108{,}9 \\times 3{,}6 \\approx 392$ : sa vitesse est d'environ **392 km/h**."
+      ],
+      "hint": "Quelle longueur la tache parcourt-elle en un tour ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N008",
+      "statement": "Avant la tempête, un pin pousse sur la dune, à 100 m du rivage. À cet endroit, le sol est à 13 m d'altitude. Quelle hauteur le pin peut-il atteindre au maximum, en mètres, sans dépasser le rayon qui frôle la dune ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6,
+        "unit": "m"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le rayon qui frôle la dune est la tangente en A : $y = 15 - 0{,}1(x - (-60)) = 15 - 0{,}1(x + 60)$, soit $y = -0{,}1x + 9$.",
+        "Le pin est sur la dune, à 100 m du rivage : son abscisse est $-100$.",
+        "À cette abscisse, l'altitude du rayon est $-0{,}1 \\times (-100) + 9 = 19$ m.",
+        "Le sol est à 13 m d'altitude : $19 - 13 = 6$. Le pin peut atteindre **6 m** de haut."
+      ],
+      "hint": "Quelle est l'altitude du rayon au-dessus du pied du pin ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "N008",
+      "statement": "Un nageur a les yeux au niveau de l'eau. En s'éloignant du rivage, il finit par voir la lampe. De combien de mètres la tempête a-t-elle rapproché du rivage l'endroit où il commence à la voir ?",
+      "type": "numerique",
+      "answer": {
+        "value": 70,
+        "unit": "m"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Avant la tempête, le rayon a pour équation $y = 15 - 0{,}1(x + 60) = -0{,}1x + 9$. Il atteint l'eau quand $-0{,}1x + 9 = 0$, soit $x = 90$ : à 90 m du rivage.",
+        "La lampe est sur ce rayon, à l'abscisse $-260$ : son altitude est $-0{,}1 \\times (-260) + 9 = 35$ m.",
+        "Après la tempête, le rayon part de la même lampe avec la pente $-0{,}125$ : $y = 35 - 0{,}125(x + 260)$, soit $y = -0{,}125x + 2{,}5$.",
+        "Il atteint l'eau quand $0{,}125x = 2{,}5$, soit $x = 20$ : à 20 m du rivage.",
+        "$90 - 20 = 70$ : cet endroit s'est rapproché de **70 m**."
+      ],
+      "hint": "Quel point est à la fois sur l'ancien rayon et sur le nouveau ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Déterminer l’équation de la tangente en un point à la courbe représentative d’une fonction."
+}

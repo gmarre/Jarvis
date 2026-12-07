@@ -1,0 +1,103 @@
+{
+  "id": "SX-N020-01",
+  "skill_id": "N020",
+  "skill_ids": [
+    "N020",
+    "P031",
+    "E042"
+  ],
+  "school_level": "1ere",
+  "title": "Le centre de tri",
+  "contexte": "Dans un centre de tri, des employés trient des colis de 14 h à 22 h. Le rythme du tri change au cours de la journée : $t$ heures après 14 h, il est de $R(t) = -5t^3 + 45t^2 + 900$ colis par heure, pour $t$ entre 0 et 8.\n\n**Les colis « maxi ».** Ce sont des pavés droits dont les deux bouts sont des carrés de côté $x$, en centimètres. La **longueur** du colis est la distance entre ces deux bouts. On mesure cette longueur et le tour d'un bout, c'est-à-dire le périmètre du carré : la somme des deux doit être égale à 300 cm.\n\nDans le centre, les colis avancent sur un tapis roulant à 1,5 m/s, puis 6 chauffeurs les emportent. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P031",
+      "statement": "Un colis « maxi » a la forme d'un cube. Quel est son volume, en litres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 216,
+        "unit": "L",
+        "accepted": [
+          "216 dm³",
+          "216 litres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Si le colis est un cube d'arête $x$, sa longueur est $x$ et le tour d'un bout est $4x$ : $x + 4x = 300$, donc $x = 60$ cm.",
+        "60 cm, c'est 6 dm. Le volume est $6^3 = 216$ dm³.",
+        "1 dm³ = 1 L : le volume est de **216 L**."
+      ],
+      "hint": "Quelle égalité l'arête du cube vérifie-t-elle ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E042",
+      "statement": "À 14 h, 36 % des colis triés partent à l'étranger. Parmi les autres, 25 % sont fragiles. À ce rythme, combien de colis fragiles qui restent en France trie-t-on en une heure ?",
+      "type": "numerique",
+      "answer": {
+        "value": 144,
+        "unit": "colis"
+      },
+      "points": 2,
+      "solution_steps": [
+        "À 14 h, $t = 0$ : on trie $R(0) = 900$ colis par heure.",
+        "$100 - 36 = 64$ : 64 % des colis restent en France, et 25 % de ceux-là sont fragiles. La proportion est $0{,}64 \\times 0{,}25 = 0{,}16$.",
+        "$0{,}16 \\times 900 = 144$ : on trie **144 colis** fragiles qui restent en France."
+      ],
+      "hint": "Quelle proportion des colis reste en France ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N020",
+      "statement": "Dans une autre salle, on trie des petits paquets : $t$ heures après 14 h, le rythme y est de $P(t) = 640 - 75t$ paquets par heure. On admet que, pour tout réel $t$, $t^2 - 6t + 5 = (t - 1)(t - 5)$. Quel est le rythme le plus élevé atteint par les deux salles réunies entre 14 h et 22 h, en objets par heure ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1665,
+        "unit": "objets",
+        "accepted": [
+          "1665 objets par heure",
+          "1 665 objets par heure",
+          "1665 objets/h",
+          "1 665 objets/h"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Rythme total des deux salles : $S(t) = R(t) + P(t) = -5t^3 + 45t^2 - 75t + 1\\,540$.",
+        "$S'(t) = -15t^2 + 90t - 75 = -15(t^2 - 6t + 5) = -15(t - 1)(t - 5)$.",
+        "$S'(t)$ est négatif sur $[0 ; 1]$, positif sur $[1 ; 5]$ et négatif sur $[5 ; 8]$ : $S$ décroît, croît, puis décroît. Son maximum est $S(0)$ ou $S(5)$.",
+        "$S(0) = 1\\,540$ et $S(5) = -625 + 1\\,125 - 375 + 1\\,540 = 1\\,665$. Le rythme le plus élevé est de **1 665 objets par heure**."
+      ],
+      "hint": "Écris d'abord le rythme total des deux salles."
+    },
+    {
+      "key": "q4",
+      "skill_id": "N020",
+      "statement": "Une nouvelle machine accepte seulement les colis « maxi » dont la longueur est comprise entre 80 cm et 180 cm. Quel est l'écart, en litres, entre le plus grand et le plus petit volume possibles pour ces colis ?",
+      "type": "numerique",
+      "answer": {
+        "value": 88,
+        "unit": "L",
+        "accepted": [
+          "88 dm³",
+          "88 litres"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le tour d'un bout mesure $4x$ : la longueur est $300 - 4x$, et le volume $V(x) = x^2(300 - 4x) = 300x^2 - 4x^3$.",
+        "Longueur de 180 cm : $300 - 4x = 180$ donne $x = 30$. Longueur de 80 cm : $300 - 4x = 80$ donne $x = 55$. Donc $x$ varie de 30 à 55.",
+        "$V'(x) = 600x - 12x^2 = 12x(50 - x)$ : positif pour $x$ entre 30 et 50, négatif pour $x$ entre 50 et 55. $V$ croît, puis décroît.",
+        "$V(30) = 900 \\times 180 = 162\\,000$ ; $V(50) = 2\\,500 \\times 100 = 250\\,000$ ; $V(55) = 3\\,025 \\times 80 = 242\\,000$, en cm³.",
+        "Le plus grand volume est 250 L et le plus petit 162 L : $250 - 162 = 88$. L'écart est de **88 L**."
+      ],
+      "hint": "Entre quelles valeurs le côté $x$ peut-il varier ? Dresse ensuite le tableau de variations du volume."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Nombre dérivé en un extrémum, tangente à la courbe représentative."
+}
