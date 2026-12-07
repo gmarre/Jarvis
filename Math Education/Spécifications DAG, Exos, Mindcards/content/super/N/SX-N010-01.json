@@ -1,0 +1,97 @@
+{
+  "id": "SX-N010-01",
+  "skill_id": "N010",
+  "skill_ids": [
+    "N010",
+    "E038",
+    "G064"
+  ],
+  "school_level": "1ere",
+  "title": "L'horizon vu du ciel",
+  "contexte": "Un hélicoptère de 11 m de long photographie une région plate. Il monte à la verticale depuis le sol, à la vitesse constante de 2,5 m/s, jusqu'à 600 m d'altitude. Il prend sa première photo à 400 m d'altitude.\n\nPour une altitude de $x$ mètres, avec $x$ compris entre 50 et 600 :\n\n- l'horizon, c'est-à-dire le point du sol le plus éloigné que l'on peut voir, est à $D(x) = 3\\,600\\sqrt{x}$ **mètres** de l'hélicoptère ;\n- sur une photo du sol, un terrain de football occupe $S(x) = \\dfrac{6 \\times 10^{10}}{x^2}$ pixels.\n\nCalculatrice permise, en degrés.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E038",
+      "statement": "Sur un tirage de la première photo, un terrain de football long de 105 m mesure 8,4 cm. Un étang y mesure 5,2 cm de long. Quelle est la longueur réelle de l'étang, en mètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 65,
+        "unit": "m"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le terrain donne l'échelle : 8,4 cm représentent 105 m, donc 1 cm représente $105 \\div 8{,}4 = 12{,}5$ m.",
+        "$5{,}2 \\times 12{,}5 = 65$ : l'étang mesure **65 m** de long."
+      ],
+      "hint": "Combien de mètres représente 1 cm du tirage ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "G064",
+      "statement": "De l'endroit où il prend la première photo, le pilote voit un château et une gare, tous deux droit devant lui. La direction du château fait un angle de 28° avec l'horizontale, celle de la gare un angle de 17°. Quelle distance sépare le château de la gare, au mètre près ?",
+      "type": "numerique",
+      "answer": {
+        "value": 556,
+        "unit": "m",
+        "tolerance": 0.5
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'hélicoptère, le point du sol situé juste en dessous et le château forment un triangle rectangle. L'angle au château mesure aussi 28° (angles alternes-internes) : le château est à $\\dfrac{400}{\\tan(28°)} \\approx 752{,}3$ m du point situé sous l'hélicoptère.",
+        "De même, la gare est à $\\dfrac{400}{\\tan(17°)} \\approx 1\\,308{,}3$ m de ce point.",
+        "$1\\,308{,}3 - 752{,}3 = 556$ : le château et la gare sont à **556 m** l'un de l'autre."
+      ],
+      "hint": "Calcule d'abord à quelle distance se trouve chacun, au sol, du point situé sous l'hélicoptère."
+    },
+    {
+      "key": "q3",
+      "skill_id": "N010",
+      "statement": "À 400 m d'altitude, combien de pixels un terrain de football perd-il environ quand l'hélicoptère monte d'un mètre ? Utilise un nombre dérivé.",
+      "type": "numerique",
+      "answer": {
+        "value": 1875,
+        "unit": "pixels",
+        "accepted": [
+          "-1875",
+          "-1875 pixels",
+          "1875 px",
+          "-1875 px",
+          "1875 px/m",
+          "1875 pixels/m",
+          "1875 pixels par mètre",
+          "-1875 pixels par mètre"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "$S(x) = 6 \\times 10^{10} \\times x^{-2}$, et la dérivée de $x \\mapsto x^{-2}$ est $x \\mapsto -2x^{-3}$. Donc $S'(x) = -\\dfrac{12 \\times 10^{10}}{x^3}$.",
+        "$400^3 = 64\\,000\\,000 = 6{,}4 \\times 10^7$, donc $S'(400) = -\\dfrac{12 \\times 10^{10}}{6{,}4 \\times 10^7} = -1\\,875$.",
+        "Quand l'hélicoptère monte d'un mètre, le terrain perd environ **1 875 pixels**. Erreur à éviter : garder l'exposant 2 au dénominateur de la dérivée."
+      ],
+      "hint": "Écris $S(x)$ avec une puissance de $x$ d'exposant négatif, puis dérive."
+    },
+    {
+      "key": "q4",
+      "skill_id": "N010",
+      "statement": "Pendant la montée, l'horizon s'éloigne de l'hélicoptère. À quelle vitesse s'en éloigne-t-il 90 secondes après le départ, en km/h ? Utilise un nombre dérivé.",
+      "type": "numerique",
+      "answer": {
+        "value": 1080,
+        "unit": "km/h"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Au bout de 90 s, l'hélicoptère est à $2{,}5 \\times 90 = 225$ m d'altitude.",
+        "$D'(x) = 3\\,600 \\times \\dfrac{1}{2\\sqrt{x}} = \\dfrac{1\\,800}{\\sqrt{x}}$, donc $D'(225) = \\dfrac{1\\,800}{15} = 120$ : à cette altitude, l'horizon s'éloigne de 120 m par mètre de montée.",
+        "L'hélicoptère monte de 2,5 m par seconde : l'horizon s'éloigne de $2{,}5 \\times 120 = 300$ m par seconde.",
+        "$300 \\times 3{,}6 = 1\\,080$ : l'horizon s'éloigne à **1 080 km/h**. Erreur à éviter : diviser $D(225)$ par 90 s, ce qui donne une vitesse moyenne."
+      ],
+      "hint": "$D'(x)$ dit de combien de mètres l'horizon s'éloigne par mètre de montée. Et par seconde ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Fonction dérivée des fonctions carré, cube, inverse, racine carrée."
+}

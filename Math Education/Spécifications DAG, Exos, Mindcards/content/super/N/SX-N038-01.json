@@ -1,0 +1,117 @@
+{
+  "id": "SX-N038-01",
+  "skill_id": "N038",
+  "skill_ids": [
+    "N038",
+    "P034",
+    "E039"
+  ],
+  "school_level": "1ere",
+  "title": "Le château d'eau",
+  "contexte": "Un château d'eau alimente une ville. Son réservoir est un cylindre de 12 m de diamètre intérieur. On l'étudie un jour de semaine, de 4 h à 13 h. On note $t$ le nombre d'heures écoulées depuis 4 h, avec $t$ compris entre 0 et 9.\n\n- Depuis 4 h, les pompes ont envoyé $A(t) = 120t$ m³ d'eau dans le réservoir.\n- Depuis 4 h, la ville a consommé $B(t) = -2t^3 + 30t^2 + 43{,}5t$ m³ d'eau, prise dans le réservoir.\n\nLe volume d'eau dans le réservoir est donc le volume présent à 4 h, plus $A(t)$, moins $B(t)$.\n\nPour les pompiers, le réservoir doit toujours contenir au moins 150 m³ d'eau : c'est la réserve d'incendie. Le château d'eau mesure 35 m de haut. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P034",
+      "statement": "Quelle hauteur d'eau la réserve d'incendie occupe-t-elle dans le réservoir, en mètres ? Arrondis au centième.",
+      "type": "numerique",
+      "answer": {
+        "value": 1.33,
+        "unit": "m",
+        "tolerance": 0.005,
+        "accepted": [
+          "1 m 33",
+          "133 cm"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le rayon est de 6 m : l'aire du fond est $\\pi \\times 6^2 = 36\\pi$, environ 113,1 m².",
+        "Hauteur : $\\dfrac{150}{36\\pi} \\approx 1{,}33$, soit environ **1,33 m**. Erreur à éviter : prendre 12 m pour rayon."
+      ],
+      "hint": "Quelle est l'aire du fond du réservoir ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E039",
+      "statement": "Ce jour-là, 54 % de l'eau consommée par la ville l'a été entre 4 h et 13 h. Combien de m³ d'eau la ville a-t-elle consommés dans toute la journée ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2525,
+        "unit": "m³",
+        "accepted": [
+          "2 525 m3"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "À 13 h, $t = 9$ : $B(9) = -2 \\times 729 + 30 \\times 81 + 43{,}5 \\times 9 = -1\\,458 + 2\\,430 + 391{,}5 = 1\\,363{,}5$ m³.",
+        "1 363,5 m³ représentent 54 % du total : $1\\,363{,}5 \\div 0{,}54 = 2\\,525$. La ville a consommé **2 525 m³**."
+      ],
+      "hint": "Combien d'eau la ville a-t-elle consommée entre 4 h et 13 h ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N038",
+      "statement": "La ville étudie des pompes plus puissantes : depuis 4 h, elles auraient envoyé $193{,}5t$ m³. La consommation serait la même. On appelle « différence » l'eau envoyée moins l'eau consommée depuis 4 h. Quelle phrase sur le volume d'eau dans le réservoir, entre 4 h et 13 h, est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il serait le plus bas à 9 h, car la dérivée de la différence s'annule en 5.",
+          "misconception": "L'élève croit qu'une dérivée qui s'annule donne toujours un minimum : ici, elle ne change pas de signe."
+        },
+        {
+          "key": "b",
+          "text": "Il serait le plus haut à 9 h, car la dérivée de la différence s'annule en 5.",
+          "misconception": "L'élève croit qu'une dérivée qui s'annule donne toujours un maximum : ici, elle ne change pas de signe, et le volume augmente encore après 9 h."
+        },
+        {
+          "key": "c",
+          "text": "Il ne passerait jamais sous le volume de 4 h, car la différence est croissante.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Il passerait sous le volume de 4 h vers 9 h, car la ville consomme alors le plus.",
+          "misconception": "L'élève regarde la consommation seule : même à 9 h, quand elle est la plus forte, les pompes la compensent."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "On note $d(t) = 193{,}5t - B(t) = 2t^3 - 30t^2 + 150t$ la différence.",
+        "$d'(t) = 6t^2 - 60t + 150 = 6(t^2 - 10t + 25) = 6(t - 5)^2$. Cette dérivée est positive, et ne s'annule qu'en 5 : $d$ est strictement croissante sur $[0 ; 9]$.",
+        "Donc $d(t) \\geqslant d(0) = 0$ : le volume ne passerait jamais sous celui de 4 h. Réponse **c**."
+      ],
+      "hint": "Écris la différence en fonction de $t$, puis étudie ses variations."
+    },
+    {
+      "key": "q4",
+      "skill_id": "N038",
+      "statement": "On revient aux pompes actuelles. Quel volume d'eau, au minimum, le réservoir doit-il contenir à 4 h pour garder sa réserve d'incendie jusqu'à 13 h, en m³ ? On donne : $t^2 - 10t + 12{,}75 = (t - 1{,}5)(t - 8{,}5)$.",
+      "type": "numerique",
+      "answer": {
+        "value": 439,
+        "unit": "m³",
+        "accepted": [
+          "439 m3"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On note $d(t) = A(t) - B(t) = 2t^3 - 30t^2 + 76{,}5t$, et $V$ le volume à 4 h. Il faut $V + d(t) \\geqslant 150$ pour tout $t$ de $[0 ; 9]$ : on cherche le minimum de $d$.",
+        "$d'(t) = 6t^2 - 60t + 76{,}5 = 6(t^2 - 10t + 12{,}75) = 6(t - 1{,}5)(t - 8{,}5)$.",
+        "$d'(t)$ est positive sur $[0 ; 1{,}5]$, négative sur $[1{,}5 ; 8{,}5]$, positive sur $[8{,}5 ; 9]$ : $d$ croît, décroît, puis croît. Son minimum est le plus petit des nombres $d(0) = 0$ et $d(8{,}5) = 1\\,228{,}25 - 2\\,167{,}5 + 650{,}25 = -289$ : c'est $-289$.",
+        "Il faut $V - 289 \\geqslant 150$, soit $V \\geqslant 439$ : au moins **439 m³** à 4 h. Erreur à éviter : calculer $d$ seulement aux heures entières, car le minimum est atteint à 12 h 30."
+      ],
+      "hint": "À quel moment le réservoir contient-il le moins d'eau ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Exploiter les variations d’une fonction pour établir une inégalité. Étudier la position relative de deux courbes représentatives."
+}

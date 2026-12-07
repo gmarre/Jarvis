@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 609
+    "total_super": 616
   },
   "super": [
     {
@@ -65640,6 +65640,326 @@
       "programme_ref": "Fonction dérivable sur un intervalle. Fonction dérivée."
     },
     {
+      "id": "SX-N010-01",
+      "skill_id": "N010",
+      "skill_ids": [
+        "N010",
+        "E038",
+        "G064"
+      ],
+      "school_level": "1ere",
+      "title": "L'horizon vu du ciel",
+      "contexte": "Un hélicoptère de 11 m de long photographie une région plate. Il monte à la verticale depuis le sol, à la vitesse constante de 2,5 m/s, jusqu'à 600 m d'altitude. Il prend sa première photo à 400 m d'altitude.\n\nPour une altitude de $x$ mètres, avec $x$ compris entre 50 et 600 :\n\n- l'horizon, c'est-à-dire le point du sol le plus éloigné que l'on peut voir, est à $D(x) = 3\\,600\\sqrt{x}$ **mètres** de l'hélicoptère ;\n- sur une photo du sol, un terrain de football occupe $S(x) = \\dfrac{6 \\times 10^{10}}{x^2}$ pixels.\n\nCalculatrice permise, en degrés.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E038",
+          "statement": "Sur un tirage de la première photo, un terrain de football long de 105 m mesure 8,4 cm. Un étang y mesure 5,2 cm de long. Quelle est la longueur réelle de l'étang, en mètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 65,
+            "unit": "m"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le terrain donne l'échelle : 8,4 cm représentent 105 m, donc 1 cm représente $105 \\div 8{,}4 = 12{,}5$ m.",
+            "$5{,}2 \\times 12{,}5 = 65$ : l'étang mesure **65 m** de long."
+          ],
+          "hint": "Combien de mètres représente 1 cm du tirage ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "G064",
+          "statement": "De l'endroit où il prend la première photo, le pilote voit un château et une gare, tous deux droit devant lui. La direction du château fait un angle de 28° avec l'horizontale, celle de la gare un angle de 17°. Quelle distance sépare le château de la gare, au mètre près ?",
+          "type": "numerique",
+          "answer": {
+            "value": 556,
+            "unit": "m",
+            "tolerance": 0.5
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'hélicoptère, le point du sol situé juste en dessous et le château forment un triangle rectangle. L'angle au château mesure aussi 28° (angles alternes-internes) : le château est à $\\dfrac{400}{\\tan(28°)} \\approx 752{,}3$ m du point situé sous l'hélicoptère.",
+            "De même, la gare est à $\\dfrac{400}{\\tan(17°)} \\approx 1\\,308{,}3$ m de ce point.",
+            "$1\\,308{,}3 - 752{,}3 = 556$ : le château et la gare sont à **556 m** l'un de l'autre."
+          ],
+          "hint": "Calcule d'abord à quelle distance se trouve chacun, au sol, du point situé sous l'hélicoptère."
+        },
+        {
+          "key": "q3",
+          "skill_id": "N010",
+          "statement": "À 400 m d'altitude, combien de pixels un terrain de football perd-il environ quand l'hélicoptère monte d'un mètre ? Utilise un nombre dérivé.",
+          "type": "numerique",
+          "answer": {
+            "value": 1875,
+            "unit": "pixels",
+            "accepted": [
+              "-1875",
+              "-1875 pixels",
+              "1875 px",
+              "-1875 px",
+              "1875 px/m",
+              "1875 pixels/m",
+              "1875 pixels par mètre",
+              "-1875 pixels par mètre"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "$S(x) = 6 \\times 10^{10} \\times x^{-2}$, et la dérivée de $x \\mapsto x^{-2}$ est $x \\mapsto -2x^{-3}$. Donc $S'(x) = -\\dfrac{12 \\times 10^{10}}{x^3}$.",
+            "$400^3 = 64\\,000\\,000 = 6{,}4 \\times 10^7$, donc $S'(400) = -\\dfrac{12 \\times 10^{10}}{6{,}4 \\times 10^7} = -1\\,875$.",
+            "Quand l'hélicoptère monte d'un mètre, le terrain perd environ **1 875 pixels**. Erreur à éviter : garder l'exposant 2 au dénominateur de la dérivée."
+          ],
+          "hint": "Écris $S(x)$ avec une puissance de $x$ d'exposant négatif, puis dérive."
+        },
+        {
+          "key": "q4",
+          "skill_id": "N010",
+          "statement": "Pendant la montée, l'horizon s'éloigne de l'hélicoptère. À quelle vitesse s'en éloigne-t-il 90 secondes après le départ, en km/h ? Utilise un nombre dérivé.",
+          "type": "numerique",
+          "answer": {
+            "value": 1080,
+            "unit": "km/h"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Au bout de 90 s, l'hélicoptère est à $2{,}5 \\times 90 = 225$ m d'altitude.",
+            "$D'(x) = 3\\,600 \\times \\dfrac{1}{2\\sqrt{x}} = \\dfrac{1\\,800}{\\sqrt{x}}$, donc $D'(225) = \\dfrac{1\\,800}{15} = 120$ : à cette altitude, l'horizon s'éloigne de 120 m par mètre de montée.",
+            "L'hélicoptère monte de 2,5 m par seconde : l'horizon s'éloigne de $2{,}5 \\times 120 = 300$ m par seconde.",
+            "$300 \\times 3{,}6 = 1\\,080$ : l'horizon s'éloigne à **1 080 km/h**. Erreur à éviter : diviser $D(225)$ par 90 s, ce qui donne une vitesse moyenne."
+          ],
+          "hint": "$D'(x)$ dit de combien de mètres l'horizon s'éloigne par mètre de montée. Et par seconde ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Fonction dérivée des fonctions carré, cube, inverse, racine carrée."
+    },
+    {
+      "id": "SX-N011-01",
+      "skill_id": "N011",
+      "skill_ids": [
+        "N011",
+        "P037",
+        "E005"
+      ],
+      "school_level": "1ere",
+      "title": "Le saut en parachute",
+      "contexte": "Chloé saute d'un avion à 4 000 m d'altitude. Elle ouvre son parachute à 1 200 m d'altitude, puis descend à la vitesse constante de 5 m/s jusqu'au sol, qui est à l'altitude 0.\n\nTant que son parachute est fermé, sa vitesse au bout de $t$ secondes de chute est, en mètres par seconde :\n\n$v(t) = 54(1 - e^{-0{,}18t})$\n\nL'**accélération** est le rythme auquel la vitesse augmente : à l'instant $t$, c'est $v'(t)$, en m/s par seconde.\n\nHugo saute du même avion, la tête en bas pour aller plus vite. Tant que son parachute est fermé, sa vitesse est $w(t) = 81(1 - e^{-kt})$, en mètres par seconde, où $k$ est un réel strictement positif.\n\nChloé pèse 58 kg. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P037",
+          "statement": "Pendant toute la descente sous son parachute ouvert, le vent pousse Chloé à l'horizontale, à 27 km/h. De combien de mètres se déplace-t-elle à l'horizontale pendant cette descente ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1800,
+            "unit": "m",
+            "accepted": [
+              "1,8 km"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Elle descend de 1 200 m à 5 m/s : cela dure $1\\,200 \\div 5 = 240$ s.",
+            "27 km/h, c'est 27 000 m en 3 600 s, soit 7,5 m/s.",
+            "$240 \\times 7{,}5 = 1\\,800$ : elle se déplace de **1 800 m**."
+          ],
+          "hint": "Combien de temps dure la descente sous le parachute ouvert ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E005",
+          "statement": "Pour que chacun descende à 5 m/s sous son parachute, l'aire de la voile doit être proportionnelle à la masse totale, équipement compris. Hugo pèse 79 kg. Chloé et lui portent chacun 12 kg d'équipement. La voile de Chloé a une aire de 21 m². Quelle doit être l'aire de la voile de Hugo, en m² ?",
+          "type": "numerique",
+          "answer": {
+            "value": 27.3,
+            "unit": "m²",
+            "accepted": [
+              "27,3 m2"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Avec l'équipement, la masse totale est de $58 + 12 = 70$ kg pour Chloé et de $79 + 12 = 91$ kg pour Hugo.",
+            "Pour 1 kg, il faut $21 \\div 70 = 0{,}3$ m² de voile.",
+            "$91 \\times 0{,}3 = 27{,}3$ : la voile de Hugo doit mesurer **27,3 m²**."
+          ],
+          "hint": "Quelle est la masse totale de chacun ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "N011",
+          "statement": "Pendant sa chute, parachute fermé, Chloé atteint très vite la vitesse à laquelle elle descendra plus tard, sous son parachute ouvert. Quelle est son accélération à ce moment-là, en m/s par seconde ? Donne la valeur exacte.",
+          "type": "numerique",
+          "answer": {
+            "value": 8.82,
+            "unit": "m/s par seconde",
+            "accepted": [
+              "8,82 m/s²",
+              "8,82 m/s2",
+              "8,82 m/s^2",
+              "8,82 m/s/s",
+              "8,82 m.s-2",
+              "8,82 m.s^-2",
+              "8,82 m·s⁻²",
+              "8,82 m/s par s",
+              "8,82 m.s⁻²"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "$v(t) = 54 - 54e^{-0{,}18t}$, donc $v'(t) = -54 \\times (-0{,}18)e^{-0{,}18t} = 9{,}72e^{-0{,}18t}$.",
+            "Sous son parachute ouvert, Chloé descend à 5 m/s. Quand $v(t) = 5$, on a $54e^{-0{,}18t} = 54 - 5 = 49$, donc $e^{-0{,}18t} = \\dfrac{49}{54}$. Il n'y a pas besoin de connaître $t$.",
+            "L'accélération est alors $9{,}72 \\times \\dfrac{49}{54} = 8{,}82$, soit **8,82 m/s par seconde**."
+          ],
+          "hint": "Quand la vitesse est de 5 m/s, que vaut $e^{-0{,}18t}$ ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "N011",
+          "statement": "Au tout début du saut, à l'instant $t = 0$, Hugo a la même accélération que Chloé. Quelle est la vitesse de Hugo au bout de 6 secondes, en km/h ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 150,
+            "unit": "km/h",
+            "tolerance": 0.5
+          },
+          "points": 4,
+          "solution_steps": [
+            "Pour Chloé, $v'(t) = 9{,}72e^{-0{,}18t}$, donc $v'(0) = 9{,}72$.",
+            "Pour Hugo, $w(t) = 81 - 81e^{-kt}$, donc $w'(t) = 81ke^{-kt}$ et $w'(0) = 81k$. L'égalité $81k = 9{,}72$ donne $k = 0{,}12$.",
+            "Au bout de 6 s : $w(6) = 81(1 - e^{-0{,}12 \\times 6}) = 81(1 - e^{-0{,}72}) \\approx 41{,}57$ m/s.",
+            "$41{,}57 \\times 3{,}6 \\approx 149{,}7$ : Hugo tombe à environ **150 km/h**."
+          ],
+          "hint": "Exprime l'accélération de Hugo à l'instant 0 en fonction de $k$."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Pour a réel, dérivée de la fonction t ↦ eat."
+    },
+    {
+      "id": "SX-N016-01",
+      "skill_id": "N016",
+      "skill_ids": [
+        "N016",
+        "K044",
+        "E013"
+      ],
+      "school_level": "1ere",
+      "title": "Les médecins de la vallée",
+      "contexte": "Au 1er janvier 2026, une vallée compte 24 000 habitants et 20 médecins généralistes. De nouveaux habitants s'y installent, mais les médecins qui partent à la retraite ne sont pas tous remplacés.\n\nUne étude donne des prévisions jusqu'en 2046. Au bout de $t$ années après le 1er janvier 2026, avec $t$ compris entre 0 et 20 :\n\n- le nombre d'habitants est $P(t) = 24\\,000 + 300t$ ;\n- le nombre de médecins est $M(t) = 20 - 0{,}5t$ (un médecin à mi-temps compte pour 0,5) ;\n- un médecin à plein temps travaille $H(t) = 48 - 0{,}2t$ heures par semaine.\n\nL'hôpital le plus proche est à 35 km. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K044",
+          "statement": "Au 1er janvier 2026, les médecins de la vallée travaillent tous à plein temps et ont 49 ans en moyenne. Les 5 plus âgés ont 61 ans en moyenne. Quel est l'âge moyen des autres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 45,
+            "unit": "ans"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Somme des âges des 20 médecins : $20 \\times 49 = 980$. Somme des âges des 5 plus âgés : $5 \\times 61 = 305$.",
+            "Il reste $20 - 5 = 15$ médecins, et la somme de leurs âges est $980 - 305 = 675$.",
+            "$675 \\div 15 = 45$ : les autres ont **45 ans** en moyenne."
+          ],
+          "hint": "Quelle est la somme des âges de tous les médecins ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E013",
+          "statement": "En 2010, la vallée comptait 22 500 habitants et 24 médecins. De quel pourcentage le nombre d'habitants par médecin a-t-il augmenté entre 2010 et le 1er janvier 2026 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 28,
+            "unit": "%",
+            "accepted": [
+              "+28 %",
+              "0,28",
+              "28 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "En 2010, il y avait $22\\,500 \\div 24 = 937{,}5$ habitants par médecin. Au 1er janvier 2026, il y en a $24\\,000 \\div 20 = 1\\,200$.",
+            "$1\\,200 \\div 937{,}5 = 1{,}28$ : le nombre d'habitants par médecin a augmenté de **28 %**."
+          ],
+          "hint": "Combien d'habitants y avait-il pour un médecin en 2010 ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "N016",
+          "statement": "On s'intéresse au nombre total d'heures que les médecins de la vallée travaillent chaque semaine. D'après l'étude, à quel rythme ce total baissera-t-il au 1er janvier 2031, en heures par an ? Utilise un nombre dérivé.",
+          "type": "numerique",
+          "answer": {
+            "value": 27,
+            "unit": "heures par an",
+            "accepted": [
+              "27 heures",
+              "27 h",
+              "27 h/an",
+              "27 h par an",
+              "27 heures par semaine par an",
+              "-27",
+              "-27 heures par an",
+              "-27 h/an",
+              "-27 h par an",
+              "-27 heures",
+              "-27 h"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le total d'heures par semaine est $T(t) = M(t) \\times H(t) = (20 - 0{,}5t)(48 - 0{,}2t)$.",
+            "C'est un produit : $T'(t) = M'(t)H(t) + M(t)H'(t) = -0{,}5(48 - 0{,}2t) - 0{,}2(20 - 0{,}5t)$.",
+            "Au 1er janvier 2031, $t = 5$ : $T'(5) = -0{,}5 \\times 47 - 0{,}2 \\times 17{,}5 = -23{,}5 - 3{,}5 = -27$.",
+            "Le total baissera au rythme de **27 heures par an**. Erreur à éviter : multiplier les deux dérivées entre elles."
+          ],
+          "hint": "Comment obtient-on le total d'heures à partir de $M(t)$ et de $H(t)$ ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "N016",
+          "statement": "D'après l'étude, au 1er janvier de quelle année le nombre d'habitants par médecin augmentera-t-il au rythme de 125 par an ?",
+          "type": "texte",
+          "answer": {
+            "value": "2042",
+            "accepted": [
+              "en 2042",
+              "1er janvier 2042",
+              "le 1er janvier 2042",
+              "au 1er janvier 2042",
+              "l'année 2042",
+              "année 2042",
+              "2 042",
+              "01/01/2042",
+              "1/1/2042",
+              "le 1 janvier 2042",
+              "1 janvier 2042"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le nombre d'habitants par médecin est $R(t) = \\dfrac{P(t)}{M(t)} = \\dfrac{24\\,000 + 300t}{20 - 0{,}5t}$. Le rythme cherché est $R'(t)$.",
+            "Dérivée d'un quotient : $R'(t) = \\dfrac{300(20 - 0{,}5t) - (24\\,000 + 300t) \\times (-0{,}5)}{(20 - 0{,}5t)^2}$.",
+            "Le numérateur vaut $6\\,000 - 150t + 12\\,000 + 150t = 18\\,000$, donc $R'(t) = \\dfrac{18\\,000}{(20 - 0{,}5t)^2}$.",
+            "$R'(t) = 125$ donne $(20 - 0{,}5t)^2 = 18\\,000 \\div 125 = 144$. Le nombre de médecins est positif : $20 - 0{,}5t = 12$, donc $t = 16$.",
+            "$2026 + 16 = 2042$ : ce sera au 1er janvier **2042**."
+          ],
+          "hint": "Écris le nombre d'habitants par médecin en fonction de $t$. Que représente sa dérivée ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Opérations sur les fonctions dérivables : somme, produit, inverse, quotient."
+    },
+    {
       "id": "SX-N019-01",
       "skill_id": "N019",
       "skill_ids": [
@@ -66051,6 +66371,335 @@
       "programme_ref": "Approximation linéaire : fonction affine tangente"
     },
     {
+      "id": "SX-N038-01",
+      "skill_id": "N038",
+      "skill_ids": [
+        "N038",
+        "P034",
+        "E039"
+      ],
+      "school_level": "1ere",
+      "title": "Le château d'eau",
+      "contexte": "Un château d'eau alimente une ville. Son réservoir est un cylindre de 12 m de diamètre intérieur. On l'étudie un jour de semaine, de 4 h à 13 h. On note $t$ le nombre d'heures écoulées depuis 4 h, avec $t$ compris entre 0 et 9.\n\n- Depuis 4 h, les pompes ont envoyé $A(t) = 120t$ m³ d'eau dans le réservoir.\n- Depuis 4 h, la ville a consommé $B(t) = -2t^3 + 30t^2 + 43{,}5t$ m³ d'eau, prise dans le réservoir.\n\nLe volume d'eau dans le réservoir est donc le volume présent à 4 h, plus $A(t)$, moins $B(t)$.\n\nPour les pompiers, le réservoir doit toujours contenir au moins 150 m³ d'eau : c'est la réserve d'incendie. Le château d'eau mesure 35 m de haut. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P034",
+          "statement": "Quelle hauteur d'eau la réserve d'incendie occupe-t-elle dans le réservoir, en mètres ? Arrondis au centième.",
+          "type": "numerique",
+          "answer": {
+            "value": 1.33,
+            "unit": "m",
+            "tolerance": 0.005,
+            "accepted": [
+              "1 m 33",
+              "133 cm"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le rayon est de 6 m : l'aire du fond est $\\pi \\times 6^2 = 36\\pi$, environ 113,1 m².",
+            "Hauteur : $\\dfrac{150}{36\\pi} \\approx 1{,}33$, soit environ **1,33 m**. Erreur à éviter : prendre 12 m pour rayon."
+          ],
+          "hint": "Quelle est l'aire du fond du réservoir ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E039",
+          "statement": "Ce jour-là, 54 % de l'eau consommée par la ville l'a été entre 4 h et 13 h. Combien de m³ d'eau la ville a-t-elle consommés dans toute la journée ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2525,
+            "unit": "m³",
+            "accepted": [
+              "2 525 m3"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "À 13 h, $t = 9$ : $B(9) = -2 \\times 729 + 30 \\times 81 + 43{,}5 \\times 9 = -1\\,458 + 2\\,430 + 391{,}5 = 1\\,363{,}5$ m³.",
+            "1 363,5 m³ représentent 54 % du total : $1\\,363{,}5 \\div 0{,}54 = 2\\,525$. La ville a consommé **2 525 m³**."
+          ],
+          "hint": "Combien d'eau la ville a-t-elle consommée entre 4 h et 13 h ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "N038",
+          "statement": "La ville étudie des pompes plus puissantes : depuis 4 h, elles auraient envoyé $193{,}5t$ m³. La consommation serait la même. On appelle « différence » l'eau envoyée moins l'eau consommée depuis 4 h. Quelle phrase sur le volume d'eau dans le réservoir, entre 4 h et 13 h, est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Il serait le plus bas à 9 h, car la dérivée de la différence s'annule en 5.",
+              "misconception": "L'élève croit qu'une dérivée qui s'annule donne toujours un minimum : ici, elle ne change pas de signe."
+            },
+            {
+              "key": "b",
+              "text": "Il serait le plus haut à 9 h, car la dérivée de la différence s'annule en 5.",
+              "misconception": "L'élève croit qu'une dérivée qui s'annule donne toujours un maximum : ici, elle ne change pas de signe, et le volume augmente encore après 9 h."
+            },
+            {
+              "key": "c",
+              "text": "Il ne passerait jamais sous le volume de 4 h, car la différence est croissante.",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Il passerait sous le volume de 4 h vers 9 h, car la ville consomme alors le plus.",
+              "misconception": "L'élève regarde la consommation seule : même à 9 h, quand elle est la plus forte, les pompes la compensent."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 3,
+          "solution_steps": [
+            "On note $d(t) = 193{,}5t - B(t) = 2t^3 - 30t^2 + 150t$ la différence.",
+            "$d'(t) = 6t^2 - 60t + 150 = 6(t^2 - 10t + 25) = 6(t - 5)^2$. Cette dérivée est positive, et ne s'annule qu'en 5 : $d$ est strictement croissante sur $[0 ; 9]$.",
+            "Donc $d(t) \\geqslant d(0) = 0$ : le volume ne passerait jamais sous celui de 4 h. Réponse **c**."
+          ],
+          "hint": "Écris la différence en fonction de $t$, puis étudie ses variations."
+        },
+        {
+          "key": "q4",
+          "skill_id": "N038",
+          "statement": "On revient aux pompes actuelles. Quel volume d'eau, au minimum, le réservoir doit-il contenir à 4 h pour garder sa réserve d'incendie jusqu'à 13 h, en m³ ? On donne : $t^2 - 10t + 12{,}75 = (t - 1{,}5)(t - 8{,}5)$.",
+          "type": "numerique",
+          "answer": {
+            "value": 439,
+            "unit": "m³",
+            "accepted": [
+              "439 m3"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On note $d(t) = A(t) - B(t) = 2t^3 - 30t^2 + 76{,}5t$, et $V$ le volume à 4 h. Il faut $V + d(t) \\geqslant 150$ pour tout $t$ de $[0 ; 9]$ : on cherche le minimum de $d$.",
+            "$d'(t) = 6t^2 - 60t + 76{,}5 = 6(t^2 - 10t + 12{,}75) = 6(t - 1{,}5)(t - 8{,}5)$.",
+            "$d'(t)$ est positive sur $[0 ; 1{,}5]$, négative sur $[1{,}5 ; 8{,}5]$, positive sur $[8{,}5 ; 9]$ : $d$ croît, décroît, puis croît. Son minimum est le plus petit des nombres $d(0) = 0$ et $d(8{,}5) = 1\\,228{,}25 - 2\\,167{,}5 + 650{,}25 = -289$ : c'est $-289$.",
+            "Il faut $V - 289 \\geqslant 150$, soit $V \\geqslant 439$ : au moins **439 m³** à 4 h. Erreur à éviter : calculer $d$ seulement aux heures entières, car le minimum est atteint à 12 h 30."
+          ],
+          "hint": "À quel moment le réservoir contient-il le moins d'eau ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Exploiter les variations d’une fonction pour établir une inégalité. Étudier la position relative de deux courbes représentatives."
+    },
+    {
+      "id": "SX-N039-01",
+      "skill_id": "N039",
+      "skill_ids": [
+        "N039",
+        "J005",
+        "E036"
+      ],
+      "school_level": "1ere",
+      "title": "Vers le sommet de l'Everest",
+      "contexte": "Des alpinistes montent vers le sommet de l'Everest, à 8,85 km d'altitude. Plus ils montent, plus la pression de l'air baisse, et plus il est difficile de respirer. La pression se mesure en hectopascals (hPa).\n\nUn jour donné, la pression à $z$ km d'altitude, avec $z$ compris entre 5 et 9, est égale à $Ce^{-kz}$, où $C$ et $k$ sont deux réels strictement positifs. Leurs valeurs changent avec la météo.\n\nCe matin, les alpinistes ont mesuré :\n\n- 520 hPa au camp de base, à 5,25 km d'altitude ;\n- 376 hPa à un camp d'altitude, à 7,65 km.\n\nL'expédition dure 55 jours. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "J005",
+          "statement": "Entre le camp de base et le sommet, la température à laquelle l'eau bout est une fonction affine de l'altitude. L'eau bout à 83 °C au camp de base et à 70,4 °C au sommet. À quelle température bout-elle au camp d'altitude ?",
+          "type": "numerique",
+          "answer": {
+            "value": 74.6,
+            "unit": "°C",
+            "accepted": [
+              "74,6 degrés"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Du camp de base au sommet, on monte de $8{,}85 - 5{,}25 = 3{,}6$ km, et la température d'ébullition baisse de $83 - 70{,}4 = 12{,}6$ °C.",
+            "$12{,}6 \\div 3{,}6 = 3{,}5$ : elle baisse de 3,5 °C par kilomètre.",
+            "Du camp de base au camp d'altitude, on monte de $7{,}65 - 5{,}25 = 2{,}4$ km. $83 - 2{,}4 \\times 3{,}5 = 83 - 8{,}4 = 74{,}6$ : au camp d'altitude, l'eau bout à **74,6 °C**."
+          ],
+          "hint": "De combien de degrés la température d'ébullition baisse-t-elle quand on monte d'un kilomètre ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E036",
+          "statement": "Dans l'air, chaque gaz fournit une part de la pression égale à sa part dans l'air. Au camp d'altitude, une alpiniste met un masque qui ajoute de l'oxygène à l'air qu'elle respire, sans changer la pression. L'oxygène fournit alors 126,9 hPa. Quel est le pourcentage d'oxygène dans l'air qu'elle respire ?",
+          "type": "numerique",
+          "answer": {
+            "value": 33.75,
+            "unit": "%",
+            "accepted": [
+              "0,3375",
+              "33,75 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Au camp d'altitude, la pression de l'air est de 376 hPa.",
+            "L'oxygène fournit 126,9 hPa sur 376 : $126{,}9 \\div 376 = 0{,}3375$. L'air qu'elle respire contient **33,75 %** d'oxygène."
+          ],
+          "hint": "Quelle est la pression de l'air au camp d'altitude ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "N039",
+          "statement": "Un autre jour, $k = 0{,}125$, et $C$ n'est pas connu. Ce jour-là, par quel nombre la pression est-elle multipliée quand on monte du camp de base au sommet ? Donne sa valeur exacte, sous la forme $e^a$.",
+          "type": "texte",
+          "answer": {
+            "value": "e^(-0,45)",
+            "forme": "expression",
+            "variables": []
+          },
+          "points": 3,
+          "solution_steps": [
+            "La pression est multipliée par le quotient $\\dfrac{Ce^{-0{,}125 \\times 8{,}85}}{Ce^{-0{,}125 \\times 5{,}25}}$.",
+            "$C$ se simplifie, et $\\dfrac{e^x}{e^y} = e^{x - y}$ : ce quotient vaut $e^{-0{,}125 \\times (8{,}85 - 5{,}25)} = e^{-0{,}125 \\times 3{,}6}$.",
+            "$-0{,}125 \\times 3{,}6 = -0{,}45$ : la pression est multipliée par $e^{-0{,}45}$, environ 0,64."
+          ],
+          "hint": "Écris le quotient de la pression au sommet par la pression au camp de base."
+        },
+        {
+          "key": "q4",
+          "skill_id": "N039",
+          "statement": "On revient aux mesures de ce matin. Quelle est la pression au sommet, en hPa ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 320,
+            "unit": "hPa",
+            "tolerance": 0.5
+          },
+          "points": 4,
+          "solution_steps": [
+            "Du camp de base au camp d'altitude, on monte de $7{,}65 - 5{,}25 = 2{,}4$ km : la pression est multipliée par $e^{-2{,}4k} = \\dfrac{376}{520}$.",
+            "Du camp d'altitude au sommet, on monte de $8{,}85 - 7{,}65 = 1{,}2$ km : la pression est multipliée par $e^{-1{,}2k}$.",
+            "Comme $2{,}4 = 2 \\times 1{,}2$, on a $e^{-2{,}4k} = (e^{-1{,}2k})^2$. Et $e^{-1{,}2k}$ est positif : $e^{-1{,}2k} = \\sqrt{\\dfrac{376}{520}} \\approx 0{,}8503$.",
+            "$376 \\times 0{,}8503 \\approx 319{,}7$ : au sommet, la pression est d'environ **320 hPa**. Erreur à éviter : retirer la moitié de la baisse, $(520 - 376) \\div 2 = 72$ hPa ; la pression n'est pas une fonction affine de l'altitude."
+          ],
+          "hint": "Compare la montée du camp de base au camp d'altitude et celle du camp d'altitude au sommet."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "L’existence et l’unicité sont admises."
+    },
+    {
+      "id": "SX-N040-01",
+      "skill_id": "N040",
+      "skill_ids": [
+        "N040",
+        "L003",
+        "P036"
+      ],
+      "school_level": "1ere",
+      "title": "Écureuils roux, écureuils gris",
+      "contexte": "En Europe, l'écureuil gris, venu d'Amérique, prend peu à peu la place de l'écureuil roux. Dans une forêt de 24 km², des gardes suivent les deux espèces depuis le 1er janvier 2012.\n\nAu bout de $t$ années après cette date, avec $t$ compris entre 0 et 25, on modélise :\n\n- le nombre d'écureuils roux par $r(t) = e^{8 - 0{,}06t}$ ;\n- le nombre d'écureuils gris par $g(t) = e^{4{,}9 + 0{,}1t}$.\n\nUn écureuil roux pèse environ 300 g, un écureuil gris 550 g. Il n'y a pas d'autre espèce d'écureuil dans la forêt. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "L003",
+          "statement": "Le 1er janvier 2022, une caméra filme un écureuil de cette forêt. Tous ont la même probabilité d'être filmés. D'après le modèle, quelle est la probabilité que ce soit un écureuil gris ? Arrondis au millième.",
+          "type": "numerique",
+          "answer": {
+            "value": 0.182,
+            "tolerance": 0.0005,
+            "accepted": [
+              "18,2 %",
+              "18,24 %"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le 1er janvier 2022, $t = 10$ : $r(10) = e^{7{,}4} \\approx 1\\,636$ et $g(10) = e^{5{,}9} \\approx 365$.",
+            "Il y a environ $1\\,636 + 365 = 2\\,001$ écureuils en tout. La probabilité est $365 \\div 2\\,001$, soit environ **0,182**."
+          ],
+          "hint": "Combien d'écureuils de chaque espèce y a-t-il ce jour-là ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "P036",
+          "statement": "Le 1er janvier 2012, une forêt voisine, de 35 km², compte 70 écureuils roux par km². D'après le modèle, combien y a-t-il ce jour-là d'écureuils roux par km² dans les deux forêts réunies ? Arrondis à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 92,
+            "unit": "écureuils par km²",
+            "tolerance": 0.5,
+            "accepted": [
+              "92 écureuils",
+              "92 écureuils roux",
+              "92 écureuils roux par km²",
+              "92 par km²",
+              "92/km²",
+              "92 écureuils/km²",
+              "92 roux par km²",
+              "92 écureuils roux/km²"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le 1er janvier 2012, $t = 0$ : la forêt étudiée compte $r(0) = e^8 \\approx 2\\,981$ écureuils roux. La forêt voisine en compte $35 \\times 70 = 2\\,450$.",
+            "Dans les deux forêts, il y a $2\\,981 + 2\\,450 = 5\\,431$ écureuils roux sur $24 + 35 = 59$ km².",
+            "$5\\,431 \\div 59 \\approx 92{,}1$ : il y a environ **92 écureuils roux par km²**. Erreur à éviter : faire la moyenne des deux densités, car les forêts n'ont pas la même aire."
+          ],
+          "hint": "Combien d'écureuils roux y a-t-il en tout dans les deux forêts ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "N040",
+          "statement": "D'après le modèle, de quel pourcentage le nombre d'écureuils gris augmente-t-il chaque année ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 10.5,
+            "unit": "%",
+            "tolerance": 0.05,
+            "accepted": [
+              "+10,5 %",
+              "0,105",
+              "0,1052",
+              "10,5 pour cent"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "D'une année à la suivante, $t$ augmente de 1 : $g(t + 1) = e^{4{,}9 + 0{,}1t + 0{,}1} = g(t) \\times e^{0{,}1}$.",
+            "Au 1er janvier de chaque année, les nombres d'écureuils gris forment donc une suite géométrique de raison $e^{0{,}1}$, environ 1,1052.",
+            "Multiplier par 1,1052, c'est augmenter de 10,52 %, soit environ **10,5 %**. Erreur à éviter : lire 10 % dans l'exposant."
+          ],
+          "hint": "Par quel nombre $g(t)$ est-il multiplié quand $t$ augmente de 1 ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "N040",
+          "statement": "Les gardes comptent les écureuils chaque 1er janvier. D'après le modèle, la première fois qu'ils compteront plus de gris que de roux, combien y aura-t-il de gris de plus que de roux ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, à l'unité.",
+          "type": "numerique",
+          "answer": {
+            "value": 94,
+            "unit": "écureuils",
+            "tolerance": 0.5,
+            "accepted": [
+              "94 gris",
+              "94 écureuils gris",
+              "94 de plus",
+              "94 gris de plus",
+              "94 écureuils de plus",
+              "94 écureuils gris de plus"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On résout $g(t) > r(t)$, c'est-à-dire $e^{4{,}9 + 0{,}1t} > e^{8 - 0{,}06t}$.",
+            "La fonction exponentielle est strictement croissante : cela équivaut à $4{,}9 + 0{,}1t > 8 - 0{,}06t$, soit $0{,}16t > 3{,}1$, donc $t > 19{,}375$.",
+            "Le 1er janvier, $t$ est un entier : le premier qui convient est 20.",
+            "$g(20) - r(20) = e^{6{,}9} - e^{6{,}8} \\approx 94{,}4$ : il y aura environ **94 gris de plus**."
+          ],
+          "hint": "Écris une inéquation, puis compare les exposants."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques."
+    },
+    {
       "id": "SX-N041-01",
       "skill_id": "N041",
       "skill_ids": [
@@ -66366,6 +67015,100 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Cas particulier de l'exposant"
+    },
+    {
+      "id": "SX-N044-01",
+      "skill_id": "N044",
+      "skill_ids": [
+        "N044",
+        "P032",
+        "E036"
+      ],
+      "school_level": "1ere",
+      "title": "La route bombée",
+      "contexte": "Une route est un peu bombée, pour que l'eau de pluie s'écoule sur les côtés. On étudie une route de 8 m de large, vue en coupe. Un point de la route est repéré par un nombre $x$, en mètres : 0 au milieu, $x$ négatif à gauche, $x$ positif à droite, de $-4$ à 4. Les hauteurs sont en **centimètres**, au-dessus d'un même niveau.\n\n**En ligne droite**, la hauteur de la route est donnée par une fonction **paire** $f$. Pour $x$ compris entre 0 et 4 : $f(x) = 14 - 1{,}5x - 0{,}25x^2$.\n\n**Dans un virage**, la route est inclinée, et son bombement n'est pas le même qu'en ligne droite. Sa hauteur est $p(x) + g(x)$ : la fonction $p$, **paire**, donne le bombement, et la fonction $g$, **impaire**, donne l'inclinaison. On a mesuré une hauteur de 9 cm en $x = -3$ et de 22 cm en $x = 3$.\n\nLa vitesse est limitée à 80 km/h. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P032",
+          "statement": "Un autre virage, long de 160 m, n'est ni bombé ni incliné. Pour l'incliner, on pose une couche de goudron sur toute la largeur de la route. On assimile cette couche à un prisme droit. Vue en coupe, c'est un triangle rectangle : son épaisseur est nulle au bord gauche et de 19 cm au bord droit. Quel est le volume de goudron, en m³ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 121.6,
+            "unit": "m³",
+            "accepted": [
+              "121,6 m3"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La base du prisme est un triangle rectangle dont les côtés de l'angle droit mesurent 8 m et 0,19 m : son aire est $8 \\times 0{,}19 \\div 2 = 0{,}76$ m².",
+            "La hauteur du prisme est la longueur du virage : $0{,}76 \\times 160 = 121{,}6$. Il faut **121,6 m³** de goudron."
+          ],
+          "hint": "Quelle est la base de ce prisme droit ? Écris toutes les longueurs en mètres."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E036",
+          "statement": "En ligne droite, la route descend de son milieu jusqu'à son bord droit. Quel pourcentage de cette descente se fait sur le premier mètre à partir du milieu ?",
+          "type": "numerique",
+          "answer": {
+            "value": 17.5,
+            "unit": "%",
+            "accepted": [
+              "0,175",
+              "17,5 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Au milieu, $f(0) = 14$ cm. Au bord droit, $f(4) = 14 - 1{,}5 \\times 4 - 0{,}25 \\times 4^2 = 14 - 6 - 4 = 4$ cm. En tout, la route descend de 10 cm.",
+            "À 1 m du milieu, $f(1) = 14 - 1{,}5 - 0{,}25 = 12{,}25$ cm : sur le premier mètre, la route descend de $14 - 12{,}25 = 1{,}75$ cm.",
+            "$1{,}75 \\div 10 = 0{,}175$ : **17,5 %** de la descente se fait sur le premier mètre. Erreur à éviter : répondre 25 %, car la route ne descend pas de façon régulière."
+          ],
+          "hint": "De combien de centimètres la route descend-elle en tout ? Et sur le premier mètre ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "N044",
+          "statement": "En ligne droite, une voiture roule sur la moitié gauche de la route pour en doubler une autre. Ses roues gauches sont en $x = -3$ et ses roues droites en $x = -1{,}4$. De combien de centimètres ses roues droites sont-elles plus hautes que ses roues gauches ?",
+          "type": "numerique",
+          "answer": {
+            "value": 4.16,
+            "unit": "cm"
+          },
+          "points": 3,
+          "solution_steps": [
+            "La formule donnée ne vaut que pour $x$ compris entre 0 et 4. Mais $f$ est paire : $f(-3) = f(3)$ et $f(-1{,}4) = f(1{,}4)$.",
+            "$f(3) = 14 - 1{,}5 \\times 3 - 0{,}25 \\times 3^2 = 14 - 4{,}5 - 2{,}25 = 7{,}25$.",
+            "$f(1{,}4) = 14 - 1{,}5 \\times 1{,}4 - 0{,}25 \\times 1{,}4^2 = 14 - 2{,}1 - 0{,}49 = 11{,}41$.",
+            "$11{,}41 - 7{,}25 = 4{,}16$ : les roues droites sont plus hautes de **4,16 cm**. Erreur à éviter : remplacer $x$ par $-3$ et par $-1{,}4$ dans la formule."
+          ],
+          "hint": "Pour quelles valeurs de $x$ la formule de $f(x)$ est-elle donnée ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "N044",
+          "statement": "Le virage où l'on a fait les mesures est jugé dangereux. On refait la route : toutes les valeurs de $g$ sont doublées, celles de $p$ ne changent pas. Quelle est la nouvelle hauteur de la route en $x = 3$, en centimètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 28.5,
+            "unit": "cm"
+          },
+          "points": 4,
+          "solution_steps": [
+            "En $x = 3$, la hauteur mesurée donne $p(3) + g(3) = 22$.",
+            "En $x = -3$, elle donne $p(-3) + g(-3) = 9$. Comme $p$ est paire et $g$ impaire, $p(-3) = p(3)$ et $g(-3) = -g(3)$ : donc $p(3) - g(3) = 9$.",
+            "On ajoute les deux égalités : $2p(3) = 31$, donc $p(3) = 15{,}5$. Puis $g(3) = 22 - 15{,}5 = 6{,}5$.",
+            "Nouvelle hauteur : $p(3) + 2g(3) = 15{,}5 + 2 \\times 6{,}5 = 28{,}5$, soit **28,5 cm**. Erreur à éviter : doubler 22, car le bombement ne change pas."
+          ],
+          "hint": "Écris la hauteur mesurée en $x = -3$ avec $p(3)$ et $g(3)$."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Représentation algébrique et graphique de fonctions paires, impaires. Traduction géométrique."
     },
     {
       "id": "SX-P001-01",

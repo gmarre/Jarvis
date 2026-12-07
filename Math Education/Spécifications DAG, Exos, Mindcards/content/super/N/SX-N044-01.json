@@ -1,0 +1,94 @@
+{
+  "id": "SX-N044-01",
+  "skill_id": "N044",
+  "skill_ids": [
+    "N044",
+    "P032",
+    "E036"
+  ],
+  "school_level": "1ere",
+  "title": "La route bombée",
+  "contexte": "Une route est un peu bombée, pour que l'eau de pluie s'écoule sur les côtés. On étudie une route de 8 m de large, vue en coupe. Un point de la route est repéré par un nombre $x$, en mètres : 0 au milieu, $x$ négatif à gauche, $x$ positif à droite, de $-4$ à 4. Les hauteurs sont en **centimètres**, au-dessus d'un même niveau.\n\n**En ligne droite**, la hauteur de la route est donnée par une fonction **paire** $f$. Pour $x$ compris entre 0 et 4 : $f(x) = 14 - 1{,}5x - 0{,}25x^2$.\n\n**Dans un virage**, la route est inclinée, et son bombement n'est pas le même qu'en ligne droite. Sa hauteur est $p(x) + g(x)$ : la fonction $p$, **paire**, donne le bombement, et la fonction $g$, **impaire**, donne l'inclinaison. On a mesuré une hauteur de 9 cm en $x = -3$ et de 22 cm en $x = 3$.\n\nLa vitesse est limitée à 80 km/h. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P032",
+      "statement": "Un autre virage, long de 160 m, n'est ni bombé ni incliné. Pour l'incliner, on pose une couche de goudron sur toute la largeur de la route. On assimile cette couche à un prisme droit. Vue en coupe, c'est un triangle rectangle : son épaisseur est nulle au bord gauche et de 19 cm au bord droit. Quel est le volume de goudron, en m³ ?",
+      "type": "numerique",
+      "answer": {
+        "value": 121.6,
+        "unit": "m³",
+        "accepted": [
+          "121,6 m3"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La base du prisme est un triangle rectangle dont les côtés de l'angle droit mesurent 8 m et 0,19 m : son aire est $8 \\times 0{,}19 \\div 2 = 0{,}76$ m².",
+        "La hauteur du prisme est la longueur du virage : $0{,}76 \\times 160 = 121{,}6$. Il faut **121,6 m³** de goudron."
+      ],
+      "hint": "Quelle est la base de ce prisme droit ? Écris toutes les longueurs en mètres."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E036",
+      "statement": "En ligne droite, la route descend de son milieu jusqu'à son bord droit. Quel pourcentage de cette descente se fait sur le premier mètre à partir du milieu ?",
+      "type": "numerique",
+      "answer": {
+        "value": 17.5,
+        "unit": "%",
+        "accepted": [
+          "0,175",
+          "17,5 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Au milieu, $f(0) = 14$ cm. Au bord droit, $f(4) = 14 - 1{,}5 \\times 4 - 0{,}25 \\times 4^2 = 14 - 6 - 4 = 4$ cm. En tout, la route descend de 10 cm.",
+        "À 1 m du milieu, $f(1) = 14 - 1{,}5 - 0{,}25 = 12{,}25$ cm : sur le premier mètre, la route descend de $14 - 12{,}25 = 1{,}75$ cm.",
+        "$1{,}75 \\div 10 = 0{,}175$ : **17,5 %** de la descente se fait sur le premier mètre. Erreur à éviter : répondre 25 %, car la route ne descend pas de façon régulière."
+      ],
+      "hint": "De combien de centimètres la route descend-elle en tout ? Et sur le premier mètre ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N044",
+      "statement": "En ligne droite, une voiture roule sur la moitié gauche de la route pour en doubler une autre. Ses roues gauches sont en $x = -3$ et ses roues droites en $x = -1{,}4$. De combien de centimètres ses roues droites sont-elles plus hautes que ses roues gauches ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4.16,
+        "unit": "cm"
+      },
+      "points": 3,
+      "solution_steps": [
+        "La formule donnée ne vaut que pour $x$ compris entre 0 et 4. Mais $f$ est paire : $f(-3) = f(3)$ et $f(-1{,}4) = f(1{,}4)$.",
+        "$f(3) = 14 - 1{,}5 \\times 3 - 0{,}25 \\times 3^2 = 14 - 4{,}5 - 2{,}25 = 7{,}25$.",
+        "$f(1{,}4) = 14 - 1{,}5 \\times 1{,}4 - 0{,}25 \\times 1{,}4^2 = 14 - 2{,}1 - 0{,}49 = 11{,}41$.",
+        "$11{,}41 - 7{,}25 = 4{,}16$ : les roues droites sont plus hautes de **4,16 cm**. Erreur à éviter : remplacer $x$ par $-3$ et par $-1{,}4$ dans la formule."
+      ],
+      "hint": "Pour quelles valeurs de $x$ la formule de $f(x)$ est-elle donnée ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "N044",
+      "statement": "Le virage où l'on a fait les mesures est jugé dangereux. On refait la route : toutes les valeurs de $g$ sont doublées, celles de $p$ ne changent pas. Quelle est la nouvelle hauteur de la route en $x = 3$, en centimètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 28.5,
+        "unit": "cm"
+      },
+      "points": 4,
+      "solution_steps": [
+        "En $x = 3$, la hauteur mesurée donne $p(3) + g(3) = 22$.",
+        "En $x = -3$, elle donne $p(-3) + g(-3) = 9$. Comme $p$ est paire et $g$ impaire, $p(-3) = p(3)$ et $g(-3) = -g(3)$ : donc $p(3) - g(3) = 9$.",
+        "On ajoute les deux égalités : $2p(3) = 31$, donc $p(3) = 15{,}5$. Puis $g(3) = 22 - 15{,}5 = 6{,}5$.",
+        "Nouvelle hauteur : $p(3) + 2g(3) = 15{,}5 + 2 \\times 6{,}5 = 28{,}5$, soit **28,5 cm**. Erreur à éviter : doubler 22, car le bombement ne change pas."
+      ],
+      "hint": "Écris la hauteur mesurée en $x = -3$ avec $p(3)$ et $g(3)$."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Représentation algébrique et graphique de fonctions paires, impaires. Traduction géométrique."
+}

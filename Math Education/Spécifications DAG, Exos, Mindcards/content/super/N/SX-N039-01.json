@@ -1,0 +1,95 @@
+{
+  "id": "SX-N039-01",
+  "skill_id": "N039",
+  "skill_ids": [
+    "N039",
+    "J005",
+    "E036"
+  ],
+  "school_level": "1ere",
+  "title": "Vers le sommet de l'Everest",
+  "contexte": "Des alpinistes montent vers le sommet de l'Everest, à 8,85 km d'altitude. Plus ils montent, plus la pression de l'air baisse, et plus il est difficile de respirer. La pression se mesure en hectopascals (hPa).\n\nUn jour donné, la pression à $z$ km d'altitude, avec $z$ compris entre 5 et 9, est égale à $Ce^{-kz}$, où $C$ et $k$ sont deux réels strictement positifs. Leurs valeurs changent avec la météo.\n\nCe matin, les alpinistes ont mesuré :\n\n- 520 hPa au camp de base, à 5,25 km d'altitude ;\n- 376 hPa à un camp d'altitude, à 7,65 km.\n\nL'expédition dure 55 jours. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "J005",
+      "statement": "Entre le camp de base et le sommet, la température à laquelle l'eau bout est une fonction affine de l'altitude. L'eau bout à 83 °C au camp de base et à 70,4 °C au sommet. À quelle température bout-elle au camp d'altitude ?",
+      "type": "numerique",
+      "answer": {
+        "value": 74.6,
+        "unit": "°C",
+        "accepted": [
+          "74,6 degrés"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Du camp de base au sommet, on monte de $8{,}85 - 5{,}25 = 3{,}6$ km, et la température d'ébullition baisse de $83 - 70{,}4 = 12{,}6$ °C.",
+        "$12{,}6 \\div 3{,}6 = 3{,}5$ : elle baisse de 3,5 °C par kilomètre.",
+        "Du camp de base au camp d'altitude, on monte de $7{,}65 - 5{,}25 = 2{,}4$ km. $83 - 2{,}4 \\times 3{,}5 = 83 - 8{,}4 = 74{,}6$ : au camp d'altitude, l'eau bout à **74,6 °C**."
+      ],
+      "hint": "De combien de degrés la température d'ébullition baisse-t-elle quand on monte d'un kilomètre ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E036",
+      "statement": "Dans l'air, chaque gaz fournit une part de la pression égale à sa part dans l'air. Au camp d'altitude, une alpiniste met un masque qui ajoute de l'oxygène à l'air qu'elle respire, sans changer la pression. L'oxygène fournit alors 126,9 hPa. Quel est le pourcentage d'oxygène dans l'air qu'elle respire ?",
+      "type": "numerique",
+      "answer": {
+        "value": 33.75,
+        "unit": "%",
+        "accepted": [
+          "0,3375",
+          "33,75 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Au camp d'altitude, la pression de l'air est de 376 hPa.",
+        "L'oxygène fournit 126,9 hPa sur 376 : $126{,}9 \\div 376 = 0{,}3375$. L'air qu'elle respire contient **33,75 %** d'oxygène."
+      ],
+      "hint": "Quelle est la pression de l'air au camp d'altitude ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N039",
+      "statement": "Un autre jour, $k = 0{,}125$, et $C$ n'est pas connu. Ce jour-là, par quel nombre la pression est-elle multipliée quand on monte du camp de base au sommet ? Donne sa valeur exacte, sous la forme $e^a$.",
+      "type": "texte",
+      "answer": {
+        "value": "e^(-0,45)",
+        "forme": "expression",
+        "variables": []
+      },
+      "points": 3,
+      "solution_steps": [
+        "La pression est multipliée par le quotient $\\dfrac{Ce^{-0{,}125 \\times 8{,}85}}{Ce^{-0{,}125 \\times 5{,}25}}$.",
+        "$C$ se simplifie, et $\\dfrac{e^x}{e^y} = e^{x - y}$ : ce quotient vaut $e^{-0{,}125 \\times (8{,}85 - 5{,}25)} = e^{-0{,}125 \\times 3{,}6}$.",
+        "$-0{,}125 \\times 3{,}6 = -0{,}45$ : la pression est multipliée par $e^{-0{,}45}$, environ 0,64."
+      ],
+      "hint": "Écris le quotient de la pression au sommet par la pression au camp de base."
+    },
+    {
+      "key": "q4",
+      "skill_id": "N039",
+      "statement": "On revient aux mesures de ce matin. Quelle est la pression au sommet, en hPa ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 320,
+        "unit": "hPa",
+        "tolerance": 0.5
+      },
+      "points": 4,
+      "solution_steps": [
+        "Du camp de base au camp d'altitude, on monte de $7{,}65 - 5{,}25 = 2{,}4$ km : la pression est multipliée par $e^{-2{,}4k} = \\dfrac{376}{520}$.",
+        "Du camp d'altitude au sommet, on monte de $8{,}85 - 7{,}65 = 1{,}2$ km : la pression est multipliée par $e^{-1{,}2k}$.",
+        "Comme $2{,}4 = 2 \\times 1{,}2$, on a $e^{-2{,}4k} = (e^{-1{,}2k})^2$. Et $e^{-1{,}2k}$ est positif : $e^{-1{,}2k} = \\sqrt{\\dfrac{376}{520}} \\approx 0{,}8503$.",
+        "$376 \\times 0{,}8503 \\approx 319{,}7$ : au sommet, la pression est d'environ **320 hPa**. Erreur à éviter : retirer la moitié de la baisse, $(520 - 376) \\div 2 = 72$ hPa ; la pression n'est pas une fonction affine de l'altitude."
+      ],
+      "hint": "Compare la montée du camp de base au camp d'altitude et celle du camp d'altitude au sommet."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "L’existence et l’unicité sont admises."
+}

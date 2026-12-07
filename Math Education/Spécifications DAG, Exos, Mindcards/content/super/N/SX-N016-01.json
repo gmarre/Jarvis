@@ -1,0 +1,118 @@
+{
+  "id": "SX-N016-01",
+  "skill_id": "N016",
+  "skill_ids": [
+    "N016",
+    "K044",
+    "E013"
+  ],
+  "school_level": "1ere",
+  "title": "Les médecins de la vallée",
+  "contexte": "Au 1er janvier 2026, une vallée compte 24 000 habitants et 20 médecins généralistes. De nouveaux habitants s'y installent, mais les médecins qui partent à la retraite ne sont pas tous remplacés.\n\nUne étude donne des prévisions jusqu'en 2046. Au bout de $t$ années après le 1er janvier 2026, avec $t$ compris entre 0 et 20 :\n\n- le nombre d'habitants est $P(t) = 24\\,000 + 300t$ ;\n- le nombre de médecins est $M(t) = 20 - 0{,}5t$ (un médecin à mi-temps compte pour 0,5) ;\n- un médecin à plein temps travaille $H(t) = 48 - 0{,}2t$ heures par semaine.\n\nL'hôpital le plus proche est à 35 km. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K044",
+      "statement": "Au 1er janvier 2026, les médecins de la vallée travaillent tous à plein temps et ont 49 ans en moyenne. Les 5 plus âgés ont 61 ans en moyenne. Quel est l'âge moyen des autres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 45,
+        "unit": "ans"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Somme des âges des 20 médecins : $20 \\times 49 = 980$. Somme des âges des 5 plus âgés : $5 \\times 61 = 305$.",
+        "Il reste $20 - 5 = 15$ médecins, et la somme de leurs âges est $980 - 305 = 675$.",
+        "$675 \\div 15 = 45$ : les autres ont **45 ans** en moyenne."
+      ],
+      "hint": "Quelle est la somme des âges de tous les médecins ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E013",
+      "statement": "En 2010, la vallée comptait 22 500 habitants et 24 médecins. De quel pourcentage le nombre d'habitants par médecin a-t-il augmenté entre 2010 et le 1er janvier 2026 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 28,
+        "unit": "%",
+        "accepted": [
+          "+28 %",
+          "0,28",
+          "28 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "En 2010, il y avait $22\\,500 \\div 24 = 937{,}5$ habitants par médecin. Au 1er janvier 2026, il y en a $24\\,000 \\div 20 = 1\\,200$.",
+        "$1\\,200 \\div 937{,}5 = 1{,}28$ : le nombre d'habitants par médecin a augmenté de **28 %**."
+      ],
+      "hint": "Combien d'habitants y avait-il pour un médecin en 2010 ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N016",
+      "statement": "On s'intéresse au nombre total d'heures que les médecins de la vallée travaillent chaque semaine. D'après l'étude, à quel rythme ce total baissera-t-il au 1er janvier 2031, en heures par an ? Utilise un nombre dérivé.",
+      "type": "numerique",
+      "answer": {
+        "value": 27,
+        "unit": "heures par an",
+        "accepted": [
+          "27 heures",
+          "27 h",
+          "27 h/an",
+          "27 h par an",
+          "27 heures par semaine par an",
+          "-27",
+          "-27 heures par an",
+          "-27 h/an",
+          "-27 h par an",
+          "-27 heures",
+          "-27 h"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le total d'heures par semaine est $T(t) = M(t) \\times H(t) = (20 - 0{,}5t)(48 - 0{,}2t)$.",
+        "C'est un produit : $T'(t) = M'(t)H(t) + M(t)H'(t) = -0{,}5(48 - 0{,}2t) - 0{,}2(20 - 0{,}5t)$.",
+        "Au 1er janvier 2031, $t = 5$ : $T'(5) = -0{,}5 \\times 47 - 0{,}2 \\times 17{,}5 = -23{,}5 - 3{,}5 = -27$.",
+        "Le total baissera au rythme de **27 heures par an**. Erreur à éviter : multiplier les deux dérivées entre elles."
+      ],
+      "hint": "Comment obtient-on le total d'heures à partir de $M(t)$ et de $H(t)$ ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "N016",
+      "statement": "D'après l'étude, au 1er janvier de quelle année le nombre d'habitants par médecin augmentera-t-il au rythme de 125 par an ?",
+      "type": "texte",
+      "answer": {
+        "value": "2042",
+        "accepted": [
+          "en 2042",
+          "1er janvier 2042",
+          "le 1er janvier 2042",
+          "au 1er janvier 2042",
+          "l'année 2042",
+          "année 2042",
+          "2 042",
+          "01/01/2042",
+          "1/1/2042",
+          "le 1 janvier 2042",
+          "1 janvier 2042"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le nombre d'habitants par médecin est $R(t) = \\dfrac{P(t)}{M(t)} = \\dfrac{24\\,000 + 300t}{20 - 0{,}5t}$. Le rythme cherché est $R'(t)$.",
+        "Dérivée d'un quotient : $R'(t) = \\dfrac{300(20 - 0{,}5t) - (24\\,000 + 300t) \\times (-0{,}5)}{(20 - 0{,}5t)^2}$.",
+        "Le numérateur vaut $6\\,000 - 150t + 12\\,000 + 150t = 18\\,000$, donc $R'(t) = \\dfrac{18\\,000}{(20 - 0{,}5t)^2}$.",
+        "$R'(t) = 125$ donne $(20 - 0{,}5t)^2 = 18\\,000 \\div 125 = 144$. Le nombre de médecins est positif : $20 - 0{,}5t = 12$, donc $t = 16$.",
+        "$2026 + 16 = 2042$ : ce sera au 1er janvier **2042**."
+      ],
+      "hint": "Écris le nombre d'habitants par médecin en fonction de $t$. Que représente sa dérivée ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Opérations sur les fonctions dérivables : somme, produit, inverse, quotient."
+}

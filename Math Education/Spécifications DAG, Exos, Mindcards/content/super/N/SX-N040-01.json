@@ -1,0 +1,117 @@
+{
+  "id": "SX-N040-01",
+  "skill_id": "N040",
+  "skill_ids": [
+    "N040",
+    "L003",
+    "P036"
+  ],
+  "school_level": "1ere",
+  "title": "Écureuils roux, écureuils gris",
+  "contexte": "En Europe, l'écureuil gris, venu d'Amérique, prend peu à peu la place de l'écureuil roux. Dans une forêt de 24 km², des gardes suivent les deux espèces depuis le 1er janvier 2012.\n\nAu bout de $t$ années après cette date, avec $t$ compris entre 0 et 25, on modélise :\n\n- le nombre d'écureuils roux par $r(t) = e^{8 - 0{,}06t}$ ;\n- le nombre d'écureuils gris par $g(t) = e^{4{,}9 + 0{,}1t}$.\n\nUn écureuil roux pèse environ 300 g, un écureuil gris 550 g. Il n'y a pas d'autre espèce d'écureuil dans la forêt. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "L003",
+      "statement": "Le 1er janvier 2022, une caméra filme un écureuil de cette forêt. Tous ont la même probabilité d'être filmés. D'après le modèle, quelle est la probabilité que ce soit un écureuil gris ? Arrondis au millième.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.182,
+        "tolerance": 0.0005,
+        "accepted": [
+          "18,2 %",
+          "18,24 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le 1er janvier 2022, $t = 10$ : $r(10) = e^{7{,}4} \\approx 1\\,636$ et $g(10) = e^{5{,}9} \\approx 365$.",
+        "Il y a environ $1\\,636 + 365 = 2\\,001$ écureuils en tout. La probabilité est $365 \\div 2\\,001$, soit environ **0,182**."
+      ],
+      "hint": "Combien d'écureuils de chaque espèce y a-t-il ce jour-là ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P036",
+      "statement": "Le 1er janvier 2012, une forêt voisine, de 35 km², compte 70 écureuils roux par km². D'après le modèle, combien y a-t-il ce jour-là d'écureuils roux par km² dans les deux forêts réunies ? Arrondis à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 92,
+        "unit": "écureuils par km²",
+        "tolerance": 0.5,
+        "accepted": [
+          "92 écureuils",
+          "92 écureuils roux",
+          "92 écureuils roux par km²",
+          "92 par km²",
+          "92/km²",
+          "92 écureuils/km²",
+          "92 roux par km²",
+          "92 écureuils roux/km²"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le 1er janvier 2012, $t = 0$ : la forêt étudiée compte $r(0) = e^8 \\approx 2\\,981$ écureuils roux. La forêt voisine en compte $35 \\times 70 = 2\\,450$.",
+        "Dans les deux forêts, il y a $2\\,981 + 2\\,450 = 5\\,431$ écureuils roux sur $24 + 35 = 59$ km².",
+        "$5\\,431 \\div 59 \\approx 92{,}1$ : il y a environ **92 écureuils roux par km²**. Erreur à éviter : faire la moyenne des deux densités, car les forêts n'ont pas la même aire."
+      ],
+      "hint": "Combien d'écureuils roux y a-t-il en tout dans les deux forêts ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N040",
+      "statement": "D'après le modèle, de quel pourcentage le nombre d'écureuils gris augmente-t-il chaque année ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 10.5,
+        "unit": "%",
+        "tolerance": 0.05,
+        "accepted": [
+          "+10,5 %",
+          "0,105",
+          "0,1052",
+          "10,5 pour cent"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "D'une année à la suivante, $t$ augmente de 1 : $g(t + 1) = e^{4{,}9 + 0{,}1t + 0{,}1} = g(t) \\times e^{0{,}1}$.",
+        "Au 1er janvier de chaque année, les nombres d'écureuils gris forment donc une suite géométrique de raison $e^{0{,}1}$, environ 1,1052.",
+        "Multiplier par 1,1052, c'est augmenter de 10,52 %, soit environ **10,5 %**. Erreur à éviter : lire 10 % dans l'exposant."
+      ],
+      "hint": "Par quel nombre $g(t)$ est-il multiplié quand $t$ augmente de 1 ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "N040",
+      "statement": "Les gardes comptent les écureuils chaque 1er janvier. D'après le modèle, la première fois qu'ils compteront plus de gris que de roux, combien y aura-t-il de gris de plus que de roux ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 94,
+        "unit": "écureuils",
+        "tolerance": 0.5,
+        "accepted": [
+          "94 gris",
+          "94 écureuils gris",
+          "94 de plus",
+          "94 gris de plus",
+          "94 écureuils de plus",
+          "94 écureuils gris de plus"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On résout $g(t) > r(t)$, c'est-à-dire $e^{4{,}9 + 0{,}1t} > e^{8 - 0{,}06t}$.",
+        "La fonction exponentielle est strictement croissante : cela équivaut à $4{,}9 + 0{,}1t > 8 - 0{,}06t$, soit $0{,}16t > 3{,}1$, donc $t > 19{,}375$.",
+        "Le 1er janvier, $t$ est un entier : le premier qui convient est 20.",
+        "$g(20) - r(20) = e^{6{,}9} - e^{6{,}8} \\approx 94{,}4$ : il y aura environ **94 gris de plus**."
+      ],
+      "hint": "Écris une inéquation, puis compare les exposants."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Signe, sens de variation et courbe représentative de la fonction exponentielle. Lien avec les suites géométriques."
+}

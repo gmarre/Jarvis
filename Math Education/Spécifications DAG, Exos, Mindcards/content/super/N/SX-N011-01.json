@@ -1,0 +1,105 @@
+{
+  "id": "SX-N011-01",
+  "skill_id": "N011",
+  "skill_ids": [
+    "N011",
+    "P037",
+    "E005"
+  ],
+  "school_level": "1ere",
+  "title": "Le saut en parachute",
+  "contexte": "Chloé saute d'un avion à 4 000 m d'altitude. Elle ouvre son parachute à 1 200 m d'altitude, puis descend à la vitesse constante de 5 m/s jusqu'au sol, qui est à l'altitude 0.\n\nTant que son parachute est fermé, sa vitesse au bout de $t$ secondes de chute est, en mètres par seconde :\n\n$v(t) = 54(1 - e^{-0{,}18t})$\n\nL'**accélération** est le rythme auquel la vitesse augmente : à l'instant $t$, c'est $v'(t)$, en m/s par seconde.\n\nHugo saute du même avion, la tête en bas pour aller plus vite. Tant que son parachute est fermé, sa vitesse est $w(t) = 81(1 - e^{-kt})$, en mètres par seconde, où $k$ est un réel strictement positif.\n\nChloé pèse 58 kg. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P037",
+      "statement": "Pendant toute la descente sous son parachute ouvert, le vent pousse Chloé à l'horizontale, à 27 km/h. De combien de mètres se déplace-t-elle à l'horizontale pendant cette descente ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1800,
+        "unit": "m",
+        "accepted": [
+          "1,8 km"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Elle descend de 1 200 m à 5 m/s : cela dure $1\\,200 \\div 5 = 240$ s.",
+        "27 km/h, c'est 27 000 m en 3 600 s, soit 7,5 m/s.",
+        "$240 \\times 7{,}5 = 1\\,800$ : elle se déplace de **1 800 m**."
+      ],
+      "hint": "Combien de temps dure la descente sous le parachute ouvert ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E005",
+      "statement": "Pour que chacun descende à 5 m/s sous son parachute, l'aire de la voile doit être proportionnelle à la masse totale, équipement compris. Hugo pèse 79 kg. Chloé et lui portent chacun 12 kg d'équipement. La voile de Chloé a une aire de 21 m². Quelle doit être l'aire de la voile de Hugo, en m² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 27.3,
+        "unit": "m²",
+        "accepted": [
+          "27,3 m2"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Avec l'équipement, la masse totale est de $58 + 12 = 70$ kg pour Chloé et de $79 + 12 = 91$ kg pour Hugo.",
+        "Pour 1 kg, il faut $21 \\div 70 = 0{,}3$ m² de voile.",
+        "$91 \\times 0{,}3 = 27{,}3$ : la voile de Hugo doit mesurer **27,3 m²**."
+      ],
+      "hint": "Quelle est la masse totale de chacun ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "N011",
+      "statement": "Pendant sa chute, parachute fermé, Chloé atteint très vite la vitesse à laquelle elle descendra plus tard, sous son parachute ouvert. Quelle est son accélération à ce moment-là, en m/s par seconde ? Donne la valeur exacte.",
+      "type": "numerique",
+      "answer": {
+        "value": 8.82,
+        "unit": "m/s par seconde",
+        "accepted": [
+          "8,82 m/s²",
+          "8,82 m/s2",
+          "8,82 m/s^2",
+          "8,82 m/s/s",
+          "8,82 m.s-2",
+          "8,82 m.s^-2",
+          "8,82 m·s⁻²",
+          "8,82 m/s par s",
+          "8,82 m.s⁻²"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "$v(t) = 54 - 54e^{-0{,}18t}$, donc $v'(t) = -54 \\times (-0{,}18)e^{-0{,}18t} = 9{,}72e^{-0{,}18t}$.",
+        "Sous son parachute ouvert, Chloé descend à 5 m/s. Quand $v(t) = 5$, on a $54e^{-0{,}18t} = 54 - 5 = 49$, donc $e^{-0{,}18t} = \\dfrac{49}{54}$. Il n'y a pas besoin de connaître $t$.",
+        "L'accélération est alors $9{,}72 \\times \\dfrac{49}{54} = 8{,}82$, soit **8,82 m/s par seconde**."
+      ],
+      "hint": "Quand la vitesse est de 5 m/s, que vaut $e^{-0{,}18t}$ ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "N011",
+      "statement": "Au tout début du saut, à l'instant $t = 0$, Hugo a la même accélération que Chloé. Quelle est la vitesse de Hugo au bout de 6 secondes, en km/h ? Garde les valeurs de la calculatrice, et arrondis seulement le résultat, à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 150,
+        "unit": "km/h",
+        "tolerance": 0.5
+      },
+      "points": 4,
+      "solution_steps": [
+        "Pour Chloé, $v'(t) = 9{,}72e^{-0{,}18t}$, donc $v'(0) = 9{,}72$.",
+        "Pour Hugo, $w(t) = 81 - 81e^{-kt}$, donc $w'(t) = 81ke^{-kt}$ et $w'(0) = 81k$. L'égalité $81k = 9{,}72$ donne $k = 0{,}12$.",
+        "Au bout de 6 s : $w(6) = 81(1 - e^{-0{,}12 \\times 6}) = 81(1 - e^{-0{,}72}) \\approx 41{,}57$ m/s.",
+        "$41{,}57 \\times 3{,}6 \\approx 149{,}7$ : Hugo tombe à environ **150 km/h**."
+      ],
+      "hint": "Exprime l'accélération de Hugo à l'instant 0 en fonction de $k$."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Pour a réel, dérivée de la fonction t ↦ eat."
+}
