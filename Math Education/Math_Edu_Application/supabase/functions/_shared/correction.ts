@@ -138,9 +138,27 @@ const INDICES = car(0x2080, 0x2081, 0x2082, 0x2083, 0x2084, 0x2085, 0x2086, 0x20
 const PRIMES = `'${car(0x2019, 0x2032)}`
 const COMPARAISONS = `=<>${car(0x2264, 0x2265, 0x2a7d, 0x2a7e)}`
 const FLECHE_VECTEUR = car(0x20d7)
+// Reglages de 1re (decembre 2026) : ecritures du cours encore refusees.
+// - evenement avec indice : « P(B_3 ∩ R) = », « P(B₃) = », « P_{B_3}(R) = » ; le
+//   contenu commence par une lettre (« P(0,3) = » se lit deja comme l'image de 0,3) ;
+// - somme ou difference de deux probabilites : « P_A(B) + P_Ā(B) = » ;
+// - double inegalite : « P(1 < X ⩽ 3) = » ;
+// - esperance, variance, ecart type, avec espace ou calcul : « E (X) = »,
+//   « E(X + Y) = », « V(2X - 1) = ». Une lettre au moins entre les parentheses.
+const MOINS = `\\-${car(0x2212)}`
+const BARRES = car(0x304, 0x305)
+const EVENEMENT_INDICE = `\\s*\\p{L}[\\p{L}\\d\\s|_{}${car(0x2229, 0x222a)}${BARRES}${INDICES}]{0,23}`
+const CONDITION = `(?:_?\\s*(?:\\{[\\p{L}\\d_{}${BARRES}${INDICES}]{1,8}\\}|\\p{L}[${BARRES}]?(?:_?\\d|[${INDICES}])?))?`
+const PROBABILITE = `P\\s*${CONDITION}\\s*\\(${EVENEMENT_INDICE}\\)`
+const NOMBRE_SIGNE = `[+${MOINS}]?[\\d,.]+`
+const INEGALITE_STRICTE_OU_LARGE = `(?:[<>]=?|[${car(0x2264, 0x2265, 0x2a7d, 0x2a7e)}])`
+const PREFIXES_PREMIERE =
+  `P\\s*\\(\\s*${NOMBRE_SIGNE}\\s*${INEGALITE_STRICTE_OU_LARGE}\\s*[XYZG]\\s*${INEGALITE_STRICTE_OU_LARGE}\\s*${NOMBRE_SIGNE}\\s*\\)\\s*=` +
+  `|${PROBABILITE}(?:\\s*[+${MOINS}]\\s*${PROBABILITE})?\\s*=` +
+  `|(?:E|Var|V|${car(0x3c3)})\\s*\\((?=[^)]*\\p{L})[\\p{L}\\d\\s,.+*/_${MOINS}${FOIS}${car(0xb2)}${INDICES}]{1,20}\\)\\s*=`
 const PREFIXE_NOMME = new RegExp(
   // La loi d'une variable aleatoire passe avant le nom generique, qui avalerait « P(X = ».
-  `^\\s*(?:P\\s*\\(\\s*[XYZG]\\s*[${COMPARAISONS}]{1,2}\\s*[-+${car(0x2212)}]?[\\d,.]+\\s*\\)\\s*=` +
+  `^\\s*(?:${PREFIXES_PREMIERE}|P\\s*\\(\\s*[XYZG]\\s*[${COMPARAISONS}]{1,2}\\s*[-+${car(0x2212)}]?[\\d,.]+\\s*\\)\\s*=` +
     `|[\\p{L}\\[\\]()'${car(0x2019)}]{1,10}\\s*[=${ENVIRON}]` +
     `|\\p{L}[${PRIMES}]*\\s*\\(\\s*[-+${car(0x2212)}]?[\\d,.]+\\s*\\)\\s*=` +
     // « u3 = 13 » : l'indice tape sans tiret bas sur un telephone (relecture R1, etape 15).
@@ -291,6 +309,8 @@ const NOMS_UNITES: Record<string, string[]> = {
   // Aires agraires (etape 8, grandeurs du cycle 4).
   ha: ['hectare'],
   a: ['are'],
+  // Mesure d'un angle en radians (1re, releve au lot R4).
+  rad: ['radian'],
 }
 
 /**
@@ -387,7 +407,8 @@ function fractionSignee(value: string): string | null {
 // est refuse.
 
 type Noeud =
-  | { t: 'num'; v: number }
+  // `nom` : e et π, des nombres comme les autres sauf pour la forme reduite.
+  | { t: 'num'; v: number; nom?: 'e' | 'pi' }
   | { t: 'var'; nom: string }
   | { t: 'neg'; e: Noeud }
   | { t: 'racine'; e: Noeud }
@@ -520,11 +541,11 @@ function lireExpression(texte: string, variables: string[]): Noeud | null {
     // π est une constante, pas une lettre a declarer : « 36π », « 2πr » (etape 8).
     if (c === PI) {
       i += 1
-      return { t: 'num', v: Math.PI }
+      return { t: 'num', v: Math.PI, nom: 'pi' }
     }
     if (constanteE && c === 'e') {
       i += 1
-      return { t: 'num', v: Math.E }
+      return { t: 'num', v: Math.E, nom: 'e' }
     }
     const fonction = fonctionDe(c)
     if (fonction) {
@@ -794,8 +815,88 @@ function aPlat(n: Noeud): boolean {
   return true
 }
 
-/** Forme reduite (ou developpee) : une somme a plat de monomes distincts. */
+/**
+ * Signature d'un terme reduit qui contient √k, π, e^k ou ln k (1re, releve au
+ * lot R4) : « 2e^2 » donne « e^2 », « 3√2/2 » donne « √2 ». Null si le terme se
+ * reduit encore : √8, √2 × √3, e^2 × e^3, e^(3 − 1), e^0, 2 × 3π.
+ */
+function termeIrrationnel(n: Noeud): string | null {
+  let coefficients = 0
+  const atomes = new Map<string, string>()
+  const ajouter = (famille: string, cle: string) => {
+    if (atomes.has(famille)) return false
+    atomes.set(famille, cle)
+    return true
+  }
+  const lire = (f: Noeud, enBas: boolean): boolean => {
+    if (f.t === '/') {
+      // « 3√2/2 » n'a qu'un coefficient, la fraction 3/2. Pas de lettre en bas.
+      const avant = coefficients
+      if (lettresDe(f.d).size > 0) return false
+      if (!facteurs(f.g).every((x) => lire(x, enBas))) return false
+      const haut = coefficients - avant
+      coefficients = 0
+      if (!facteurs(f.d).every((x) => lire(x, !enBas))) return false
+      if (haut > 1 || coefficients > 1) return false
+      coefficients = avant + Math.max(haut, coefficients)
+      return true
+    }
+    const place = enBas ? '/' : ''
+    if (f.t === 'num' && !f.nom) {
+      coefficients += 1
+      return true
+    }
+    if (f.t === 'num') return ajouter(f.nom as string, `${place}${f.nom}^1`)
+    if (f.t === 'var') return ajouter(f.nom, `${f.nom}^1`)
+    if (f.t === 'racine') {
+      if (f.e.t !== 'num' || f.e.nom || !Number.isInteger(f.e.v) || f.e.v < 2) return false
+      for (let k = 2; k * k <= f.e.v; k++) if (f.e.v % (k * k) === 0) return false
+      return ajouter('racine', `${place}${RACINE}${f.e.v}`)
+    }
+    if (f.t === '^' && f.g.t === 'var' && f.d.t === 'num' && Number.isInteger(f.d.v)) {
+      return ajouter(f.g.nom, `${f.g.nom}^${f.d.v}`)
+    }
+    if (f.t === '^' && f.g.t === 'num' && f.g.nom === 'pi' && f.d.t === 'num' && Number.isInteger(f.d.v)) {
+      return ajouter('pi', `${place}pi^${f.d.v}`)
+    }
+    const exposant = f.t === '^' && f.g.t === 'num' && f.g.nom === 'e' ? f.d : f.t === 'fn' && f.f === 'exp' ? f.e : null
+    const argument = exposant ?? (f.t === 'fn' && f.f === 'ln' ? f.e : null)
+    if (!argument || lettresDe(argument).size > 0 || !formeReduite(argument)) return false
+    const v = evaluer(argument, {})
+    if (exposant) return v !== 0 && ajouter('e', `${place}e^${v}`)
+    // ln 1 et ln e se calculent.
+    return v > 0 && v !== 1 && v !== Math.E && ajouter('ln', `${place}ln${v}`)
+  }
+  if (!facteurs(n).every((f) => lire(f, false)) || coefficients > 1) return null
+  return [...atomes.values()].sort().join('*') || '1'
+}
+
+/** Somme a plat de termes distincts, √k, π, e^k et ln k compris ; « (1 + √5)/2 » aussi. */
+function reduiteAvecIrrationnels(n: Noeud): boolean {
+  let e = n
+  while (e.t === 'neg') e = e.e
+  if (e.t === '/' && e.d.t === 'num' && !e.d.nom && lettresDe(e.g).size === 0) {
+    // « (1 + √5)/2 », « -(1 + √5)/2 ». « (1 + 2)/2 » se calcule : refuse par
+    // les deux termes de meme signature.
+    let haut = e.g
+    while (haut.t === 'neg') haut = haut.e
+    if (haut.t === '+' || haut.t === '-') return reduiteAvecIrrationnels(haut)
+  }
+  if (!aPlat(n)) return false
+  const signatures = termes(n).map(({ n: terme }) => termeIrrationnel(terme))
+  return !signatures.includes(null) && new Set(signatures).size === signatures.length
+}
+
+/**
+ * Forme reduite (ou developpee) : une somme a plat de monomes distincts. La
+ * seconde lecture ne fait qu'ajouter des ecritures : rien de ce qui etait
+ * accepte avant elle n'est refuse.
+ */
 function formeReduite(n: Noeud): boolean {
+  return reduiteEnMonomes(n) || reduiteAvecIrrationnels(n)
+}
+
+function reduiteEnMonomes(n: Noeud): boolean {
   if (!aPlat(n)) return false
   const vus = new Set<string>()
   for (const { n: terme } of termes(n)) {
@@ -1123,16 +1224,56 @@ function memeBorne(a: number, b: number, tolerance: number): boolean {
 }
 
 /**
+ * « x = 9 ; y = -4 », « x = 9 et y = -4 », « y = -4 ; x = 9 », « x_A = 9 ;
+ * y_A = -4 » : chaque coordonnee porte son nom (1re, releve au lot R5). Rendues
+ * dans l'ordre x, y, z. Null si un nom manque, se repete ou change de point.
+ */
+function coordonneesNommees(texte: string): number[] | null {
+  const parties = texte.replace(/^\((.*)\)$/, '$1').split(/(?:;|,|et)+(?=[xyz](?:_?[a-z])?=)/)
+  const lues = parties.map((p) => /^([xyz])(?:_?([a-z]))?=([^=]+)$/.exec(p))
+  if (lues.length < 2 || lues.some((m) => m === null || m[2] !== lues[0]?.[2])) return null
+  const parNom = new Map(lues.map((m) => [m![1], valeurDe(m![3])]))
+  const valeurs = ['x', 'y', 'z'].slice(0, lues.length).map((nom) => parNom.get(nom))
+  return valeurs.every((v) => typeof v === 'number' && Number.isFinite(v)) ? (valeurs as number[]) : null
+}
+
+/**
  * « (2 ; -3) », « A(2 ; -3) », « A = (1/2 ; √3) », « u(1 ; 0 ; 2) » : les
  * coordonnees, dans l'ordre. Les crochets ou le nom du point sont facultatifs.
  */
 function lireCoordonnees(raw: string): number[] | null {
-  const texte = texteLycee(raw)
+  const brut = texteLycee(raw)
+    // « u⃗(9 ; -4) » et « (x ; y) = (9 ; -4) » (1re, releve au lot R5).
+    .split(FLECHE_VECTEUR)
+    .join('')
+    .replace(/^\(x[;,]y([;,]z)?\)=(?=\()/, '')
+  const nommees = coordonneesNommees(brut)
+  if (nommees) return nommees
+  const texte = brut
     .replace(/^[a-z]{1,2}'?(?:=(?=\())?/, '')
     .replace(/^\((.*)\)$/, '$1')
   const valeurs = morceaux(texte).map(valeurDe)
   if (valeurs.length < 2 || valeurs.some((v) => v === null || !Number.isFinite(v))) return null
   return valeurs as number[]
+}
+
+/**
+ * « cos(π/6) » pour √3/2, « e^0 » pour 1, « ln(1) » pour 0 : la correction les
+ * evalue, donc l'enonce recopie passait pour la reponse (1re, releve au lot
+ * R4). Une fonction n'est lue que si l'attendu, ou une ecriture de `accepted`,
+ * en contient une de la meme famille : cos, sin et tan ensemble ; e, exp et ln
+ * ensemble (« 2exp(2) » pour 2e², « ln(2e) » pour 1 + ln 2).
+ */
+function fonctionNonCalculee(saisie: string, attendus: string[], variables: string[]): boolean {
+  const presente = (texte: string, noms: string[]) =>
+    noms.some((nom) => ![...nom].every((l) => variables.includes(l)) && texte.includes(nom))
+  const donne = texteAlgebrique(saisie)
+  const voulus = attendus.map(texteAlgebrique)
+  const trigo = ['cos', 'sin', 'tan']
+  if (presente(donne, trigo) && !voulus.some((v) => presente(v, trigo))) return true
+  // Dans l'attendu, tout e compte : au moindre doute, la saisie est lue.
+  const exponentielle = presente(donne, ['exp', 'ln']) || (!variables.includes('e') && donne.includes('e^'))
+  return exponentielle && !voulus.some((v) => /e|ln/.test(v))
 }
 
 /** La saisie `raw` repond-elle a l'attendu `attendu`, sous la forme demandee ? */
@@ -1250,11 +1391,13 @@ function estJuste(exercise: ExerciceACorriger, raw: string): boolean {
       const saisie = raw.replace(PREFIXE_NOMME, '')
       const given = toNumber(saisie) ?? nombreAvecUnite(saisie, exercise.answer.unit)
       const target = toNumber(String(expectedValue))
-      if (given === null || target === null) return matchesAccepted(exercise, raw)
+      // « P(B) = 34 % » : le prefixe se retire aussi devant une ecriture de `accepted`.
+      const ecritureAcceptee = matchesAccepted(exercise, raw) || (!saisie.includes('=') && matchesAccepted(exercise, saisie))
+      if (given === null || target === null) return ecritureAcceptee
       // La tolerance du contenu est une borne incluse : le bruit des flottants
       // s'y ajoute, sans quoi 8,655 sort de 8,66 ± 0,005 et 8,665 y entre.
       const tolerance = (exercise.answer.tolerance ?? 0) + floatNoise(target)
-      return Math.abs(given - target) <= tolerance || matchesAccepted(exercise, raw)
+      return Math.abs(given - target) <= tolerance || ecritureAcceptee
     }
 
     case 'texte':
@@ -1266,8 +1409,10 @@ function estJuste(exercise: ExerciceACorriger, raw: string): boolean {
       if (forme) {
         const variables = exercise.answer.variables ?? ['x']
         const saisie = sansUnite(sansNom(raw, forme, variables), exercise.answer.unit)
-        return [expectedValue, ...(exercise.answer.accepted ?? [])].some((attendu) =>
-          algebreJuste(forme, String(attendu), saisie, variables, exercise.answer.tolerance ?? 0),
+        const attendus = [expectedValue, ...(exercise.answer.accepted ?? [])].map(String)
+        if (fonctionNonCalculee(saisie, attendus, variables)) return false
+        return attendus.some((attendu) =>
+          algebreJuste(forme, attendu, saisie, variables, exercise.answer.tolerance ?? 0),
         )
       }
       if (
