@@ -1,0 +1,99 @@
+{
+  "id": "SX-F040-01",
+  "skill_id": "F040",
+  "skill_ids": [
+    "F040",
+    "P036",
+    "E005"
+  ],
+  "school_level": "1ere",
+  "title": "Les deux navires",
+  "contexte": "En mer, deux routes maritimes rectilignes se croisent à angle droit en un point O : l'une va d'est en ouest, l'autre du sud au nord.\n\nÀ 9 h, le navire Astrée est à 27,5 km à l'est de O. Il avance vers l'ouest, donc vers O, à 20 km/h. Au même moment, le navire Boréal passe en O et avance vers le nord à 15 km/h. Les deux navires gardent leur route et leur vitesse pendant toute la matinée.\n\nL'Astrée mesure 192 m de long. Sa consommation de carburant par kilomètre dépend de sa vitesse $v$, en km/h. Pour $v$ compris entre 10 et 35, c'est une fonction polynôme du second degré de $v$. Elle est minimale à 20 km/h, où le navire consomme 60 L par kilomètre. À 30 km/h, il consomme 85 L par kilomètre.\n\nBrûler 1 L de ce carburant rejette 3,1 kg de CO₂. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P036",
+      "statement": "À quelle distance de O le Boréal se trouve-t-il quand l'Astrée passe en O ? Donne la valeur exacte, en kilomètres.",
+      "type": "numerique",
+      "answer": {
+        "value": 20.625,
+        "unit": "km",
+        "accepted": [
+          "20 625 m"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'Astrée doit parcourir 27,5 km à 20 km/h : il lui faut $27{,}5 \\div 20 = 1{,}375$ h.",
+        "Pendant ce temps, le Boréal avance à 15 km/h : $15 \\times 1{,}375 = 20{,}625$.",
+        "Le Boréal est à **20,625 km** de O."
+      ],
+      "hint": "Combien de temps l'Astrée met-il pour arriver en O ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E005",
+      "statement": "Demain, l'Astrée doit parcourir 300 km. Combien de tonnes de CO₂ rejettera-t-il en moins s'il fait ce trajet à 20 km/h plutôt qu'à 30 km/h ?",
+      "type": "numerique",
+      "answer": {
+        "value": 23.25,
+        "unit": "t",
+        "accepted": [
+          "23,25 tonnes",
+          "23 250 kg"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "À chaque kilomètre, il économise $85 - 60 = 25$ L de carburant.",
+        "Sur 300 km : $300 \\times 25 = 7\\,500$ L.",
+        "$7\\,500 \\times 3{,}1 = 23\\,250$ kg : il rejettera **23,25 t** de CO₂ en moins."
+      ],
+      "hint": "Combien de litres économise-t-il à chaque kilomètre ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "F040",
+      "statement": "L'Astrée ne doit pas consommer plus de 76 L par kilomètre. Quelle est la plus grande vitesse à laquelle il peut avancer, en km/h ?",
+      "type": "numerique",
+      "answer": {
+        "value": 28,
+        "unit": "km/h"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le minimum 60 est atteint pour $v = 20$ : la consommation s'écrit sous forme canonique $c(v) = a(v - 20)^2 + 60$.",
+        "$c(30) = 85$ donne $100a + 60 = 85$, donc $a = 0{,}25$.",
+        "$c(v) = 76$ donne $0{,}25(v - 20)^2 = 16$, soit $(v - 20)^2 = 64$ : $v = 12$ ou $v = 28$.",
+        "Au-delà de 20 km/h, la consommation augmente avec la vitesse : la plus grande vitesse possible est **28 km/h**. Erreur à éviter : raisonner par proportionnalité entre 60 et 85 L."
+      ],
+      "hint": "Quelle forme d'une fonction du second degré montre son minimum ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "F040",
+      "statement": "Quelle est la plus petite distance entre les deux navires pendant la matinée, en kilomètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 16.5,
+        "unit": "km",
+        "accepted": [
+          "16 500 m"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "$t$ heures après 9 h, l'Astrée est à $27{,}5 - 20t$ km à l'est de O (à l'ouest si ce nombre est négatif), et le Boréal à $15t$ km au nord.",
+        "Les deux routes sont perpendiculaires. D'après le théorème de Pythagore, le carré de la distance est $(27{,}5 - 20t)^2 + (15t)^2 = 625t^2 - 1\\,100t + 756{,}25$.",
+        "On met 625 en facteur des termes en $t$ : $625(t^2 - 1{,}76t) + 756{,}25$. Or $t^2 - 1{,}76t = (t - 0{,}88)^2 - 0{,}7744$.",
+        "On obtient $625(t - 0{,}88)^2 - 484 + 756{,}25 = 625(t - 0{,}88)^2 + 272{,}25$. Le carré de la distance est minimal pour $t = 0{,}88$, un peu avant 9 h 53, et vaut alors 272,25. Autre écriture, sans petits décimaux : $(25t - 22)^2 + 272{,}25$.",
+        "$\\sqrt{272{,}25} = 16{,}5$ : les navires sont au plus près à **16,5 km** l'un de l'autre. Erreur à éviter : donner 272,25, qui est le carré de la distance."
+      ],
+      "hint": "Exprime le carré de la distance en fonction du temps $t$ écoulé depuis 9 h, en heures."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Forme canonique d’une fonction polynôme du second degré."
+}

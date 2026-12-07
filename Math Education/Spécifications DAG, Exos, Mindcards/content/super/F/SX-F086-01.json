@@ -1,0 +1,100 @@
+{
+  "id": "SX-F086-01",
+  "skill_id": "F086",
+  "skill_ids": [
+    "F086",
+    "G065",
+    "B051"
+  ],
+  "school_level": "1ere",
+  "title": "La Lune en avion",
+  "contexte": "Pour s'entraîner à marcher sur la Lune, des astronautes embarquent dans un avion spécial. L'avion monte en pente raide, puis le pilote réduit la poussée des moteurs. Pendant 24 secondes, l'avion suit alors une parabole, et les passagers se sentent aussi légers que sur la Lune.\n\nLa parabole commence à l'instant $t = 0$. À cet instant, l'avion vole à 558 km/h et il monte de 100 m par seconde. Ensuite, $t$ secondes après le début, pour $t$ compris entre 0 et 24, son altitude en mètres est :\n\n$h(t) = -4t^2 + 100t + 7\\,600$\n\n5 secondes après le début de la parabole, le pilote annonce : « 8 000 mètres, tout juste ! »\n\nLa **vitesse verticale** de l'avion est le nombre de mètres dont il monte par seconde ; quand il descend, elle est comptée négativement. Pendant la parabole, elle diminue de 8 m/s à chaque seconde.\n\nL'avion emporte 37 passagers et fait cette parabole 12 fois pendant le vol. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G065",
+      "statement": "Quel angle la trajectoire de l'avion fait-elle avec l'horizontale à l'instant $t = 0$ ? Pour le trouver, imagine que l'avion continue tout droit à la même vitesse pendant une seconde. Arrondis au degré.",
+      "type": "numerique",
+      "answer": {
+        "value": 40,
+        "unit": "°",
+        "tolerance": 0.5,
+        "accepted": [
+          "40 degrés"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "558 km/h, c'est 558 000 m en 3 600 s, soit 155 m par seconde.",
+        "En une seconde, l'avion parcourt 155 m le long de sa trajectoire et monte de 100 m. Dans le triangle rectangle obtenu, 155 m est l'hypoténuse et 100 m le côté opposé à l'angle cherché.",
+        "Le sinus de l'angle est $\\dfrac{100}{155}$ : l'angle mesure environ **40°**."
+      ],
+      "hint": "Quelle distance l'avion parcourt-il en une seconde ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "B051",
+      "statement": "Quelle est la vitesse verticale de l'avion 14 secondes après l'annonce du pilote, en m/s ?",
+      "type": "numerique",
+      "answer": {
+        "value": -52,
+        "unit": "m/s"
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'annonce a lieu 5 s après le début de la parabole. 14 s plus tard, on est à l'instant $t = 5 + 14 = 19$.",
+        "Au début, la vitesse verticale est de 100 m/s. Elle change ensuite de $-8$ m/s à chaque seconde, pendant 19 secondes : $100 + 19 \\times (-8) = 100 - 152 = -52$.",
+        "La vitesse verticale est de **−52 m/s** : l'avion descend de 52 m par seconde."
+      ],
+      "hint": "Combien de secondes se sont écoulées depuis le début de la parabole ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "F086",
+      "statement": "À quel instant l'avion passe-t-il pour la première fois à 8 104 m d'altitude ? La réponse est un nombre entier de secondes.",
+      "type": "numerique",
+      "answer": {
+        "value": 7,
+        "unit": "s",
+        "accepted": [
+          "t = 7",
+          "t = 7 s",
+          "à 7 s",
+          "à t = 7",
+          "à t = 7 s"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "L'avion est à 8 104 m quand $h(t) - 8\\,104 = 0$, c'est-à-dire $-4t^2 + 100t - 504 = 0$. On cherche une racine évidente, en essayant des nombres entiers.",
+        "À 5 s, l'avion est à 8 000 m : c'est trop tôt. Pour $t = 6$ : $-4 \\times 36 + 600 - 504 = -48$. Ce n'est pas 0.",
+        "Pour $t = 7$ : $-4 \\times 49 + 700 - 504 = 0$. 7 est une racine.",
+        "Avant 7, aucun entier ne convient : pour 0, 1, 2, 3, 4 et 5, on trouve $-504$, $-408$, $-320$, $-240$, $-168$ et $-104$. L'avion passe à 8 104 m pour la première fois **7 s** après le début de la parabole. Il y repasse en descendant, à 18 s."
+      ],
+      "hint": "Écris l'équation, puis essaie des nombres entiers."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F086",
+      "statement": "Pendant les 24 secondes de la parabole, combien de secondes l'avion passe-t-il au-dessous de 8 000 m d'altitude ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9,
+        "unit": "s"
+      },
+      "points": 4,
+      "solution_steps": [
+        "L'avion est au-dessous de 8 000 m quand $h(t) - 8\\,000 < 0$, c'est-à-dire $-4t^2 + 100t - 400 < 0$.",
+        "L'annonce du pilote donne une racine, 5. On vérifie : $-100 + 500 - 400 = 0$.",
+        "On factorise : $-4t^2 + 100t - 400 = (t - 5)(-4t + b)$. Le terme constant donne $-5b = -400$, donc $b = 80$. Contrôle du terme en $t$ : $80 + 20 = 100$.",
+        "$-4t + 80 = 0$ donne $t = 20$ : c'est l'autre racine. Le coefficient $-4$ est négatif : le polynôme est strictement négatif à l'extérieur des racines, donc de 0 à 5 s, puis de 20 à 24 s.",
+        "$5 + 4 = 9$ : l'avion passe **9 s** au-dessous de 8 000 m. Erreur à éviter : donner 15 s, le temps passé au-dessus."
+      ],
+      "hint": "L'annonce du pilote te donne une solution de l'équation $h(t) = 8\\,000$."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Vérifier qu’une valeur conjecturée est racine d’un polynôme de degré 2."
+}

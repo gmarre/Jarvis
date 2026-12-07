@@ -1,0 +1,101 @@
+{
+  "id": "SX-F041-01",
+  "skill_id": "F041",
+  "skill_ids": [
+    "F041",
+    "G062",
+    "K005"
+  ],
+  "school_level": "1ere",
+  "title": "Le banc d'optique",
+  "contexte": "En physique, une classe étudie des lentilles de verre, comme celles des projecteurs. Sur un banc, on place un objet lumineux, puis une lentille, puis un écran, tous perpendiculaires au banc. L'objet et l'écran ne bougent pas. On fait glisser la lentille entre les deux jusqu'à voir sur l'écran une image nette de l'objet.\n\nOn note $D$ la distance entre l'objet et l'écran, et $x$ la distance entre l'objet et la lentille, en cm. Chaque lentille a une distance focale $f$, en cm. L'image est nette quand :\n\n$x^2 - Dx + fD = 0$\n\nAu début, on règle $D = 90$ cm. La lentille A a une distance focale de 15 cm ; elle a coûté 34 €. Avec elle, l'image est nette pour deux positions de la lentille. Quatre groupes ont mesuré $x$, en cm, pour la position la plus proche de l'objet :\n\n$$\\begin{array}{|l|c|c|c|c|} \\hline \\text{Groupe} & 1 & 2 & 3 & 4 \\\\ \\hline x & 18{,}8 & 19{,}3 & 19{,}2 & 18{,}9 \\\\ \\hline \\end{array}$$\n\nCalculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G062",
+      "statement": "On remplace la lentille A par une lentille B, en gardant $D = 90$ cm. L'objet est une flèche verticale de 3,5 cm. Quand la lentille B est à 25 cm de l'objet, l'image est nette. Les rayons qui passent par le centre de la lentille ne sont pas déviés. Quelle est la hauteur de l'image sur l'écran, en cm ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9.1,
+        "unit": "cm",
+        "accepted": [
+          "91 mm"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les rayons qui partent des deux bouts de la flèche se croisent au centre de la lentille. La flèche et l'écran sont parallèles : c'est la configuration du papillon.",
+        "La lentille est à 25 cm de la flèche et à $90 - 25 = 65$ cm de l'écran.",
+        "D'après le théorème de Thalès, la hauteur de l'image est $3{,}5 \\times \\dfrac{65}{25} = 9{,}1$, soit **9,1 cm**. Erreur à éviter : utiliser 90 cm, la distance entre l'objet et l'écran."
+      ],
+      "hint": "Dessine les deux rayons qui partent des bouts de la flèche et passent par le centre de la lentille."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K005",
+      "statement": "Avec sa mesure, chaque groupe calcule la distance entre la lentille A et l'écran. Quelle est la moyenne des quatre distances obtenues, en cm ? Donne la valeur exacte.",
+      "type": "numerique",
+      "answer": {
+        "value": 70.95,
+        "unit": "cm",
+        "accepted": [
+          "709,5 mm"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La lentille est entre l'objet et l'écran : sa distance à l'écran est $90 - x$.",
+        "Groupe 1 : $90 - 18{,}8 = 71{,}2$. Groupe 2 : $90 - 19{,}3 = 70{,}7$. Groupe 3 : $90 - 19{,}2 = 70{,}8$. Groupe 4 : $90 - 18{,}9 = 71{,}1$.",
+        "Somme : $71{,}2 + 70{,}7 + 70{,}8 + 71{,}1 = 283{,}8$, et $283{,}8 \\div 4 = 70{,}95$ : la moyenne est de **70,95 cm**."
+      ],
+      "hint": "Calcule d'abord la distance trouvée par chaque groupe."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F041",
+      "statement": "On remet la lentille A, puis on rapproche l'écran de l'objet. Quelle est la plus petite distance $D$, en cm, pour laquelle on peut encore obtenir une image nette ?",
+      "type": "numerique",
+      "answer": {
+        "value": 60,
+        "unit": "cm",
+        "accepted": [
+          "0,6 m",
+          "600 mm"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Avec la lentille A, l'image est nette quand $x^2 - Dx + 15D = 0$. On cherche pour quelles valeurs de $D$ cette équation a au moins une solution.",
+        "Son discriminant est $\\Delta = (-D)^2 - 4 \\times 1 \\times 15D = D^2 - 60D = D(D - 60)$.",
+        "Il y a une solution si $\\Delta \\geqslant 0$. Comme $D > 0$, cela revient à $D \\geqslant 60$. Pour $D = 60$, la solution est $x = 30$ : la lentille est bien entre l'objet et l'écran.",
+        "La plus petite distance est **60 cm**."
+      ],
+      "hint": "Pour quelles valeurs de $D$ l'équation a-t-elle au moins une solution ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "F041",
+      "statement": "On essaie maintenant une lentille C, de distance focale inconnue, avec $D = 90$ cm. Les deux positions où l'image est nette sont à 18 cm l'une de l'autre. Quelle est la distance focale de la lentille C, en cm ?",
+      "type": "numerique",
+      "answer": {
+        "value": 21.6,
+        "unit": "cm",
+        "accepted": [
+          "216 mm"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "L'image est nette quand $x^2 - 90x + 90f = 0$. Le discriminant est $\\Delta = (-90)^2 - 4 \\times 90f = 8\\,100 - 360f$.",
+        "Les deux solutions sont $\\dfrac{90 - \\sqrt{\\Delta}}{2}$ et $\\dfrac{90 + \\sqrt{\\Delta}}{2}$ : leur écart est $\\sqrt{\\Delta}$.",
+        "Cet écart vaut 18, donc $\\Delta = 18^2 = 324$.",
+        "$8\\,100 - 360f = 324$ donne $360f = 7\\,776$, donc $f = 21{,}6$ : la distance focale est de **21,6 cm**. Contrôle : les positions sont 36 et 54, et $36 \\times 54 = 1\\,944 = 90 \\times 21{,}6$."
+      ],
+      "hint": "Exprime l'écart entre les deux solutions à l'aide du discriminant."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Discriminant. Factorisation éventuelle. Résolution d’une équation du second degré."
+}

@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 583
+    "total_super": 589
   },
   "super": [
     {
@@ -31062,6 +31062,206 @@
       "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « d’inclusion, de réunion, d’intersection et de complémentaire »"
     },
     {
+      "id": "SX-F040-01",
+      "skill_id": "F040",
+      "skill_ids": [
+        "F040",
+        "P036",
+        "E005"
+      ],
+      "school_level": "1ere",
+      "title": "Les deux navires",
+      "contexte": "En mer, deux routes maritimes rectilignes se croisent à angle droit en un point O : l'une va d'est en ouest, l'autre du sud au nord.\n\nÀ 9 h, le navire Astrée est à 27,5 km à l'est de O. Il avance vers l'ouest, donc vers O, à 20 km/h. Au même moment, le navire Boréal passe en O et avance vers le nord à 15 km/h. Les deux navires gardent leur route et leur vitesse pendant toute la matinée.\n\nL'Astrée mesure 192 m de long. Sa consommation de carburant par kilomètre dépend de sa vitesse $v$, en km/h. Pour $v$ compris entre 10 et 35, c'est une fonction polynôme du second degré de $v$. Elle est minimale à 20 km/h, où le navire consomme 60 L par kilomètre. À 30 km/h, il consomme 85 L par kilomètre.\n\nBrûler 1 L de ce carburant rejette 3,1 kg de CO₂. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P036",
+          "statement": "À quelle distance de O le Boréal se trouve-t-il quand l'Astrée passe en O ? Donne la valeur exacte, en kilomètres.",
+          "type": "numerique",
+          "answer": {
+            "value": 20.625,
+            "unit": "km",
+            "accepted": [
+              "20 625 m"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'Astrée doit parcourir 27,5 km à 20 km/h : il lui faut $27{,}5 \\div 20 = 1{,}375$ h.",
+            "Pendant ce temps, le Boréal avance à 15 km/h : $15 \\times 1{,}375 = 20{,}625$.",
+            "Le Boréal est à **20,625 km** de O."
+          ],
+          "hint": "Combien de temps l'Astrée met-il pour arriver en O ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E005",
+          "statement": "Demain, l'Astrée doit parcourir 300 km. Combien de tonnes de CO₂ rejettera-t-il en moins s'il fait ce trajet à 20 km/h plutôt qu'à 30 km/h ?",
+          "type": "numerique",
+          "answer": {
+            "value": 23.25,
+            "unit": "t",
+            "accepted": [
+              "23,25 tonnes",
+              "23 250 kg"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "À chaque kilomètre, il économise $85 - 60 = 25$ L de carburant.",
+            "Sur 300 km : $300 \\times 25 = 7\\,500$ L.",
+            "$7\\,500 \\times 3{,}1 = 23\\,250$ kg : il rejettera **23,25 t** de CO₂ en moins."
+          ],
+          "hint": "Combien de litres économise-t-il à chaque kilomètre ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "F040",
+          "statement": "L'Astrée ne doit pas consommer plus de 76 L par kilomètre. Quelle est la plus grande vitesse à laquelle il peut avancer, en km/h ?",
+          "type": "numerique",
+          "answer": {
+            "value": 28,
+            "unit": "km/h"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le minimum 60 est atteint pour $v = 20$ : la consommation s'écrit sous forme canonique $c(v) = a(v - 20)^2 + 60$.",
+            "$c(30) = 85$ donne $100a + 60 = 85$, donc $a = 0{,}25$.",
+            "$c(v) = 76$ donne $0{,}25(v - 20)^2 = 16$, soit $(v - 20)^2 = 64$ : $v = 12$ ou $v = 28$.",
+            "Au-delà de 20 km/h, la consommation augmente avec la vitesse : la plus grande vitesse possible est **28 km/h**. Erreur à éviter : raisonner par proportionnalité entre 60 et 85 L."
+          ],
+          "hint": "Quelle forme d'une fonction du second degré montre son minimum ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "F040",
+          "statement": "Quelle est la plus petite distance entre les deux navires pendant la matinée, en kilomètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 16.5,
+            "unit": "km",
+            "accepted": [
+              "16 500 m"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "$t$ heures après 9 h, l'Astrée est à $27{,}5 - 20t$ km à l'est de O (à l'ouest si ce nombre est négatif), et le Boréal à $15t$ km au nord.",
+            "Les deux routes sont perpendiculaires. D'après le théorème de Pythagore, le carré de la distance est $(27{,}5 - 20t)^2 + (15t)^2 = 625t^2 - 1\\,100t + 756{,}25$.",
+            "On met 625 en facteur des termes en $t$ : $625(t^2 - 1{,}76t) + 756{,}25$. Or $t^2 - 1{,}76t = (t - 0{,}88)^2 - 0{,}7744$.",
+            "On obtient $625(t - 0{,}88)^2 - 484 + 756{,}25 = 625(t - 0{,}88)^2 + 272{,}25$. Le carré de la distance est minimal pour $t = 0{,}88$, un peu avant 9 h 53, et vaut alors 272,25. Autre écriture, sans petits décimaux : $(25t - 22)^2 + 272{,}25$.",
+            "$\\sqrt{272{,}25} = 16{,}5$ : les navires sont au plus près à **16,5 km** l'un de l'autre. Erreur à éviter : donner 272,25, qui est le carré de la distance."
+          ],
+          "hint": "Exprime le carré de la distance en fonction du temps $t$ écoulé depuis 9 h, en heures."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Forme canonique d’une fonction polynôme du second degré."
+    },
+    {
+      "id": "SX-F041-01",
+      "skill_id": "F041",
+      "skill_ids": [
+        "F041",
+        "G062",
+        "K005"
+      ],
+      "school_level": "1ere",
+      "title": "Le banc d'optique",
+      "contexte": "En physique, une classe étudie des lentilles de verre, comme celles des projecteurs. Sur un banc, on place un objet lumineux, puis une lentille, puis un écran, tous perpendiculaires au banc. L'objet et l'écran ne bougent pas. On fait glisser la lentille entre les deux jusqu'à voir sur l'écran une image nette de l'objet.\n\nOn note $D$ la distance entre l'objet et l'écran, et $x$ la distance entre l'objet et la lentille, en cm. Chaque lentille a une distance focale $f$, en cm. L'image est nette quand :\n\n$x^2 - Dx + fD = 0$\n\nAu début, on règle $D = 90$ cm. La lentille A a une distance focale de 15 cm ; elle a coûté 34 €. Avec elle, l'image est nette pour deux positions de la lentille. Quatre groupes ont mesuré $x$, en cm, pour la position la plus proche de l'objet :\n\n$$\\begin{array}{|l|c|c|c|c|} \\hline \\text{Groupe} & 1 & 2 & 3 & 4 \\\\ \\hline x & 18{,}8 & 19{,}3 & 19{,}2 & 18{,}9 \\\\ \\hline \\end{array}$$\n\nCalculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G062",
+          "statement": "On remplace la lentille A par une lentille B, en gardant $D = 90$ cm. L'objet est une flèche verticale de 3,5 cm. Quand la lentille B est à 25 cm de l'objet, l'image est nette. Les rayons qui passent par le centre de la lentille ne sont pas déviés. Quelle est la hauteur de l'image sur l'écran, en cm ?",
+          "type": "numerique",
+          "answer": {
+            "value": 9.1,
+            "unit": "cm",
+            "accepted": [
+              "91 mm"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les rayons qui partent des deux bouts de la flèche se croisent au centre de la lentille. La flèche et l'écran sont parallèles : c'est la configuration du papillon.",
+            "La lentille est à 25 cm de la flèche et à $90 - 25 = 65$ cm de l'écran.",
+            "D'après le théorème de Thalès, la hauteur de l'image est $3{,}5 \\times \\dfrac{65}{25} = 9{,}1$, soit **9,1 cm**. Erreur à éviter : utiliser 90 cm, la distance entre l'objet et l'écran."
+          ],
+          "hint": "Dessine les deux rayons qui partent des bouts de la flèche et passent par le centre de la lentille."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K005",
+          "statement": "Avec sa mesure, chaque groupe calcule la distance entre la lentille A et l'écran. Quelle est la moyenne des quatre distances obtenues, en cm ? Donne la valeur exacte.",
+          "type": "numerique",
+          "answer": {
+            "value": 70.95,
+            "unit": "cm",
+            "accepted": [
+              "709,5 mm"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La lentille est entre l'objet et l'écran : sa distance à l'écran est $90 - x$.",
+            "Groupe 1 : $90 - 18{,}8 = 71{,}2$. Groupe 2 : $90 - 19{,}3 = 70{,}7$. Groupe 3 : $90 - 19{,}2 = 70{,}8$. Groupe 4 : $90 - 18{,}9 = 71{,}1$.",
+            "Somme : $71{,}2 + 70{,}7 + 70{,}8 + 71{,}1 = 283{,}8$, et $283{,}8 \\div 4 = 70{,}95$ : la moyenne est de **70,95 cm**."
+          ],
+          "hint": "Calcule d'abord la distance trouvée par chaque groupe."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F041",
+          "statement": "On remet la lentille A, puis on rapproche l'écran de l'objet. Quelle est la plus petite distance $D$, en cm, pour laquelle on peut encore obtenir une image nette ?",
+          "type": "numerique",
+          "answer": {
+            "value": 60,
+            "unit": "cm",
+            "accepted": [
+              "0,6 m",
+              "600 mm"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Avec la lentille A, l'image est nette quand $x^2 - Dx + 15D = 0$. On cherche pour quelles valeurs de $D$ cette équation a au moins une solution.",
+            "Son discriminant est $\\Delta = (-D)^2 - 4 \\times 1 \\times 15D = D^2 - 60D = D(D - 60)$.",
+            "Il y a une solution si $\\Delta \\geqslant 0$. Comme $D > 0$, cela revient à $D \\geqslant 60$. Pour $D = 60$, la solution est $x = 30$ : la lentille est bien entre l'objet et l'écran.",
+            "La plus petite distance est **60 cm**."
+          ],
+          "hint": "Pour quelles valeurs de $D$ l'équation a-t-elle au moins une solution ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "F041",
+          "statement": "On essaie maintenant une lentille C, de distance focale inconnue, avec $D = 90$ cm. Les deux positions où l'image est nette sont à 18 cm l'une de l'autre. Quelle est la distance focale de la lentille C, en cm ?",
+          "type": "numerique",
+          "answer": {
+            "value": 21.6,
+            "unit": "cm",
+            "accepted": [
+              "216 mm"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "L'image est nette quand $x^2 - 90x + 90f = 0$. Le discriminant est $\\Delta = (-90)^2 - 4 \\times 90f = 8\\,100 - 360f$.",
+            "Les deux solutions sont $\\dfrac{90 - \\sqrt{\\Delta}}{2}$ et $\\dfrac{90 + \\sqrt{\\Delta}}{2}$ : leur écart est $\\sqrt{\\Delta}$.",
+            "Cet écart vaut 18, donc $\\Delta = 18^2 = 324$.",
+            "$8\\,100 - 360f = 324$ donne $360f = 7\\,776$, donc $f = 21{,}6$ : la distance focale est de **21,6 cm**. Contrôle : les positions sont 36 et 54, et $36 \\times 54 = 1\\,944 = 90 \\times 21{,}6$."
+          ],
+          "hint": "Exprime l'écart entre les deux solutions à l'aide du discriminant."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Discriminant. Factorisation éventuelle. Résolution d’une équation du second degré."
+    },
+    {
       "id": "SX-F058-01",
       "skill_id": "F058",
       "skill_ids": [
@@ -34692,6 +34892,451 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient."
+    },
+    {
+      "id": "SX-F083-01",
+      "skill_id": "F083",
+      "skill_ids": [
+        "F083",
+        "P037",
+        "E016"
+      ],
+      "school_level": "1ere",
+      "title": "La ligne à grande vitesse",
+      "contexte": "Une nouvelle ligne à grande vitesse traverse une colline entre deux vallées. Chaque point de la ligne est repéré par son PK (point kilométrique) : sa distance, en km, à la gare de départ. On étudie le tronçon qui va du PK 3 au PK 7,9.\n\nAu PK $x$, on note $h(x)$ l'altitude du sol moins celle de la voie, en mètres. Les ingénieurs ont établi que, sur ce tronçon :\n\n$h(x) = -8(x - 3{,}7)(x - 6{,}9)$\n\n$h(x) - 14 = -8(x - 4{,}4)(x - 6{,}2)$\n\nLà où le sol est plus bas que la voie, on construit un viaduc. Là où il la dépasse de plus de 14 m, on creuse un tunnel. Partout ailleurs, on ouvre une tranchée.\n\nPrix de la construction, en millions d'euros par kilomètre : 32 pour un viaduc, 7 pour une tranchée, 45 pour un tunnel.\n\nLes trains mesurent 200 m de long, peuvent transporter 510 passagers et rouleront à 270 km/h sur tout le tronçon. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P037",
+          "statement": "Un train parcourt le tronçon. Combien de secondes s'écoulent entre le moment où l'avant du train entre sur le tronçon et le moment où l'arrière en sort ?",
+          "type": "numerique",
+          "answer": {
+            "value": 68,
+            "unit": "s"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le tronçon mesure $7{,}9 - 3 = 4{,}9$ km, soit 4 900 m. Quand l'arrière en sort, l'avant a parcouru 200 m de plus : $4\\,900 + 200 = 5\\,100$ m.",
+            "270 km/h, c'est 270 000 m en 3 600 s : $270\\,000 \\div 3\\,600 = 75$ m/s.",
+            "$5\\,100 \\div 75 = 68$ : il s'écoule **68 s**. Erreur à éviter : oublier la longueur du train."
+          ],
+          "hint": "Quelle distance l'avant du train parcourt-il pendant ce temps ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E016",
+          "statement": "L'acier représente 35 % du prix d'un kilomètre de viaduc. Si le prix de l'acier augmente de 15 % et que le reste ne change pas, combien coûtera un kilomètre de viaduc, en millions d'euros ?",
+          "type": "numerique",
+          "answer": {
+            "value": 33.68,
+            "unit": "millions d'euros",
+            "accepted": [
+              "33,68 M€",
+              "33 680 000 €",
+              "33 680 000 euros",
+              "33,68 millions",
+              "33,68 millions €"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'acier d'un kilomètre de viaduc coûte $0{,}35 \\times 32 = 11{,}2$ millions d'euros. Le reste coûte $32 - 11{,}2 = 20{,}8$ millions d'euros.",
+            "Après la hausse de 15 %, l'acier coûte $11{,}2 \\times 1{,}15 = 12{,}88$ millions d'euros.",
+            "$20{,}8 + 12{,}88 = 33{,}68$ : un kilomètre coûtera **33,68 millions d'euros**. Erreur à éviter : augmenter de 15 % le prix total."
+          ],
+          "hint": "Sépare le prix d'un kilomètre en deux parts : l'acier et le reste."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F083",
+          "statement": "Plus loin, entre le PK 10 et le PK 13, la ligne franchit une seule vallée. Le viaduc va du PK 10,3 au PK 12,1. Au point situé 100 m avant le début du viaduc, le sol est 3,8 m plus haut que la voie. On note $g(x)$ l'altitude du sol moins celle de la voie, en mètres, au PK $x$. Quelle expression convient ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$-20(x - 10{,}3)(x - 12{,}1)$",
+              "misconception": "L'élève associe un creux à un coefficient négatif ; $g(x)$ serait alors positif entre les racines, là où se trouve le viaduc."
+            },
+            {
+              "key": "b",
+              "text": "$20(x + 10{,}3)(x + 12{,}1)$",
+              "misconception": "L'élève lit les racines avec le mauvais signe : cette expression s'annule en $-10{,}3$ et en $-12{,}1$."
+            },
+            {
+              "key": "c",
+              "text": "$20(x - 10{,}3)(x - 12{,}1)$",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "$2(x - 10{,}3)(x - 12{,}1)$",
+              "misconception": "L'élève trouve les racines et le signe, mais se trompe d'un facteur 10 : le sol ne serait que 0,38 m plus haut que la voie au PK 10,2."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Au-dessus du viaduc, le sol est plus bas que la voie : $g(x)$ est strictement négatif entre 10,3 et 12,1, et s'annule en ces deux nombres. Donc $g(x) = a(x - 10{,}3)(x - 12{,}1)$ avec $a > 0$ : cela écarte a et b.",
+            "100 m avant le viaduc, on est au PK 10,2. On y calcule les deux expressions qui restent : $20 \\times (-0{,}1) \\times (-1{,}9) = 3{,}8$ pour c, et $2 \\times (-0{,}1) \\times (-1{,}9) = 0{,}38$ pour d.",
+            "Le sol est 3,8 m plus haut que la voie : réponse **c**."
+          ],
+          "hint": "Quel est le signe de $g(x)$ le long du viaduc ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "F083",
+          "statement": "Combien coûtera la construction de tout le tronçon qui va du PK 3 au PK 7,9, en millions d'euros ? Prends les prix donnés au début.",
+          "type": "numerique",
+          "answer": {
+            "value": 145.2,
+            "unit": "millions d'euros",
+            "accepted": [
+              "145,2 M€",
+              "145 200 000 €",
+              "145 200 000 euros",
+              "145,2 millions",
+              "145,2 millions €"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Viaduc : $h(x) < 0$. Le coefficient $-8$ est négatif, donc $h(x)$ est strictement négatif à l'extérieur des racines 3,7 et 6,9. Sur le tronçon : du PK 3 au PK 3,7, puis du PK 6,9 au PK 7,9, soit $0{,}7 + 1 = 1{,}7$ km.",
+            "Tunnel : $h(x) > 14$, c'est-à-dire $h(x) - 14 > 0$. C'est vrai entre les racines 4,4 et 6,2 : $6{,}2 - 4{,}4 = 1{,}8$ km.",
+            "Tranchée : le reste, du PK 3,7 au PK 4,4 et du PK 6,2 au PK 6,9, soit $0{,}7 + 0{,}7 = 1{,}4$ km. Contrôle : $1{,}7 + 1{,}8 + 1{,}4 = 4{,}9$.",
+            "$1{,}7 \\times 32 + 1{,}4 \\times 7 + 1{,}8 \\times 45 = 54{,}4 + 9{,}8 + 81 = 145{,}2$ : le tronçon coûtera **145,2 millions d'euros**."
+          ],
+          "hint": "Dessine la ligne du PK 3 au PK 7,9 et place les quatre racines."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Fonction polynôme du second degré donnée sous forme factorisée. Racines, signe, expression de la somme et du produit des racines."
+    },
+    {
+      "id": "SX-F084-01",
+      "skill_id": "F084",
+      "skill_ids": [
+        "F084",
+        "G040",
+        "P024"
+      ],
+      "school_level": "1ere",
+      "title": "La passerelle suspendue",
+      "contexte": "Une passerelle pour piétons, large de 3 m, relie les deux rives d'une rivière, situées à la même hauteur et distantes de 80 m. Sur chaque rive, au bord, se dressent des pylônes.\n\n**Le tablier**, sur lequel on marche, est légèrement bombé. Vu de côté, c'est un arc de parabole : il part du niveau des rives, et son point le plus haut, au milieu, est 1 m au-dessus de ce niveau.\n\n**Les câbles porteurs.** De chaque côté du tablier, un câble en forme de parabole va d'une rive à l'autre. Il est fixé aux pylônes à 12,5 m au-dessus du niveau des rives. Son point le plus bas, au milieu, est à 2,5 m au-dessus de ce niveau.\n\n**Les suspentes** sont des tiges verticales qui relient chaque câble porteur au tablier. Il y en a une tous les 8 m ; la première est à 8 m de la rive.\n\n**Les câbles d'ancrage.** Du point de fixation de chaque câble porteur, un câble droit descend vers l'arrière jusqu'au sol, au niveau des rives. Il y en a 4, tous pareils.\n\nLa passerelle est éclairée par 38 lampes. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G040",
+          "statement": "Chaque câble d'ancrage touche le sol à 22 m du pied de son pylône, qui est vertical. Quelle est la longueur totale des quatre câbles d'ancrage ? Arrondis au dixième de mètre.",
+          "type": "numerique",
+          "answer": {
+            "value": 101.2,
+            "unit": "m",
+            "tolerance": 0.05
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le pylône, le sol et le câble forment un triangle rectangle ; ses côtés de l'angle droit mesurent 12,5 m et 22 m.",
+            "D'après le théorème de Pythagore, le carré de la longueur d'un câble est $12{,}5^2 + 22^2 = 156{,}25 + 484 = 640{,}25$. Un câble mesure $\\sqrt{640{,}25}$ m, soit environ 25,303 m.",
+            "$4 \\times 25{,}303 = 101{,}212$ : les quatre câbles mesurent environ **101,2 m** en tout."
+          ],
+          "hint": "Dessine le triangle formé par un pylône, le sol et un câble d'ancrage."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P024",
+          "statement": "Chaque suspente porte une partie rectangulaire du tablier : 8 m de long, sur la moitié de la largeur. Le tablier a une masse de 150 kg par mètre carré, et la foule peut ajouter jusqu'à 400 kg par mètre carré. Quelle masse, en kg, une suspente doit-elle pouvoir porter ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6600,
+            "unit": "kg",
+            "accepted": [
+              "6,6 t",
+              "6,6 tonnes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La moitié de la largeur mesure $3 \\div 2 = 1{,}5$ m. La partie portée a une aire de $8 \\times 1{,}5 = 12$ m².",
+            "Avec la foule, chaque mètre carré pèse $150 + 400 = 550$ kg.",
+            "$12 \\times 550 = 6\\,600$ : une suspente doit pouvoir porter **6 600 kg**."
+          ],
+          "hint": "Calcule d'abord l'aire portée par une suspente."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F084",
+          "statement": "Vu en coupe, le fond de la rivière est un arc de parabole, dont le point le plus bas est au milieu. Au printemps, l'eau occupe 52 m de large, et elle est profonde de 3,38 m au milieu. En été, le niveau baisse : l'eau n'occupe plus que 44 m de large. Quelle est alors la profondeur de l'eau à 10 m du milieu, en mètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1.92,
+            "unit": "m",
+            "accepted": [
+              "192 cm"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On place l'origine au point le plus bas du fond : c'est le sommet de la parabole, donc $y = ax^2$.",
+            "Au printemps, les bords de l'eau sont à $52 \\div 2 = 26$ m du milieu, et 3,38 m plus haut que l'origine : $26^2 \\times a = 3{,}38$, soit $676a = 3{,}38$, donc $a = 0{,}005$.",
+            "En été, les bords de l'eau sont à $44 \\div 2 = 22$ m du milieu. Le niveau de l'eau est donc à la hauteur $0{,}005 \\times 22^2 = 2{,}42$.",
+            "À 10 m du milieu, le fond est à la hauteur $0{,}005 \\times 10^2 = 0{,}5$. La profondeur est $2{,}42 - 0{,}5 = 1{,}92$, soit **1,92 m**. Erreur à éviter : donner 2,42 m, la profondeur au milieu."
+          ],
+          "hint": "Place l'origine du repère au point le plus bas du fond."
+        },
+        {
+          "key": "q4",
+          "skill_id": "F084",
+          "statement": "Quelle est la longueur de la deuxième suspente en partant d'une rive, en mètres ? Donne la valeur exacte.",
+          "type": "numerique",
+          "answer": {
+            "value": 5.46,
+            "unit": "m",
+            "accepted": [
+              "546 cm"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On place l'origine au milieu, au niveau des rives. Les rives sont aux abscisses $-40$ et 40.",
+            "Câble porteur : son sommet est sur l'axe des ordonnées, donc $y = ax^2 + 2{,}5$. Il passe par $(40 ; 12{,}5)$ : $1\\,600a = 10$, donc $a = \\dfrac{1}{160}$.",
+            "Tablier : il coupe l'axe des abscisses en $-40$ et 40, donc $y = b(x + 40)(x - 40)$. Son sommet est $(0 ; 1)$ : $-1\\,600b = 1$, donc $b = -\\dfrac{1}{1\\,600}$.",
+            "La deuxième suspente est à 16 m de la rive, donc à $40 - 16 = 24$ m du milieu. Câble : $\\dfrac{576}{160} + 2{,}5 = 6{,}1$. Tablier : $-\\dfrac{64 \\times (-16)}{1\\,600} = 0{,}64$.",
+            "$6{,}1 - 0{,}64 = 5{,}46$ : elle mesure **5,46 m**. Erreur à éviter : compter les 16 m à partir du milieu."
+          ],
+          "hint": "Place l'origine du repère au milieu de la passerelle, au niveau des rives."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme :"
+    },
+    {
+      "id": "SX-F085-01",
+      "skill_id": "F085",
+      "skill_ids": [
+        "F085",
+        "E039",
+        "K044"
+      ],
+      "school_level": "1ere",
+      "title": "L'azote et le blé",
+      "contexte": "Pour bien pousser, le blé a besoin d'azote. Mais au-delà d'une certaine dose, en ajouter fait baisser la récolte, et l'azote en trop pollue l'eau.\n\nInès cultive du blé dans un champ de 13,5 hectares (ha). D'après des essais, quand on apporte $x$ kg d'azote par hectare, chaque hectare produit $f(x)$ quintaux de blé (1 quintal = 100 kg), avec, pour $x$ compris entre 0 et 280 :\n\n$f(x) = -0{,}00105x^2 + 0{,}42x + 45$\n\nCe nombre de quintaux par hectare s'appelle le rendement.\n\nL'an dernier, Inès a apporté 255 kg d'azote par hectare. Le blé est semé en octobre et récolté en juillet.\n\nCette année, le blé se vend 20 € le quintal, et l'azote coûte 1,26 € le kilogramme. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E039",
+          "statement": "L'engrais d'Inès contient 27 % d'azote (en masse). Combien de tonnes de cet engrais a-t-elle répandues l'an dernier sur tout son champ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 12.75,
+            "unit": "t",
+            "accepted": [
+              "12,75 tonnes",
+              "12 750 kg"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Azote apporté sur tout le champ : $255 \\times 13{,}5 = 3\\,442{,}5$ kg.",
+            "Cet azote représente 27 % de la masse d'engrais : $3\\,442{,}5 \\div 0{,}27 = 12\\,750$ kg.",
+            "Inès a répandu **12,75 tonnes** d'engrais. Erreur à éviter : prendre 27 % de 3 442,5 kg ; la masse d'engrais est plus grande que celle de l'azote qu'il contient."
+          ],
+          "hint": "Calcule d'abord la masse d'azote apportée sur tout le champ."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K044",
+          "statement": "Inès imagine un essai : 1,5 ha de son champ sans azote, et le reste avec 100 kg d'azote par hectare. D'après la formule, quel serait le rendement moyen de tout le champ, en quintaux par hectare ?",
+          "type": "numerique",
+          "answer": {
+            "value": 73,
+            "unit": "quintaux par hectare",
+            "accepted": [
+              "73 q/ha",
+              "73 quintaux/ha",
+              "73 quintaux",
+              "73 q",
+              "73 quintaux par ha",
+              "73 q par ha",
+              "73 q par hectare",
+              "73 quintaux/hectare"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Sans azote, $f(0) = 45$. Avec 100 kg par hectare, $f(100) = -10{,}5 + 42 + 45 = 76{,}5$.",
+            "Les deux parties n'ont pas la même surface : 1,5 ha et $13{,}5 - 1{,}5 = 12$ ha. Récolte totale : $1{,}5 \\times 45 + 12 \\times 76{,}5 = 67{,}5 + 918 = 985{,}5$ quintaux.",
+            "$985{,}5 \\div 13{,}5 = 73$ : le rendement moyen serait de **73 quintaux par hectare**. Erreur à éviter : la moyenne simple de 45 et 76,5."
+          ],
+          "hint": "Combien de quintaux chaque partie du champ produirait-elle ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "F085",
+          "statement": "L'an dernier, Inès aurait pu obtenir le même rendement avec une dose d'azote plus petite. Combien de kilogrammes d'azote aurait-elle économisés par hectare ?",
+          "type": "numerique",
+          "answer": {
+            "value": 110,
+            "unit": "kg",
+            "accepted": [
+              "110 kg par hectare",
+              "110 kg/ha",
+              "110 kg par ha",
+              "110 kilogrammes par hectare",
+              "110 kg/hectare",
+              "110 kg d'azote"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On cherche l'axe de symétrie de la parabole : $f(x) = 45$ donne $x(-0{,}00105x + 0{,}42) = 0$, soit $x = 0$ ou $x = \\dfrac{0{,}42}{0{,}00105} = 400$. L'axe passe au milieu : $x = 200$.",
+            "Deux doses donnent le même rendement si elles sont symétriques par rapport à 200. 255 est à 55 de 200 : l'autre dose est $200 - 55 = 145$.",
+            "$255 - 145 = 110$ : elle aurait économisé **110 kg** d'azote par hectare. Contrôle : $f(145)$ et $f(255)$ valent tous les deux 83,82375."
+          ],
+          "hint": "Que sait-on de deux points d'une parabole qui ont la même ordonnée ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "F085",
+          "statement": "Cette année, Inès calcule sa marge par hectare : le prix de vente du blé récolté sur un hectare, moins le prix de l'azote apporté sur cet hectare. Quelle est la plus grande marge par hectare possible, en euros ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1506.9,
+            "unit": "€",
+            "accepted": [
+              "1 506,90 €",
+              "1 506,90 euros",
+              "1 506,9 € par hectare",
+              "1 506,90 € par hectare",
+              "1 506,90 €/ha",
+              "1 506,90 euros par hectare",
+              "1 506,9 €/ha",
+              "1 506,9 euros par hectare",
+              "1 506,90 € par ha",
+              "1 506,9 € par ha",
+              "1 506,90 euros/ha",
+              "1 506,9 euros/ha"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Avec $x$ kg d'azote par hectare, la marge est $m(x) = 20f(x) - 1{,}26x = -0{,}021x^2 + 8{,}4x + 900 - 1{,}26x$, soit $m(x) = -0{,}021x^2 + 7{,}14x + 900$.",
+            "$m(x) = 900$ donne $x(-0{,}021x + 7{,}14) = 0$, soit $x = 0$ ou $x = \\dfrac{7{,}14}{0{,}021} = 340$. L'axe de symétrie est la droite d'équation $x = 170$.",
+            "Le coefficient $-0{,}021$ est négatif : la marge est maximale pour 170 kg d'azote par hectare, une dose comprise entre 0 et 280.",
+            "$m(170) = -606{,}9 + 1\\,213{,}8 + 900 = 1\\,506{,}9$ : la plus grande marge est de **1 506,90 €** par hectare. Erreur à éviter : prendre la dose du meilleur rendement, 200 kg ; la marge ne serait que de 1 488 €."
+          ],
+          "hint": "Écris la marge en fonction de $x$, puis réduis l'expression."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Éléments caractéristiques de la courbe : allure de la courbe, axe de symétrie, coordonnées du sommet en lien avec la symétrie, tableau de variation de la fonction."
+    },
+    {
+      "id": "SX-F086-01",
+      "skill_id": "F086",
+      "skill_ids": [
+        "F086",
+        "G065",
+        "B051"
+      ],
+      "school_level": "1ere",
+      "title": "La Lune en avion",
+      "contexte": "Pour s'entraîner à marcher sur la Lune, des astronautes embarquent dans un avion spécial. L'avion monte en pente raide, puis le pilote réduit la poussée des moteurs. Pendant 24 secondes, l'avion suit alors une parabole, et les passagers se sentent aussi légers que sur la Lune.\n\nLa parabole commence à l'instant $t = 0$. À cet instant, l'avion vole à 558 km/h et il monte de 100 m par seconde. Ensuite, $t$ secondes après le début, pour $t$ compris entre 0 et 24, son altitude en mètres est :\n\n$h(t) = -4t^2 + 100t + 7\\,600$\n\n5 secondes après le début de la parabole, le pilote annonce : « 8 000 mètres, tout juste ! »\n\nLa **vitesse verticale** de l'avion est le nombre de mètres dont il monte par seconde ; quand il descend, elle est comptée négativement. Pendant la parabole, elle diminue de 8 m/s à chaque seconde.\n\nL'avion emporte 37 passagers et fait cette parabole 12 fois pendant le vol. Calculatrice permise.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G065",
+          "statement": "Quel angle la trajectoire de l'avion fait-elle avec l'horizontale à l'instant $t = 0$ ? Pour le trouver, imagine que l'avion continue tout droit à la même vitesse pendant une seconde. Arrondis au degré.",
+          "type": "numerique",
+          "answer": {
+            "value": 40,
+            "unit": "°",
+            "tolerance": 0.5,
+            "accepted": [
+              "40 degrés"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "558 km/h, c'est 558 000 m en 3 600 s, soit 155 m par seconde.",
+            "En une seconde, l'avion parcourt 155 m le long de sa trajectoire et monte de 100 m. Dans le triangle rectangle obtenu, 155 m est l'hypoténuse et 100 m le côté opposé à l'angle cherché.",
+            "Le sinus de l'angle est $\\dfrac{100}{155}$ : l'angle mesure environ **40°**."
+          ],
+          "hint": "Quelle distance l'avion parcourt-il en une seconde ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "B051",
+          "statement": "Quelle est la vitesse verticale de l'avion 14 secondes après l'annonce du pilote, en m/s ?",
+          "type": "numerique",
+          "answer": {
+            "value": -52,
+            "unit": "m/s"
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'annonce a lieu 5 s après le début de la parabole. 14 s plus tard, on est à l'instant $t = 5 + 14 = 19$.",
+            "Au début, la vitesse verticale est de 100 m/s. Elle change ensuite de $-8$ m/s à chaque seconde, pendant 19 secondes : $100 + 19 \\times (-8) = 100 - 152 = -52$.",
+            "La vitesse verticale est de **−52 m/s** : l'avion descend de 52 m par seconde."
+          ],
+          "hint": "Combien de secondes se sont écoulées depuis le début de la parabole ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "F086",
+          "statement": "À quel instant l'avion passe-t-il pour la première fois à 8 104 m d'altitude ? La réponse est un nombre entier de secondes.",
+          "type": "numerique",
+          "answer": {
+            "value": 7,
+            "unit": "s",
+            "accepted": [
+              "t = 7",
+              "t = 7 s",
+              "à 7 s",
+              "à t = 7",
+              "à t = 7 s"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "L'avion est à 8 104 m quand $h(t) - 8\\,104 = 0$, c'est-à-dire $-4t^2 + 100t - 504 = 0$. On cherche une racine évidente, en essayant des nombres entiers.",
+            "À 5 s, l'avion est à 8 000 m : c'est trop tôt. Pour $t = 6$ : $-4 \\times 36 + 600 - 504 = -48$. Ce n'est pas 0.",
+            "Pour $t = 7$ : $-4 \\times 49 + 700 - 504 = 0$. 7 est une racine.",
+            "Avant 7, aucun entier ne convient : pour 0, 1, 2, 3, 4 et 5, on trouve $-504$, $-408$, $-320$, $-240$, $-168$ et $-104$. L'avion passe à 8 104 m pour la première fois **7 s** après le début de la parabole. Il y repasse en descendant, à 18 s."
+          ],
+          "hint": "Écris l'équation, puis essaie des nombres entiers."
+        },
+        {
+          "key": "q4",
+          "skill_id": "F086",
+          "statement": "Pendant les 24 secondes de la parabole, combien de secondes l'avion passe-t-il au-dessous de 8 000 m d'altitude ?",
+          "type": "numerique",
+          "answer": {
+            "value": 9,
+            "unit": "s"
+          },
+          "points": 4,
+          "solution_steps": [
+            "L'avion est au-dessous de 8 000 m quand $h(t) - 8\\,000 < 0$, c'est-à-dire $-4t^2 + 100t - 400 < 0$.",
+            "L'annonce du pilote donne une racine, 5. On vérifie : $-100 + 500 - 400 = 0$.",
+            "On factorise : $-4t^2 + 100t - 400 = (t - 5)(-4t + b)$. Le terme constant donne $-5b = -400$, donc $b = 80$. Contrôle du terme en $t$ : $80 + 20 = 100$.",
+            "$-4t + 80 = 0$ donne $t = 20$ : c'est l'autre racine. Le coefficient $-4$ est négatif : le polynôme est strictement négatif à l'extérieur des racines, donc de 0 à 5 s, puis de 20 à 24 s.",
+            "$5 + 4 = 9$ : l'avion passe **9 s** au-dessous de 8 000 m. Erreur à éviter : donner 15 s, le temps passé au-dessus."
+          ],
+          "hint": "L'annonce du pilote te donne une solution de l'équation $h(t) = 8\\,000$."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Vérifier qu’une valeur conjecturée est racine d’un polynôme de degré 2."
     },
     {
       "id": "SX-G002-01",

@@ -1,0 +1,122 @@
+{
+  "id": "SX-F083-01",
+  "skill_id": "F083",
+  "skill_ids": [
+    "F083",
+    "P037",
+    "E016"
+  ],
+  "school_level": "1ere",
+  "title": "La ligne à grande vitesse",
+  "contexte": "Une nouvelle ligne à grande vitesse traverse une colline entre deux vallées. Chaque point de la ligne est repéré par son PK (point kilométrique) : sa distance, en km, à la gare de départ. On étudie le tronçon qui va du PK 3 au PK 7,9.\n\nAu PK $x$, on note $h(x)$ l'altitude du sol moins celle de la voie, en mètres. Les ingénieurs ont établi que, sur ce tronçon :\n\n$h(x) = -8(x - 3{,}7)(x - 6{,}9)$\n\n$h(x) - 14 = -8(x - 4{,}4)(x - 6{,}2)$\n\nLà où le sol est plus bas que la voie, on construit un viaduc. Là où il la dépasse de plus de 14 m, on creuse un tunnel. Partout ailleurs, on ouvre une tranchée.\n\nPrix de la construction, en millions d'euros par kilomètre : 32 pour un viaduc, 7 pour une tranchée, 45 pour un tunnel.\n\nLes trains mesurent 200 m de long, peuvent transporter 510 passagers et rouleront à 270 km/h sur tout le tronçon. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P037",
+      "statement": "Un train parcourt le tronçon. Combien de secondes s'écoulent entre le moment où l'avant du train entre sur le tronçon et le moment où l'arrière en sort ?",
+      "type": "numerique",
+      "answer": {
+        "value": 68,
+        "unit": "s"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le tronçon mesure $7{,}9 - 3 = 4{,}9$ km, soit 4 900 m. Quand l'arrière en sort, l'avant a parcouru 200 m de plus : $4\\,900 + 200 = 5\\,100$ m.",
+        "270 km/h, c'est 270 000 m en 3 600 s : $270\\,000 \\div 3\\,600 = 75$ m/s.",
+        "$5\\,100 \\div 75 = 68$ : il s'écoule **68 s**. Erreur à éviter : oublier la longueur du train."
+      ],
+      "hint": "Quelle distance l'avant du train parcourt-il pendant ce temps ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E016",
+      "statement": "L'acier représente 35 % du prix d'un kilomètre de viaduc. Si le prix de l'acier augmente de 15 % et que le reste ne change pas, combien coûtera un kilomètre de viaduc, en millions d'euros ?",
+      "type": "numerique",
+      "answer": {
+        "value": 33.68,
+        "unit": "millions d'euros",
+        "accepted": [
+          "33,68 M€",
+          "33 680 000 €",
+          "33 680 000 euros",
+          "33,68 millions",
+          "33,68 millions €"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'acier d'un kilomètre de viaduc coûte $0{,}35 \\times 32 = 11{,}2$ millions d'euros. Le reste coûte $32 - 11{,}2 = 20{,}8$ millions d'euros.",
+        "Après la hausse de 15 %, l'acier coûte $11{,}2 \\times 1{,}15 = 12{,}88$ millions d'euros.",
+        "$20{,}8 + 12{,}88 = 33{,}68$ : un kilomètre coûtera **33,68 millions d'euros**. Erreur à éviter : augmenter de 15 % le prix total."
+      ],
+      "hint": "Sépare le prix d'un kilomètre en deux parts : l'acier et le reste."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F083",
+      "statement": "Plus loin, entre le PK 10 et le PK 13, la ligne franchit une seule vallée. Le viaduc va du PK 10,3 au PK 12,1. Au point situé 100 m avant le début du viaduc, le sol est 3,8 m plus haut que la voie. On note $g(x)$ l'altitude du sol moins celle de la voie, en mètres, au PK $x$. Quelle expression convient ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$-20(x - 10{,}3)(x - 12{,}1)$",
+          "misconception": "L'élève associe un creux à un coefficient négatif ; $g(x)$ serait alors positif entre les racines, là où se trouve le viaduc."
+        },
+        {
+          "key": "b",
+          "text": "$20(x + 10{,}3)(x + 12{,}1)$",
+          "misconception": "L'élève lit les racines avec le mauvais signe : cette expression s'annule en $-10{,}3$ et en $-12{,}1$."
+        },
+        {
+          "key": "c",
+          "text": "$20(x - 10{,}3)(x - 12{,}1)$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$2(x - 10{,}3)(x - 12{,}1)$",
+          "misconception": "L'élève trouve les racines et le signe, mais se trompe d'un facteur 10 : le sol ne serait que 0,38 m plus haut que la voie au PK 10,2."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Au-dessus du viaduc, le sol est plus bas que la voie : $g(x)$ est strictement négatif entre 10,3 et 12,1, et s'annule en ces deux nombres. Donc $g(x) = a(x - 10{,}3)(x - 12{,}1)$ avec $a > 0$ : cela écarte a et b.",
+        "100 m avant le viaduc, on est au PK 10,2. On y calcule les deux expressions qui restent : $20 \\times (-0{,}1) \\times (-1{,}9) = 3{,}8$ pour c, et $2 \\times (-0{,}1) \\times (-1{,}9) = 0{,}38$ pour d.",
+        "Le sol est 3,8 m plus haut que la voie : réponse **c**."
+      ],
+      "hint": "Quel est le signe de $g(x)$ le long du viaduc ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "F083",
+      "statement": "Combien coûtera la construction de tout le tronçon qui va du PK 3 au PK 7,9, en millions d'euros ? Prends les prix donnés au début.",
+      "type": "numerique",
+      "answer": {
+        "value": 145.2,
+        "unit": "millions d'euros",
+        "accepted": [
+          "145,2 M€",
+          "145 200 000 €",
+          "145 200 000 euros",
+          "145,2 millions",
+          "145,2 millions €"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Viaduc : $h(x) < 0$. Le coefficient $-8$ est négatif, donc $h(x)$ est strictement négatif à l'extérieur des racines 3,7 et 6,9. Sur le tronçon : du PK 3 au PK 3,7, puis du PK 6,9 au PK 7,9, soit $0{,}7 + 1 = 1{,}7$ km.",
+        "Tunnel : $h(x) > 14$, c'est-à-dire $h(x) - 14 > 0$. C'est vrai entre les racines 4,4 et 6,2 : $6{,}2 - 4{,}4 = 1{,}8$ km.",
+        "Tranchée : le reste, du PK 3,7 au PK 4,4 et du PK 6,2 au PK 6,9, soit $0{,}7 + 0{,}7 = 1{,}4$ km. Contrôle : $1{,}7 + 1{,}8 + 1{,}4 = 4{,}9$.",
+        "$1{,}7 \\times 32 + 1{,}4 \\times 7 + 1{,}8 \\times 45 = 54{,}4 + 9{,}8 + 81 = 145{,}2$ : le tronçon coûtera **145,2 millions d'euros**."
+      ],
+      "hint": "Dessine la ligne du PK 3 au PK 7,9 et place les quatre racines."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Fonction polynôme du second degré donnée sous forme factorisée. Racines, signe, expression de la somme et du produit des racines."
+}

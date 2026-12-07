@@ -1,0 +1,100 @@
+{
+  "id": "SX-F084-01",
+  "skill_id": "F084",
+  "skill_ids": [
+    "F084",
+    "G040",
+    "P024"
+  ],
+  "school_level": "1ere",
+  "title": "La passerelle suspendue",
+  "contexte": "Une passerelle pour piétons, large de 3 m, relie les deux rives d'une rivière, situées à la même hauteur et distantes de 80 m. Sur chaque rive, au bord, se dressent des pylônes.\n\n**Le tablier**, sur lequel on marche, est légèrement bombé. Vu de côté, c'est un arc de parabole : il part du niveau des rives, et son point le plus haut, au milieu, est 1 m au-dessus de ce niveau.\n\n**Les câbles porteurs.** De chaque côté du tablier, un câble en forme de parabole va d'une rive à l'autre. Il est fixé aux pylônes à 12,5 m au-dessus du niveau des rives. Son point le plus bas, au milieu, est à 2,5 m au-dessus de ce niveau.\n\n**Les suspentes** sont des tiges verticales qui relient chaque câble porteur au tablier. Il y en a une tous les 8 m ; la première est à 8 m de la rive.\n\n**Les câbles d'ancrage.** Du point de fixation de chaque câble porteur, un câble droit descend vers l'arrière jusqu'au sol, au niveau des rives. Il y en a 4, tous pareils.\n\nLa passerelle est éclairée par 38 lampes. Calculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G040",
+      "statement": "Chaque câble d'ancrage touche le sol à 22 m du pied de son pylône, qui est vertical. Quelle est la longueur totale des quatre câbles d'ancrage ? Arrondis au dixième de mètre.",
+      "type": "numerique",
+      "answer": {
+        "value": 101.2,
+        "unit": "m",
+        "tolerance": 0.05
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le pylône, le sol et le câble forment un triangle rectangle ; ses côtés de l'angle droit mesurent 12,5 m et 22 m.",
+        "D'après le théorème de Pythagore, le carré de la longueur d'un câble est $12{,}5^2 + 22^2 = 156{,}25 + 484 = 640{,}25$. Un câble mesure $\\sqrt{640{,}25}$ m, soit environ 25,303 m.",
+        "$4 \\times 25{,}303 = 101{,}212$ : les quatre câbles mesurent environ **101,2 m** en tout."
+      ],
+      "hint": "Dessine le triangle formé par un pylône, le sol et un câble d'ancrage."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P024",
+      "statement": "Chaque suspente porte une partie rectangulaire du tablier : 8 m de long, sur la moitié de la largeur. Le tablier a une masse de 150 kg par mètre carré, et la foule peut ajouter jusqu'à 400 kg par mètre carré. Quelle masse, en kg, une suspente doit-elle pouvoir porter ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6600,
+        "unit": "kg",
+        "accepted": [
+          "6,6 t",
+          "6,6 tonnes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La moitié de la largeur mesure $3 \\div 2 = 1{,}5$ m. La partie portée a une aire de $8 \\times 1{,}5 = 12$ m².",
+        "Avec la foule, chaque mètre carré pèse $150 + 400 = 550$ kg.",
+        "$12 \\times 550 = 6\\,600$ : une suspente doit pouvoir porter **6 600 kg**."
+      ],
+      "hint": "Calcule d'abord l'aire portée par une suspente."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F084",
+      "statement": "Vu en coupe, le fond de la rivière est un arc de parabole, dont le point le plus bas est au milieu. Au printemps, l'eau occupe 52 m de large, et elle est profonde de 3,38 m au milieu. En été, le niveau baisse : l'eau n'occupe plus que 44 m de large. Quelle est alors la profondeur de l'eau à 10 m du milieu, en mètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1.92,
+        "unit": "m",
+        "accepted": [
+          "192 cm"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On place l'origine au point le plus bas du fond : c'est le sommet de la parabole, donc $y = ax^2$.",
+        "Au printemps, les bords de l'eau sont à $52 \\div 2 = 26$ m du milieu, et 3,38 m plus haut que l'origine : $26^2 \\times a = 3{,}38$, soit $676a = 3{,}38$, donc $a = 0{,}005$.",
+        "En été, les bords de l'eau sont à $44 \\div 2 = 22$ m du milieu. Le niveau de l'eau est donc à la hauteur $0{,}005 \\times 22^2 = 2{,}42$.",
+        "À 10 m du milieu, le fond est à la hauteur $0{,}005 \\times 10^2 = 0{,}5$. La profondeur est $2{,}42 - 0{,}5 = 1{,}92$, soit **1,92 m**. Erreur à éviter : donner 2,42 m, la profondeur au milieu."
+      ],
+      "hint": "Place l'origine du repère au point le plus bas du fond."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F084",
+      "statement": "Quelle est la longueur de la deuxième suspente en partant d'une rive, en mètres ? Donne la valeur exacte.",
+      "type": "numerique",
+      "answer": {
+        "value": 5.46,
+        "unit": "m",
+        "accepted": [
+          "546 cm"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On place l'origine au milieu, au niveau des rives. Les rives sont aux abscisses $-40$ et 40.",
+        "Câble porteur : son sommet est sur l'axe des ordonnées, donc $y = ax^2 + 2{,}5$. Il passe par $(40 ; 12{,}5)$ : $1\\,600a = 10$, donc $a = \\dfrac{1}{160}$.",
+        "Tablier : il coupe l'axe des abscisses en $-40$ et 40, donc $y = b(x + 40)(x - 40)$. Son sommet est $(0 ; 1)$ : $-1\\,600b = 1$, donc $b = -\\dfrac{1}{1\\,600}$.",
+        "La deuxième suspente est à 16 m de la rive, donc à $40 - 16 = 24$ m du milieu. Câble : $\\dfrac{576}{160} + 2{,}5 = 6{,}1$. Tablier : $-\\dfrac{64 \\times (-16)}{1\\,600} = 0{,}64$.",
+        "$6{,}1 - 0{,}64 = 5{,}46$ : elle mesure **5,46 m**. Erreur à éviter : compter les 16 m à partir du milieu."
+      ],
+      "hint": "Place l'origine du repère au milieu de la passerelle, au niveau des rives."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme :"
+}
