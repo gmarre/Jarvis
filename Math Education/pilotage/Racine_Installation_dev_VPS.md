@@ -39,7 +39,7 @@ Version 1.1 du 20/12/2026 (serveur réel : VPS-3, plafond de RAM ramené à 4 Go
 1. **Jamais de `sudo`**, jamais de mot de passe d'administration. Si une commande l'exige, l'écrire pour Gauthier et s'arrêter.
 2. **Rester chez soi** : ne rien lire ni écrire hors de `/home/racine` et de `/tmp`. Ne pas explorer `/srv`, `/etc`, `/home` des autres utilisateurs, les services ou les processus des autres.
 3. **Ne jamais toucher** au pare-feu, à Tailscale, à Caddy, à systemd, ni à la configuration du système.
-4. **Ports** : seulement 5173 (Vite), 4173 (`vite preview`) et 9323 (rapport Playwright). Les ports 8000, 8080 et 8081 sont pris par l'autre projet.
+4. **Ports** : seulement 5173 (Vite), 4173 (`vite preview`) et 9323 (rapport Playwright). Le temps des tests seulement, et en écoute sur `localhost` uniquement : 5199 (`npm run test:e2e`) et 5288 (`npm run ecrans`). Les ports 8000, 8080 et 8081 sont pris par l'autre projet.
 5. **Secrets** : mêmes règles que sur le PC (CLAUDE.md §3). `.env.local` en droits 600, jamais affiché (ni `cat`, ni `echo`, ni dans un log), jamais commité.
 6. **Un seul poste de travail à la fois** : avant de quitter une machine, commit et push ; en arrivant sur l'autre, `git pull`.
 
