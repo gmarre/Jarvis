@@ -12,6 +12,10 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // Poste de developpement sur le VPS : Vite refuse par defaut les noms d'hote
+    // qu'il ne connait pas. Celui-ci n'existe que sur le reseau prive Tailscale,
+    // et sert a ouvrir l'application depuis le telephone.
+    allowedHosts: ['noam-vps'],
   },
   build: {
     rollupOptions: {
