@@ -80,6 +80,7 @@ Application web d'apprentissage adaptatif des mathématiques, CP à Terminale à
 | Agents | `.claude/agents/exercise-generator.md`, `math-reviewer.md` | |
 | Travail en cours des agents | `_travail/` (étapes closes dans `_travail/archive/`) | |
 | Code et commandes | `Math_Edu_Application/GUIDE.md`, `README.md` | |
+| Poste de développement sur le VPS | `Math_Edu_Application/GUIDE.md` §2 | session ouverte sur le serveur |
 | Business, engagement, maquettes | `Management de Projet/` (`Business_plan.md`, `bp_scenarios.py`, `Etude_engagement.md`, `maquettes/`, `captures/`) | |
 | Historique, à ne pas suivre | `pilotage/archive/` (ancien CLAUDE.md complet avec les sprints 1 à 6, `Reste_a_faire.md`, ROADMAP, fiches RELECTURE) | jamais, sauf recherche ciblée |
 

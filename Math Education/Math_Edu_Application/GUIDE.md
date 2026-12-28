@@ -123,6 +123,71 @@ assez grands pour le pouce, le clavier qui ne masque pas le champ en cours de
 saisie, la barre du bas au-dessus de la barre système (iPhone), le retour à
 l'application après un passage dans une autre.
 
+### Poste de développement sur le VPS
+
+Depuis le 28 décembre 2026, on peut aussi développer sur un serveur privé, avec
+l'utilisateur Linux `racine` (sans sudo). Installation et règles :
+`../pilotage/Racine_Installation_dev_VPS.md`. **Rien n'y est mis en ligne**, et
+l'application Android se compile toujours sur le PC.
+
+**Un seul poste à la fois.** Avant de quitter une machine : commit et push. En
+arrivant sur l'autre : `git pull`. `_travail/` et `.env.local` ne passent pas par
+git : ils se copient à la main (`scp`).
+
+**Se connecter** (Tailscale actif), puis ouvrir ou retrouver la session Claude
+Code, qui survit à une coupure réseau :
+
+```bash
+ssh racine@noam-vps
+tmux new -A -s racine
+cd "$HOME/Jarvis/Math Education"
+claude
+```
+
+`Ctrl + B` puis `D` quitte tmux sans rien arrêter.
+
+**Serveur de développement**, dans sa propre session tmux :
+
+```bash
+tmux new -A -s racine-dev
+cd "$HOME/Jarvis/Math Education/Math_Edu_Application"
+npm run dev -- --host 0.0.0.0 --port 5173 --strictPort
+```
+
+Pour l'arrêter : `tmux kill-session -t racine-dev`. Avec `--host 0.0.0.0`, seul le
+pare-feu du serveur protège l'adresse publique : le lancer quand on s'en sert, pas
+en permanence.
+
+- **Depuis le PC** : `ssh -N -L 5173:localhost:5173 racine@noam-vps` dans
+  PowerShell (la fenêtre reste ouverte), puis `http://localhost:5173`.
+- **Depuis le téléphone**, Tailscale actif : `http://noam-vps:5173`. L'adresse est
+  admise par `server.allowedHosts` (`vite.config.ts`) et par les Redirect URLs de
+  Supabase, donc la connexion Google marche.
+
+| Port | Usage |
+|---|---|
+| 5173 | serveur de développement |
+| 4173 | `npm run preview` |
+| 9323 | rapport Playwright |
+| 5199, 5288 | `npm run test:e2e` et `npm run ecrans`, sur `localhost`, le temps des tests |
+
+**Python** : `PYTHONIOENCODING=utf-8 .venv/bin/python scripts/...`, depuis
+`Math Education`.
+
+**Piège, Chromium de Playwright** : après une montée de version,
+`npx playwright install chromium` échoue avec une erreur 403, car Google refuse
+l'IPv6 de ce serveur et Playwright l'essaie quand même. Forcer l'IPv4 :
+
+```bash
+cat > /tmp/ipv4.cjs <<'FIN'
+const dns = require('node:dns')
+const lookup = dns.promises.lookup.bind(dns.promises)
+dns.promises.lookup = async (hote, o = {}) =>
+  o.family === 6 ? [] : lookup(hote, { ...o, family: 4 })
+FIN
+NODE_OPTIONS="--require /tmp/ipv4.cjs" npx playwright install chromium
+```
+
 ---
 
 ## 3. Les commandes disponibles
