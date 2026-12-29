@@ -1,0 +1,11 @@
+[Unit]
+Description=Sauvegarde de nuit de Racine (RAC-09)
+
+[Service]
+Type=oneshot
+ExecStart="%h/Jarvis/Math Education/scripts/sauvegarde_vps/sauvegarde.sh" sauver
+# Serveur partage : la sauvegarde passe apres tout le reste.
+Nice=15
+IOSchedulingClass=idle
+MemoryMax=1G
+TimeoutStartSec=1h

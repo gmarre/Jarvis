@@ -1,6 +1,6 @@
 # Racine : poste de développement sur le VPS
 
-Version 1.2 du 29/12/2026 (RAC-08, Android compilé sur le serveur ; v1.1 du 20/12/2026 : serveur réel : VPS-3, plafond de RAM ramené à 4 Go). Destinataires : Claude Code de MATH EDUCATION (Racine), et Gauthier pour les étapes marquées ✋. À ranger dans `pilotage/` du dépôt Jarvis.
+Version 1.3 du 29/12/2026 (RAC-08, Android compilé sur le serveur ; RAC-09, sauvegarde de nuit ; v1.1 du 20/12/2026 : serveur réel : VPS-3, plafond de RAM ramené à 4 Go). Destinataires : Claude Code de MATH EDUCATION (Racine), et Gauthier pour les étapes marquées ✋. À ranger dans `pilotage/` du dépôt Jarvis.
 
 ---
 
@@ -31,14 +31,14 @@ Version 1.2 du 29/12/2026 (RAC-08, Android compilé sur le serveur ; v1.1 du 20/
 
 | Qui | Quoi |
 |---|---|
-| **Gauthier ✋** | RAC-01 (création du compte, seule étape avec sudo), ajout de la clé GitHub (RAC-03), copie des secrets (RAC-04), dépendances système de Playwright (RAC-05), réglages Supabase Auth si besoin (RAC-06). |
-| **Claude Code de Racine**, connecté en `racine` | RAC-02 à RAC-07. |
+| **Gauthier ✋** | RAC-01 (création du compte, seule étape avec sudo), ajout de la clé GitHub (RAC-03), copie des secrets (RAC-04), dépendances système de Playwright (RAC-05), réglages Supabase Auth si besoin (RAC-06), clé de débogage (RAC-08), bucket OVH et clés de sauvegarde (RAC-09). |
+| **Claude Code de Racine**, connecté en `racine` | RAC-02 à RAC-09. |
 
 ### Règles pour Claude Code sur ce serveur
 
 1. **Jamais de `sudo`**, jamais de mot de passe d'administration. Si une commande l'exige, l'écrire pour Gauthier et s'arrêter.
 2. **Rester chez soi** : ne rien lire ni écrire hors de `/home/racine` et de `/tmp`. Ne pas explorer `/srv`, `/etc`, `/home` des autres utilisateurs, les services ou les processus des autres.
-3. **Ne jamais toucher** au pare-feu, à Tailscale, à Caddy, à systemd, ni à la configuration du système.
+3. **Ne jamais toucher** au pare-feu, à Tailscale, à Caddy, à systemd, ni à la configuration du système. Seule exception : le minuteur du compte `racine` (`systemctl --user`, RAC-09).
 4. **Ports** : seulement 5173 (Vite), 4173 (`vite preview`) et 9323 (rapport Playwright). Le temps des tests seulement, et en écoute sur `localhost` uniquement : 5199 (`npm run test:e2e`) et 5288 (`npm run ecrans`). Les ports 8000, 8080 et 8081 sont pris par l'autre projet.
 5. **Secrets** : mêmes règles que sur le PC (CLAUDE.md §3). `.env.local` en droits 600, jamais affiché (ni `cat`, ni `echo`, ni dans un log), jamais commité.
 6. **Un seul poste de travail à la fois** : avant de quitter une machine, commit et push ; en arrivant sur l'autre, `git pull`.
@@ -251,9 +251,46 @@ Décision de Gauthier : l'application Android se compile sur le serveur, plus su
 
 ---
 
+### RAC-09 Sauvegarde de nuit (ajoutée le 29/12/2026)
+
+`_travail/` et les fichiers Android ne sont pas dans git : sans sauvegarde, le serveur est leur seule copie.
+
+- **Contenu** : `_travail/`, `debug.keystore`, `google-services.json`, `config.xml`. Pas `.env.local` ni la clé Firebase, qui vivent dans le gestionnaire de mots de passe de Gauthier.
+- **Quand** : chaque nuit à 04:30, heure de Paris, après la construction de nuit de l'autre projet. Minuteur systemd **du compte** (`~/.config/systemd/user/`), pas du système.
+- **Où** : bucket OVH `racine-backup`, avec un utilisateur S3 réservé à Racine, jamais celui de l'autre projet.
+- **Comment** : une archive complète par nuit (307 Mo le 29/12), chiffrée par rclone avant l'envoi. 30 jours gardés, soit environ 9 Go. Le ménage ne se fait qu'après un envoi vérifié.
+- **Code** : `scripts/sauvegarde_vps/`. rclone est dans `~/.local/bin`, sa configuration dans `~/.config/rclone/rclone.conf` (droits 600).
+
+**✋ Gauthier, une seule fois**
+
+1. Console OVHcloud, projet Public Cloud, **Object Storage**, onglet **Utilisateurs**, **Créer un utilisateur** (`racine-backup`). Copier la clé d'accès et la clé secrète dans le gestionnaire de mots de passe.
+2. Onglet **Conteneurs**, **Créer un conteneur d'objets** : **API compatible S3**, nom `racine-backup`, **1-AZ**, région **Gravelines (GRA)** pour ne pas dépendre de Strasbourg où est le serveur, versioning et Object Lock désactivés, utilisateur `racine-backup`.
+3. Inventer une phrase de passe d'au moins 20 caractères et la ranger dans le gestionnaire de mots de passe. **Perdue, les sauvegardes sont illisibles.**
+4. En `racine`, dans un terminal : `bash "$HOME/Jarvis/Math Education/scripts/sauvegarde_vps/configurer.sh"`.
+5. Depuis le compte administrateur : `sudo loginctl enable-linger racine`. Sans cela, le minuteur ne tourne que lorsque `racine` est connecté.
+
+**Mise en service** (Claude) : première sauvegarde, `tester`, puis `systemctl --user enable --now racine-sauvegarde.timer`.
+
+**Au quotidien**, avec `scripts/sauvegarde_vps/sauvegarde.sh` : `lister`, `tester` (restaure à part et compare), `restaurer DOSSIER [ARCHIVE]` (n'écrase jamais rien), `alerte` (une ligne si rien n'a réussi depuis 36 h). Journal : `journalctl --user -u racine-sauvegarde`.
+
+**Acceptation** : une sauvegarde partie seule à 04:30 ; une restauration depuis le bucket identique au serveur.
+
+---
+
 ## 5. Retour arrière
 
-Le PC reste un poste complet : rien n'y est supprimé ni modifié. Pour revenir au PC, pousser depuis le serveur puis `git pull` sur le PC. Les données de Racine sont chez Supabase et le code sur GitHub : le serveur ne contient rien qui ne soit ailleurs, sauf le travail non poussé. **Pousser souvent.**
+**Le PC n'est plus le poste de secours.** Tout se reconstruit à partir de :
+
+| Quoi | Où |
+|---|---|
+| Code, contenu, pilotage | GitHub, à condition d'avoir poussé. **Pousser souvent.** |
+| Comptes, progression, contenu publié | Supabase |
+| `_travail/` et fichiers Android | sauvegarde de nuit (RAC-09) |
+| `.env.local`, clé Firebase, `client_secret`, clés S3, phrase de passe de la sauvegarde | gestionnaire de mots de passe de Gauthier |
+
+**Reconstruire un poste**, sur un serveur neuf ou un PC sous Linux : RAC-02 à RAC-05, puis `configurer.sh` et `sauvegarde.sh restaurer DOSSIER` (RAC-09), et remettre les fichiers à leur place. On perd au plus une journée de `_travail/`.
+
+**Ne pas vider le PC** avant la première restauration réussie depuis le bucket. Y garder ensuite la clé SSH (`.ssh`) et `adb`.
 
 ---
 
@@ -265,4 +302,5 @@ Le PC reste un poste complet : rien n'y est supprimé ni modifié. Pour revenir 
 - [ ] Aucun port public ; dev joignable seulement par Tailscale ou par le tunnel.
 - [ ] Tests, lint, build et e2e verts sur le serveur.
 - [ ] Android compilé sur le serveur, jamais de 01:30 à 03:00 (heure de Paris) ; aucune mise en ligne depuis le serveur.
+- [ ] Sauvegarde de nuit active, restauration depuis le bucket vérifiée.
 - [ ] `GUIDE.md` et `pilotage/DECISIONS.md` à jour.

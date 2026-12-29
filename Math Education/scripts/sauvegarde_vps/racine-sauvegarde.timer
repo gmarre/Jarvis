@@ -1,0 +1,10 @@
+[Unit]
+Description=Sauvegarde de Racine a 04:30, heure de Paris (apres la construction de nuit de l'autre projet)
+
+[Timer]
+OnCalendar=*-*-* 04:30:00 Europe/Paris
+# Serveur eteint a 04:30 : la sauvegarde part au redemarrage suivant.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

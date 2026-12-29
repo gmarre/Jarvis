@@ -196,6 +196,10 @@ scp racine@noam-vps:apk/racine-debug.apk "$env:USERPROFILE\Downloads\"
 débogage que l'application du téléphone. Clés, versions et réglages de Gradle :
 `../pilotage/Racine_Installation_dev_VPS.md`, RAC-08.
 
+**Sauvegarde.** `_travail/` et les fichiers Android partent chiffrés, chaque nuit à
+04:30, vers un bucket OVH. Mise en service, contrôle et restauration :
+`../pilotage/Racine_Installation_dev_VPS.md`, RAC-09.
+
 **Piège, Chromium de Playwright** : après une montée de version,
 `npx playwright install chromium` échoue avec une erreur 403, car Google refuse
 l'IPv6 de ce serveur et Playwright l'essaie quand même. Forcer l'IPv4 :
