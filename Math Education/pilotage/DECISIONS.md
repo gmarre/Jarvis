@@ -30,6 +30,7 @@
 - 07/11/2026 : Gauthier, sur /travail à l'ordinateur : « ridiculement vide », l'ordinateur doit montrer plus que le téléphone. Revient sur « ordinateur : même composant, colonne de 720 px » (`09_arbitrage.md` §3.2) : deux colonnes, le détail des bandeaux (séance du jour, domaines nommés, suite, sept jours), toujours un seul bouton plein ; le téléphone ne change pas.
 - 23/10/2026 : CLAUDE.md découpé (socle, `pilotage/`, `.claude/rules/`, skills) ; `_travail/` des étapes closes archivé ; fiches RELECTURE archivées (la recette passe par `/recette`), `build_review_sheet.py` ne garde que le contrôle de coordination.
 - 28/12/2026 (Gauthier) : développement possible sur le VPS (utilisateur `racine`, sans mise en ligne ; Android reste sur le PC). Procédure : `Racine_Installation_dev_VPS.md` ; usage : `GUIDE.md` §2.
+- 29/12/2026 (Gauthier) : Android compilé sur le VPS ; seule une copie de la clé de signature reste hors du serveur. Revient sur « Android reste sur le PC » (28/12). La clé de publication n'existe pas encore (bloc D). Détail : `Racine_Installation_dev_VPS.md`, RAC-08.
 
 ### Compte, profil, parents
 - 19/10/2026 : accord du parent pour changer date de naissance ou email : **oui pour un mineur, non pour un majeur**.

@@ -1,6 +1,6 @@
 # Racine : poste de développement sur le VPS
 
-Version 1.1 du 20/12/2026 (serveur réel : VPS-3, plafond de RAM ramené à 4 Go). Destinataires : Claude Code de MATH EDUCATION (Racine), et Gauthier pour les étapes marquées ✋. À ranger dans `pilotage/` du dépôt Jarvis.
+Version 1.2 du 29/12/2026 (RAC-08, Android compilé sur le serveur ; v1.1 du 20/12/2026 : serveur réel : VPS-3, plafond de RAM ramené à 4 Go). Destinataires : Claude Code de MATH EDUCATION (Racine), et Gauthier pour les étapes marquées ✋. À ranger dans `pilotage/` du dépôt Jarvis.
 
 ---
 
@@ -12,7 +12,7 @@ Version 1.1 du 20/12/2026 (serveur réel : VPS-3, plafond de RAM ramené à 4 Go
 
 - **Aucune mise en ligne.** Le site des élèves ne sera **jamais** servi par ce serveur. La mise en ligne (bloc D) se fera plus tard chez un hébergeur de site statique (Netlify, Cloudflare Pages ou Vercel), à décider à ce moment-là.
 - **Rien ne change côté Supabase.** Base, comptes, fonctions, cron et migrations restent chez Supabase, avec les mêmes règles qu'aujourd'hui (CLAUDE.md §3). Le workflow GitHub `supabase-keepalive` reste tel quel.
-- **Pas d'application Android depuis le serveur.** La compilation Capacitor/Gradle et l'installation par câble restent sur le PC.
+- **Pas d'installation par câble depuis le serveur.** L'application Android s'y compile (RAC-08), mais le téléphone se branche au PC.
 - **Pas de nouvel outil** (Docker, Supabase en local, base de données) sans accord de Gauthier.
 
 ---
@@ -209,10 +209,45 @@ Puis ouvrir `http://localhost:5173`. Tout se comporte comme sur le PC : mêmes U
    Se rattacher après une coupure : `tmux attach -t racine`.
 2. **Documentation** :
    - dans `Math_Edu_Application/GUIDE.md`, une section « Poste de développement sur le VPS » : connexion, tunnel, ports, tmux, règle du poste unique ;
-   - une ligne datée dans `pilotage/DECISIONS.md` : « Développement possible sur le VPS (utilisateur `racine`, sans mise en ligne ; Android reste sur le PC) » ;
+   - une ligne datée dans `pilotage/DECISIONS.md` : « Développement possible sur le VPS (utilisateur `racine`, sans mise en ligne ; Android reste sur le PC) » (Android : remplacé par RAC-08) ;
    - **rien dans `CLAUDE.md`** au-delà d'une ligne qui renvoie à `GUIDE.md` (plafond de 10 Ko).
 
 **Acceptation** : une session Claude Code complète menée sur le serveur (une tâche du sprint en cours), commit poussé depuis le serveur, puis `git pull` réussi sur le PC.
+
+---
+
+### RAC-08 Android compilé sur le VPS (ajouté le 29/12/2026)
+
+Décision de Gauthier : l'application Android se compile sur le serveur, plus sur le PC. Le PC ne sert plus qu'à l'installation par câble.
+
+**Installé dans le compte, sans sudo** (versions alignées sur `android/variables.gradle` et `android/build.gradle`) :
+
+| Outil | Version | Emplacement |
+|---|---|---|
+| JDK Temurin | 21 (archive Adoptium, somme de contrôle vérifiée) | `~/.local/opt/jdk-21` |
+| SDK Android | command-line tools, `platforms;android-36`, `build-tools;35.0.0` | `~/Android/Sdk` |
+| Gradle | 8.14.3, par le wrapper du dépôt | `~/.gradle` |
+
+- `JAVA_HOME`, `ANDROID_HOME` et le `PATH` sont posés dans `~/.bashrc`.
+- **Mémoire** : `~/.gradle/gradle.properties` (hors du dépôt, il prime sur celui du projet) limite Gradle à 2 Go (`org.gradle.jvmargs=-Xmx2g`), deux tâches à la fois, sans démon résident. Il force aussi l'IPv4 (piège Google du RAC-02).
+- **Horaires** : jamais de compilation pendant la construction de nuit de l'autre projet, de 01:30 à 03:00, heure de Paris. `~/.gradle/init.gradle` la refuse dès 01:15.
+
+**Fichiers hors de git** (droits 600, jamais affichés, jamais commités) :
+
+| Fichier | Emplacement | Origine |
+|---|---|---|
+| `google-services.json` | `android/app/` | copié du PC |
+| `config.xml` | `android/app/src/main/res/xml/` | régénéré par `npx cap sync android` |
+| `debug.keystore` ✋ | `~/.android/` | à copier du PC, voir plus bas |
+| clé de publication (`.jks`) et ses mots de passe | hors du dépôt | n'existe pas encore, créée au bloc D (`GUIDE_DEPLOIEMENT.md`, 13c) |
+
+**✋ Clé de débogage** : Android refuse de mettre à jour une application signée par une autre clé. Celle du téléphone est signée par la clé de débogage du PC (`%USERPROFILE%\.android\debug.keystore`). La copier sur le serveur, sinon il faut désinstaller l'application avant d'installer un APK du serveur.
+
+**Compiler et installer** : `Math_Edu_Application/GUIDE.md` §2. `assembleRelease` attend la clé de publication.
+
+**Mesures du 29/12/2026** : première compilation en 3 min 22 s, 1,8 Go de mémoire au plus, 2,6 Go de disque en tout (dont 1,4 Go de cache Gradle), APK de 11 Mo.
+
+**Acceptation** : `assembleDebug` réussit sur le serveur ; l'APK s'installe sur le téléphone par-dessus l'application existante ; aucun de ces fichiers dans git.
 
 ---
 
@@ -229,5 +264,5 @@ Le PC reste un poste complet : rien n'y est supprimé ni modifié. Pour revenir 
 - [ ] `.env.local` en 600, absent de git, jamais affiché.
 - [ ] Aucun port public ; dev joignable seulement par Tailscale ou par le tunnel.
 - [ ] Tests, lint, build et e2e verts sur le serveur.
-- [ ] Android toujours compilé sur le PC ; aucune mise en ligne depuis le serveur.
+- [ ] Android compilé sur le serveur, jamais de 01:30 à 03:00 (heure de Paris) ; aucune mise en ligne depuis le serveur.
 - [ ] `GUIDE.md` et `pilotage/DECISIONS.md` à jour.

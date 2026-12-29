@@ -127,8 +127,8 @@ l'application après un passage dans une autre.
 
 Depuis le 28 décembre 2026, on peut aussi développer sur un serveur privé, avec
 l'utilisateur Linux `racine` (sans sudo). Installation et règles :
-`../pilotage/Racine_Installation_dev_VPS.md`. **Rien n'y est mis en ligne**, et
-l'application Android se compile toujours sur le PC.
+`../pilotage/Racine_Installation_dev_VPS.md`. **Rien n'y est mis en ligne.**
+L'application Android s'y compile aussi (voir plus bas).
 
 **Un seul poste à la fois.** Avant de quitter une machine : commit et push. En
 arrivant sur l'autre : `git pull`. `_travail/` et `.env.local` ne passent pas par
@@ -173,6 +173,28 @@ en permanence.
 
 **Python** : `PYTHONIOENCODING=utf-8 .venv/bin/python scripts/...`, depuis
 `Math Education`.
+
+**Application Android.** Elle se compile sur le serveur (JDK 21 et SDK dans le
+compte), **jamais entre 01:30 et 03:00, heure de Paris** : l'autre projet du
+serveur se construit à ce moment-là, et Gradle refuse de démarrer dès 01:15.
+
+```bash
+cd "$HOME/Jarvis/Math Education/Math_Edu_Application"
+npm run build && npx cap sync android
+(cd android && ./gradlew assembleDebug)
+mkdir -p ~/apk && cp android/app/build/outputs/apk/debug/app-debug.apk ~/apk/racine-debug.apk
+```
+
+Puis sur le PC, dans PowerShell, téléphone branché et débogage USB activé :
+
+```powershell
+scp racine@noam-vps:apk/racine-debug.apk "$env:USERPROFILE\Downloads\"
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r "$env:USERPROFILE\Downloads\racine-debug.apk"
+```
+
+`INSTALL_FAILED_UPDATE_INCOMPATIBLE` : l'APK n'est pas signé par la même clé de
+débogage que l'application du téléphone. Clés, versions et réglages de Gradle :
+`../pilotage/Racine_Installation_dev_VPS.md`, RAC-08.
 
 **Piège, Chromium de Playwright** : après une montée de version,
 `npx playwright install chromium` échoue avec une erreur 403, car Google refuse
