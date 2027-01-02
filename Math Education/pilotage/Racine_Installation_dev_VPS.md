@@ -296,11 +296,13 @@ Décision de Gauthier : l'application Android se compile sur le serveur, plus su
 
 ## 6. Liste de contrôle (fin d'installation)
 
-- [ ] `racine` sans sudo, plafonné à 4 Go de RAM.
-- [ ] Clé de déploiement limitée au dépôt Jarvis.
-- [ ] `.env.local` en 600, absent de git, jamais affiché.
-- [ ] Aucun port public ; dev joignable seulement par Tailscale ou par le tunnel.
-- [ ] Tests, lint, build et e2e verts sur le serveur.
-- [ ] Android compilé sur le serveur, jamais de 01:30 à 03:00 (heure de Paris) ; aucune mise en ligne depuis le serveur.
-- [ ] Sauvegarde de nuit active, restauration depuis le bucket vérifiée.
-- [ ] `GUIDE.md` et `pilotage/DECISIONS.md` à jour.
+Contrôlée le 2 janvier 2027. Reste à voir : RAC-07 (une vraie tâche menée depuis le serveur) et RAC-09 (une sauvegarde partie seule à 04:30).
+
+- [x] `racine` sans sudo, plafonné à 4 Go de RAM.
+- [x] Clé de déploiement limitée au dépôt Jarvis.
+- [x] `.env.local` en 600, absent de git, jamais affiché.
+- [x] Aucun port public ; dev joignable seulement par Tailscale ou par le tunnel.
+- [x] Tests, lint, build et e2e verts sur le serveur.
+- [x] Android compilé sur le serveur, jamais de 01:30 à 03:00 (heure de Paris) ; aucune mise en ligne depuis le serveur.
+- [x] Sauvegarde de nuit active, restauration depuis le bucket vérifiée.
+- [x] `GUIDE.md` et `pilotage/DECISIONS.md` à jour.
